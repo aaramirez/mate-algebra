@@ -9,3 +9,32 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-algebra/temario.md)
+
+## Parte 1 · Grupos
+
+- [01. Grupos](https://aaramirez.github.io/mate-algebra/01-grupos.md)
+- [02. Lagrange y cocientes](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.md)
+- [03. Homomorfismos](https://aaramirez.github.io/mate-algebra/03-homomorfismos.md)
+- [04. Grupo simétrico](https://aaramirez.github.io/mate-algebra/04-grupo-simetrico.md)
+- [05. Acciones de grupos](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.md)
+
+## Parte 2 · Anillos
+
+- [06. Anillos e ideales](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.md)
+- [07. Cuerpo de fracciones](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.md)
+- [08. Factorización única](https://aaramirez.github.io/mate-algebra/08-factorizacion-unica.md)
+
+## Parte 3 · Polinomios
+
+- [09. Polinomios](https://aaramirez.github.io/mate-algebra/09-anillo-de-polinomios.md)
+- [10. Varias variables](https://aaramirez.github.io/mate-algebra/10-polinomios-en-varias-variables.md)
+
+## Parte 4 · Cuerpos
+
+- [11. Extensiones](https://aaramirez.github.io/mate-algebra/11-extensiones-de-cuerpos.md)
+- [12. Cuerpos finitos](https://aaramirez.github.io/mate-algebra/12-cuerpos-finitos.md)
+
+## Parte 5 · Lo imposible
+
+- [13. Regla y compás](https://aaramirez.github.io/mate-algebra/13-regla-y-compas.md)
+- [14. Hacia Galois](https://aaramirez.github.io/mate-algebra/14-hacia-galois.md)

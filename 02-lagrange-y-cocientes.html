@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lagrange y cocientes · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="lagrange-y-cocientes">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 14</span><h1>Clases laterales, el teorema de Lagrange y grupos cociente</h1><p class="lede">Un reloj de doce horas se parte en tres turnos de cuatro horas, sin que ninguna hora se repita ni falte. Lo mismo hace cualquier subgrupo con el grupo que lo contiene: lo reparte en piezas iguales, y de ahí sale que el tamaño de un subgrupo divide al del grupo. Este capítulo prueba ese teorema de Lagrange, saca de él los teoremas de Fermat y de Euler sin repetir el cálculo con restos, y pregunta cuándo las piezas se pueden multiplicar entre sí: si el subgrupo es normal, forman un grupo nuevo, el cociente.</p><p class="descargas"><a href="02-lagrange-y-cocientes.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Clases laterales a izquierda y a derecha</h2><div class="prose"><p>En un reloj de 12 horas, cuenta de 3 en 3 desde las 0: <span class="math">0,3,6,9</span>. Ese es el subgrupo <span class="math">H=\langle3\rangle</span> de <span class="math">\mathbb Z/12\mathbb Z</span>. Si empiezas en las 1 obtienes <span class="math">1,4,7,10</span>, y desde las 2, <span class="math">2,5,8,11</span>. Los tres turnos reparten las doce horas en grupos de cuatro, sin que se pisen: cada hora está en exactamente uno. Es la idea de este capítulo, y vale para cualquier subgrupo de cualquier grupo: se desplaza <span class="math">H</span> multiplicando por un elemento.</p></div><div class="enunciado enunciado-definicion" id="c02-clase"><p class="enunciado-t"><b>Definición 2.1</b> <span class="nombre">(clase lateral)</span></p><p>Sea <span class="math">H\le G</span> y <span class="math">g\in G</span>. La <b>clase lateral a la izquierda</b> (<i>left coset</i>) de <span class="math">g</span> es <span class="math">gH=\{gh:h\in H\}</span>, y la <b>clase lateral a la derecha</b> (<i>right coset</i>), <span class="math">Hg=\{hg:h\in H\}</span>. En un grupo aditivo se escriben <span class="math">g+H</span> y <span class="math">H+g</span>.</p></div><div class="prose"><p>En <span class="math">\mathbb Z/12\mathbb Z</span> con <span class="math">H=\{0,3,6,9\}</span>, las clases son <span class="math">0+H</span>, <span class="math">1+H</span> y <span class="math">2+H</span>, y <span class="math">3+H=H</span>. En un grupo abeliano <span class="math">gH=Hg</span> siempre. En <span class="math">D_4</span> las dos clases pueden ser distintas. Con <span class="math">H=\langle s\rangle=\{e,s\}</span> y la regla <span class="math">sr^k=r^{-k}s</span>:</p><ul><li>a la izquierda: <span class="math">H=\{e,s\}</span>, <span class="math">rH=\{r,rs\}</span>, <span class="math">r^2H=\{r^2,r^2s\}</span>, <span class="math">r^3H=\{r^3,r^3s\}</span>;</li><li>a la derecha: <span class="math">H=\{e,s\}</span>, <span class="math">Hr=\{r,sr\}=\{r,r^3s\}</span>, <span class="math">Hr^2=\{r^2,r^2s\}</span>, <span class="math">Hr^3=\{r^3,sr^3\}=\{r^3,rs\}</span>.</li></ul><p>Fíjate en <span class="math">rH=\{r,rs\}</span> y <span class="math">Hr=\{r,r^3s\}</span>: no coinciden. Por un lado y por el otro, cada una parte <span class="math">D_4</span> en cuatro piezas de dos elementos, pero son piezas distintas.</p></div><figure class="fig fig-comparacion" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Las clases laterales del subgrupo generado por s en D cuatro, a la izquierda y a la derecha. Arriba, las clases a la izquierda g H: e H es e y s; r H es r y r s; r al cuadrado H es r al cuadrado y r al cuadrado s; r al cubo H es r al cubo y r al cubo s. Cada clase tiene dos elementos y el color es el de su clase. Abajo, las clases a la derecha H g: H e es e y s; H r es r y r al cubo s; H r al cuadrado es r al cuadrado y r al cuadrado s; H r al cubo es r al cubo y r s. Las clases de la derecha mezclan colores: r H es distinto de H r, y por eso el subgrupo no es normal.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CLASES LATERALES DE H = ⟨s⟩ = {e, s} EN D₄</text>
+<text x="20" y="58" class="t t-b" text-anchor="start">A la izquierda: g H  (g·h)</text>
+<rect x="20" y="72" width="172" height="120" rx="10" class="caja"/>
+<text x="106" y="94" class="t t-b t-mono" text-anchor="middle">H</text>
+<path d="M90.0 118.0 L50.0 118.0 L50.0 158.0 L90.0 158.0Z" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2.2"/>
+<path d="M64.4 149.0 L64.4 127.0 L78.4 127.0" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M64.4 137.6 L74.4 137.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="70" y="176" class="t t-s t-b t-mono" text-anchor="middle">e</text>
+<path d="M162.0 158.0 L122.0 158.0 L122.0 118.0 L162.0 118.0Z" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2.2"/>
+<path d="M136.4 127.0 L136.4 149.0 L150.4 149.0" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M136.4 138.4 L146.4 138.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="142" y="176" class="t t-s t-b t-mono" text-anchor="middle">s</text>
+<rect x="204" y="72" width="172" height="120" rx="10" class="caja"/>
+<text x="290" y="94" class="t t-b t-mono" text-anchor="middle">rH</text>
+<path d="M234.0 118.0 L234.0 158.0 L274.0 158.0 L274.0 118.0Z" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2.2"/>
+<path d="M265.0 143.6 L243.0 143.6 L243.0 129.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M253.6 143.6 L253.6 133.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="254" y="176" class="t t-s t-b t-mono" text-anchor="middle">r</text>
+<path d="M346.0 118.0 L346.0 158.0 L306.0 158.0 L306.0 118.0Z" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2.2"/>
+<path d="M315.0 143.6 L337.0 143.6 L337.0 129.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M326.4 143.6 L326.4 133.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="326" y="176" class="t t-s t-b t-mono" text-anchor="middle">rs</text>
+<rect x="388" y="72" width="172" height="120" rx="10" class="caja"/>
+<text x="474" y="94" class="t t-b t-mono" text-anchor="middle">r²H</text>
+<path d="M418.0 158.0 L458.0 158.0 L458.0 118.0 L418.0 118.0Z" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.2"/>
+<path d="M443.6 127.0 L443.6 149.0 L429.6 149.0" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M443.6 138.4 L433.6 138.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="438" y="176" class="t t-s t-b t-mono" text-anchor="middle">r²</text>
+<path d="M490.0 118.0 L530.0 118.0 L530.0 158.0 L490.0 158.0Z" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.2"/>
+<path d="M515.6 149.0 L515.6 127.0 L501.6 127.0" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M515.6 137.6 L505.6 137.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="510" y="176" class="t t-s t-b t-mono" text-anchor="middle">r²s</text>
+<rect x="572" y="72" width="172" height="120" rx="10" class="caja"/>
+<text x="658" y="94" class="t t-b t-mono" text-anchor="middle">r³H</text>
+<path d="M642.0 158.0 L642.0 118.0 L602.0 118.0 L602.0 158.0Z" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M611.0 132.4 L633.0 132.4 L633.0 146.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M622.4 132.4 L622.4 142.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="622" y="176" class="t t-s t-b t-mono" text-anchor="middle">r³</text>
+<path d="M674.0 158.0 L674.0 118.0 L714.0 118.0 L714.0 158.0Z" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M705.0 132.4 L683.0 132.4 L683.0 146.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M693.6 132.4 L693.6 142.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="694" y="176" class="t t-s t-b t-mono" text-anchor="middle">r³s</text>
+<text x="20" y="244" class="t t-b" text-anchor="start">A la derecha: H g  (h·g)</text>
+<rect x="20" y="258" width="172" height="120" rx="10" class="caja"/>
+<text x="106" y="280" class="t t-b t-mono" text-anchor="middle">H</text>
+<path d="M90.0 304.0 L50.0 304.0 L50.0 344.0 L90.0 344.0Z" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2.2"/>
+<path d="M64.4 335.0 L64.4 313.0 L78.4 313.0" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M64.4 323.6 L74.4 323.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="70" y="362" class="t t-s t-b t-mono" text-anchor="middle">e</text>
+<path d="M162.0 344.0 L122.0 344.0 L122.0 304.0 L162.0 304.0Z" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2.2"/>
+<path d="M136.4 313.0 L136.4 335.0 L150.4 335.0" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M136.4 324.4 L146.4 324.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="142" y="362" class="t t-s t-b t-mono" text-anchor="middle">s</text>
+<rect x="204" y="258" width="172" height="120" rx="10" class="caja"/>
+<text x="290" y="280" class="t t-b t-mono" text-anchor="middle">Hr</text>
+<path d="M234.0 304.0 L234.0 344.0 L274.0 344.0 L274.0 304.0Z" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2.2"/>
+<path d="M265.0 329.6 L243.0 329.6 L243.0 315.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M253.6 329.6 L253.6 319.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="254" y="362" class="t t-s t-b t-mono" text-anchor="middle">r</text>
+<path d="M306.0 344.0 L306.0 304.0 L346.0 304.0 L346.0 344.0Z" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M337.0 318.4 L315.0 318.4 L315.0 332.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M325.6 318.4 L325.6 328.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="326" y="362" class="t t-s t-b t-mono" text-anchor="middle">r³s</text>
+<rect x="388" y="258" width="172" height="120" rx="10" class="caja"/>
+<text x="474" y="280" class="t t-b t-mono" text-anchor="middle">Hr²</text>
+<path d="M418.0 344.0 L458.0 344.0 L458.0 304.0 L418.0 304.0Z" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.2"/>
+<path d="M443.6 313.0 L443.6 335.0 L429.6 335.0" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M443.6 324.4 L433.6 324.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="438" y="362" class="t t-s t-b t-mono" text-anchor="middle">r²</text>
+<path d="M490.0 304.0 L530.0 304.0 L530.0 344.0 L490.0 344.0Z" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.2"/>
+<path d="M515.6 335.0 L515.6 313.0 L501.6 313.0" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M515.6 323.6 L505.6 323.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="510" y="362" class="t t-s t-b t-mono" text-anchor="middle">r²s</text>
+<rect x="572" y="258" width="172" height="120" rx="10" class="caja"/>
+<text x="658" y="280" class="t t-b t-mono" text-anchor="middle">Hr³</text>
+<path d="M642.0 344.0 L642.0 304.0 L602.0 304.0 L602.0 344.0Z" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M611.0 318.4 L633.0 318.4 L633.0 332.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M622.4 318.4 L622.4 328.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="622" y="362" class="t t-s t-b t-mono" text-anchor="middle">r³</text>
+<path d="M714.0 304.0 L714.0 344.0 L674.0 344.0 L674.0 304.0Z" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2.2"/>
+<path d="M683.0 329.6 L705.0 329.6 L705.0 315.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M694.4 329.6 L694.4 319.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="694" y="362" class="t t-s t-b t-mono" text-anchor="middle">rs</text>
+<rect x="20" y="392" width="720" height="30" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="380" y="412" class="t t-s t-b" text-anchor="middle">r H = {r, rs}  pero  H r = {r, r³s}: son distintas, así que ⟨s⟩ no es normal.</text>
+</svg></div><figcaption><b>Las clases de <span class="math">H=\langle s\rangle</span> en <span class="math">D_4</span>.</b> Arriba, a la izquierda: cada clase tiene un solo color. Abajo, a la derecha: las clases <span class="math">Hr</span> y <span class="math">Hr^3</span> mezclan colores.</figcaption></figure><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Clases laterales: elige un subgrupo de las simetrías del cuadrado y mira el grupo partido en bloques del mismo tamaño</h3></div><p class="hint">Elige un subgrupo <span class="math">H</span> de <span class="math">D_4</span> (o de otro grupo) y mira sus clases a la izquierda y a la derecha como bloques de color, todos del mismo tamaño.</p><style>
+[id="02-lab-1"] .aa2a-sec{font:700 .85rem var(--f-display);color:var(--muted);margin:10px 0 4px}
+[id="02-lab-1"] .aa2a-bl{display:flex;flex-wrap:wrap;gap:8px}
+[id="02-lab-1"] .aa2a-b{border:2px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;min-width:3em}
+[id="02-lab-1"] .aa2a-b>i{font:700 .75rem var(--f-display);color:var(--muted);font-style:normal}
+[id="02-lab-1"] .aa2a-fl{display:flex;flex-wrap:wrap;gap:4px}
+[id="02-lab-1"] .aa2a-e{display:inline-flex;flex-direction:column;align-items:center;font:600 .78rem var(--f-mono);padding:2px 4px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:2.3em}
+[id="02-lab-1"] .aa2a-e svg{width:42px;height:42px;display:block}
+[id="02-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grupo <select id="aa2a-g"><option value="d4">D₄ (simetrías del cuadrado)</option><option value="s3">S₃</option><option value="z12">ℤ/12ℤ</option><option value="a4">A₄</option></select></label>
+  <label>Subgrupo H <select id="aa2a-h"></select></label>
+  <label>Mostrar <select id="aa2a-l"><option value="2">clases a izquierda y a derecha</option><option value="i">solo gH (a la izquierda)</option><option value="d">solo Hg (a la derecha)</option></select></label>
+</div>
+<div id="aa2a-bl" role="img" aria-label="El grupo partido en las clases laterales del subgrupo elegido: cada bloque de color contiene los elementos de una clase, y todos los bloques tienen el mismo tamaño."></div>
+<div class="legend" id="aa2a-lg"></div>
+<p class="hint">Cada bloque es una clase lateral. El color de un elemento es el de su clase a la izquierda gH; si en la fila de las clases a la derecha un bloque mezcla colores, esas dos particiones son distintas. Todos los bloques tienen tantos elementos como H.</p>
+<div class="readout texto" id="aa2a-out" aria-live="polite"></div></div><div class="prose"><p>Lo que se ve en el laboratorio es verdad siempre.</p></div><div class="enunciado enunciado-proposicion" id="c02-particion"><p class="enunciado-t"><b>Proposición 2.2</b> <span class="nombre">(las clases parten el grupo)</span></p><p>Sea <span class="math">H\le G</span> y <span class="math">a,b\in G</span>.</p><ol class="steps"><li><span><span class="math">aH=bH</span> si y solo si <span class="math">a^{-1}b\in H</span>, y esto equivale a <span class="math">b\in aH</span>.</span></li><li><span>Dos clases a la izquierda son iguales o no tienen elementos en común, y cada <span class="math">g</span> está en la clase <span class="math">gH</span>. Así, las clases a la izquierda <b>parten</b> (<i>partition</i>) a <span class="math">G</span>.</span></li><li><span>Cada clase tiene tantos elementos como <span class="math">H</span>: <span class="math">|gH|=|H|</span>.</span></li></ol><p>Lo mismo vale para las clases a la derecha, con <span class="math">ab^{-1}\in H</span> en lugar de <span class="math">a^{-1}b\in H</span>.</p></div><div class="prose"><p>La idea: <span class="math">b\in aH</span> quiere decir que <span class="math">b</span> es «<span class="math">a</span> más un elemento de <span class="math">H</span>», y esa relación es simétrica y transitiva porque <span class="math">H</span> es un subgrupo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-particion">Proposición 2.2</a></summary><p>(1) Si <span class="math">aH=bH</span>, entonces <span class="math">b=be\in bH=aH</span>, así que <span class="math">b=ah</span> y <span class="math">a^{-1}b=h\in H</span>. Recíprocamente, si <span class="math">a^{-1}b=h\in H</span> entonces <span class="math">b=ah</span>; para <span class="math">x\in H</span>, <span class="math">bx=a(hx)\in aH</span>, así que <span class="math">bH\subseteq aH</span>, y como <span class="math">a=bh^{-1}</span>, también <span class="math">aH\subseteq bH</span>. Las tres afirmaciones <span class="math">aH=bH</span>, <span class="math">a^{-1}b\in H</span> y <span class="math">b\in aH</span> son equivalentes porque <span class="math">b\in aH</span> significa <span class="math">b=ah</span> con <span class="math">h\in H</span>. (2) Cada <span class="math">g=ge\in gH</span>. Si <span class="math">x\in aH\cap bH</span>, por (1) <span class="math">aH=xH=bH</span>. (3) La función <span class="math">H\to gH</span>, <span class="math">h\mapsto gh</span> es sobreyectiva por la definición de <span class="math">gH</span> e inyectiva por cancelación (<a class="ref" href="01-grupos.html#c01-consecuencias">Teorema 1.5</a>). Para las clases a la derecha se razona igual por el otro lado. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Nótese que (1) es justo la condición que se usa para decidir cuándo dos números tienen el mismo resto: <span class="math">a+H=b+H</span> si y solo si <span class="math">b-a\in H</span>. Los números que difieren en un múltiplo de <span class="math">n</span> están en la misma clase de <span class="math">n\mathbb Z</span>.</p></div><div class="enunciado enunciado-definicion" id="c02-indice"><p class="enunciado-t"><b>Definición 2.3</b> <span class="nombre">(índice)</span></p><p>El <b>índice</b> (<i>index</i>) de <span class="math">H</span> en <span class="math">G</span>, <span class="math">[G:H]</span>, es el número de clases a la izquierda de <span class="math">H</span> en <span class="math">G</span>.</p></div><div class="prose"><p>El número de clases a la derecha es el mismo, aunque las clases sean otras: <span class="math">aH\mapsto Ha^{-1}</span> es una biyección entre unas y otras, bien definida e inyectiva porque <span class="math">aH=bH\iff a^{-1}b\in H\iff Ha^{-1}=Hb^{-1}</span>. El índice puede ser finito (<span class="math">[\mathbb Z:n\mathbb Z]=n</span>) o infinito (<span class="math">[\mathbb Z:\{0\}]</span>, <span class="math">[\mathbb R:\mathbb Z]</span>).</p></div></section>
+<section><h2>El teorema de Lagrange, con demostración</h2><div class="prose"><p>Si <span class="math">G</span> es finito, las clases de <span class="math">H</span> son <span class="math">[G:H]</span> piezas disjuntas del mismo tamaño <span class="math">|H|</span> que cubren a <span class="math">G</span>. Contar da el teorema.</p></div><div class="enunciado enunciado-teorema" id="c02-lagrange"><p class="enunciado-t"><b>Teorema 2.4</b> <span class="nombre">(Lagrange)</span></p><p>Sea <span class="math">G</span> un grupo finito y <span class="math">H\le G</span>. Entonces</p><div class="math-display" id="eq:c02-lagrange">|G|=[G:H]\cdot|H|,\tag{2.1}</div><p>y en particular <span class="math">|H|</span> divide a <span class="math">|G|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-lagrange">Teorema 2.4</a></summary><p>Por <a class="ref" href="#c02-particion">Proposición 2.2</a>, <span class="math">G</span> es la unión disjunta de sus <span class="math">[G:H]</span> clases a la izquierda, y cada una tiene exactamente <span class="math">|H|</span> elementos. Al contar los elementos de <span class="math">G</span> pieza por pieza se obtiene <span class="math">|G|=[G:H]\,|H|</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="La idea de la demostración del teorema de Lagrange con el subgrupo H generado por r en D cuatro, de índice dos. La primera fila es H, con e, r, r al cuadrado y r al cubo. La segunda fila es la clase s H, con s, s r, s r al cuadrado y s r al cubo, que son s, r al cubo s, r al cuadrado s y r s. Una flecha de cada elemento de H hacia el de abajo muestra que multiplicar por s es una biyección entre H y s H, así que las dos clases tienen el mismo tamaño. Las clases no se solapan y cubren el grupo: ocho es dos veces cuatro. En general, el orden del grupo es el índice por el orden del subgrupo.">
+<defs><marker id="m02-d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">POR QUÉ |G| = [G : H] · |H|</text>
+<text x="60" y="70" class="t t-b t-mono" text-anchor="end">H</text>
+<text x="60" y="190" class="t t-b t-mono" text-anchor="end">sH</text>
+<rect x="100" y="48" width="90" height="46" rx="10" class="caja c-red"/>
+<text x="145" y="76" class="t t-b t-mono" text-anchor="middle">e</text>
+<rect x="100" y="168" width="90" height="46" rx="10" class="caja c-enl"/>
+<text x="145" y="196" class="t t-b t-mono" text-anchor="middle">s</text>
+<path d="M145 96 L145 166" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d2-a)"/>
+<text x="150" y="136" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">h ↦ s h</text>
+<rect x="220" y="48" width="90" height="46" rx="10" class="caja c-red"/>
+<text x="265" y="76" class="t t-b t-mono" text-anchor="middle">r</text>
+<rect x="220" y="168" width="90" height="46" rx="10" class="caja c-enl"/>
+<text x="265" y="196" class="t t-b t-mono" text-anchor="middle">r³s</text>
+<path d="M265 96 L265 166" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d2-a)"/>
+<text x="270" y="136" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">h ↦ s h</text>
+<rect x="340" y="48" width="90" height="46" rx="10" class="caja c-red"/>
+<text x="385" y="76" class="t t-b t-mono" text-anchor="middle">r²</text>
+<rect x="340" y="168" width="90" height="46" rx="10" class="caja c-enl"/>
+<text x="385" y="196" class="t t-b t-mono" text-anchor="middle">r²s</text>
+<path d="M385 96 L385 166" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d2-a)"/>
+<text x="390" y="136" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">h ↦ s h</text>
+<rect x="460" y="48" width="90" height="46" rx="10" class="caja c-red"/>
+<text x="505" y="76" class="t t-b t-mono" text-anchor="middle">r³</text>
+<rect x="460" y="168" width="90" height="46" rx="10" class="caja c-enl"/>
+<text x="505" y="196" class="t t-b t-mono" text-anchor="middle">rs</text>
+<path d="M505 96 L505 166" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d2-a)"/>
+<text x="510" y="136" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">h ↦ s h</text>
+<text x="580" y="70" class="t t-s t-m" text-anchor="start">8 elementos en total</text>
+<text x="580" y="190" class="t t-s t-m" text-anchor="start">4 + 4 = 2 × 4</text>
+<rect x="30" y="250" width="700" height="130" rx="10" class="caja c-fis"/>
+<text x="380" y="276" class="t t-b" text-anchor="middle">Los tres pasos de la demostración</text>
+<text x="380" y="302" class="t t-s" text-anchor="middle">1. Las clases cubren todo G: cada g está en gH (porque e está en H).</text>
+<text x="380" y="326" class="t t-s" text-anchor="middle">2. Dos clases son iguales o no tienen nada en común.</text>
+<text x="380" y="350" class="t t-s" text-anchor="middle">3. Cada clase tiene |H| elementos: h ↦ gh es biyectiva (cancelación).</text>
+<text x="380" y="372" class="t t-s t-b" text-anchor="middle">Entonces |G| = (número de clases) × |H|.</text>
+</svg></div><figcaption><b>Por qué funciona.</b> Con <span class="math">H=\langle r\rangle</span> en <span class="math">D_4</span>, multiplicar por <span class="math">s</span> lleva cada elemento de <span class="math">H</span> a uno distinto de <span class="math">sH</span>: las dos clases tienen cuatro elementos y <span class="math">8=2\times4</span>.</figcaption></figure><div class="prose"><p>Joseph-Louis Lagrange no probó esto en la forma de hoy. En 1771 observó que, al permutar de todas las maneras posibles las <span class="math">n</span> variables de una expresión, el número de valores distintos que se obtienen divide a <span class="math">n!</span>, y eso es este teorema para el grupo <span class="math">S_n</span> (el <a href="04-grupo-simetrico.html">capítulo 4</a> estudia ese grupo). El enunciado para grupos abstractos llegó después.</p><p>En <span class="math">D_4</span>, de orden 8, los subgrupos solo pueden tener orden 1, 2, 4 u 8: nunca 3, 5, 6 o 7. Y en efecto, los diez subgrupos del <a href="01-grupos.html">capítulo 1</a> tienen esos tamaños. Dos consecuencias inmediatas:</p></div><div class="enunciado enunciado-corolario" id="c02-orden-divide"><p class="enunciado-t"><b>Corolario 2.5</b> <span class="nombre">(el orden de un elemento divide al del grupo)</span></p><p>Si <span class="math">G</span> es finito y <span class="math">g\in G</span>, entonces <span class="math">\operatorname{ord}(g)</span> divide a <span class="math">|G|</span>, y <span class="math">g^{|G|}=e</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-orden-divide">Corolario 2.5</a></summary><p>Por <a class="ref" href="01-grupos.html#c01-orden-prop">Proposición 1.13</a>, <span class="math">\langle g\rangle</span> tiene exactamente <span class="math">\operatorname{ord}(g)</span> elementos y es un subgrupo de <span class="math">G</span>, así que Lagrange da <span class="math">\operatorname{ord}(g)\mid|G|</span>. Si <span class="math">|G|=k\operatorname{ord}(g)</span>, entonces <span class="math">g^{|G|}=(g^{\operatorname{ord}(g)})^k=e</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c02-orden-primo"><p class="enunciado-t"><b>Corolario 2.6</b> <span class="nombre">(orden primo implica cíclico)</span></p><p>Si <span class="math">|G|=p</span> es primo, <span class="math">G</span> es cíclico y todo elemento <span class="math">g\ne e</span> es un generador. En particular, los grupos de orden primo son, en esencia, <span class="math">\mathbb Z/p\mathbb Z</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-orden-primo">Corolario 2.6</a></summary><p>Sea <span class="math">g\ne e</span>. Su orden divide a <span class="math">p</span> y es mayor que 1, así que vale <span class="math">p</span>. Entonces <span class="math">\langle g\rangle</span> tiene <span class="math">p</span> elementos: es todo <span class="math">G</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con eso se agota lo que Lagrange dice: <i>el orden de un subgrupo divide al del grupo</i>. No dice lo recíproco. El grupo <span class="math">A_4</span>, de orden 12, no tiene ningún subgrupo de orden 6, aunque 6 divide a 12. Por ahora basta saber que <span class="math">A_4</span> es el grupo de las 12 permutaciones pares de cuatro símbolos: la identidad, tres de la forma <span class="math">(a\ b)(c\ d)</span> y ocho 3-ciclos <span class="math">(a\ b\ c)</span> (<a href="04-grupo-simetrico.html">capítulo 4</a>).</p></div><div class="enunciado enunciado-proposicion" id="c02-a4"><p class="enunciado-t"><b>Proposición 2.7</b> <span class="nombre">(A₄ no tiene subgrupo de orden 6)</span></p><p>El grupo <span class="math">A_4</span> no tiene ningún subgrupo de orden 6.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-a4">Proposición 2.7</a></summary><p>Supón que <span class="math">H\le A_4</span> tiene orden 6, de modo que <span class="math">[A_4:H]=2</span> y las clases a la izquierda son <span class="math">H</span> y <span class="math">A_4\setminus H</span>. Se afirma que <span class="math">g^2\in H</span> para todo <span class="math">g</span>. Si <span class="math">g\in H</span> es claro. Si <span class="math">g\notin H</span>, entonces <span class="math">gH=A_4\setminus H</span>; y <span class="math">g^2=g\cdot g\in gH</span> solo si <span class="math">g\in H</span>, que no es el caso, así que <span class="math">g^2\notin gH</span> y por tanto <span class="math">g^2\in H</span>. Ahora, cada 3-ciclo <span class="math">c</span> cumple <span class="math">c^3=e</span>, de donde <span class="math">c=c^4=(c^2)^2\in H</span>. Pero hay ocho 3-ciclos y <span class="math">H</span> solo tiene seis elementos: contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Lagrange no se invierte: en A₄, de orden 12, busca un subgrupo de orden 6 y mira por qué ninguna elección funciona</h3></div><p class="hint">Arma conjuntos de elementos de <span class="math">A_4</span> y mira si son subgrupos, cuántos elementos tiene el subgrupo que generan y cuántos subgrupos hay de cada orden.</p><style>
+[id="02-lab-3"] .aa2c-fila{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:6px 0}
+[id="02-lab-3"] .aa2c-chip{font:600 .85rem var(--f-mono);padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;min-width:3.4em}
+[id="02-lab-3"] .aa2c-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[id="02-lab-3"] .aa2c-chip:disabled{opacity:.7;cursor:default}
+[id="02-lab-3"] .aa2c-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.2em,1fr));gap:6px;margin:8px 0}
+[id="02-lab-3"] .aa2c-gr div{border:1px solid var(--line);border-radius:8px;padding:5px 6px;text-align:center;background:var(--card);font:600 .8rem var(--f-mono);color:var(--muted)}
+[id="02-lab-3"] .aa2c-gr div b{display:block;font:800 1.15rem var(--f-display);color:var(--muted)}
+[id="02-lab-3"] .aa2c-gr .si{border-color:var(--good);background:var(--good-soft);color:var(--ink)}
+[id="02-lab-3"] .aa2c-gr .si b{color:var(--good)}
+[id="02-lab-3"] .aa2c-gr .cero{border-color:var(--warm);background:var(--warm-soft);color:var(--ink)}
+[id="02-lab-3"] .aa2c-gr .cero b{color:var(--warm)}
+[id="02-lab-3"] .aa2c-gr .elegido{box-shadow:inset 0 0 0 2px var(--accent)}
+[id="02-lab-3"] .aa2c-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 3px}
+[id="02-lab-3"] .readout .big{display:block}
+</style>
+<div class="aa2c-t">Elementos de A₄ (el neutro e siempre está dentro). Toca los que quieras incluir</div>
+<div class="aa2c-fila" id="aa2c-els" role="group" aria-label="Los doce elementos de A cuatro"></div>
+<div class="btns">
+  <button class="primary" id="aa2c-az">Elegir seis al azar</button>
+  <button id="aa2c-comp">Reemplazar por el subgrupo que generan</button>
+  <button id="aa2c-lim">Quitar todos</button>
+  <label>semilla <input type="number" id="aa2c-seed" min="1" max="9999" step="1" value="3" style="width:5em"></label>
+</div>
+<div class="aa2c-t">Cuántos subgrupos de cada orden tiene A₄ (se prueban todos los subconjuntos con e: 2¹¹ = 2048)</div>
+<div class="aa2c-gr" id="aa2c-gr"></div>
+<div class="legend"><span><i style="background:var(--good)"></i>orden que divide a 12 y existe</span><span><i style="background:var(--warm)"></i>divide a 12 pero no existe: Lagrange no se invierte</span><span><i style="background:var(--muted)"></i>no divide a 12</span></div>
+<p class="hint">Prueba a armar un conjunto de seis elementos que sea cerrado. El laboratorio señala el producto que se sale y dice cuántos elementos tendría el subgrupo generado. Abajo está el recuento completo.</p>
+<div class="readout texto" id="aa2c-out" aria-live="polite"></div></div></section>
+<section><h2>Corolarios: el pequeño teorema de Fermat y el teorema de Euler</h2><figure class="fig fig-mapa" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 450" role="img" aria-label="Mapa de consecuencias del teorema de Lagrange. De Lagrange, el orden de un subgrupo divide al del grupo, salen tres cosas: el orden de cada elemento divide al orden del grupo, y de ahí que g elevado al orden del grupo sea la identidad; un grupo de orden primo es cíclico, generado por cualquiera de sus elementos distintos de la identidad; y el pequeño teorema de Fermat y el teorema de Euler, aplicados al grupo de unidades módulo n. Abajo se aclara que el recíproco es falso: A cuatro tiene orden doce y ningún subgrupo de orden seis.">
+<defs><marker id="m02-d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE LAGRANGE A FERMAT Y EULER: QUÉ IMPLICA QUÉ</text>
+<rect x="190" y="44" width="380" height="56" rx="10" class="caja c-apl"/>
+<text x="380" y="68" class="t t-b" text-anchor="middle">Lagrange: |H| divide a |G|</text>
+<text x="380" y="88" class="t t-s t-mono" text-anchor="middle">|G| = [G : H] · |H|</text>
+<rect x="30" y="150" width="330" height="62" rx="10" class="caja c-red"/>
+<text x="195" y="174" class="t t-b" text-anchor="middle">ord(g) divide a |G|</text>
+<text x="195" y="196" class="t t-s t-m" text-anchor="middle">porque ord(g) = |⟨g⟩| y ⟨g⟩ ≤ G</text>
+<rect x="400" y="150" width="330" height="62" rx="10" class="caja c-enl"/>
+<text x="565" y="174" class="t t-b" text-anchor="middle">|G| primo  ⇒  G es cíclico</text>
+<text x="565" y="196" class="t t-s t-m" text-anchor="middle">cualquier g ≠ e tiene orden |G|</text>
+<rect x="30" y="262" width="330" height="62" rx="10" class="caja c-fis"/>
+<text x="195" y="286" class="t t-b t-mono" text-anchor="middle">g^|G| = e  para todo g</text>
+<text x="195" y="308" class="t t-s t-m" text-anchor="middle">(g^|G| = (g^ord(g))^k = e)</text>
+<rect x="30" y="366" width="330" height="56" rx="10" class="caja c-apl"/>
+<text x="195" y="390" class="t t-b" text-anchor="middle">Euler: a^φ(n) ≡ 1 (mód n)</text>
+<text x="195" y="410" class="t t-b" text-anchor="middle">Fermat: a^(p−1) ≡ 1 (mód p)</text>
+<path d="M380 100 L195 148" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-a)"/>
+<path d="M380 100 L565 148" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-a)"/>
+<path d="M195 214 L195 260" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-a)"/>
+<path d="M195 326 L195 364" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-a)"/>
+<text x="205" y="346" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">en G = (ℤ/nℤ)ˣ</text>
+<path d="M360 181 L398 181" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-a)"/>
+<rect x="400" y="262" width="330" height="160" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="565" y="288" class="t t-b" text-anchor="middle">El recíproco es falso</text>
+<text x="565" y="314" class="t t-s" text-anchor="middle">Si d divide a |G|, no siempre hay</text>
+<text x="565" y="332" class="t t-s" text-anchor="middle">un subgrupo de orden d.</text>
+<text x="565" y="362" class="t t-s t-mono" text-anchor="middle">A₄ tiene orden 12</text>
+<text x="565" y="380" class="t t-s t-mono" text-anchor="middle">y ningún subgrupo de orden 6.</text>
+<text x="565" y="404" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">(orden 6 divide a 12, pero no existe)</text>
+</svg></div><figcaption><b>Qué implica qué.</b> De Lagrange salen tres cosas: el orden de un elemento divide al del grupo, los grupos de orden primo son cíclicos, y los teoremas de Fermat y de Euler. El recíproco de Lagrange, en cambio, es falso.</figcaption></figure><div class="prose"><p>El grupo de las unidades <span class="math">(\mathbb Z/n\mathbb Z)^\times</span> del <a href="01-grupos.html">capítulo 1</a> tiene <span class="math">\varphi(n)</span> elementos, con <span class="math">\varphi</span> la función de Euler (<i>Euler's totient function</i>: los enteros entre 1 y <span class="math">n</span> primos con <span class="math">n</span>). Aplicando el corolario anterior a ese grupo, sin hacer ninguna cuenta, salen dos teoremas clásicos de teoría de números.</p></div><div class="enunciado enunciado-teorema" id="c02-fermat-euler"><p class="enunciado-t"><b>Teorema 2.8</b> <span class="nombre">(Fermat y Euler)</span></p><ol class="steps"><li><span><b>Euler:</b> si <span class="math">n\ge2</span> y <span class="math">\operatorname{mcd}(a,n)=1</span>, entonces <span class="math">a^{\varphi(n)}\equiv1\pmod n</span>.</span></li><li><span><b>Pequeño teorema de Fermat:</b> si <span class="math">p</span> es primo y <span class="math">p\nmid a</span>, entonces <span class="math">a^{p-1}\equiv1\pmod p</span>. En consecuencia, <span class="math">a^p\equiv a\pmod p</span> para todo entero <span class="math">a</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-fermat-euler">Teorema 2.8</a></summary><p>(1) La clase de <span class="math">a</span> es un elemento del grupo <span class="math">G=(\mathbb Z/n\mathbb Z)^\times</span>, de orden <span class="math">\varphi(n)</span>. Por <a class="ref" href="#c02-orden-divide">Corolario 2.5</a>, <span class="math">a^{\varphi(n)}=e=1</span> en <span class="math">G</span>, que es <span class="math">a^{\varphi(n)}\equiv1\pmod n</span>. (2) Si <span class="math">p</span> es primo, <span class="math">\varphi(p)=p-1</span> y se aplica (1). Si <span class="math">p\mid a</span>, ambos lados de <span class="math">a^p\equiv a</span> son <span class="math">0</span> módulo <span class="math">p</span>; si no, se multiplica <span class="math">a^{p-1}\equiv1</span> por <span class="math">a</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por ejemplo, <span class="math">3^{100}\bmod7</span>: como <span class="math">3^6\equiv1</span> y <span class="math">100=6\cdot16+4</span>, queda <span class="math">3^4=81\equiv4</span>. O <span class="math">7^{222}\bmod10</span>: <span class="math">\varphi(10)=4</span> y <span class="math">222=4\cdot55+2</span>, así que <span class="math">7^2=49\equiv9</span>.</p><p>Con <span class="math">p=7</span> se ve más de lo que dice el teorema. Las potencias de 3 son <span class="math">3,2,6,4,5,1</span>: el orden de 3 es 6 y recorre todas las unidades. Las de 2 son <span class="math">2,4,1</span>: el orden de 2 es 3, que divide a 6, y las otras tres unidades, <span class="math">3,6,5</span>, forman la clase <span class="math">3\langle2\rangle</span>. Tres más tres: <span class="math">6=3\times2</span>.</p></div><figure class="fig fig-comparacion" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 436" role="img" aria-label="El pequeño teorema de Fermat con p igual a siete. A la izquierda, las potencias de 3 módulo 7: 3, 2, 6, 4, 5, 1, que pasan por las seis unidades y vuelven a 1; el orden de 3 es seis, que divide a p menos uno, igual a seis. A la derecha, las potencias de 2 módulo 7: 2, 4, 1, que forman un subgrupo de tres elementos; las otras tres unidades, 3, 6 y 5, son la clase lateral 3 por ese subgrupo. El orden de 2 es tres, que divide a seis, y hay dos clases de tres elementos.">
+<defs><marker id="m02-d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m02-d4-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">FERMAT CON p = 7: POTENCIAS QUE VUELVEN A 1</text>
+<text x="190" y="62" class="t t-b t-mono" text-anchor="middle">a = 3</text>
+<path d="M207.321 98 L252.354 124" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-a)"/>
+<path d="M269.674 154 L269.674 206" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-a)"/>
+<path d="M252.354 236 L207.321 262" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-a)"/>
+<path d="M172.679 262 L127.646 236" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-a)"/>
+<path d="M110.326 206 L110.326 154" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-a)"/>
+<path d="M127.646 124 L172.679 98" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-a)"/>
+<circle cx="190" cy="88" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="190" y="92.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="269.674" cy="134" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="269.674" y="138.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="269.674" cy="226" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="269.674" y="230.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="190" cy="272" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="190" y="276.5" class="t t-b t-mono" text-anchor="middle">6</text>
+<circle cx="110.326" cy="226" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="110.326" y="230.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<circle cx="110.326" cy="134" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="110.326" y="138.5" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="190" y="322" class="t t-s t-mono" text-anchor="middle">3¹=3, 3²=2, 3³=6, 3⁴=4, 3⁵=5, 3⁶=1</text>
+<text x="190" y="342" class="t t-s t-m" text-anchor="middle">orden 6 = p − 1: una sola clase</text>
+<text x="570" y="62" class="t t-b t-mono" text-anchor="middle">a = 2</text>
+<path d="M490 105.321 L523.694 163.679" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-a)"/>
+<path d="M513.694 181 L446.306 181" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-a)"/>
+<path d="M436.306 163.679 L470 105.321" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-a)"/>
+<circle cx="480" cy="88" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="480" y="92.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="533.694" cy="181" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="533.694" y="185.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="426.306" cy="181" r="17" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="426.306" y="185.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<path d="M670 105.321 L703.694 163.679" style="fill:none;stroke:var(--c-apl);stroke-width:2.2" marker-end="url(#m02-d4-b)"/>
+<path d="M693.694 181 L626.306 181" style="fill:none;stroke:var(--c-apl);stroke-width:2.2" marker-end="url(#m02-d4-b)"/>
+<path d="M616.306 163.679 L650 105.321" style="fill:none;stroke:var(--c-apl);stroke-width:2.2" marker-end="url(#m02-d4-b)"/>
+<circle cx="660" cy="88" r="17" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="660" y="92.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="713.694" cy="181" r="17" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="713.694" y="185.5" class="t t-b t-mono" text-anchor="middle">6</text>
+<circle cx="606.306" cy="181" r="17" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<text x="606.306" y="185.5" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="480" y="252" class="t t-s t-mono" text-anchor="middle">⟨2⟩ = {1, 2, 4}</text>
+<text x="660" y="252" class="t t-s t-mono" text-anchor="middle">3⟨2⟩ = {3, 6, 5}</text>
+<text x="570" y="282" class="t t-s t-mono" text-anchor="middle">orden 3, índice 2:  6 = 3 × 2</text>
+<text x="570" y="304" class="t t-s t-m" text-anchor="middle">2⁶ = (2³)² = 1² = 1</text>
+<rect x="30" y="362" width="700" height="52" rx="10" class="caja c-red"/>
+<text x="380" y="386" class="t t-s t-b" text-anchor="middle">Para todo a de 1 a 6:  ord(a) divide a 6, y entonces a⁶ ≡ 1 (mód 7).</text>
+<text x="380" y="404" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">Ningún orden de 1 a 6 sale de la lista: solo 1, 2, 3 y 6.</text>
+</svg></div><figcaption><b>Fermat con <span class="math">p=7</span>.</b> A la izquierda, <span class="math">a=3</span> da un solo ciclo de 6; a la derecha, <span class="math">a=2</span> da un ciclo de 3 y una clase lateral de 3.</figcaption></figure><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fermat con potencias: elige un primo p y un a, y mira a, a², a³… módulo p volver a 1 en un divisor de p − 1</h3></div><p class="hint">Elige un módulo y un <span class="math">a</span> y mira sus potencias volver a 1, las clases laterales del subgrupo que generan y que su orden divide al número de unidades.</p><style>
+[id="02-lab-4"] canvas{max-width:100%}
+[id="02-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Módulo n = <input type="number" id="aa2d-n" min="2" max="60" step="1" value="7" style="width:5em"></label>
+  <label>a = <input type="range" id="aa2d-a" min="1" max="59" step="1" value="3"> <output id="aa2d-a-o"></output></label>
+  <label>Potencias mostradas k = <input type="range" id="aa2d-k" min="0" max="6" step="1" value="6"> <output id="aa2d-k-o"></output></label>
+</div>
+<div class="btns"><button id="aa2d-p">p = 7</button><button id="aa2d-p2">p = 13</button><button id="aa2d-p3">p = 31</button><button id="aa2d-c">n = 10 (no primo)</button><button class="primary" id="aa2d-paso">Avanzar una potencia</button></div>
+<canvas id="aa2d-cv" role="img" aria-label="Las unidades módulo n dispuestas en un círculo; las potencias de a, unidas por flechas en el orden a, a al cuadrado, a al cubo, hasta volver a uno, y las demás unidades coloreadas según la clase lateral del subgrupo generado por a."></canvas>
+<div class="legend" id="aa2d-lg"></div>
+<p class="hint">Elige un módulo n y un a. Las unidades de ℤ/nℤ se agrupan en clases laterales del subgrupo generado por a: todas del mismo tamaño, así que ese tamaño (el orden de a) divide al número de unidades. Con n primo, ese número es n − 1; con n compuesto, φ(n).</p>
+<div class="readout texto" id="aa2d-out" aria-live="polite"></div></div><div class="prose"><p>La demostración de Fermat y Euler por permutación de restos, que multiplica todos los restos y cancela, está en <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas</a>. La de aquí no multiplica nada: el hecho de fondo es que <span class="math">\langle a\rangle</span> es un subgrupo y los subgrupos dividen el orden. Los exponentes se reducen igual: <span class="math">a^k</span> solo depende de <span class="math">k</span> módulo <span class="math">\operatorname{ord}(a)</span>, que es un divisor de <span class="math">\varphi(n)</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Línea de tiempo. 1640: Fermat enuncia su pequeño teorema en una carta. Hacia 1736: Euler publica la primera demostración. 1763: Euler generaliza el resultado a un módulo cualquiera con la función phi. 1771: Lagrange observa que el número de valores que toma una expresión al permutar sus variables divide a n factorial, el germen del teorema que lleva su nombre. Entre 1830 y 1832: Galois distingue los subgrupos normales. 1889: en un artículo de Hölder el grupo cociente aparece con claridad por primera vez.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">SEIS FECHAS: DE FERMAT AL GRUPO COCIENTE</text>
+<path d="M40 170 L720 170" style="fill:none;stroke:var(--muted);stroke-width:3"/>
+<circle cx="60" cy="170" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:3"/>
+<rect x="10" y="50" width="140" height="98" rx="10" class="caja c-red"/>
+<text x="80" y="74" class="t t-b t-mono" text-anchor="middle">1640</text>
+<text x="80" y="94" class="t t-b t-s" text-anchor="middle">Fermat</text>
+<text x="80" y="114" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">enuncia su «pequeño»</text>
+<text x="80" y="130" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">teorema en una carta</text>
+<path d="M60 170 L60 148" style="fill:none;stroke:var(--muted);stroke-width:1.2" stroke-dasharray="3 3"/>
+<circle cx="190" cy="170" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:3"/>
+<rect x="120" y="212" width="140" height="98" rx="10" class="caja c-enl"/>
+<text x="190" y="236" class="t t-b t-mono" text-anchor="middle">≈1736</text>
+<text x="190" y="256" class="t t-b t-s" text-anchor="middle">Euler</text>
+<text x="190" y="276" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">da la primera</text>
+<text x="190" y="292" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">demostración publicada</text>
+<path d="M190 170 L190 212" style="fill:none;stroke:var(--muted);stroke-width:1.2" stroke-dasharray="3 3"/>
+<circle cx="320" cy="170" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:3"/>
+<rect x="250" y="50" width="140" height="98" rx="10" class="caja c-fis"/>
+<text x="320" y="74" class="t t-b t-mono" text-anchor="middle">1763</text>
+<text x="320" y="94" class="t t-b t-s" text-anchor="middle">Euler</text>
+<text x="320" y="114" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">lo generaliza a</text>
+<text x="320" y="130" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">cualquier n con φ(n)</text>
+<path d="M320 170 L320 148" style="fill:none;stroke:var(--muted);stroke-width:1.2" stroke-dasharray="3 3"/>
+<circle cx="450" cy="170" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:3"/>
+<rect x="380" y="212" width="140" height="98" rx="10" class="caja c-apl"/>
+<text x="450" y="236" class="t t-b t-mono" text-anchor="middle">1771</text>
+<text x="450" y="256" class="t t-b t-s" text-anchor="middle">Lagrange</text>
+<text x="450" y="276" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">cuenta valores de una</text>
+<text x="450" y="292" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">expresión: divide a n!</text>
+<path d="M450 170 L450 212" style="fill:none;stroke:var(--muted);stroke-width:1.2" stroke-dasharray="3 3"/>
+<circle cx="580" cy="170" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:3"/>
+<rect x="510" y="50" width="140" height="98" rx="10" class="caja c-tra"/>
+<text x="580" y="74" class="t t-b t-mono" text-anchor="middle">1830</text>
+<text x="580" y="94" class="t t-b t-s" text-anchor="middle">Galois</text>
+<text x="580" y="114" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">ve la importancia de los</text>
+<text x="580" y="130" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">subgrupos normales</text>
+<path d="M580 170 L580 148" style="fill:none;stroke:var(--muted);stroke-width:1.2" stroke-dasharray="3 3"/>
+<circle cx="700" cy="170" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:3"/>
+<rect x="610" y="212" width="140" height="98" rx="10" class="caja c-red"/>
+<text x="680" y="236" class="t t-b t-mono" text-anchor="middle">1889</text>
+<text x="680" y="256" class="t t-b t-s" text-anchor="middle">Hölder</text>
+<text x="680" y="276" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">muestra con claridad</text>
+<text x="680" y="292" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">el grupo cociente</text>
+<path d="M700 170 L700 212" style="fill:none;stroke:var(--muted);stroke-width:1.2" stroke-dasharray="3 3"/>
+<text x="380" y="336" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">Nombres actuales: estos matemáticos no escribían «grupo cociente» ni «índice» como hoy.</text>
+</svg></div><figcaption><b>Seis fechas.</b> De la carta de Fermat al grupo cociente.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Lagrange en Diffie-Hellman.</b> En el intercambio de claves de Diffie-Hellman con módulo primo <span class="math">p</span> se trabaja con un <span class="math">g</span> cuyo orden divide a <span class="math">p-1</span> (Lagrange); un atacante que consiga que alguien use un elemento de orden pequeño reduce el secreto a pocas posibilidades, el <i>ataque de subgrupo pequeño</i> (<i>small subgroup confinement attack</i>). Por eso se eligen <span class="math">p=2q+1</span> con <span class="math">q</span> primo (<b>primos seguros</b>, <i>safe primes</i>) y un subgrupo de orden <span class="math">q</span> o <span class="math">2q</span>: los únicos órdenes posibles de un elemento son <span class="math">1</span>, <span class="math">2</span>, <span class="math">q</span> y <span class="math">2q</span>. Los grupos MODP (<i>modular exponential</i>, exponenciación modular) de la <a href="https://www.rfc-editor.org/rfc/rfc3526" target="_blank" rel="noopener">RFC 3526</a> y los grupos FFDHE (<i>finite field Diffie-Hellman ephemeral</i>) de la <a href="https://www.rfc-editor.org/rfc/rfc7919" target="_blank" rel="noopener">RFC 7919</a> se construyen así (una RFC, <i>Request for Comments</i>, es un documento de norma de internet), y la segunda dice expresamente que son primos seguros y cómo evitar el ataque. El protocolo está en <a href="https://aaramirez.github.io/criptografia/06-diffie-hellman.html" target="_blank" rel="noopener">Criptografía</a>.</p></div></section>
+<section><h2>Subgrupos normales</h2><div class="prose"><p>En <span class="math">D_4</span> las clases de <span class="math">\langle r^2\rangle=\{e,r^2\}</span> son <span class="math">\{e,r^2\}</span>, <span class="math">\{r,r^3\}</span>, <span class="math">\{s,r^2s\}</span> y <span class="math">\{rs,r^3s\}</span>, y a la derecha son las mismas. Con <span class="math">\langle s\rangle</span> no. Cuando coinciden, algo bueno pasa (la próxima sección). Se le da nombre:</p></div><div class="enunciado enunciado-definicion" id="c02-normal"><p class="enunciado-t"><b>Definición 2.9</b> <span class="nombre">(subgrupo normal)</span></p><p>Un subgrupo <span class="math">N</span> de <span class="math">G</span> es <b>normal</b> (<i>normal subgroup</i>), y se escribe <span class="math">N\trianglelefteq G</span>, si <span class="math">gN=Ng</span> para todo <span class="math">g\in G</span>.</p></div><div class="enunciado enunciado-proposicion" id="c02-normal-equiv"><p class="enunciado-t"><b>Proposición 2.10</b> <span class="nombre">(formas equivalentes)</span></p><p>Para <span class="math">N\le G</span> son equivalentes:</p><ol class="steps"><li><span><span class="math">N\trianglelefteq G</span>, es decir, <span class="math">gN=Ng</span> para todo <span class="math">g\in G</span>.</span></li><li><span><span class="math">gNg^{-1}=N</span> para todo <span class="math">g\in G</span>.</span></li><li><span><span class="math">gng^{-1}\in N</span> para todo <span class="math">g\in G</span> y todo <span class="math">n\in N</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-normal-equiv">Proposición 2.10</a></summary><p>(1)<span class="math">\Rightarrow</span>(2): <span class="math">gNg^{-1}=(gN)g^{-1}=(Ng)g^{-1}=N</span>. (2)<span class="math">\Rightarrow</span>(3) es inmediato. (3)<span class="math">\Rightarrow</span>(1): si <span class="math">gn\in gN</span>, entonces <span class="math">gn=(gng^{-1})g\in Ng</span>, así que <span class="math">gN\subseteq Ng</span>. Aplicando (3) a <span class="math">g^{-1}</span>, <span class="math">g^{-1}ng\in N</span> y <span class="math">ng=g(g^{-1}ng)\in gN</span>, así que <span class="math">Ng\subseteq gN</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La condición (3) es la más útil para comprobar: <b>conjugar</b> (<i>to conjugate</i>: reemplazar <span class="math">n</span> por <span class="math">gng^{-1}</span>) un elemento de <span class="math">N</span> nunca lo saca de <span class="math">N</span>. No dice que <span class="math">gng^{-1}=n</span> (eso sería que <span class="math">g</span> y <span class="math">n</span> conmutan): solo que el resultado sigue en <span class="math">N</span>.</p><p>Casos que siempre son normales:</p><ul><li><b>Todo subgrupo de un grupo abeliano</b>, porque <span class="math">gN=Ng</span> trivialmente.</li><li><b>El centro</b> <span class="math">Z(G)</span> del <a href="01-grupos.html">capítulo 1</a>: sus elementos conmutan con todos.</li><li><b>Los de índice 2.</b> Si <span class="math">[G:H]=2</span>, las clases a la izquierda son <span class="math">H</span> y <span class="math">G\setminus H</span>, y las de la derecha también (<span class="math">H</span> y su complemento). Por tanto <span class="math">gH=Hg</span>: para <span class="math">g\in H</span> ambas son <span class="math">H</span>, y para <span class="math">g\notin H</span> ambas son el complemento. Así, <span class="math">\langle r\rangle</span> y los otros dos subgrupos de orden 4 de <span class="math">D_4</span> son normales.</li><li><b><span class="math">SL_n(\mathbb R)</span> en <span class="math">GL_n(\mathbb R)</span>:</b> <span class="math">\det(BAB^{-1})=\det A=1</span> si <span class="math">A\in SL_n</span>, para cualquier <span class="math">B</span> invertible.</li></ul><p>En cambio <span class="math">\langle s\rangle</span> no es normal en <span class="math">D_4</span>: <span class="math">rsr^{-1}=r^2s\notin\langle s\rangle</span>. Como la normalidad no pasa de un escalón al siguiente, <span class="math">\{e,s\}\trianglelefteq\{e,r^2,s,r^2s\}\trianglelefteq D_4</span> (ambos de índice 2, el primero dentro de un grupo abeliano), pero <span class="math">\{e,s\}</span> no es normal en <span class="math">D_4</span>.</p></div><figure class="fig fig-mapa" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Los diez subgrupos de D cuatro clasificados en normales y no normales. Son normales seis: el subgrupo trivial, el generado por r al cuadrado que es el centro, el de los giros generado por r, el de los ejes con e, r al cuadrado, s y r al cuadrado s, el de las diagonales con e, r al cuadrado, r s y r al cubo s, y el grupo completo. No son normales los cuatro de orden dos generados por un reflejo: s, r al cuadrado s, r s y r al cubo s; por ejemplo, r s r inverso es r al cuadrado s, que no está en el subgrupo generado por s.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS DIEZ SUBGRUPOS DE D₄: ¿CUÁLES SON NORMALES?</text>
+<text x="20" y="56" class="t t-xs t-b k-enl" text-anchor="start">NORMALES: gH = Hg para todo g</text>
+<rect x="12" y="66" width="116" height="104" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="70" y="92" class="t t-b t-mono t-s" text-anchor="middle">{e}</text>
+<text x="70" y="114" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">orden 1</text>
+<text x="70" y="136" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">índice 8</text>
+<text x="70" y="158" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">gH = Hg</text>
+<rect x="136" y="66" width="116" height="104" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="194" y="92" class="t t-b t-mono t-s" text-anchor="middle">⟨r²⟩</text>
+<text x="194" y="114" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, r²}</text>
+<text x="194" y="136" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">el centro</text>
+<text x="194" y="158" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">gH = Hg</text>
+<rect x="260" y="66" width="116" height="104" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="318" y="92" class="t t-b t-mono t-s" text-anchor="middle">⟨r⟩</text>
+<text x="318" y="114" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, r, r², r³}</text>
+<text x="318" y="136" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">índice 2</text>
+<text x="318" y="158" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">gH = Hg</text>
+<rect x="384" y="66" width="116" height="104" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="442" y="92" class="t t-b t-mono t-s" text-anchor="middle">ejes</text>
+<text x="442" y="114" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, r², s, r²s}</text>
+<text x="442" y="136" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">índice 2</text>
+<text x="442" y="158" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">gH = Hg</text>
+<rect x="508" y="66" width="116" height="104" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="566" y="92" class="t t-b t-mono t-s" text-anchor="middle">diagonales</text>
+<text x="566" y="114" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, r², rs, r³s}</text>
+<text x="566" y="136" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">índice 2</text>
+<text x="566" y="158" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">gH = Hg</text>
+<rect x="632" y="66" width="116" height="104" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="690" y="92" class="t t-b t-mono t-s" text-anchor="middle">D₄</text>
+<text x="690" y="114" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">orden 8</text>
+<text x="690" y="136" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">índice 1</text>
+<text x="690" y="158" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">gH = Hg</text>
+<text x="20" y="206" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">NO NORMALES: existe g con gH ≠ Hg</text>
+<rect x="12" y="216" width="176" height="118" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="100" y="244" class="t t-b t-mono" text-anchor="middle">⟨s⟩</text>
+<text x="100" y="266" class="t t-s t-mono" text-anchor="middle">{e, s}</text>
+<text x="100" y="292" class="t t-s t-m" text-anchor="middle">índice 4</text>
+<text x="100" y="316" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">r s r⁻¹ = r²s ∉ H</text>
+<rect x="198" y="216" width="176" height="118" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="286" y="244" class="t t-b t-mono" text-anchor="middle">⟨r²s⟩</text>
+<text x="286" y="266" class="t t-s t-mono" text-anchor="middle">{e, r²s}</text>
+<text x="286" y="292" class="t t-s t-m" text-anchor="middle">índice 4</text>
+<text x="286" y="316" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">r (r²s) r⁻¹ = s ∉ H</text>
+<rect x="384" y="216" width="176" height="118" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="472" y="244" class="t t-b t-mono" text-anchor="middle">⟨rs⟩</text>
+<text x="472" y="266" class="t t-s t-mono" text-anchor="middle">{e, rs}</text>
+<text x="472" y="292" class="t t-s t-m" text-anchor="middle">índice 4</text>
+<text x="472" y="316" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">r (rs) r⁻¹ = r³s ∉ H</text>
+<rect x="570" y="216" width="176" height="118" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="658" y="244" class="t t-b t-mono" text-anchor="middle">⟨r³s⟩</text>
+<text x="658" y="266" class="t t-s t-mono" text-anchor="middle">{e, r³s}</text>
+<text x="658" y="292" class="t t-s t-m" text-anchor="middle">índice 4</text>
+<text x="658" y="316" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">r (r³s) r⁻¹ = rs ∉ H</text>
+<text x="380" y="368" class="t t-s t-m" text-anchor="middle">Normal no quiere decir que conmute: r no conmuta con s, pero ⟨r⟩ es normal.</text>
+</svg></div><figcaption><b>Los diez subgrupos de <span class="math">D_4</span></b>, separados en normales (seis) y no normales (cuatro, los de un solo reflejo).</figcaption></figure><figure class="fig fig-esquema" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Formas equivalentes de decir que N es un subgrupo normal de G. En el centro, N normal en G. Alrededor, cuatro condiciones equivalentes: que cada clase a la izquierda g N coincida con la clase a la derecha N g; que el conjugado g N g inverso sea igual a N para todo g; que g n g inverso esté en N para todo g de G y todo n de N; y que el producto de clases, a N por b N igual a a b N, esté bien definido. Debajo, tres casos que siempre son normales: los subgrupos de un grupo abeliano, los de índice dos y el centro. Un quinto equivalente, ser el núcleo de un homomorfismo, se ve en el capítulo 3.">
+<defs><marker id="m02-d7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">NORMAL: CINCO MANERAS DE DECIR LO MISMO</text>
+<rect x="280" y="150" width="200" height="66" rx="10" class="caja c-apl"/>
+<text x="380" y="178" class="t t-b" text-anchor="middle">N ⊴ G</text>
+<text x="380" y="200" class="t t-s t-m" text-anchor="middle">subgrupo normal</text>
+<rect x="30" y="52" width="230" height="66" rx="10" class="caja c-red"/>
+<text x="145" y="80" class="t t-b t-mono t-s" text-anchor="middle">gN = Ng</text>
+<text x="145" y="102" class="t t-s t-m" text-anchor="middle">para todo g en G</text>
+<rect x="500" y="52" width="230" height="66" rx="10" class="caja c-enl"/>
+<text x="615" y="80" class="t t-b t-mono t-s" text-anchor="middle">g N g⁻¹ = N</text>
+<text x="615" y="102" class="t t-s t-m" text-anchor="middle">para todo g en G</text>
+<rect x="30" y="260" width="230" height="66" rx="10" class="caja c-fis"/>
+<text x="145" y="288" class="t t-b t-mono t-s" text-anchor="middle">g n g⁻¹ está en N</text>
+<text x="145" y="310" class="t t-s t-m" text-anchor="middle">para todo g en G, n en N</text>
+<rect x="500" y="260" width="230" height="66" rx="10" class="caja c-tra"/>
+<text x="615" y="288" class="t t-b t-mono t-s" text-anchor="middle">(aN)(bN) = (ab)N</text>
+<text x="615" y="310" class="t t-s t-m" text-anchor="middle">bien definido: G/N es grupo</text>
+<path d="M280 160 L262 112" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d7-a)"/>
+<path d="M480 160 L498 112" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d7-a)"/>
+<path d="M280 206 L262 258" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d7-a)"/>
+<path d="M480 206 L498 258" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d7-a)"/>
+<rect x="30" y="346" width="700" height="56" rx="10" class="caja"/>
+<text x="380" y="370" class="t t-s t-b" text-anchor="middle">Siempre normales:  cualquier subgrupo de un grupo abeliano,  los de índice 2,  el centro Z(G).</text>
+<text x="380" y="390" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">(y el quinto equivalente, «N es el núcleo de un homomorfismo», llega en el capítulo 3)</text>
+</svg></div><figcaption><b>Normal, de cinco maneras.</b> Cuatro condiciones equivalentes y la quinta, que se verá en el capítulo 3.</figcaption></figure><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Normal o no? Prueba con distintos subgrupos y mira cuándo las clases a izquierda y a derecha coinciden</h3></div><p class="hint">Elige un grupo y un subgrupo y mira, para cada <span class="math">g</span>, si <span class="math">gH</span> y <span class="math">Hg</span> coinciden; si no, el laboratorio muestra el conjugado que se sale de <span class="math">H</span>.</p><style>
+[id="02-lab-2"] .aa2b-t{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:3px 8px;align-items:center;font:600 .82rem var(--f-mono);max-width:100%}
+[id="02-lab-2"] .aa2b-t>span{padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);overflow-wrap:anywhere}
+[id="02-lab-2"] .aa2b-t .h{background:transparent;border-color:transparent;color:var(--muted);font-weight:700}
+[id="02-lab-2"] .aa2b-t .ok{background:var(--good-soft);border-color:var(--good)}
+[id="02-lab-2"] .aa2b-t .no{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+[id="02-lab-2"] .aa2b-sc{overflow-x:auto;max-width:100%}
+[id="02-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grupo <select id="aa2b-g"><option value="d4">D₄ (simetrías del cuadrado)</option><option value="s3">S₃</option><option value="a4">A₄</option><option value="z6">ℤ/6ℤ</option></select></label>
+  <label>Subgrupo H <select id="aa2b-h"></select></label>
+</div>
+<div class="aa2b-sc"><div class="aa2b-t" id="aa2b-t" role="img" aria-label="Para cada elemento g del grupo, las clases gH y Hg una al lado de la otra, marcadas en verde cuando son iguales y en rojo cuando son distintas."></div></div>
+<div class="legend"><span><i style="background:var(--good)"></i>gH = Hg</span><span><i style="background:var(--warm)"></i>gH ≠ Hg (el subgrupo no es normal)</span></div>
+<p class="hint">Cada fila compara las dos clases de un elemento g. H es normal exactamente cuando todas las filas son verdes. En la lista de subgrupos, el rótulo «no normal» marca los que fallan.</p>
+<div class="readout texto" id="aa2b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Clases laterales en S₄ con SymPy: índice, Lagrange y normalidad</h3></div><p>Vas a calcular las clases a la izquierda y a la derecha de tres subgrupos de <span class="math">S_4</span> (de órdenes 6, 4 y 12), a verificar que orden por índice da 24 y a comparar con <code>is_normal</code>. Necesitas Python 3.10 o más reciente. Si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>clases.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Clases laterales de subgrupos de S4 con SymPy: índice, Lagrange y normalidad.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python clases.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy.combinatorics import Permutation, PermutationGroup</span>
+<span class="ln">from sympy.combinatorics.named_groups import AlternatingGroup, SymmetricGroup</span>
+<span class="ln"></span>
+<span class="ln">G = SymmetricGroup(4)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def ciclos(p):</span>
+<span class="ln">    return "".join("(" + " ".join(map(str, c)) + ")" for c in p.cyclic_form) or "id"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># Con la composición de derecha a izquierda del texto, g h es «primero h, después g».</span>
+<span class="ln"># SymPy aplica primero el factor de la izquierda, así que g h del texto se escribe h*g.</span>
+<span class="ln">def izquierda(g, H):</span>
+<span class="ln">    """La clase lateral g H = {g h : h en H}."""</span>
+<span class="ln">    return frozenset(h * g for h in H.elements)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def derecha(g, H):</span>
+<span class="ln">    """La clase lateral H g = {h g : h en H}."""</span>
+<span class="ln">    return frozenset(g * h for h in H.elements)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">subgrupos = {</span>
+<span class="ln">    "S3 (fija el último punto)": PermutationGroup([Permutation([1, 0, 2, 3]), Permutation([1, 2, 0, 3])]),</span>
+<span class="ln">    "V4 (los (a b)(c d))": PermutationGroup([Permutation(0, 1)(2, 3), Permutation(0, 2)(1, 3)]),</span>
+<span class="ln">    "A4 (permutaciones pares)": AlternatingGroup(4),</span>
+<span class="ln">}</span>
+<span class="ln">for nombre, H in subgrupos.items():</span>
+<span class="ln">    izq = {izquierda(g, H) for g in G.elements}</span>
+<span class="ln">    der = {derecha(g, H) for g in G.elements}</span>
+<span class="ln">    print(nombre)</span>
+<span class="ln">    print("  orden", H.order(), " clases a la izquierda:", len(izq), " a la derecha:", len(der),</span>
+<span class="ln">          " orden x índice =", H.order() * len(izq))</span>
+<span class="ln">    print("  ¿las clases a izquierda y a derecha coinciden?", izq == der, "  H.is_normal(G):", H.is_normal(G))</span>
+<span class="ln">    if izq != der:</span>
+<span class="ln">        g = next(g for g in G.elements if izquierda(g, H) != derecha(g, H))</span>
+<span class="ln">        print("  ejemplo: g =", ciclos(g), "  gH tiene", sorted(ciclos(x) for x in izquierda(g, H)))</span>
+<span class="ln">        print("                         Hg tiene", sorted(ciclos(x) for x in derecha(g, H)))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 42 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python clases.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 clases.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">S3 (fija el último punto)</span>
+<span class="ln">  orden 6  clases a la izquierda: 4  a la derecha: 4  orden x índice = 24</span>
+<span class="ln">  ¿las clases a izquierda y a derecha coinciden? False  H.is_normal(G): False</span>
+<span class="ln">  ejemplo: g = (0 1 2 3)   gH tiene ['(0 1 2 3)', '(0 1 3)', '(0 2 1 3)', '(0 2 3)', '(0 3)', '(0 3)(1 2)']</span>
+<span class="ln">                         Hg tiene ['(0 1 2 3)', '(0 1)(2 3)', '(0 2 3 1)', '(0 2 3)', '(1 2 3)', '(2 3)']</span>
+<span class="ln">V4 (los (a b)(c d))</span>
+<span class="ln">  orden 4  clases a la izquierda: 6  a la derecha: 6  orden x índice = 24</span>
+<span class="ln">  ¿las clases a izquierda y a derecha coinciden? True  H.is_normal(G): True</span>
+<span class="ln">A4 (permutaciones pares)</span>
+<span class="ln">  orden 12  clases a la izquierda: 2  a la derecha: 2  orden x índice = 24</span>
+<span class="ln">  ¿las clases a izquierda y a derecha coinciden? True  H.is_normal(G): True</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> en los tres casos orden por índice da 24, como pide Lagrange. Con <span class="math">S_3</span> (el subgrupo que fija el último punto: el 3 de SymPy, el 4 del texto) hay cuatro clases por cada lado, pero no son las mismas: <span class="math">gH</span> y <span class="math">Hg</span> difieren y <code>is_normal</code> dice <code>False</code>. Con <span class="math">V_4</span> y con <span class="math">A_4</span> las clases coinciden y el subgrupo es normal. SymPy numera desde 0 y <code>p*q</code> aplica primero <code>p</code>, así que la <span class="math">gh</span> del texto se escribe <code>h*g</code> en el código.</p></div></section>
+<section><h2>El grupo cociente</h2><div class="prose"><p>Si las clases de <span class="math">N</span> se pueden multiplicar entre sí, se puede hacer aritmética con las piezas. Eso es lo que hace el reloj: las horas <span class="math">0,\dots,11</span> son las clases de <span class="math">12\mathbb Z</span> en <span class="math">\mathbb Z</span>, y se suman clases, no números. La regla natural es <span class="math">(aN)(bN)=(ab)N</span>. Pero, ¿no depende de los representantes elegidos? Depende, salvo que <span class="math">N</span> sea normal.</p></div><div class="enunciado enunciado-teorema" id="c02-cociente"><p class="enunciado-t"><b>Teorema 2.11</b> <span class="nombre">(grupo cociente)</span></p><p>Sea <span class="math">N\trianglelefteq G</span>. En el conjunto <span class="math">G/N</span> de las clases, el producto <span class="math">(aN)(bN)=(ab)N</span> está bien definido y hace de <span class="math">G/N</span> un grupo, de orden <span class="math">[G:N]</span>: el <b>grupo cociente</b> (<i>quotient group</i>), cuyo neutro es <span class="math">N</span> y donde <span class="math">(aN)^{-1}=a^{-1}N</span>. Recíprocamente, si ese producto está bien definido, <span class="math">N</span> es normal.</p></div><div class="prose"><p>La idea: si se cambia <span class="math">a</span> por <span class="math">a'=an_1</span> y <span class="math">b</span> por <span class="math">b'=bn_2</span>, el producto cambia a <span class="math">a'b'=a\,n_1b\,n_2</span>, y la normalidad deja pasar <span class="math">n_1</span> al otro lado de <span class="math">b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-cociente">Teorema 2.11</a></summary><p><b>Bien definido.</b> Sean <span class="math">aN=a'N</span> y <span class="math">bN=b'N</span>, de modo que <span class="math">a'=an_1</span> y <span class="math">b'=bn_2</span> con <span class="math">n_1,n_2\in N</span>. Entonces <span class="math">a'b'=an_1bn_2=ab\,(b^{-1}n_1b)\,n_2</span>. Como <span class="math">N</span> es normal, <span class="math">b^{-1}n_1b\in N</span>, y así <span class="math">a'b'\in abN</span>: la clase <span class="math">(ab)N</span> no cambia. <b>Grupo.</b> La asociatividad viene de la de <span class="math">G</span>: <span class="math">((aN)(bN))(cN)=(abc)N=(aN)((bN)(cN))</span>. El neutro es <span class="math">N=eN</span> porque <span class="math">(eN)(aN)=aN=(aN)(eN)</span>, y el inverso de <span class="math">aN</span> es <span class="math">a^{-1}N</span> porque <span class="math">(aN)(a^{-1}N)=eN</span>. Los elementos de <span class="math">G/N</span> son las clases, y hay <span class="math">[G:N]</span>. <b>Recíproco.</b> Si el producto está bien definido, sean <span class="math">g\in G</span> y <span class="math">n\in N</span>. Como <span class="math">nN=eN</span>, el producto de clases <span class="math">(gN)(nN)(g^{-1}N)</span> se puede calcular con el representante <span class="math">n</span> o con el representante <span class="math">e</span>: con <span class="math">n</span> da <span class="math">(gng^{-1})N</span> y con <span class="math">e</span> da <span class="math">(gg^{-1})N=N</span>. Entonces <span class="math">(gng^{-1})N=N</span>, es decir, <span class="math">gng^{-1}\in N</span>. Por <a class="ref" href="#c02-normal-equiv">Proposición 2.10</a>, <span class="math">N</span> es normal. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El ejemplo más viejo es el reloj: <span class="math">\mathbb Z/n\mathbb Z</span> <b>es</b> el grupo cociente de <span class="math">\mathbb Z</span> por <span class="math">n\mathbb Z</span>, y por eso lleva ese nombre (el subgrupo <span class="math">n\mathbb Z</span> es normal porque <span class="math">\mathbb Z</span> es abeliano). Sumar horas es sumar clases: <span class="math">8+7=15=3</span> sin importar con qué representante de cada clase se calcule.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-klein"><p class="enunciado-t"><b>Ejemplo 2.12</b> <span class="nombre">(D₄/⟨r²⟩ es el grupo de Klein)</span></p><p>El subgrupo <span class="math">N=\langle r^2\rangle=\{e,r^2\}</span> es normal en <span class="math">D_4</span> (es el centro). Las cuatro clases son <span class="math">N</span>, <span class="math">rN=\{r,r^3\}</span>, <span class="math">sN=\{s,r^2s\}</span> y <span class="math">rsN=\{rs,r^3s\}</span>. Se multiplican por representantes: <span class="math">(rN)(rN)=r^2N=N</span>, <span class="math">(sN)(sN)=s^2N=N</span> y <span class="math">(rsN)(rsN)=(rs)^2N=N</span>, así que todo elemento distinto del neutro tiene orden 2; y <span class="math">(rN)(sN)=rsN</span>. El grupo cociente de orden 4 es <span class="math">V_4</span> (el de Klein), no <span class="math">\mathbb Z/4\mathbb Z</span>: <span class="math">D_4/\langle r^2\rangle\cong V_4</span>. Con <span class="math">N=\langle r\rangle</span> (índice 2) el cociente tiene dos elementos, es <span class="math">\mathbb Z/2\mathbb Z</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 446" role="img" aria-label="El cociente de D cuatro por el subgrupo normal generado por r al cuadrado. A la izquierda, los ocho elementos agrupados en cuatro clases de dos: N igual a e y r al cuadrado; r N igual a r y r al cubo; s N igual a s y r al cuadrado s; r s N igual a r s y r al cubo s. Una flecha lleva cada clase a una fila y columna de la tabla de la derecha, que es la tabla del grupo cociente: cada clase multiplicada por sí misma da N, y el producto de dos clases distintas da la tercera, así que el cociente tiene la estructura del grupo de Klein V cuatro.">
+<defs><marker id="m02-d8-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL COCIENTE D₄ / ⟨r²⟩ ES EL GRUPO DE KLEIN</text>
+<rect x="20" y="54" width="250" height="76" rx="10" class="caja" style="fill:var(--c-red-s);stroke:var(--c-red)"/>
+<text x="44" y="98" class="t t-b t-mono" text-anchor="middle">N</text>
+<path d="M142.0 68.0 L98.0 68.0 L98.0 112.0 L142.0 112.0Z" style="fill:var(--card);stroke:var(--c-red);stroke-width:2.2"/>
+<path d="M113.8 102.1 L113.8 77.9 L129.2 77.9" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M113.8 89.6 L124.8 89.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="120" y="124" class="t t-xs t-b t-mono" text-anchor="middle" style="letter-spacing:0">e</text>
+<path d="M188.0 112.0 L232.0 112.0 L232.0 68.0 L188.0 68.0Z" style="fill:var(--card);stroke:var(--c-red);stroke-width:2.2"/>
+<path d="M216.2 77.9 L216.2 102.1 L200.8 102.1" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M216.2 90.4 L205.2 90.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="210" y="124" class="t t-xs t-b t-mono" text-anchor="middle" style="letter-spacing:0">r²</text>
+<path d="M272 92 L340 92" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d8-a)"/>
+<rect x="20" y="142" width="250" height="76" rx="10" class="caja" style="fill:var(--c-enl-s);stroke:var(--c-enl)"/>
+<text x="44" y="186" class="t t-b t-mono" text-anchor="middle">rN</text>
+<path d="M98.0 156.0 L98.0 200.0 L142.0 200.0 L142.0 156.0Z" style="fill:var(--card);stroke:var(--c-enl);stroke-width:2.2"/>
+<path d="M132.1 184.2 L107.9 184.2 L107.9 168.8" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M119.6 184.2 L119.6 173.2" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="120" y="212" class="t t-xs t-b t-mono" text-anchor="middle" style="letter-spacing:0">r</text>
+<path d="M232.0 200.0 L232.0 156.0 L188.0 156.0 L188.0 200.0Z" style="fill:var(--card);stroke:var(--c-enl);stroke-width:2.2"/>
+<path d="M197.9 171.8 L222.1 171.8 L222.1 187.2" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M210.4 171.8 L210.4 182.8" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="210" y="212" class="t t-xs t-b t-mono" text-anchor="middle" style="letter-spacing:0">r³</text>
+<path d="M272 180 L340 180" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d8-a)"/>
+<rect x="20" y="230" width="250" height="76" rx="10" class="caja" style="fill:var(--c-fis-s);stroke:var(--c-fis)"/>
+<text x="44" y="274" class="t t-b t-mono" text-anchor="middle">sN</text>
+<path d="M142.0 288.0 L98.0 288.0 L98.0 244.0 L142.0 244.0Z" style="fill:var(--card);stroke:var(--c-fis);stroke-width:2.2"/>
+<path d="M113.8 253.9 L113.8 278.1 L129.2 278.1" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M113.8 266.4 L124.8 266.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="120" y="300" class="t t-xs t-b t-mono" text-anchor="middle" style="letter-spacing:0">s</text>
+<path d="M188.0 244.0 L232.0 244.0 L232.0 288.0 L188.0 288.0Z" style="fill:var(--card);stroke:var(--c-fis);stroke-width:2.2"/>
+<path d="M216.2 278.1 L216.2 253.9 L200.8 253.9" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M216.2 265.6 L205.2 265.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="210" y="300" class="t t-xs t-b t-mono" text-anchor="middle" style="letter-spacing:0">r²s</text>
+<path d="M272 268 L340 268" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d8-a)"/>
+<rect x="20" y="318" width="250" height="76" rx="10" class="caja" style="fill:var(--c-apl-s);stroke:var(--c-apl)"/>
+<text x="44" y="362" class="t t-b t-mono" text-anchor="middle">rsN</text>
+<path d="M142.0 332.0 L142.0 376.0 L98.0 376.0 L98.0 332.0Z" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M107.9 360.2 L132.1 360.2 L132.1 344.8" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M120.4 360.2 L120.4 349.2" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="120" y="388" class="t t-xs t-b t-mono" text-anchor="middle" style="letter-spacing:0">rs</text>
+<path d="M188.0 376.0 L188.0 332.0 L232.0 332.0 L232.0 376.0Z" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M222.1 347.8 L197.9 347.8 L197.9 363.2" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M209.6 347.8 L209.6 358.8" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="210" y="388" class="t t-xs t-b t-mono" text-anchor="middle" style="letter-spacing:0">r³s</text>
+<path d="M272 356 L340 356" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d8-a)"/>
+<text x="300" y="38" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">agrupar</text>
+<text x="532" y="66" class="t t-b" text-anchor="middle">tabla de D₄/N</text>
+<text x="468" y="118" class="t t-b t-mono t-s" text-anchor="middle">N</text>
+<text x="404" y="184" class="t t-b t-mono t-s" text-anchor="middle">N</text>
+<text x="532" y="118" class="t t-b t-mono t-s" text-anchor="middle">rN</text>
+<text x="404" y="248" class="t t-b t-mono t-s" text-anchor="middle">rN</text>
+<text x="596" y="118" class="t t-b t-mono t-s" text-anchor="middle">sN</text>
+<text x="404" y="312" class="t t-b t-mono t-s" text-anchor="middle">sN</text>
+<text x="660" y="118" class="t t-b t-mono t-s" text-anchor="middle">rsN</text>
+<text x="404" y="376" class="t t-b t-mono t-s" text-anchor="middle">rsN</text>
+<rect x="438" y="150" width="60" height="60" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="468" y="184" class="t t-mono t-s" text-anchor="middle">N</text>
+<rect x="502" y="150" width="60" height="60" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.2"/>
+<text x="532" y="184" class="t t-mono t-s" text-anchor="middle">rN</text>
+<rect x="566" y="150" width="60" height="60" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.2"/>
+<text x="596" y="184" class="t t-mono t-s" text-anchor="middle">sN</text>
+<rect x="630" y="150" width="60" height="60" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="660" y="184" class="t t-mono t-s" text-anchor="middle">rsN</text>
+<rect x="438" y="214" width="60" height="60" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.2"/>
+<text x="468" y="248" class="t t-mono t-s" text-anchor="middle">rN</text>
+<rect x="502" y="214" width="60" height="60" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="532" y="248" class="t t-mono t-s" text-anchor="middle">N</text>
+<rect x="566" y="214" width="60" height="60" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="596" y="248" class="t t-mono t-s" text-anchor="middle">rsN</text>
+<rect x="630" y="214" width="60" height="60" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.2"/>
+<text x="660" y="248" class="t t-mono t-s" text-anchor="middle">sN</text>
+<rect x="438" y="278" width="60" height="60" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.2"/>
+<text x="468" y="312" class="t t-mono t-s" text-anchor="middle">sN</text>
+<rect x="502" y="278" width="60" height="60" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="532" y="312" class="t t-mono t-s" text-anchor="middle">rsN</text>
+<rect x="566" y="278" width="60" height="60" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="596" y="312" class="t t-mono t-s" text-anchor="middle">N</text>
+<rect x="630" y="278" width="60" height="60" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.2"/>
+<text x="660" y="312" class="t t-mono t-s" text-anchor="middle">rN</text>
+<rect x="438" y="342" width="60" height="60" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="468" y="376" class="t t-mono t-s" text-anchor="middle">rsN</text>
+<rect x="502" y="342" width="60" height="60" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.2"/>
+<text x="532" y="376" class="t t-mono t-s" text-anchor="middle">sN</text>
+<rect x="566" y="342" width="60" height="60" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.2"/>
+<text x="596" y="376" class="t t-mono t-s" text-anchor="middle">rN</text>
+<rect x="630" y="342" width="60" height="60" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="660" y="376" class="t t-mono t-s" text-anchor="middle">N</text>
+<text x="552" y="430" class="t t-s t-b" text-anchor="middle" style="fill:var(--ink)">rN · rN = N,  rN · sN = rsN,  sN · rsN = rN:  es V₄</text>
+</svg></div><figcaption><b>De <span class="math">D_4</span> a <span class="math">V_4</span>.</b> Los ocho elementos se agrupan en cuatro clases, y las clases se multiplican como un grupo de Klein.</figcaption></figure><div class="lab" id="02-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La tabla del cociente: agrupa filas y columnas de la tabla de Cayley por clases y mira que, si el subgrupo es normal, los bloques forman una tabla más chica</h3></div><p class="hint">Elige un grupo y un subgrupo, agrupa las filas y las columnas por clases y mira si cada bloque de la tabla tiene un solo color; de ser así, aparece la tabla del cociente.</p><style>
+[id="02-lab-5"] .aa2e-sc{overflow-x:auto;max-width:100%;padding:4px 0}
+[id="02-lab-5"] .aa2e-t{display:inline-grid;width:max-content;gap:2px;font:600 var(--aa2e-fs,.8rem) var(--f-mono)}
+[id="02-lab-5"] .aa2e-t span{min-width:var(--aa2e-w,2.4em);text-align:center;padding:4px 2px;border-radius:5px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+[id="02-lab-5"] .aa2e-t .h{background:transparent;border-color:transparent;color:var(--muted);font-weight:700}
+[id="02-lab-5"] .aa2e-t .sepc{margin-left:9px}
+[id="02-lab-5"] .aa2e-t .sepf{margin-top:7px}
+[id="02-lab-5"] .aa2e-t .mal{box-shadow:inset 0 0 0 2px var(--warm)}
+[id="02-lab-5"] .aa2e-tt{font:700 .82rem var(--f-display);color:var(--muted);margin:10px 0 3px}
+[id="02-lab-5"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grupo <select id="aa2e-g"><option value="d4">D₄ (simetrías del cuadrado)</option><option value="s3">S₃</option><option value="z6">ℤ/6ℤ</option><option value="a4">A₄</option></select></label>
+  <label>Subgrupo H <select id="aa2e-h"></select></label>
+  <label><input type="checkbox" id="aa2e-agr" checked> agrupar filas y columnas por clases</label>
+</div>
+<div class="aa2e-tt">Tabla de G, con el color de la clase de cada producto</div>
+<div class="aa2e-sc"><div id="aa2e-tab" class="aa2e-t" role="img" aria-label="Tabla de Cayley del grupo con filas y columnas ordenadas por clases laterales del subgrupo elegido; cada celda lleva el color de la clase a la que pertenece el producto, y los bloques que mezclan colores tienen borde rojo."></div></div>
+<div class="aa2e-tt" id="aa2e-qt"></div>
+<div class="aa2e-sc"><div id="aa2e-q" class="aa2e-t" role="img" aria-label="Tabla del grupo cociente cuando el subgrupo es normal: una fila y una columna por clase, y en cada celda la clase del producto."></div></div>
+<div class="legend" id="aa2e-lg"></div>
+<p class="hint">Cuando el subgrupo es normal, cada bloque de la tabla grande tiene un solo color, y entonces se puede «achicar» la tabla: una fila y una columna por clase. Con un subgrupo no normal, algún bloque mezcla colores (borde rojo) y la tabla pequeña no existe. Hay hasta 8 colores: si el subgrupo tiene más de 8 clases (A₄ con H = {e}), se repiten, y el nombre de cada celda desambigua.</p>
+<div class="readout texto" id="aa2e-out" aria-live="polite"></div></div><div class="prose"><p>Dos advertencias. El cociente <span class="math">G/N</span> no es un subgrupo de <span class="math">G</span>: sus elementos son piezas de <span class="math">G</span>, no elementos. Y es un grupo <i>más sencillo</i>, porque «olvida» lo que ocurre dentro de <span class="math">N</span>: <span class="math">D_4/\langle r^2\rangle</span> tiene cuatro elementos, todos de orden 2, aunque <span class="math">D_4</span> tiene dos de orden 4. En el <a href="03-homomorfismos.html">capítulo 3</a> se verá que la función <span class="math">g\mapsto gN</span> respeta el producto y que <span class="math">N</span> es su núcleo: todo subgrupo normal es el núcleo de un homomorfismo, y todo núcleo es normal.</p></div></section>
+<section><h2>Congruencia módulo un subgrupo (las congruencias de enteros están en Matemáticas discretas)</h2><div class="prose"><p>La condición <span class="math">a^{-1}b\in H</span> de <a class="ref" href="#c02-particion">Proposición 2.2</a> es una versión de la relación «<span class="math">a</span> y <span class="math">b</span> tienen el mismo resto». Se le da nombre:</p></div><div class="enunciado enunciado-definicion" id="c02-congruencia"><p class="enunciado-t"><b>Definición 2.13</b> <span class="nombre">(congruencia módulo un subgrupo)</span></p><p>Sea <span class="math">H\le G</span>. Se dice que <span class="math">a</span> es <b>congruente</b> (<i>congruent</i>) a <span class="math">b</span> módulo <span class="math">H</span>, y se escribe <span class="math">a\equiv b\pmod H</span>, si <span class="math">a^{-1}b\in H</span>. En <span class="math">(\mathbb Z,+)</span> con <span class="math">H=n\mathbb Z</span> la condición es <span class="math">b-a\in n\mathbb Z</span>: la congruencia de enteros de siempre (<a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas</a>).</p></div><div class="enunciado enunciado-proposicion" id="c02-congruencia-prop"><p class="enunciado-t"><b>Proposición 2.14</b> <span class="nombre">(clases y compatibilidad)</span></p><ol class="steps"><li><span>La congruencia módulo <span class="math">H</span> es una relación de equivalencia (<a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">relaciones de equivalencia</a>) y sus clases de equivalencia son las clases laterales <span class="math">aH</span>.</span></li><li><span>Multiplicar por la izquierda la respeta: si <span class="math">a\equiv b</span> entonces <span class="math">ca\equiv cb</span>.</span></li><li><span>Es <b>compatible con el producto</b>, es decir, <span class="math">a\equiv a'</span> y <span class="math">b\equiv b'</span> implican <span class="math">ab\equiv a'b'</span>, si y solo si <span class="math">H</span> es normal.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-congruencia-prop">Proposición 2.14</a></summary><p>(1) Por <a class="ref" href="#c02-particion">Proposición 2.2</a>, <span class="math">a\equiv b</span> significa <span class="math">aH=bH</span>, y la igualdad de clases es reflexiva, simétrica y transitiva; la clase de <span class="math">a</span> es <span class="math">aH</span>. (2) <span class="math">(ca)^{-1}(cb)=a^{-1}c^{-1}cb=a^{-1}b</span>. (3) Si <span class="math">H</span> es normal y <span class="math">a'=ah_1</span>, <span class="math">b'=bh_2</span>, entonces <span class="math">a'b'=ab(b^{-1}h_1b)h_2\in abH</span>, como en <a class="ref" href="#c02-cociente">Teorema 2.11</a>. Recíprocamente, si es compatible, para <span class="math">g\in G</span> y <span class="math">h\in H</span> se tiene <span class="math">h\equiv e</span>; multiplicando por <span class="math">g</span> a la izquierda y por <span class="math">g^{-1}</span> a la derecha se llega a <span class="math">ghg^{-1}\equiv gg^{-1}=e</span>, es decir, <span class="math">ghg^{-1}\in H</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, el producto de clases de la sección anterior no es otra cosa que la compatibilidad de esta congruencia. Con <span class="math">H=\langle s\rangle</span> en <span class="math">D_4</span> falla: <span class="math">r\equiv rs\pmod H</span> porque <span class="math">r^{-1}(rs)=s\in H</span>, pero al multiplicar por <span class="math">r</span> a la derecha, <span class="math">r\cdot r=r^2</span> y <span class="math">(rs)\cdot r=s</span> no son congruentes, porque <span class="math">(r^2)^{-1}s=r^2s\notin H</span>.</p></div><figure class="fig fig-comparacion" id="02-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="La congruencia módulo un subgrupo. Arriba, en los enteros con H igual a 3 Z: los números del 0 al 11 coloreados según su clase módulo tres; a es congruente con b cuando b menos a está en 3 Z, y las tres clases son 0 más 3 Z, 1 más 3 Z y 2 más 3 Z. Abajo, en D cuatro con H igual a el subgrupo generado por s: r y r s son congruentes porque r inverso por r s es s, que está en H; pero al multiplicar ambos a la derecha por r, r por r es r al cuadrado y r s por r es s, que no son congruentes. La relación es compatible con la operación solo si el subgrupo es normal.">
+<defs><marker id="m02-d9-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m02-d9-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CONGRUENCIA MÓDULO UN SUBGRUPO: a ≡ b  ⇔  a⁻¹ b ∈ H</text>
+<text x="20" y="62" class="t t-b" text-anchor="start">En (ℤ, +) con H = 3ℤ: a ≡ b  ⇔  b − a ∈ 3ℤ</text>
+<rect x="30" y="76" width="50" height="40" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="55" y="102" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="88" y="76" width="50" height="40" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="113" y="102" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="146" y="76" width="50" height="40" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="171" y="102" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="204" y="76" width="50" height="40" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="229" y="102" class="t t-b t-mono" text-anchor="middle">3</text>
+<rect x="262" y="76" width="50" height="40" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="287" y="102" class="t t-b t-mono" text-anchor="middle">4</text>
+<rect x="320" y="76" width="50" height="40" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="345" y="102" class="t t-b t-mono" text-anchor="middle">5</text>
+<rect x="378" y="76" width="50" height="40" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="403" y="102" class="t t-b t-mono" text-anchor="middle">6</text>
+<rect x="436" y="76" width="50" height="40" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="461" y="102" class="t t-b t-mono" text-anchor="middle">7</text>
+<rect x="494" y="76" width="50" height="40" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="519" y="102" class="t t-b t-mono" text-anchor="middle">8</text>
+<rect x="552" y="76" width="50" height="40" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="577" y="102" class="t t-b t-mono" text-anchor="middle">9</text>
+<rect x="610" y="76" width="50" height="40" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="635" y="102" class="t t-b t-mono" text-anchor="middle">10</text>
+<rect x="668" y="76" width="50" height="40" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="693" y="102" class="t t-b t-mono" text-anchor="middle">11</text>
+<text x="380" y="140" class="t t-s t-mono" text-anchor="middle">0 + 3ℤ = {0, 3, 6, …}      1 + 3ℤ = {1, 4, 7, …}      2 + 3ℤ = {2, 5, 8, …}</text>
+<text x="380" y="160" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">tres clases: son las del reloj de 3 horas, ℤ/3ℤ</text>
+<path d="M20 184 L740 184" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text x="20" y="212" class="t t-b" text-anchor="start">En D₄ con H = ⟨s⟩ = {e, s}: a ≡ b  ⇔  a⁻¹ b ∈ H</text>
+<rect x="30" y="230" width="330" height="74" rx="10" class="caja c-enl"/>
+<text x="195" y="256" class="t t-b t-mono" text-anchor="middle">r ≡ rs  (mód H)</text>
+<text x="195" y="280" class="t t-s t-mono" text-anchor="middle">porque r⁻¹(rs) = s está en H</text>
+<rect x="400" y="230" width="330" height="74" rx="10" class="caja c-enl"/>
+<text x="565" y="256" class="t t-b t-mono" text-anchor="middle">e ≡ s  (mód H)</text>
+<text x="565" y="280" class="t t-s t-mono" text-anchor="middle">porque e⁻¹ s = s está en H</text>
+<rect x="30" y="326" width="700" height="98" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="380" y="350" class="t t-b" text-anchor="middle">Multiplicar por r a la derecha rompe la congruencia:</text>
+<text x="380" y="374" class="t t-mono" text-anchor="middle">r · r = r²     y     (rs) · r = s</text>
+<text x="380" y="398" class="t t-s t-mono" text-anchor="middle">r² no es congruente con s porque (r²)⁻¹ s = r²s no está en H</text>
+<text x="380" y="416" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">La relación es compatible con el producto solo si H es normal.</text>
+</svg></div><figcaption><b>Congruencia módulo <span class="math">H</span>.</b> Arriba, en <span class="math">\mathbb Z</span> con <span class="math">H=3\mathbb Z</span>: tres clases, las del reloj de 3 horas. Abajo, en <span class="math">D_4</span> con <span class="math">H=\langle s\rangle</span>: la relación existe, pero multiplicar por la derecha la rompe.</figcaption></figure><div class="prose"><p>Las clases a la izquierda <span class="math">aH</span> son las órbitas del producto por la derecha de <span class="math">H</span> sobre <span class="math">G</span>; el <a href="05-acciones-de-grupos.html">capítulo 5</a> retoma esta idea con las acciones de grupos.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c02-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe las clases laterales de <span class="math">H=\{0,4,8\}</span> en <span class="math">\mathbb Z/12\mathbb Z</span> y su índice.</p></div><details class="pista"><summary>Pista</summary><p>Suma <span class="math">0,1,2,3,\dots</span> a <span class="math">H</span> hasta que las clases se repitan.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">0+H=\{0,4,8\}</span>, <span class="math">1+H=\{1,5,9\}</span>, <span class="math">2+H=\{2,6,10\}</span>, <span class="math">3+H=\{3,7,11\}</span> y <span class="math">4+H=H</span>. El índice es <span class="math">4</span> y <span class="math">12=4\times3</span>.</p></details><div class="ejercicio" id="c02-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Puede un grupo de orden 15 tener un subgrupo de orden 6? ¿Y uno de orden 5?</p></div><details class="pista"><summary>Pista</summary><p>Aplica Lagrange, y recuerda que no se invierte.</p></details><details class="solucion"><summary>Solución</summary><p>De orden 6, no: <span class="math">6\nmid15</span>. De orden 5 Lagrange lo permite (<span class="math">5\mid15</span>), pero no lo garantiza (el recíproco de Lagrange es falso en general).</p></details><div class="ejercicio" id="c02-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">3^{100}\bmod7</span> y <span class="math">7^{222}\bmod10</span> con el teorema de Euler.</p></div><details class="pista"><summary>Pista</summary><p>Reduce el exponente módulo <span class="math">\varphi(n)</span>: <span class="math">\varphi(7)=6</span> y <span class="math">\varphi(10)=4</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">100\equiv4\pmod6</span>, así que <span class="math">3^{100}\equiv3^4=81\equiv4\pmod7</span>. <span class="math">222\equiv2\pmod4</span>, así que <span class="math">7^{222}\equiv7^2=49\equiv9\pmod{10}</span>.</p></details><div class="ejercicio" id="c02-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Qué órdenes puede tener un elemento de un grupo de orden 6? ¿Y de uno de orden 9? Demuestra que si el grupo de orden 6 es no abeliano, ningún elemento tiene orden 6, y da un grupo concreto de orden 6 donde aparezcan los órdenes 1, 2 y 3.</p></div><details class="pista"><summary>Pista</summary><p>Los órdenes posibles dividen al del grupo. Un elemento de orden igual al del grupo lo genera: ¿qué tipo de grupo es entonces?</p></details><details class="solucion"><summary>Solución</summary><p>Por <a class="ref" href="#c02-orden-divide">Corolario 2.5</a>, el orden de un elemento divide al del grupo: en orden 6 son <span class="math">1,2,3,6</span> y en orden 9 son <span class="math">1,3,9</span>. Un elemento de orden 6 en un grupo de orden 6 genera todo el grupo, que entonces es cíclico y por tanto abeliano; así, un grupo no abeliano de orden 6 solo tiene elementos de orden <span class="math">1,2,3</span>. <span class="math">S_3</span> lo muestra: tiene un elemento de orden 1, tres de orden 2 (las transposiciones) y dos de orden 3 (los 3-ciclos).</p></details><div class="ejercicio" id="c02-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que un subgrupo <span class="math">H</span> de índice 2 de un grupo <span class="math">G</span> es normal.</p></div><details class="pista"><summary>Pista</summary><p>Cuenta las clases a la izquierda y a la derecha: hay dos de cada tipo, y una de ellas es <span class="math">H</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">g\in H</span>, <span class="math">gH=H=Hg</span>. Si <span class="math">g\notin H</span>, la clase <span class="math">gH</span> no es <span class="math">H</span> y como solo hay dos, <span class="math">gH=G\setminus H</span>; igual, <span class="math">Hg=G\setminus H</span>. En los dos casos <span class="math">gH=Hg</span>.</p></details><div class="ejercicio" id="c02-ejr-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Si <span class="math">M</span> y <span class="math">N</span> son subgrupos normales de <span class="math">G</span>, demuestra que <span class="math">M\cap N</span> es normal.</p></div><details class="pista"><summary>Pista</summary><p>Usa la condición <span class="math">gxg^{-1}\in N</span> para <span class="math">x</span> en el subgrupo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">M\cap N</span> es subgrupo (si <span class="math">a,b</span> están en los dos, <span class="math">ab^{-1}</span> también). Si <span class="math">x\in M\cap N</span> y <span class="math">g\in G</span>, entonces <span class="math">gxg^{-1}\in M</span> porque <span class="math">M</span> es normal, y <span class="math">gxg^{-1}\in N</span> porque <span class="math">N</span> lo es: <span class="math">gxg^{-1}\in M\cap N</span>.</p></details><div class="ejercicio" id="c02-ejr-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">G/Z(G)</span> es cíclico, <span class="math">G</span> es abeliano.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">gZ</span> genera <span class="math">G/Z</span>, todo elemento de <span class="math">G</span> es <span class="math">g^iz</span> con <span class="math">z\in Z=Z(G)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">G/Z=\langle gZ\rangle</span>. Todo <span class="math">x\in G</span> está en alguna clase <span class="math">g^iZ</span>, es decir, <span class="math">x=g^iz</span> con <span class="math">z\in Z</span>. Para <span class="math">x=g^iz</span> e <span class="math">y=g^jz'</span>: <span class="math">xy=g^izg^jz'=g^{i+j}zz'</span> y <span class="math">yx=g^jz'g^iz=g^{i+j}z'z</span>, porque <span class="math">z,z'</span> conmutan con todo. Como <span class="math">zz'=z'z</span> (están en <span class="math">Z</span>), <span class="math">xy=yx</span>.</p></details><div class="ejercicio" id="c02-ejr-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">N\trianglelefteq G</span> y <span class="math">a\in G</span>. Demuestra que el orden de <span class="math">aN</span> en <span class="math">G/N</span> es el menor <span class="math">k\ge1</span> con <span class="math">a^k\in N</span> y que divide a <span class="math">\operatorname{ord}(a)</span>. Calcula el de <span class="math">rN</span> en <span class="math">D_4/\langle r^2\rangle</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">(aN)^k=a^kN</span> y que <span class="math">a^kN=N</span> si y solo si <span class="math">a^k\in N</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por el producto de clases, <span class="math">(aN)^k=a^kN</span>, que es el neutro <span class="math">N</span> si y solo si <span class="math">a^k\in N</span>: ese menor <span class="math">k</span> es el orden de <span class="math">aN</span>. Si <span class="math">\operatorname{ord}(a)=m</span>, <span class="math">a^m=e\in N</span>, y por <a class="ref" href="01-grupos.html#c01-orden-prop">Proposición 1.13</a> el orden de <span class="math">aN</span> divide a <span class="math">m</span>. Para <span class="math">rN</span> en <span class="math">D_4/\langle r^2\rangle</span>: <span class="math">r\notin N</span> pero <span class="math">r^2\in N</span>, así que el orden es <span class="math">2</span> (aunque <span class="math">\operatorname{ord}(r)=4</span>).</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Clases laterales con mi propio ejemplo</h3></div><div class="code-copia"><pre><code>Elige un grupo pequeño y un subgrupo (sin decírmelos) y pídeme que anticipe, antes de calcular, cuántas clases a la izquierda tiene y de qué tamaño. Luego pídeme que escriba esas clases y las de la derecha, y que diga si el subgrupo es normal. Corrige mi trabajo y dime qué teorema usé o qué error cometí.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Normal o no normal</h3></div><div class="code-copia"><pre><code>Dame cinco subgrupos de $S_3$ y de $D_4$ y pídeme que decida si cada uno es normal. Quiero que justifique cada respuesta con un elemento $g$ y un $h$ concretos, no con una frase general; si me equivoco, no me des la respuesta: dame una pista con el cálculo de $ghg^{-1}$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El orden de un subgrupo divide al orden del grupo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es la clase lateral <span class="math">gH</span>?</summary><p>El conjunto <span class="math">\{gh:h\in H\}</span>: el subgrupo <span class="math">H</span> trasladado por <span class="math">g</span>.</p></details><details><summary>¿Cuándo <span class="math">aH=bH</span>?</summary><p>Cuando <span class="math">a^{-1}b\in H</span>.</p></details><details><summary>¿Qué dice el teorema de Lagrange?</summary><p>Si <span class="math">G</span> es finito y <span class="math">H\le G</span>, entonces <span class="math">|G|=[G:H]\,|H|</span>, así que <span class="math">|H|</span> divide a <span class="math">|G|</span>.</p></details><details><summary>¿Por qué <span class="math">\operatorname{ord}(g)</span> divide a <span class="math">|G|</span>?</summary><p>Porque <span class="math">\operatorname{ord}(g)=|\langle g\rangle|</span> y <span class="math">\langle g\rangle</span> es un subgrupo.</p></details><details><summary>¿Cómo salen Fermat y Euler de Lagrange?</summary><p>En el grupo de unidades, de orden <span class="math">\varphi(n)</span>, <span class="math">a^{\varphi(n)}=1</span> porque el orden de <span class="math">a</span> divide a <span class="math">\varphi(n)</span>.</p></details><details><summary>¿Cuándo es normal un subgrupo?</summary><p>Cuando <span class="math">gN=Ng</span> para todo <span class="math">g</span>, o <span class="math">gng^{-1}\in N</span> para todo <span class="math">g</span> y <span class="math">n\in N</span>.</p></details><details><summary>¿Para qué sirve que <span class="math">N</span> sea normal?</summary><p>Para que el producto de clases <span class="math">(aN)(bN)=(ab)N</span> esté bien definido y <span class="math">G/N</span> sea un grupo.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice el teorema de Cauchy (si un primo <span class="math">p</span> divide a <span class="math">|G|</span>, hay un elemento de orden <span class="math">p</span>) y por qué es una inversa parcial de Lagrange?<small>Pista: busca «Cauchy's theorem group theory».</small></li><li>¿Qué es un grupo simple y por qué <span class="math">A_5</span> no tiene subgrupos normales distintos de los triviales?<small>Pista: busca «simple group A5 normal subgroups».</small></li><li>¿Cómo se valida la clave pública del otro extremo en Diffie-Hellman para descartar elementos de orden pequeño?<small>Pista: busca «Diffie-Hellman public key validation subgroup check».</small></li><li>¿Qué son los números de Carmichael y por qué engañan a la prueba de primalidad de Fermat?<small>Pista: busca «Carmichael numbers Fermat primality test».</small></li><li>¿Qué es una serie de composición y qué dice el teorema de Jordan-Hölder sobre los cocientes sucesivos?<small>Pista: busca «composition series Jordan-Hölder theorem».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Lagrange%27s_theorem_(group_theory)" target="_blank" rel="noopener">Lagrange's theorem (group theory) <small>enunciado, demostración e historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Normal_subgroup" target="_blank" rel="noopener">Normal subgroup <small>definiciones equivalentes y ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Quotient_group" target="_blank" rel="noopener">Quotient group <small>el cociente y sus propiedades, en inglés</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc7919" target="_blank" rel="noopener">RFC 7919 <small>grupos de Diffie-Hellman de campo finito para TLS (<i>Transport Layer Security</i>, el cifrado de la web), con primos seguros, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/combinatorics/perm_groups.html" target="_blank" rel="noopener">Grupos de permutaciones en SymPy <small><code>coset_table</code>, <code>is_normal</code> y los demás, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Coset" target="_blank" rel="noopener">Coset <small>clases laterales a izquierda y a derecha, con ejemplos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,hexRgb}=window.Lab;
+  /* ---- núcleo de grupos finitos (comp(f,g) = f después de g: composición de derecha a izquierda) ---- */
+  const comp=(f,g)=>g.map(x=>f[x]);
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const PAL=['--accent','--good','--warm','--c-apl','--c-red','--c-enl','--c-fis','--c-tra'];
+  const ciclosStr=p=>{const n=p.length,vis=Array(n).fill(false),out=[];
+    for(let i=0;i<n;i++){if(vis[i]||p[i]===i){vis[i]=true;continue;}const c=[];let j=i;while(!vis[j]){vis[j]=true;c.push(j+1);j=p[j];}out.push('('+c.join(' ')+')');}
+    return out.join('')||'e';};
+  const mkG=(nombre,nombres,T,extra)=>{const n=nombres.length;let e=0;
+    for(let i=0;i<n;i++)if(T[i].every((x,j)=>x===j)&&T.every((r,k)=>r[i]===k)){e=i;break;}
+    const inv=nombres.map((_,i)=>T[i].indexOf(e));
+    return Object.assign({nombre,nombres,T,n,e,inv,corto:nombres.map(s=>s.replace(/ /g,''))},extra||{});};
+  const ordenP=p=>{let q=p,k=1;const id=p.map((_,i)=>i);while(q.some((x,i)=>x!==id[i])){q=comp(p,q);k++;}return k;};
+  const desdePerms=(nombre,perms,nombres,extra)=>{const key=p=>p.join(','),idx=new Map(perms.map((p,i)=>[key(p),i]));
+    const T=perms.map(a=>perms.map(b=>idx.get(key(comp(a,b)))));
+    return mkG(nombre,nombres||perms.map(ciclosStr),T,Object.assign({perms},extra||{}));};
+  const cierreP=(gens,n)=>{const id=[...Array(n).keys()],key=p=>p.join(','),seen=new Map([[key(id),id]]);let fr=[id];
+    while(fr.length){const nx=[];for(const p of fr)for(const g of gens){const q=comp(g,p);if(!seen.has(key(q))){seen.set(key(q),q);nx.push(q);}}fr=nx;}
+    return [...seen.values()];};
+  const ordenar=ps=>ps.sort((a,b)=>ordenP(a)-ordenP(b)||ciclosStr(a).length-ciclosStr(b).length||ciclosStr(a).localeCompare(ciclosStr(b)));
+  const GR={
+    z:n=>mkG('Z/'+n+'Z',[...Array(n).keys()].map(String),Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%n)),{aditivo:true}),
+    u8:()=>{const v=[1,3,5,7];return mkG('(Z/8Z)ˣ',v.map(String),v.map(a=>v.map(b=>v.indexOf(a*b%8))),{});},
+    v4:()=>mkG('V₄',['e','a','b','c'],[0,1,2,3].map(i=>[0,1,2,3].map(j=>i^j)),{}),
+    s3:()=>desdePerms('S₃',ordenar(cierreP([[1,0,2],[1,2,0]],3)),null,{}),
+    a4:()=>desdePerms('A₄',ordenar(cierreP([[1,2,0,3],[0,2,3,1]],4)),null,{}),
+    d4:()=>{const r=[1,2,3,0],s=[3,2,1,0],id=[0,1,2,3],r2=comp(r,r),r3=comp(r,r2);
+      const ps=[id,r,r2,r3,s,comp(r,s),comp(r2,s),comp(r3,s)];
+      return desdePerms('D₄',ps,['e','r','r²','r³','s','rs','r²s','r³s'],{});}
+  };
+  const mul=(g,a,b)=>g.T[a][b];
+  const ordenEl=(g,a)=>{let k=1,x=a;while(x!==g.e){x=g.T[x][a];k++;}return k;};
+  const cierreSet=(g,idxs)=>{const S=new Set([g.e,...idxs]);let ch=true;while(ch){ch=false;for(const a of [...S])for(const b of [...S]){const c=g.T[a][b];if(!S.has(c)){S.add(c);ch=true;}}}return S;};
+  const subgrupos=g=>{const n=g.n,res=[];
+    for(let m=1;m<(1<<n);m++){if(!(m>>g.e&1))continue;const els=[];for(let i=0;i<n;i++)if(m>>i&1)els.push(i);
+      let ok=true;for(const a of els){for(const b of els)if(!(m>>g.T[a][b]&1)){ok=false;break;}if(!ok)break;}
+      if(ok)res.push(els);}
+    return res.sort((a,b)=>a.length-b.length||a.join().localeCompare(b.join()));};
+  const izqC=(g,H,a)=>H.map(h=>g.T[a][h]).sort((x,y)=>x-y);
+  const derC=(g,H,a)=>H.map(h=>g.T[h][a]).sort((x,y)=>x-y);
+  const mismo=(A,B)=>A.length===B.length&&A.every((x,i)=>x===B[i]);
+  const nombreSub=(g,H)=>'{'+H.map(i=>g.nombres[i]).join(', ')+'}';
+  const genSub=(g,H)=>{ // un conjunto generador pequeño: busca un elemento o un par
+    const S=new Set(H);if(H.length===1)return [g.e];
+    for(const a of H){if(cierreSet(g,[a]).size===H.length)return [a];}
+    for(const a of H)for(const b of H)if(a<b&&cierreSet(g,[a,b]).size===H.length)return [a,b];
+    return H;};
+  const nombresGen=(g,H)=>{const q=genSub(g,H);return '⟨'+q.map(i=>g.nombres[i]).join(', ')+'⟩';};
+
+  const mm=(A,B)=>[[A[0][0]*B[0][0]+A[0][1]*B[1][0],A[0][0]*B[0][1]+A[0][1]*B[1][1]],[A[1][0]*B[0][0]+A[1][1]*B[1][0],A[1][0]*B[0][1]+A[1][1]*B[1][1]]];
+  const E=[[1,0],[0,1]],R=[[0,-1],[1,0]],S=[[1,0],[0,-1]],R2=mm(R,R),R3=mm(R,R2);
+  const MAT={'e':E,'r':R,'r²':R2,'r³':R3,'s':S,'rs':mm(R,S),'r²s':mm(R2,S),'r³s':mm(R3,S)};
+  const V=[[1,1],[-1,1],[-1,-1],[1,-1]];
+  const ap=(M,p)=>[M[0][0]*p[0]+M[0][1]*p[1],M[1][0]*p[0]+M[1][1]*p[1]];
+  const cuadro=nm=>{const M=MAT[nm],c=21,h=14;const pts=V.map(v=>{const w=ap(M,v);return (c+h*w[0]).toFixed(1)+','+(c-h*w[1]).toFixed(1);}).join(' ');
+    const F=[[[-.28,-.55],[-.28,.55],[.42,.55]],[[-.28,.02],[.22,.02]]].map(sq=>'<polyline fill="none" stroke="'+tok('--ink')+'" stroke-width="2" points="'+sq.map(p=>{const w=ap(M,p);return (c+h*w[0]).toFixed(1)+','+(c-h*w[1]).toFixed(1);}).join(' ')+'"/>').join('');
+    const nums=V.map((v,i)=>{const w=ap(M,v);return '<text x="'+(c+h*w[0]*.78).toFixed(1)+'" y="'+(c-h*w[1]*.78+2.6).toFixed(1)+'" font-size="7.5" font-weight="700" text-anchor="middle" fill="'+tok('--warm')+'">'+(i+1)+'</text>';}).join('');
+    return '<svg viewBox="0 0 42 42" aria-hidden="true"><polygon points="'+pts+'" fill="'+rgba('--accent',.12)+'" stroke="'+tok('--accent')+'" stroke-width="1.6"/>'+F+nums+'</svg>';};
+  const mk=()=>({d4:GR.d4(),s3:GR.s3(),z12:GR.z(12),a4:GR.a4()});
+  let gs=null,g=null,subs=[];
+  const selG=$('#aa2a-g'),selH=$('#aa2a-h'),selL=$('#aa2a-l');
+  function esNormal(H){return g.nombres.every((_,a)=>mismo(izqC(g,H,a),derC(g,H,a)));}
+  function elegirGrupo(){gs=gs||mk();g=gs[selG.value];subs=subgrupos(g);
+    selH.innerHTML='';subs.forEach((H,i)=>{const o=document.createElement('option');o.value=i;o.textContent=nombresGen(g,H)+' (orden '+H.length+')'+(esNormal(H)?'':' · no normal');selH.appendChild(o);});
+    const k=subs.findIndex(H=>H.length===2&&!esNormal(H));selH.value=k>=0?k:Math.min(1,subs.length-1);leer();}
+  function particion(H,lado){const vis=new Set(),res=[];
+    const orden=[g.e,...[...Array(g.n).keys()].filter(x=>x!==g.e)];
+    orden.forEach(a=>{if(vis.has(a))return;const C=lado==='i'?izqC(g,H,a):derC(g,H,a);C.forEach(x=>vis.add(x));res.push({rep:a,els:C});});
+    return res;}
+  function leer(){
+    const H=subs[+selH.value]||[g.e],n=g.n,L=selL.value;
+    const izq=particion(H,'i'),der=particion(H,'d');
+    const colorIzq=Array(n);izq.forEach((c,k)=>c.els.forEach(x=>colorIzq[x]=k));
+    const chip=(x,k)=>'<span class="aa2a-e" style="background:'+rgba(PAL[k%8],.28)+'">'+(g===gs.d4?cuadro(g.nombres[x]):'')+g.nombres[x]+'</span>';
+    const bloques=(P,lado)=>'<div class="aa2a-bl">'+P.map((c,k)=>{const col=lado==='i'?k:colorIzq[c.els[0]];
+      const lab=lado==='i'?(g.aditivo?g.nombres[c.rep]+' + H':g.nombres[c.rep]+'H'):(g.aditivo?'H + '+g.nombres[c.rep]:'H'+g.nombres[c.rep]);
+      return '<div class="aa2a-b" style="border-color:'+tok(PAL[col%8])+'"><i>'+lab+'</i><div class="aa2a-fl">'+c.els.map(x=>chip(x,colorIzq[x])).join('')+'</div></div>';}).join('')+'</div>';
+    let h='';
+    if(L!=='d')h+='<div class="aa2a-sec">Clases a la izquierda gH: '+izq.length+' bloques de '+H.length+'</div>'+bloques(izq,'i');
+    if(L!=='i')h+='<div class="aa2a-sec">Clases a la derecha Hg: '+der.length+' bloques de '+H.length+'</div>'+bloques(der,'d');
+    $('#aa2a-bl').innerHTML=h;
+    $('#aa2a-lg').innerHTML='<span><i style="background:var(--muted)"></i>H = '+nombreSub(g,H)+'</span>';
+    const igual=izq.length===der.length&&izq.every(c=>der.some(d=>mismo(c.els,d.els)));
+    const Lr=[];
+    Lr.push('<span class="big">|G| = '+n+', |H| = '+H.length+', índice [G : H] = '+izq.length+'. Se cumple '+n+' = '+H.length+' × '+izq.length+': el grupo se parte en '+izq.length+' bloques iguales.</span>');
+    Lr.push('<span>Los números de clases a izquierda y a derecha coinciden ('+izq.length+' y '+der.length+'). '+(igual?'<span class="ok">Además las clases son las mismas: gH = Hg para todo g (H es normal).</span>':'<span class="warn">Pero las clases son distintas: hay g con gH ≠ Hg. Por ejemplo, '+(()=>{const a=g.nombres.findIndex((_,x)=>!mismo(izqC(g,H,x),derC(g,H,x)));return g.nombres[a]+'H = '+nombreSub(g,izqC(g,H,a))+' pero H'+g.nombres[a]+' = '+nombreSub(g,derC(g,H,a));})()+'. H no es normal.</span>')+'</span>');
+    $('#aa2a-out').innerHTML=Lr.join('');}
+  selG.addEventListener('change',elegirGrupo);selH.addEventListener('change',leer);selL.addEventListener('change',leer);
+  const refresh=()=>{if(g)leer();};new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  elegirGrupo();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,hexRgb}=window.Lab;
+  /* ---- núcleo de grupos finitos (comp(f,g) = f después de g: composición de derecha a izquierda) ---- */
+  const comp=(f,g)=>g.map(x=>f[x]);
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const PAL=['--accent','--good','--warm','--c-apl','--c-red','--c-enl','--c-fis','--c-tra'];
+  const ciclosStr=p=>{const n=p.length,vis=Array(n).fill(false),out=[];
+    for(let i=0;i<n;i++){if(vis[i]||p[i]===i){vis[i]=true;continue;}const c=[];let j=i;while(!vis[j]){vis[j]=true;c.push(j+1);j=p[j];}out.push('('+c.join(' ')+')');}
+    return out.join('')||'e';};
+  const mkG=(nombre,nombres,T,extra)=>{const n=nombres.length;let e=0;
+    for(let i=0;i<n;i++)if(T[i].every((x,j)=>x===j)&&T.every((r,k)=>r[i]===k)){e=i;break;}
+    const inv=nombres.map((_,i)=>T[i].indexOf(e));
+    return Object.assign({nombre,nombres,T,n,e,inv,corto:nombres.map(s=>s.replace(/ /g,''))},extra||{});};
+  const ordenP=p=>{let q=p,k=1;const id=p.map((_,i)=>i);while(q.some((x,i)=>x!==id[i])){q=comp(p,q);k++;}return k;};
+  const desdePerms=(nombre,perms,nombres,extra)=>{const key=p=>p.join(','),idx=new Map(perms.map((p,i)=>[key(p),i]));
+    const T=perms.map(a=>perms.map(b=>idx.get(key(comp(a,b)))));
+    return mkG(nombre,nombres||perms.map(ciclosStr),T,Object.assign({perms},extra||{}));};
+  const cierreP=(gens,n)=>{const id=[...Array(n).keys()],key=p=>p.join(','),seen=new Map([[key(id),id]]);let fr=[id];
+    while(fr.length){const nx=[];for(const p of fr)for(const g of gens){const q=comp(g,p);if(!seen.has(key(q))){seen.set(key(q),q);nx.push(q);}}fr=nx;}
+    return [...seen.values()];};
+  const ordenar=ps=>ps.sort((a,b)=>ordenP(a)-ordenP(b)||ciclosStr(a).length-ciclosStr(b).length||ciclosStr(a).localeCompare(ciclosStr(b)));
+  const GR={
+    z:n=>mkG('Z/'+n+'Z',[...Array(n).keys()].map(String),Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%n)),{aditivo:true}),
+    u8:()=>{const v=[1,3,5,7];return mkG('(Z/8Z)ˣ',v.map(String),v.map(a=>v.map(b=>v.indexOf(a*b%8))),{});},
+    v4:()=>mkG('V₄',['e','a','b','c'],[0,1,2,3].map(i=>[0,1,2,3].map(j=>i^j)),{}),
+    s3:()=>desdePerms('S₃',ordenar(cierreP([[1,0,2],[1,2,0]],3)),null,{}),
+    a4:()=>desdePerms('A₄',ordenar(cierreP([[1,2,0,3],[0,2,3,1]],4)),null,{}),
+    d4:()=>{const r=[1,2,3,0],s=[3,2,1,0],id=[0,1,2,3],r2=comp(r,r),r3=comp(r,r2);
+      const ps=[id,r,r2,r3,s,comp(r,s),comp(r2,s),comp(r3,s)];
+      return desdePerms('D₄',ps,['e','r','r²','r³','s','rs','r²s','r³s'],{});}
+  };
+  const mul=(g,a,b)=>g.T[a][b];
+  const ordenEl=(g,a)=>{let k=1,x=a;while(x!==g.e){x=g.T[x][a];k++;}return k;};
+  const cierreSet=(g,idxs)=>{const S=new Set([g.e,...idxs]);let ch=true;while(ch){ch=false;for(const a of [...S])for(const b of [...S]){const c=g.T[a][b];if(!S.has(c)){S.add(c);ch=true;}}}return S;};
+  const subgrupos=g=>{const n=g.n,res=[];
+    for(let m=1;m<(1<<n);m++){if(!(m>>g.e&1))continue;const els=[];for(let i=0;i<n;i++)if(m>>i&1)els.push(i);
+      let ok=true;for(const a of els){for(const b of els)if(!(m>>g.T[a][b]&1)){ok=false;break;}if(!ok)break;}
+      if(ok)res.push(els);}
+    return res.sort((a,b)=>a.length-b.length||a.join().localeCompare(b.join()));};
+  const izqC=(g,H,a)=>H.map(h=>g.T[a][h]).sort((x,y)=>x-y);
+  const derC=(g,H,a)=>H.map(h=>g.T[h][a]).sort((x,y)=>x-y);
+  const mismo=(A,B)=>A.length===B.length&&A.every((x,i)=>x===B[i]);
+  const nombreSub=(g,H)=>'{'+H.map(i=>g.nombres[i]).join(', ')+'}';
+  const genSub=(g,H)=>{ // un conjunto generador pequeño: busca un elemento o un par
+    const S=new Set(H);if(H.length===1)return [g.e];
+    for(const a of H){if(cierreSet(g,[a]).size===H.length)return [a];}
+    for(const a of H)for(const b of H)if(a<b&&cierreSet(g,[a,b]).size===H.length)return [a,b];
+    return H;};
+  const nombresGen=(g,H)=>{const q=genSub(g,H);return '⟨'+q.map(i=>g.nombres[i]).join(', ')+'⟩';};
+
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const g=GR.a4(),n=g.n;
+  const todos=subgrupos(g),cuenta=Array(n+1).fill(0);todos.forEach(H=>cuenta[H.length]++);
+  const binom=(a,b)=>{let r=1;for(let i=1;i<=b;i++)r=r*(a-b+i)/i;return Math.round(r);};
+  let S=new Set([g.e]),sel=6;
+  function chips(){const c=$('#aa2c-els');c.innerHTML='';g.nombres.forEach((nm,i)=>{const b=document.createElement('button');b.type='button';b.className='aa2c-chip';b.textContent=nm.replace(/ /g,'');
+    if(i===g.e)b.disabled=true;b.setAttribute('aria-pressed',S.has(i)?'true':'false');b.addEventListener('click',()=>{if(S.has(i))S.delete(i);else S.add(i);leer();});c.appendChild(b);});}
+  function leer(){
+    S.add(g.e);chips();const k=S.size,els=[...S];sel=k;
+    // tabla de recuento
+    $('#aa2c-gr').innerHTML=Array.from({length:n},(_,j)=>{const m=j+1,div=n%m===0;return '<div class="'+(div?(cuenta[m]>0?'si':'cero'):'')+(m===k?' elegido':'')+'">orden '+m+'<b>'+cuenta[m]+'</b></div>';}).join('');
+    // lectura
+    let esc=null;for(const a of els){for(const b of els){const c=g.T[a][b];if(!S.has(c)){esc=[a,b,c];break;}}if(esc)break;}
+    const gen=cierreSet(g,els),m=gen.size,L=[];
+    L.push('<span class="big">Elegiste '+k+' elementos'+(esc?', y no forman un subgrupo.':': ¡forman un subgrupo de orden '+k+'!')+'</span>');
+    if(esc)L.push('<span class="warn">El producto '+g.corto[esc[0]]+' · '+g.corto[esc[1]]+' = '+g.corto[esc[2]]+' se sale de tu conjunto. Para cerrarlo hay que agregarlo, y eso obliga a agregar más.</span>');
+    L.push('<span>El menor subgrupo que contiene a tu conjunto tiene '+m+' elementos ('+(n%m===0?m+' divide a '+n:'¡'+m+' no divide a '+n+'!')+'). '+(k===6&&m===12?'Con seis elementos, lo único que se logra es generar todo A₄.':'')+'</span>');
+    const tot=binom(n-1,k-1);
+    L.push('<span class="'+(cuenta[k]?'ok':'warn')+'">De los '+tot+' conjuntos de '+k+' elementos que contienen a e, '+cuenta[k]+(cuenta[k]===1?' es subgrupo':' son subgrupos')+'. '+(k===6?'Ninguno: aunque 6 divide a 12, A₄ no tiene subgrupo de orden 6. El teorema de Lagrange dice que el orden de un subgrupo divide al del grupo, pero no que cada divisor aparezca.':'')+'</span>');
+    $('#aa2c-out').innerHTML=L.join('');}
+  $('#aa2c-az').addEventListener('click',()=>{const sd=Math.max(1,Math.min(9999,Math.round(+$('#aa2c-seed').value)||1)),r=mulberry32(sd);
+    const otros=[...Array(n).keys()].filter(x=>x!==g.e);for(let i=otros.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[otros[i],otros[j]]=[otros[j],otros[i]];}
+    S=new Set([g.e,...otros.slice(0,5)]);$('#aa2c-seed').value=sd+1;leer();});
+  $('#aa2c-comp').addEventListener('click',()=>{S=cierreSet(g,[...S]);leer();});
+  $('#aa2c-lim').addEventListener('click',()=>{S=new Set([g.e]);leer();});
+  S=new Set([g.e,1,2,3,4,5]);leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb,arrow,dot}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const PAL=['--accent','--good','--warm','--c-apl','--c-red','--c-enl','--c-fis','--c-tra'];
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const esPrimo=m=>{if(m<2)return false;for(let i=2;i*i<=m;i++)if(m%i===0)return false;return true;};
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=k=>String(k).split('').map(c=>SUP[+c]).join('');
+  let n=7,a=3,k=6,U=[],pot=[],ord=0,cos={};
+  const rn=$('#aa2d-n'),ra=$('#aa2d-a'),rk=$('#aa2d-k');
+  function calc(){
+    U=[];for(let i=1;i<n;i++)if(mcd(i,n)===1)U.push(i);
+    pot=[1];ord=0;if(mcd(a,n)===1){let x=1;do{x=x*a%n;pot.push(x);ord++;}while(x!==1);}
+    cos={};if(ord){const vistos=new Set();let c=0;U.forEach(u=>{if(vistos.has(u))return;pot.slice(0,ord).forEach(h=>{const y=u*h%n;vistos.add(y);cos[y]=c;});c++;});}
+  }
+  const dib=canvasWidget($('#aa2d-cv'),w=>w<520?.95:.6,(ctx,w,h)=>{
+    if(!U.length)return;
+    const cx=w/2,cy=h/2,rad=Math.min(w,h)*.38,m=U.length,P=i=>[cx+rad*Math.sin(i*2*Math.PI/m),cy-rad*Math.cos(i*2*Math.PI/m)];
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,rad,0,7);ctx.stroke();
+    const idx=v=>U.indexOf(v);
+    if(ord){for(let i=0;i<k&&i<ord;i++){const p=P(idx(pot[i])),q=P(idx(pot[i+1]));const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(L<1)continue;const ux=dx/L,uy=dy/L;
+      arrow(ctx,p[0]+ux*9,p[1]+uy*9,q[0]-ux*9,q[1]-uy*9,tok(i+1===ord?'--good':'--accent'),2);}}
+    const mostrar=pot.slice(0,Math.min(k,ord)+1);
+    U.forEach((u,i)=>{const p=P(i),c=cos[u];const col=ord?PAL[(c||0)%8]:'--muted';
+      ctx.beginPath();ctx.arc(p[0],p[1],m>30?5:8,0,7);ctx.fillStyle=rgba(col,.55);ctx.fill();
+      const enOrb=ord&&pot.slice(0,ord).includes(u);ctx.lineWidth=enOrb&&mostrar.includes(u)?3:1.2;ctx.strokeStyle=enOrb&&mostrar.includes(u)?tok('--ink'):tok(col);ctx.stroke();
+      if(m<=40){ctx.font='600 '+(m>24?10:13)+'px '+tok('--f-mono');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='middle';const q=[cx+(rad+(m>24?16:22))*Math.sin(i*2*Math.PI/m),cy-(rad+(m>24?16:22))*Math.cos(i*2*Math.PI/m)];ctx.fillText(String(u),q[0],q[1]);}});
+    ctx.font='600 14px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(ord?'a = '+a+', orden '+ord:'a = '+a+' no es unidad',cx,cy);
+  });
+  function leer(){
+    n=Math.max(2,Math.min(60,Math.round(+rn.value)||2));rn.value=n;
+    ra.max=n-1;if(a>n-1)a=n-1;if(a<1)a=1;ra.value=a;$('#aa2d-a-o').textContent=a;
+    calc();rk.max=Math.max(ord,1);if(k>ord)k=ord;rk.value=k;$('#aa2d-k-o').textContent=k;
+    const phi=U.length,L=[],primo=esPrimo(n);
+    if(!ord){L.push('<span class="warn big">mcd('+a+', '+n+') = '+mcd(a,n)+' ≠ 1: '+a+' no es una unidad módulo '+n+'. Sus potencias nunca llegan a 1 (no hay inverso) y no pertenecen al grupo de unidades.</span>');
+      L.push('<span>Elige otro a. Las unidades de ℤ/'+n+'ℤ son '+phi+': '+U.slice(0,30).join(', ')+(phi>30?'…':'')+'.</span>');}
+    else{
+      const seq=[];for(let i=1;i<=ord;i++)seq.push(a+sup(i)+' = '+pot[i]);
+      L.push('<span class="big">Módulo '+n+', las potencias de '+a+' son: '+seq.join(', ')+'. Vuelve a 1 en k = '+ord+': el orden de '+a+' es '+ord+'.</span>');
+      L.push('<span>El grupo de unidades tiene '+phi+' elementos ('+(primo?'n − 1 = '+(n-1)+', porque '+n+' es primo':'φ('+n+') = '+phi)+'). Las potencias de '+a+' forman un subgrupo de '+ord+' elementos, y las '+phi+' unidades '+(phi/ord===1?'forman una sola clase lateral: ':'se reparten en '+(phi/ord)+' clases laterales de '+ord+' elementos cada una: ')+phi+' = '+ord+' × '+(phi/ord)+'.</span>');
+      L.push('<span class="ok">Por eso '+ord+' divide a '+phi+', y '+a+sup(phi)+' = ('+a+sup(ord)+')'+sup(phi/ord)+' = 1'+sup(phi/ord)+' = 1 (mód '+n+'): '+(primo?'es el pequeño teorema de Fermat.':'es el teorema de Euler.')+'</span>');
+      if(ord===phi)L.push('<span>'+a+' es un generador: sus potencias recorren todas las unidades (una sola clase).</span>');
+    }
+    $('#aa2d-lg').innerHTML=ord?Array.from({length:phi/ord},(_,c)=>'<span><i style="background:'+tok(PAL[c%8])+'"></i>'+(c===0?'las potencias de '+a+' (el subgrupo)':'clase '+c)+'</span>').join(''):'';
+    $('#aa2d-out').innerHTML=L.join('');dib();}
+  rn.addEventListener('input',()=>{k=99;leer();});ra.addEventListener('input',()=>{a=+ra.value;k=99;leer();});rk.addEventListener('input',()=>{k=+rk.value;leer();});
+  $('#aa2d-paso').addEventListener('click',()=>{k=k>=ord?0:k+1;leer();});
+  const fijar=(m,x)=>()=>{rn.value=m;a=x;k=99;leer();};
+  $('#aa2d-p').addEventListener('click',fijar(7,3));$('#aa2d-p2').addEventListener('click',fijar(13,2));$('#aa2d-p3').addEventListener('click',fijar(31,3));$('#aa2d-c').addEventListener('click',fijar(10,3));
+  const refresh=()=>leer();new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  k=99;leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,hexRgb}=window.Lab;
+  /* ---- núcleo de grupos finitos (comp(f,g) = f después de g: composición de derecha a izquierda) ---- */
+  const comp=(f,g)=>g.map(x=>f[x]);
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const PAL=['--accent','--good','--warm','--c-apl','--c-red','--c-enl','--c-fis','--c-tra'];
+  const ciclosStr=p=>{const n=p.length,vis=Array(n).fill(false),out=[];
+    for(let i=0;i<n;i++){if(vis[i]||p[i]===i){vis[i]=true;continue;}const c=[];let j=i;while(!vis[j]){vis[j]=true;c.push(j+1);j=p[j];}out.push('('+c.join(' ')+')');}
+    return out.join('')||'e';};
+  const mkG=(nombre,nombres,T,extra)=>{const n=nombres.length;let e=0;
+    for(let i=0;i<n;i++)if(T[i].every((x,j)=>x===j)&&T.every((r,k)=>r[i]===k)){e=i;break;}
+    const inv=nombres.map((_,i)=>T[i].indexOf(e));
+    return Object.assign({nombre,nombres,T,n,e,inv,corto:nombres.map(s=>s.replace(/ /g,''))},extra||{});};
+  const ordenP=p=>{let q=p,k=1;const id=p.map((_,i)=>i);while(q.some((x,i)=>x!==id[i])){q=comp(p,q);k++;}return k;};
+  const desdePerms=(nombre,perms,nombres,extra)=>{const key=p=>p.join(','),idx=new Map(perms.map((p,i)=>[key(p),i]));
+    const T=perms.map(a=>perms.map(b=>idx.get(key(comp(a,b)))));
+    return mkG(nombre,nombres||perms.map(ciclosStr),T,Object.assign({perms},extra||{}));};
+  const cierreP=(gens,n)=>{const id=[...Array(n).keys()],key=p=>p.join(','),seen=new Map([[key(id),id]]);let fr=[id];
+    while(fr.length){const nx=[];for(const p of fr)for(const g of gens){const q=comp(g,p);if(!seen.has(key(q))){seen.set(key(q),q);nx.push(q);}}fr=nx;}
+    return [...seen.values()];};
+  const ordenar=ps=>ps.sort((a,b)=>ordenP(a)-ordenP(b)||ciclosStr(a).length-ciclosStr(b).length||ciclosStr(a).localeCompare(ciclosStr(b)));
+  const GR={
+    z:n=>mkG('Z/'+n+'Z',[...Array(n).keys()].map(String),Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%n)),{aditivo:true}),
+    u8:()=>{const v=[1,3,5,7];return mkG('(Z/8Z)ˣ',v.map(String),v.map(a=>v.map(b=>v.indexOf(a*b%8))),{});},
+    v4:()=>mkG('V₄',['e','a','b','c'],[0,1,2,3].map(i=>[0,1,2,3].map(j=>i^j)),{}),
+    s3:()=>desdePerms('S₃',ordenar(cierreP([[1,0,2],[1,2,0]],3)),null,{}),
+    a4:()=>desdePerms('A₄',ordenar(cierreP([[1,2,0,3],[0,2,3,1]],4)),null,{}),
+    d4:()=>{const r=[1,2,3,0],s=[3,2,1,0],id=[0,1,2,3],r2=comp(r,r),r3=comp(r,r2);
+      const ps=[id,r,r2,r3,s,comp(r,s),comp(r2,s),comp(r3,s)];
+      return desdePerms('D₄',ps,['e','r','r²','r³','s','rs','r²s','r³s'],{});}
+  };
+  const mul=(g,a,b)=>g.T[a][b];
+  const ordenEl=(g,a)=>{let k=1,x=a;while(x!==g.e){x=g.T[x][a];k++;}return k;};
+  const cierreSet=(g,idxs)=>{const S=new Set([g.e,...idxs]);let ch=true;while(ch){ch=false;for(const a of [...S])for(const b of [...S]){const c=g.T[a][b];if(!S.has(c)){S.add(c);ch=true;}}}return S;};
+  const subgrupos=g=>{const n=g.n,res=[];
+    for(let m=1;m<(1<<n);m++){if(!(m>>g.e&1))continue;const els=[];for(let i=0;i<n;i++)if(m>>i&1)els.push(i);
+      let ok=true;for(const a of els){for(const b of els)if(!(m>>g.T[a][b]&1)){ok=false;break;}if(!ok)break;}
+      if(ok)res.push(els);}
+    return res.sort((a,b)=>a.length-b.length||a.join().localeCompare(b.join()));};
+  const izqC=(g,H,a)=>H.map(h=>g.T[a][h]).sort((x,y)=>x-y);
+  const derC=(g,H,a)=>H.map(h=>g.T[h][a]).sort((x,y)=>x-y);
+  const mismo=(A,B)=>A.length===B.length&&A.every((x,i)=>x===B[i]);
+  const nombreSub=(g,H)=>'{'+H.map(i=>g.nombres[i]).join(', ')+'}';
+  const genSub=(g,H)=>{ // un conjunto generador pequeño: busca un elemento o un par
+    const S=new Set(H);if(H.length===1)return [g.e];
+    for(const a of H){if(cierreSet(g,[a]).size===H.length)return [a];}
+    for(const a of H)for(const b of H)if(a<b&&cierreSet(g,[a,b]).size===H.length)return [a,b];
+    return H;};
+  const nombresGen=(g,H)=>{const q=genSub(g,H);return '⟨'+q.map(i=>g.nombres[i]).join(', ')+'⟩';};
+
+  const mk=()=>({d4:GR.d4(),s3:GR.s3(),a4:GR.a4(),z6:GR.z(6)});
+  let gs=null,g=null,subs=[];
+  const selG=$('#aa2b-g'),selH=$('#aa2b-h');
+  const normal=H=>g.nombres.every((_,a)=>mismo(izqC(g,H,a),derC(g,H,a)));
+  const op=(a,b)=>g.aditivo?a+' + '+b:a+b;
+  function elegirGrupo(){gs=gs||mk();g=gs[selG.value];subs=subgrupos(g);
+    selH.innerHTML='';subs.forEach((H,i)=>{const o=document.createElement('option');o.value=i;o.textContent=nombresGen(g,H)+' (orden '+H.length+')'+(normal(H)?' · normal':' · no normal');selH.appendChild(o);});
+    const k=subs.findIndex(H=>H.length===2&&!normal(H));selH.value=k>=0?k:Math.min(1,subs.length-1);leer();}
+  function leer(){
+    const H=subs[+selH.value]||[g.e],n=g.n,t=$('#aa2b-t');
+    let h='<span class="h">g</span><span class="h">gH</span><span class="h">Hg</span><span class="h"></span>',mal=[];
+    g.nombres.forEach((_,a)=>{const A=izqC(g,H,a),B=derC(g,H,a),ig=mismo(A,B);if(!ig)mal.push(a);
+      h+='<span class="'+(ig?'ok':'no')+'">'+g.nombres[a]+'</span><span class="'+(ig?'ok':'no')+'">'+nombreSub(g,A)+'</span><span class="'+(ig?'ok':'no')+'">'+nombreSub(g,B)+'</span><span class="'+(ig?'ok':'no')+'">'+(ig?'=':'≠')+'</span>';});
+    t.innerHTML=h;
+    const L=[];
+    if(!mal.length)L.push('<span class="ok big">H = '+nombreSub(g,H)+' es normal: gH = Hg para los '+n+' elementos de G.'+(H.length===1?' (El subgrupo trivial siempre lo es.)':H.length===n?' (El grupo entero siempre lo es.)':n/H.length===2?' Tiene índice 2, y los subgrupos de índice 2 son siempre normales.':'')+'</span>');
+    else{
+      // un elemento h de H y un g que lo conjuga fuera de H
+      let ej=null;for(const a of mal){for(const x of H){const c=g.T[g.T[a][x]][g.inv[a]];if(!H.includes(c)){ej=[a,x,c];break;}}if(ej)break;}
+      L.push('<span class="warn big">H = '+nombreSub(g,H)+' no es normal: '+mal.length+' de los '+n+' elementos g tienen gH ≠ Hg.</span>');
+      if(ej)L.push('<span>Una prueba concreta: con g = '+g.nombres[ej[0]]+' y h = '+g.nombres[ej[1]]+' (que está en H), el conjugado g h g⁻¹ = '+g.nombres[ej[2]]+' no está en H. Un subgrupo es normal cuando conjugar un elemento de H nunca lo saca de H.</span>');
+    }
+    $('#aa2b-out').innerHTML=L.join('');}
+  selG.addEventListener('change',elegirGrupo);selH.addEventListener('change',leer);
+  elegirGrupo();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,hexRgb}=window.Lab;
+  /* ---- núcleo de grupos finitos (comp(f,g) = f después de g: composición de derecha a izquierda) ---- */
+  const comp=(f,g)=>g.map(x=>f[x]);
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const PAL=['--accent','--good','--warm','--c-apl','--c-red','--c-enl','--c-fis','--c-tra'];
+  const ciclosStr=p=>{const n=p.length,vis=Array(n).fill(false),out=[];
+    for(let i=0;i<n;i++){if(vis[i]||p[i]===i){vis[i]=true;continue;}const c=[];let j=i;while(!vis[j]){vis[j]=true;c.push(j+1);j=p[j];}out.push('('+c.join(' ')+')');}
+    return out.join('')||'e';};
+  const mkG=(nombre,nombres,T,extra)=>{const n=nombres.length;let e=0;
+    for(let i=0;i<n;i++)if(T[i].every((x,j)=>x===j)&&T.every((r,k)=>r[i]===k)){e=i;break;}
+    const inv=nombres.map((_,i)=>T[i].indexOf(e));
+    return Object.assign({nombre,nombres,T,n,e,inv,corto:nombres.map(s=>s.replace(/ /g,''))},extra||{});};
+  const ordenP=p=>{let q=p,k=1;const id=p.map((_,i)=>i);while(q.some((x,i)=>x!==id[i])){q=comp(p,q);k++;}return k;};
+  const desdePerms=(nombre,perms,nombres,extra)=>{const key=p=>p.join(','),idx=new Map(perms.map((p,i)=>[key(p),i]));
+    const T=perms.map(a=>perms.map(b=>idx.get(key(comp(a,b)))));
+    return mkG(nombre,nombres||perms.map(ciclosStr),T,Object.assign({perms},extra||{}));};
+  const cierreP=(gens,n)=>{const id=[...Array(n).keys()],key=p=>p.join(','),seen=new Map([[key(id),id]]);let fr=[id];
+    while(fr.length){const nx=[];for(const p of fr)for(const g of gens){const q=comp(g,p);if(!seen.has(key(q))){seen.set(key(q),q);nx.push(q);}}fr=nx;}
+    return [...seen.values()];};
+  const ordenar=ps=>ps.sort((a,b)=>ordenP(a)-ordenP(b)||ciclosStr(a).length-ciclosStr(b).length||ciclosStr(a).localeCompare(ciclosStr(b)));
+  const GR={
+    z:n=>mkG('Z/'+n+'Z',[...Array(n).keys()].map(String),Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%n)),{aditivo:true}),
+    u8:()=>{const v=[1,3,5,7];return mkG('(Z/8Z)ˣ',v.map(String),v.map(a=>v.map(b=>v.indexOf(a*b%8))),{});},
+    v4:()=>mkG('V₄',['e','a','b','c'],[0,1,2,3].map(i=>[0,1,2,3].map(j=>i^j)),{}),
+    s3:()=>desdePerms('S₃',ordenar(cierreP([[1,0,2],[1,2,0]],3)),null,{}),
+    a4:()=>desdePerms('A₄',ordenar(cierreP([[1,2,0,3],[0,2,3,1]],4)),null,{}),
+    d4:()=>{const r=[1,2,3,0],s=[3,2,1,0],id=[0,1,2,3],r2=comp(r,r),r3=comp(r,r2);
+      const ps=[id,r,r2,r3,s,comp(r,s),comp(r2,s),comp(r3,s)];
+      return desdePerms('D₄',ps,['e','r','r²','r³','s','rs','r²s','r³s'],{});}
+  };
+  const mul=(g,a,b)=>g.T[a][b];
+  const ordenEl=(g,a)=>{let k=1,x=a;while(x!==g.e){x=g.T[x][a];k++;}return k;};
+  const cierreSet=(g,idxs)=>{const S=new Set([g.e,...idxs]);let ch=true;while(ch){ch=false;for(const a of [...S])for(const b of [...S]){const c=g.T[a][b];if(!S.has(c)){S.add(c);ch=true;}}}return S;};
+  const subgrupos=g=>{const n=g.n,res=[];
+    for(let m=1;m<(1<<n);m++){if(!(m>>g.e&1))continue;const els=[];for(let i=0;i<n;i++)if(m>>i&1)els.push(i);
+      let ok=true;for(const a of els){for(const b of els)if(!(m>>g.T[a][b]&1)){ok=false;break;}if(!ok)break;}
+      if(ok)res.push(els);}
+    return res.sort((a,b)=>a.length-b.length||a.join().localeCompare(b.join()));};
+  const izqC=(g,H,a)=>H.map(h=>g.T[a][h]).sort((x,y)=>x-y);
+  const derC=(g,H,a)=>H.map(h=>g.T[h][a]).sort((x,y)=>x-y);
+  const mismo=(A,B)=>A.length===B.length&&A.every((x,i)=>x===B[i]);
+  const nombreSub=(g,H)=>'{'+H.map(i=>g.nombres[i]).join(', ')+'}';
+  const genSub=(g,H)=>{ // un conjunto generador pequeño: busca un elemento o un par
+    const S=new Set(H);if(H.length===1)return [g.e];
+    for(const a of H){if(cierreSet(g,[a]).size===H.length)return [a];}
+    for(const a of H)for(const b of H)if(a<b&&cierreSet(g,[a,b]).size===H.length)return [a,b];
+    return H;};
+  const nombresGen=(g,H)=>{const q=genSub(g,H);return '⟨'+q.map(i=>g.nombres[i]).join(', ')+'⟩';};
+
+  const mk=()=>({d4:GR.d4(),s3:GR.s3(),z6:GR.z(6),a4:GR.a4()});
+  let gs=null,g=null,subs=[];
+  const selG=$('#aa2e-g'),selH=$('#aa2e-h'),agr=$('#aa2e-agr');
+  const normal=H=>g.nombres.every((_,a)=>mismo(izqC(g,H,a),derC(g,H,a)));
+  function elegirGrupo(){gs=gs||mk();g=gs[selG.value];subs=subgrupos(g);
+    selH.innerHTML='';subs.forEach((H,i)=>{const o=document.createElement('option');o.value=i;o.textContent=nombresGen(g,H)+' (orden '+H.length+')'+(normal(H)?' · normal':' · no normal');selH.appendChild(o);});
+    const k=subs.findIndex(H=>H.length>1&&H.length<g.n&&normal(H));selH.value=k>=0?k:0;leer();}
+  function leer(){
+    const H=subs[+selH.value]||[g.e],n=g.n,vis=new Set(),cs=[],cd=Array(n);
+    [g.e,...[...Array(n).keys()].filter(x=>x!==g.e)].forEach(a=>{if(vis.has(a))return;const C=izqC(g,H,a);C.forEach(x=>{vis.add(x);cd[x]=cs.length;});cs.push({rep:a,els:C});});
+    const m=cs.length,k=H.length,agrupar=agr.checked;
+    const ord=agrupar?cs.flatMap(C=>C.els):[...Array(n).keys()];
+    const fin=new Set();if(agrupar){let acc=0;cs.forEach(C=>{acc+=C.els.length;fin.add(acc-1);});}
+    // bloques malos
+    const malo=new Set();cs.forEach((A,i)=>cs.forEach((B,j)=>{const col=new Set();A.els.forEach(a=>B.els.forEach(b=>col.add(cd[g.T[a][b]])));if(col.size>1)malo.add(i+','+j);}));
+    const ok=malo.size===0;
+    const t=$('#aa2e-tab');t.style.setProperty('--aa2e-w',n<=8?'2.6em':'3.2em');t.style.setProperty('--aa2e-fs',n>8?'.7rem':'.82rem');t.style.gridTemplateColumns='repeat('+(n+1)+',auto)';
+    let h='<span class="h">·</span>'+ord.map((b,j)=>'<span class="h'+(agrupar&&fin.has(j-1)&&j>0?' sepc':'')+'">'+g.corto[b]+'</span>').join('');
+    ord.forEach((a,i)=>{h+='<span class="h'+(agrupar&&fin.has(i-1)&&i>0?' sepf':'')+'">'+g.corto[a]+'</span>';
+      ord.forEach((b,j)=>{const c=g.T[a][b],cl=cd[a]+','+cd[b];
+        h+='<span class="'+((agrupar&&fin.has(j-1)&&j>0)?'sepc ':'')+((agrupar&&fin.has(i-1)&&i>0)?'sepf ':'')+(malo.has(cl)?'mal':'')+'" style="background:'+rgba(PAL[cd[c]%8],.30)+'">'+g.corto[c]+'</span>';});});
+    t.innerHTML=h;
+    // cociente
+    const q=$('#aa2e-q'),qt=$('#aa2e-qt');
+    if(ok){qt.textContent='El grupo cociente G/H: una fila y una columna por clase';q.style.display='';q.style.gridTemplateColumns='repeat('+(m+1)+',auto)';
+      const nm=C=>g.corto[C.rep]+'H';
+      let hq='<span class="h">·</span>'+cs.map(C=>'<span class="h">'+nm(C)+'</span>').join('');
+      cs.forEach((A,i)=>{hq+='<span class="h">'+nm(A)+'</span>';cs.forEach((B,j)=>{const c=cd[g.T[A.rep][B.rep]];hq+='<span style="background:'+rgba(PAL[c%8],.30)+'">'+nm(cs[c])+'</span>';});});
+      q.innerHTML=hq;}
+    else{qt.textContent='El grupo cociente no existe para este H';q.style.display='none';q.innerHTML='';}
+    $('#aa2e-lg').innerHTML=cs.map((C,i)=>'<span><i style="background:'+tok(PAL[i%8])+'"></i>'+(i===0?'H':g.nombres[C.rep]+'H')+'</span>').join('');
+    const L=[];
+    if(ok){
+      let ab=true;cs.forEach((A,i)=>cs.forEach((B,j)=>{if(cd[g.T[A.rep][B.rep]]!==cd[g.T[B.rep][A.rep]])ab=false;}));
+      const ords=cs.map(C=>{let x=C.rep,kk=1;while(cd[x]!==0){x=g.T[x][C.rep];kk++;}return kk;});
+      L.push('<span class="ok big">H = '+nombreSub(g,H)+' es normal: cada bloque de '+k+'×'+k+' tiene un solo color, y las '+m+' clases se multiplican como un grupo de orden '+m+'.</span>');
+      L.push('<span>G/H tiene '+m+' elementos; '+(ab?'es abeliano':'no es abeliano')+'; los órdenes de sus elementos son '+ords.join(', ')+'. '+(m===1?'(Con H = G, el cociente es trivial.)':k===1?'(Con H = {e}, el cociente es G mismo.)':'')+(m===4&&ords.filter(x=>x===2).length===3?'<b> Es el grupo de Klein V₄: todos distintos de e tienen orden 2.</b>':m===4&&ords.includes(4)?'<b> Es cíclico de orden 4.</b>':'')+'</span>');
+    }else{
+      const [i,j]=[...malo][0].split(',').map(Number);const A=cs[i],B=cs[j],cols=new Set();A.els.forEach(a=>B.els.forEach(b=>cols.add(g.corto[g.T[a][b]])));
+      L.push('<span class="warn big">H = '+nombreSub(g,H)+' no es normal: '+malo.size+' bloques mezclan colores.</span>');
+      L.push('<span>Por ejemplo, multiplicar cualquier elemento de la clase '+g.corto[A.rep]+'H por cualquiera de la clase '+g.corto[B.rep]+'H da productos que caen en clases distintas ('+[...cols].join(', ')+'): el resultado depende del representante, así que «(aH)(bH)» no está bien definido.</span>');
+    }
+    $('#aa2e-out').innerHTML=L.join('');}
+  selG.addEventListener('change',elegirGrupo);selH.addEventListener('change',leer);agr.addEventListener('change',leer);
+  const refresh=()=>{if(g)leer();};new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  elegirGrupo();
+})();
+</script>
+</body>
+</html>

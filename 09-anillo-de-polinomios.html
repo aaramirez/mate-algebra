@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polinomios · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="anillo-de-polinomios">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 14</span><h1>El anillo de polinomios K[x]</h1><p class="lede">Los polinomios con coeficientes en un cuerpo se comportan como los números enteros: se dividen con resto, tienen máximo común divisor, se rompen en irreducibles de una sola manera. Y el parecido sirve para algo más grande: así como Z/pZ es un cuerpo cuando p es primo, K[x] dividido por un polinomio irreducible es un cuerpo. Con esa construcción los números complejos salen de R sin inventar una raíz de −1: x² + 1 la fabrica.</p><p class="descargas"><a href="09-anillo-de-polinomios.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>K[x] es un dominio euclídeo</h2><div class="prose"><p>En el curso de <a href="https://aaramirez.github.io/mate-funciones/06-polinomios.html" target="_blank" rel="noopener">Funciones</a> un polinomio es una función: se evalúa, se grafica, se le buscan raíces. Aquí el punto de vista cambia. Un polinomio es una <b>expresión formal</b>: una lista finita de coeficientes <span class="math">a_0,a_1,\dots,a_n</span> que se suma y se multiplica con las reglas de siempre, y <span class="math">x</span> es solo un símbolo que ayuda a escribir. La diferencia será importante en la sección siguiente (hay polinomios distintos que dan la misma función). Sea <span class="math">K</span> un cuerpo; <span class="math">K[x]</span> es el anillo de los polinomios con coeficientes en <span class="math">K</span> (<a class="ref" href="06-anillos-e-ideales.html#c06-anillo">Definición 6.1</a>).</p><p>El <b>grado</b> <span class="math">\deg f</span> es el mayor exponente con coeficiente no nulo, y el coeficiente de <span class="math">x^{\deg f}</span> es el <b>coeficiente principal</b> (<i>leading coefficient</i>); un polinomio es <b>mónico</b> (<i>monic</i>) si ese coeficiente vale 1. Como <span class="math">K</span> no tiene divisores de cero, el término principal de un producto es el producto de los términos principales: <span class="math">\deg(fg)=\deg f+\deg g</span> para <span class="math">f,g\ne0</span>. De ahí salen dos hechos: <span class="math">K[x]</span> es un dominio de integridad, y sus unidades son las constantes no nulas <span class="math">K^\times</span>. Dos polinomios son asociados cuando uno es múltiplo constante del otro, así que cada clase de asociados tiene <b>un único representante mónico</b>.</p></div><div class="enunciado enunciado-teorema" id="c09-euclideo"><p class="enunciado-t"><b>Teorema 9.1</b> <span class="nombre">(<span class="math">K[x]</span> es un dominio euclídeo)</span></p><p>Sean <span class="math">f,g\in K[x]</span> con <span class="math">g\ne0</span>. Existen únicos <span class="math">q,r\in K[x]</span> con <span class="math">f=gq+r</span> y <span class="math">r=0</span> o <span class="math">\deg r&lt;\deg g</span>. En consecuencia, <span class="math">K[x]</span> es un dominio euclídeo (<a class="ref" href="08-factorizacion-unica.html#c08-euclideo">Definición 8.3</a>) con la norma <span class="math">N(f)=\deg f</span>.</p></div><div class="prose"><p>La idea es la división larga de la escuela: se mata el término principal restando un múltiplo de <span class="math">g</span>, y se repite mientras el grado de lo que queda no baje de <span class="math">\deg g</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-euclideo">Teorema 9.1</a></summary><p><i>Existencia</i>, por inducción sobre <span class="math">\deg f</span>. Si <span class="math">f=0</span> o <span class="math">\deg f&lt;\deg g</span>, se toma <span class="math">q=0</span> y <span class="math">r=f</span>. Si <span class="math">\deg f=n\ge m=\deg g</span>, sean <span class="math">a</span> y <span class="math">b</span> los coeficientes principales de <span class="math">f</span> y <span class="math">g</span> (invertible <span class="math">b</span>, porque <span class="math">K</span> es un cuerpo). Entonces <span class="math">f_1=f-ab^{-1}x^{n-m}g</span> tiene grado menor que <span class="math">n</span> (el término de <span class="math">x^n</span> se cancela), y por hipótesis <span class="math">f_1=gq_1+r</span> con <span class="math">r=0</span> o <span class="math">\deg r&lt;m</span>. Luego <span class="math">f=g\,(q_1+ab^{-1}x^{n-m})+r</span>. <i>Unicidad</i>: si <span class="math">gq+r=gq'+r'</span>, entonces <span class="math">g(q-q')=r'-r</span>. Si <span class="math">q\ne q'</span> el lado izquierdo tiene grado al menos <span class="math">m</span> y el derecho menos de <span class="math">m</span>: imposible. Así <span class="math">q=q'</span> y <span class="math">r=r'</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c09-ej-division"><p class="enunciado-t"><b>Ejemplo 9.2</b> <span class="nombre">(dividir con resto)</span></p><p>Sean <span class="math">f=x^4-x^3-4x^2-3x-1</span> y <span class="math">g=x^3-x^2-3x-1</span>. El primer término del cociente es <span class="math">x</span> (porque <span class="math">x^4/x^3=x</span>) y <span class="math">f-xg=-x^2-2x-1</span>, que ya tiene grado menor que <span class="math">3</span>. Luego <span class="math">q=x</span> y <span class="math">r=-x^2-2x-1</span>, y se comprueba que <span class="math">xg+r=x^4-x^3-3x^2-x-x^2-2x-1=f</span>.</p></div><figure class="fig fig-flujo" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="La división larga de polinomios para f igual a x a la cuarta menos x al cubo menos 4x al cuadrado menos 3x menos 1 entre g igual a x al cubo menos x al cuadrado menos 3x menos 1. El primer término del cociente es x, porque x a la cuarta entre x al cubo es x. Se resta x por g, que es x a la cuarta menos x al cubo menos 3x al cuadrado menos x, y queda menos x al cuadrado menos 2x menos 1, de grado 2, menor que el grado 3 de g: se detiene. El cociente es x y el resto es menos x al cuadrado menos 2x menos 1.">
+<defs><marker id="m09-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DIVIDIR f ENTRE g: x⁴ − x³ − 4x² − 3x − 1 ENTRE x³ − x² − 3x − 1</text>
+<text x="290" y="76" class="t t-mono t-b k-enl" text-anchor="end">cociente  q = x</text>
+<path d="M172 88 L640 88" class="ln" style="stroke:var(--ink);stroke-width:1.4"/>
+<path d="M172 88 L172 122" class="ln" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="160" y="112" class="t t-mono" text-anchor="end">x³ − x² − 3x − 1</text>
+<text x="290" y="112" class="t t-mono" text-anchor="end">x⁴</text>
+<text x="372" y="112" class="t t-mono" text-anchor="end">− x³</text>
+<text x="458" y="112" class="t t-mono" text-anchor="end">− 4x²</text>
+<text x="542" y="112" class="t t-mono" text-anchor="end">− 3x</text>
+<text x="616" y="112" class="t t-mono" text-anchor="end">− 1</text>
+<text x="650" y="112" class="t t-s t-m" text-anchor="start">← f</text>
+<text x="290" y="146" class="t t-mono" text-anchor="end" style="fill:var(--accent)">x⁴</text>
+<text x="372" y="146" class="t t-mono" text-anchor="end" style="fill:var(--accent)">− x³</text>
+<text x="458" y="146" class="t t-mono" text-anchor="end" style="fill:var(--accent)">− 3x²</text>
+<text x="542" y="146" class="t t-mono" text-anchor="end" style="fill:var(--accent)">− x</text>
+<text x="650" y="146" class="t t-s t-m" text-anchor="start">← x · g, se resta</text>
+<path d="M172 156 L640 156" class="ln" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="458" y="184" class="t t-mono" text-anchor="end" style="fill:var(--good);font-weight:700">− x²</text>
+<text x="542" y="184" class="t t-mono" text-anchor="end" style="fill:var(--good);font-weight:700">− 2x</text>
+<text x="616" y="184" class="t t-mono" text-anchor="end" style="fill:var(--good);font-weight:700">− 1</text>
+<text x="650" y="184" class="t t-s t-m" text-anchor="start">← resto r</text>
+<text x="380" y="218" class="t t-s t-b" text-anchor="middle">grado de r = 2 &lt; 3 = grado de g: aquí se detiene</text>
+<rect x="30" y="250" width="220" height="50" rx="8" class="caja c-red"/>
+<text x="140" y="279" class="t t-s t-mono" text-anchor="middle">1 · x⁴ ÷ x³ = x</text>
+<rect x="270" y="250" width="220" height="50" rx="8" class="caja c-red"/>
+<text x="380" y="279" class="t t-s t-mono" text-anchor="middle">2 · restar x · g de f</text>
+<rect x="510" y="250" width="220" height="50" rx="8" class="caja c-enl"/>
+<text x="620" y="279" class="t t-s t-mono" text-anchor="middle">3 · deg r &lt; deg g: fin</text>
+<path d="M252 275 L266 275" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d1-accent)"/>
+<path d="M492 275 L506 275" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d1-accent)"/>
+<text x="380" y="326" class="t t-mono t-b" text-anchor="middle">f = g · x + (− x² − 2x − 1)</text>
+</svg></div><figcaption><b>Dividir polinomios paso a paso.</b> Se mata el término principal de <span class="math">f</span> con un múltiplo de <span class="math">g</span> y se repite hasta que el grado del resto sea menor que el de <span class="math">g</span>. Aquí basta un paso: <span class="math">q=x</span>, <span class="math">r=-x^2-2x-1</span>.</figcaption></figure><div class="prose"><p>La división exige invertir el coeficiente principal de <span class="math">g</span>: por eso <b>sobre <span class="math">\mathbb Z</span> no hay división con resto</b> (no se puede dividir <span class="math">x</span> entre <span class="math">2x+1</span> y dejar un resto constante con coeficientes enteros) y, como ya vimos en el <a href="08-factorizacion-unica.html">capítulo 8</a>, <span class="math">\mathbb Z[x]</span> ni siquiera es un dominio de ideales principales (DIP). Del capítulo 8 llegan de regalo tres consecuencias, sin esfuerzo extra:</p></div><div class="enunciado enunciado-corolario" id="c09-dip-dfu"><p class="enunciado-t"><b>Corolario 9.3</b> <span class="nombre">(<span class="math">K[x]</span> es DIP (<i>PID</i>) y DFU (<i>UFD</i>))</span></p><p>Todo ideal de <span class="math">K[x]</span> es <span class="math">(f)</span> para un único <span class="math">f</span> mónico o <span class="math">0</span>, y todo polinomio no constante se escribe, de una sola manera salvo el orden, como un coeficiente por un producto de polinomios mónicos irreducibles.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-dip-dfu">Corolario 9.3</a></summary><p>Un DE es DIP (<a class="ref" href="08-factorizacion-unica.html#c08-de-dip">Teorema 8.13</a>) y un DIP es DFU (<a class="ref" href="08-factorizacion-unica.html#c08-dip-dfu">Teorema 8.15</a>). El generador del ideal es único salvo asociados, y se normaliza a mónico.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Comparación entre los enteros y los polinomios sobre un cuerpo K. Tamaño: el valor absoluto contra el grado. Unidades: más uno y menos uno contra las constantes distintas de cero. Irreducibles: los números primos contra los polinomios irreducibles. División: a igual a bq más r con r menor que el valor absoluto de b, contra f igual a gq más r con el grado de r menor que el de g. Máximo común divisor: el algoritmo de Euclides en los dos. Bézout: 1 igual a ua más vb, contra 1 igual a uf más vg. Cociente que es cuerpo: Z módulo p contra K[x] módulo un irreducible. Factorización única en los dos.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS ENTEROS Y LOS POLINOMIOS SE PARECEN</text>
+<rect x="20" y="44" width="160" height="36" rx="8" class="caja"/>
+<text x="100" y="66" class="t t-s" text-anchor="middle"></text>
+<rect x="190" y="44" width="270" height="36" rx="8" class="caja c-red"/>
+<text x="325" y="66" class="t t t-b t-mono k-red" text-anchor="middle">Z</text>
+<rect x="470" y="44" width="270" height="36" rx="8" class="caja c-enl"/>
+<text x="605" y="66" class="t t t-b t-mono k-enl" text-anchor="middle">K[x]</text>
+<rect x="20" y="88" width="160" height="34" rx="8" class="caja"/>
+<text x="100" y="110" class="t t-s t-b" text-anchor="middle">tamaño</text>
+<rect x="190" y="88" width="270" height="34" rx="8" class="caja"/>
+<text x="325" y="110" class="t t-s t-mono" text-anchor="middle">|n|</text>
+<rect x="470" y="88" width="270" height="34" rx="8" class="caja"/>
+<text x="605" y="110" class="t t-s t-mono" text-anchor="middle">grado de f</text>
+<rect x="20" y="128" width="160" height="34" rx="8" class="caja"/>
+<text x="100" y="150" class="t t-s t-b" text-anchor="middle">unidades</text>
+<rect x="190" y="128" width="270" height="34" rx="8" class="caja"/>
+<text x="325" y="150" class="t t-s t-mono" text-anchor="middle">+1 y −1</text>
+<rect x="470" y="128" width="270" height="34" rx="8" class="caja"/>
+<text x="605" y="150" class="t t-s t-mono" text-anchor="middle">constantes ≠ 0</text>
+<rect x="20" y="168" width="160" height="34" rx="8" class="caja"/>
+<text x="100" y="190" class="t t-s t-b" text-anchor="middle">irreducibles</text>
+<rect x="190" y="168" width="270" height="34" rx="8" class="caja"/>
+<text x="325" y="190" class="t t-s t-mono" text-anchor="middle">los primos</text>
+<rect x="470" y="168" width="270" height="34" rx="8" class="caja"/>
+<text x="605" y="190" class="t t-s t-mono" text-anchor="middle">polinomios irreducibles</text>
+<rect x="20" y="208" width="160" height="34" rx="8" class="caja"/>
+<text x="100" y="230" class="t t-s t-b" text-anchor="middle">división</text>
+<rect x="190" y="208" width="270" height="34" rx="8" class="caja"/>
+<text x="325" y="230" class="t t-s t-mono" text-anchor="middle">a = bq + r, 0 ≤ r &lt; |b|</text>
+<rect x="470" y="208" width="270" height="34" rx="8" class="caja"/>
+<text x="605" y="230" class="t t-s t-mono" text-anchor="middle">f = gq + r, deg r &lt; deg g</text>
+<rect x="20" y="248" width="160" height="34" rx="8" class="caja"/>
+<text x="100" y="270" class="t t-s t-b" text-anchor="middle">máximo común divisor</text>
+<rect x="190" y="248" width="270" height="34" rx="8" class="caja"/>
+<text x="325" y="270" class="t t-s t-mono" text-anchor="middle">algoritmo de Euclides</text>
+<rect x="470" y="248" width="270" height="34" rx="8" class="caja"/>
+<text x="605" y="270" class="t t-s t-mono" text-anchor="middle">algoritmo de Euclides</text>
+<rect x="20" y="288" width="160" height="34" rx="8" class="caja"/>
+<text x="100" y="310" class="t t-s t-b" text-anchor="middle">identidad de Bézout</text>
+<rect x="190" y="288" width="270" height="34" rx="8" class="caja"/>
+<text x="325" y="310" class="t t-s t-mono" text-anchor="middle">1 = ua + vb</text>
+<rect x="470" y="288" width="270" height="34" rx="8" class="caja"/>
+<text x="605" y="310" class="t t-s t-mono" text-anchor="middle">1 = uf + vg</text>
+<rect x="20" y="328" width="160" height="34" rx="8" class="caja"/>
+<text x="100" y="350" class="t t-s t-b" text-anchor="middle">cociente que es cuerpo</text>
+<rect x="190" y="328" width="270" height="34" rx="8" class="caja"/>
+<text x="325" y="350" class="t t-s t-mono" text-anchor="middle">Z/pZ, p primo</text>
+<rect x="470" y="328" width="270" height="34" rx="8" class="caja"/>
+<text x="605" y="350" class="t t-s t-mono" text-anchor="middle">K[x]/(p), p irreducible</text>
+<rect x="20" y="368" width="160" height="34" rx="8" class="caja"/>
+<text x="100" y="390" class="t t-s t-b" text-anchor="middle">factorización</text>
+<rect x="190" y="368" width="270" height="34" rx="8" class="caja"/>
+<text x="325" y="390" class="t t-s t-mono" text-anchor="middle">única (primos)</text>
+<rect x="470" y="368" width="270" height="34" rx="8" class="caja"/>
+<text x="605" y="390" class="t t-s t-mono" text-anchor="middle">única (irreducibles mónicos)</text>
+</svg></div><figcaption><b><span class="math">\mathbb Z</span> y <span class="math">K[x]</span>, lado a lado.</b> Cada pieza de la aritmética de los enteros tiene su gemela: el tamaño es el grado, los primos son los irreducibles mónicos, los restos de dividir entre <span class="math">n</span> son los restos de dividir entre <span class="math">p</span>.</figcaption></figure></section>
+<section><h2>Máximo común divisor y el algoritmo de Euclides para polinomios</h2><div class="prose"><p>Como en <span class="math">\mathbb Z</span>, el máximo común divisor se define por el ideal. Dados <span class="math">f,g</span> no ambos nulos, el ideal <span class="math">(f,g)</span> es principal por el corolario anterior, y su único generador mónico es el mcd.</p></div><div class="enunciado enunciado-definicion" id="c09-mcd"><p class="enunciado-t"><b>Definición 9.4</b> <span class="nombre">(máximo común divisor)</span></p><p>El <b>máximo común divisor</b> (<i>greatest common divisor</i>, <span class="math">\operatorname{mcd}(f,g)</span>) de <span class="math">f,g\in K[x]</span> (no ambos nulos) es el polinomio mónico <span class="math">d</span> con <span class="math">(f,g)=(d)</span>. Equivale a: <span class="math">d</span> divide a <span class="math">f</span> y a <span class="math">g</span>, y todo divisor común de <span class="math">f</span> y <span class="math">g</span> divide a <span class="math">d</span>. Se dice que <span class="math">f</span> y <span class="math">g</span> son <b>primos relativos</b> (<i>coprime</i>) si <span class="math">\operatorname{mcd}(f,g)=1</span>.</p></div><div class="enunciado enunciado-teorema" id="c09-euclides"><p class="enunciado-t"><b>Teorema 9.5</b> <span class="nombre">(algoritmo de Euclides e identidad de Bézout)</span></p><p>Sean <span class="math">f,g\in K[x]</span>, <span class="math">g\ne0</span>. Se dividen sucesivamente <span class="math">f=gq_1+r_1</span>, <span class="math">g=r_1q_2+r_2</span>, <span class="math">r_1=r_2q_3+r_3,\dots</span> hasta que un resto sea <span class="math">0</span>. Esto ocurre en a lo sumo <span class="math">\deg g+1</span> pasos, y el último resto no nulo, hecho mónico, es <span class="math">\operatorname{mcd}(f,g)</span>. Además existen <span class="math">u,v\in K[x]</span> con <span class="math">uf+vg=\operatorname{mcd}(f,g)</span> (<i>Bézout's identity</i>).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-euclides">Teorema 9.5</a></summary><p>Como <span class="math">f=gq+r</span>, los ideales <span class="math">(f,g)</span> y <span class="math">(g,r)</span> son iguales (cada generador se escribe con los del otro), y por eso tienen el mismo mcd. Los grados <span class="math">\deg g&gt;\deg r_1&gt;\deg r_2&gt;\cdots</span> bajan, así que se llega a un resto <span class="math">0</span>, en a lo sumo <span class="math">\deg g+1</span> pasos. Entonces <span class="math">(f,g)=(g,r_1)=\cdots=(r_k,0)=(r_k)</span>, y <span class="math">r_k</span> (hecho mónico) es el mcd. Para <span class="math">u,v</span>, se despeja cada resto hacia atrás: <span class="math">r_1=f-gq_1</span> es combinación de <span class="math">f</span> y <span class="math">g</span>, luego <span class="math">r_2=g-r_1q_2</span> también, y así hasta <span class="math">r_k</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c09-ej-euclides"><p class="enunciado-t"><b>Ejemplo 9.6</b> <span class="nombre">(Euclides con <span class="math">f</span> y <span class="math">g</span>)</span></p><p>Con <span class="math">f=x^4-x^3-4x^2-3x-1</span> y <span class="math">g=x^3-x^2-3x-1</span> (los de arriba): <span class="math">f=xg+(-x^2-2x-1)</span>; <span class="math">g=(3-x)(-x^2-2x-1)+(2x+2)</span>; y <span class="math">-x^2-2x-1=\bigl(-\tfrac12x-\tfrac12\bigr)(2x+2)</span> con resto <span class="math">0</span>. El último resto no nulo es <span class="math">2x+2</span>, y el mcd mónico es <span class="math">x+1</span>. Despejando: <span class="math">2x+2=g-(3-x)r_1=g-(3-x)(f-xg)</span>, de donde</p><div class="math-display">x+1=\tfrac12(x-3)\,f+\tfrac12(-x^2+3x+1)\,g.</div></div><figure class="fig fig-flujo" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="El algoritmo de Euclides con f igual a x a la cuarta menos x al cubo menos 4x al cuadrado menos 3x menos 1 y g igual a x al cubo menos x al cuadrado menos 3x menos 1. Cinco cajas en fila: f de grado 4, g de grado 3, el primer resto menos x al cuadrado menos 2x menos 1 de grado 2, el segundo resto 2x más 2 de grado 1 y el cero. Los cocientes son x, 3 menos x y menos un medio de x más uno. Debajo, los grados bajan 4, 3, 2, 1. El máximo común divisor es x más 1 y la identidad de Bézout es x más 1 igual a un medio de x menos 3 por f más un medio de menos x al cuadrado más 3x más 1 por g.">
+<defs><marker id="m09-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EUCLIDES CON POLINOMIOS: LOS GRADOS BAJAN HASTA EL MCD</text>
+<rect x="15" y="52" width="130" height="70" rx="10" class="caja c-red"/>
+<text x="80" y="76" class="t t-s t-b" text-anchor="middle">f</text>
+<text x="80" y="102" class="t t-s t-mono" text-anchor="middle">x⁴−x³−4x²−3x−1</text>
+<rect x="165" y="52" width="130" height="70" rx="10" class="caja c-red"/>
+<text x="230" y="76" class="t t-s t-b" text-anchor="middle">g</text>
+<text x="230" y="102" class="t t-s t-mono" text-anchor="middle">x³−x²−3x−1</text>
+<rect x="315" y="52" width="130" height="70" rx="10" class="caja c-enl"/>
+<text x="380" y="76" class="t t-s t-b" text-anchor="middle">r₁</text>
+<text x="380" y="102" class="t t-s t-mono" text-anchor="middle">−x²−2x−1</text>
+<rect x="465" y="52" width="130" height="70" rx="10" class="caja c-fis"/>
+<text x="530" y="76" class="t t-s t-b" text-anchor="middle">r₂</text>
+<text x="530" y="102" class="t t-s t-mono" text-anchor="middle">2x+2</text>
+<rect x="615" y="52" width="130" height="70" rx="10" class="caja"/>
+<text x="680" y="76" class="t t-s t-b" text-anchor="middle">r₃</text>
+<text x="680" y="102" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M147 87 L162 87" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d3-accent)"/>
+<path d="M297 87 L312 87" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d3-accent)"/>
+<path d="M447 87 L462 87" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d3-accent)"/>
+<path d="M597 87 L612 87" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d3-accent)"/>
+<text x="380" y="142" class="t t-xs t-mono" text-anchor="middle">f = x·g + r₁</text>
+<text x="530" y="142" class="t t-xs t-mono" text-anchor="middle">g = (3 − x)·r₁ + r₂</text>
+<text x="680" y="142" class="t t-xs t-mono" text-anchor="middle">r₁ = −½(x + 1)·r₂</text>
+<text x="680" y="157" class="t t-xs t-mono" text-anchor="middle">+ 0</text>
+<text x="380" y="178" class="t t-xs t-m" text-anchor="middle">cada resto sale de dividir los dos anteriores; el divisor pasa a ser dividendo</text>
+<text x="60" y="218" class="t t-s t-b" text-anchor="start">grado</text>
+<rect x="56" y="210" width="48" height="112" rx="4" class="caja c-red"/>
+<text x="80" y="204" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<rect x="206" y="238" width="48" height="84" rx="4" class="caja c-red"/>
+<text x="230" y="232" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<rect x="356" y="266" width="48" height="56" rx="4" class="caja c-enl"/>
+<text x="380" y="260" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<rect x="506" y="294" width="48" height="28" rx="4" class="caja c-fis"/>
+<text x="530" y="288" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<text x="680" y="330" class="t t-s t-b k-enl" text-anchor="middle">resto 0</text>
+<path d="M20 322 L740 322" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<rect x="30" y="352" width="330" height="66" rx="8" class="caja c-enl"/>
+<text x="195" y="380" class="t t-s t-b t-mono" text-anchor="middle">mcd(f, g) = x + 1</text>
+<text x="195" y="398" class="t t-s t-m" text-anchor="middle">(r₂ = 2x + 2 hecho mónico)</text>
+<rect x="380" y="352" width="360" height="66" rx="8" class="caja c-fis"/>
+<text x="560" y="380" class="t t-s t-mono t-b" text-anchor="middle">Bézout: x + 1 =</text>
+<text x="560" y="398" class="t t-s t-mono" text-anchor="middle">½(x − 3)·f + ½(−x² + 3x + 1)·g</text>
+</svg></div><figcaption><b>Euclides con polinomios.</b> Los grados de los restos bajan <span class="math">4,3,2,1</span> hasta que un resto divide al anterior: ese es el mcd (salvo una constante). Debajo, la identidad de Bézout se obtiene subiendo por la cadena.</figcaption></figure><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Euclides con polinomios: divide paso a paso y mira bajar el grado hasta el máximo común divisor</h3></div><p class="hint">Escribe dos polinomios con coeficientes racionales (o elige uno de los ejemplos). Se muestran todas las divisiones del algoritmo, con las fracciones exactas, el grado de cada resto en una gráfica que baja hasta cero, el mcd mónico y la identidad de Bézout.</p><style>
+[id="09-lab-1"] .aa9a-fila{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:4px 0}
+[id="09-lab-1"] .aa9a-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);flex:1 1 220px}
+[id="09-lab-1"] .aa9a-fila input[type=text]{font:600 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="09-lab-1"] .aa9a-pasos{display:grid;gap:6px}
+[id="09-lab-1"] .aa9a-paso{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);font:500 .88rem var(--f-mono);overflow-x:auto;white-space:nowrap}
+[id="09-lab-1"] .aa9a-paso.u{border-color:var(--good);background:var(--good-soft)}
+[id="09-lab-1"] .aa9a-paso small{display:block;font:600 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="09-lab-1"] .readout .big{display:block}
+[id="09-lab-1"] canvas{max-width:100%}
+</style>
+<div class="aa9a-fila">
+  <label>f (coeficientes de mayor a menor grado, separados por comas; se admiten fracciones como 1/2)
+    <input type="text" id="aa9a-f" value="1, -1, -4, -3, -1" spellcheck="false" autocomplete="off"></label>
+  <label>g
+    <input type="text" id="aa9a-g" value="1, -1, -3, -1" spellcheck="false" autocomplete="off"></label>
+</div>
+<div class="opciones">
+  <label>Un ejemplo
+    <select id="aa9a-pre">
+      <option value="1,-1,-4,-3,-1|1,-1,-3,-1">el del capítulo: grados 4 y 3, mcd x + 1</option>
+      <option value="1,0,0,0,-1|1,0,0,-1">x⁴ − 1 y x³ − 1</option>
+      <option value="1,0,1|1,1">x² + 1 y x + 1 (primos relativos)</option>
+      <option value="2,-1,-2,1|1,1,-1,-1">2x³ − x² − 2x + 1 y x³ + x² − x − 1</option>
+      <option value="1,0,-2|1,0,-3">x² − 2 y x² − 3 (primos relativos)</option>
+      <option value="1,-1,-5,3|3,-2,-5">x³ − x² − 5x + 3 y su derivada</option>
+    </select></label>
+</div>
+<div class="aa9a-pasos" id="aa9a-pasos"></div>
+<canvas id="aa9a-cv" role="img" aria-label="Gráfica de barras: el grado de cada resto del algoritmo de Euclides, que baja en cada paso hasta llegar a cero."></canvas>
+<p class="hint">Escribe tus propios polinomios o elige un ejemplo. La gráfica muestra el grado de f, de g y de cada resto: baja siempre, y el último resto no nulo es el mcd (hecho mónico).</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f y g</span><span><i style="background:var(--c-apl)"></i>los restos</span><span><i style="background:var(--good)"></i>el último resto no nulo (el mcd)</span></div>
+<div class="readout texto" id="aa9a-out" aria-live="polite"></div></div><div class="prose"><p>Dos observaciones prácticas. Primera: el mcd <b>no cambia al agrandar el cuerpo</b>, porque Euclides solo usa sumas, productos y divisiones en <span class="math">K</span>. Así, <span class="math">f,g\in\mathbb Q[x]</span> son primos relativos en <span class="math">\mathbb Q[x]</span> si y solo si no comparten ninguna raíz compleja, y esa es la manera de saberlo sin hallar raíces. Segunda: en característica <span class="math">0</span> (por ejemplo sobre <span class="math">\mathbb Q</span>), un polinomio tiene un factor repetido si y solo si comparte un factor con su derivada; por ejemplo, para <span class="math">h=(x-1)^2(x+2)</span> se tiene <span class="math">\operatorname{mcd}(h,h')=x-1</span>, que delata la raíz doble.</p></div></section>
+<section><h2>Raíces y factores (como funciones, en Funciones)</h2><div class="prose"><p>El teorema del factor y el del resto, la regla de Ruffini y la cota de raíces se estudian en <a href="https://aaramirez.github.io/mate-funciones/06-polinomios.html" target="_blank" rel="noopener">Funciones</a>: <span class="math">f(a)=0</span> si y solo si <span class="math">(x-a)\mid f</span>. Aquí lo único que cambia es la razón por la que funciona: es la división con resto de <span class="math">K[x]</span>, con <span class="math">g=x-a</span> y resto constante igual a <span class="math">f(a)</span>. Lo que aporta el anillo es la consecuencia contable, que ya se probó allá y aquí se enuncia para un cuerpo cualquiera.</p></div><div class="enunciado enunciado-teorema" id="c09-raices"><p class="enunciado-t"><b>Teorema 9.7</b> <span class="nombre">(a lo sumo <span class="math">n</span> raíces)</span></p><p>Un polinomio no nulo <span class="math">f\in K[x]</span> de grado <span class="math">n</span> tiene a lo sumo <span class="math">n</span> raíces en el cuerpo <span class="math">K</span> (contadas sin multiplicidad).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-raices">Teorema 9.7</a></summary><p>Es la de <a href="https://aaramirez.github.io/mate-funciones/06-polinomios.html" target="_blank" rel="noopener">Funciones</a>: inducción sobre <span class="math">n</span> con el teorema del factor, y solo usa que <span class="math">K</span> no tiene divisores de cero.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El teorema pide un cuerpo (basta un dominio) y falla en cuanto hay divisores de cero: en <span class="math">\mathbb Z/8\mathbb Z</span> el polinomio <span class="math">x^2-1</span> tiene <b>cuatro</b> raíces, <span class="math">1,3,5,7</span>, porque <span class="math">(x-1)(x+1)=0</span> no obliga a que un factor sea cero. Hay otra lección: sobre un cuerpo finito, <b>polinomio y función no son lo mismo</b>. En <span class="math">\mathbb F_p</span> el polinomio <span class="math">x^p-x</span> no es cero (tiene grado <span class="math">p</span>) pero su función sí lo es: vale <span class="math">0</span> en todo <span class="math">a\in\mathbb F_p</span>, que es el pequeño teorema de Fermat (<a href="02-lagrange-y-cocientes.html">capítulo 2</a>, <a class="ref" href="02-lagrange-y-cocientes.html#c02-fermat-euler">Teorema 2.8</a>). Sobre un cuerpo infinito, en cambio, dos polinomios que dan la misma función son iguales: su diferencia tendría infinitas raíces.</p></div><figure class="fig fig-comparacion" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Cuántas raíces tiene x al cuadrado menos 1. Primera tarjeta, sobre los reales: una parábola que corta el eje en menos uno y uno, dos raíces. Segunda tarjeta, módulo 8: los valores de x al cuadrado menos 1 para a de 0 a 7 son 7, 0, 3, 0, 7, 0, 3, 0; se anula en 1, 3, 5 y 7, cuatro raíces, porque Z módulo 8 no es dominio. Tercera tarjeta, sobre el cuerpo con cinco elementos: x a la quinta menos x vale cero en los cinco puntos aunque el polinomio no es cero, porque tiene grado 5.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CUÁNTAS RAÍCES: DEPENDE DEL ANILLO</text>
+<rect x="15" y="44" width="235" height="290" rx="10" class="caja"/>
+<text x="132" y="66" class="t t-s t-b" text-anchor="middle">sobre R: 2 raíces</text>
+<path d="M35 220 L230 220" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<path d="M132 84 L132 320" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<path d="M37.0 115.6 L40.2 125.1 L43.3 134.2 L46.5 143.0 L49.7 151.5 L52.8 159.7 L56.0 167.6 L59.2 175.1 L62.3 182.3 L65.5 189.2 L68.7 195.8 L71.8 202.1 L75.0 208.0 L78.2 213.6 L81.3 218.9 L84.5 223.9 L87.7 228.6 L90.8 232.9 L94.0 236.9 L97.2 240.6 L100.3 244.0 L103.5 247.0 L106.7 249.7 L109.8 252.1 L113.0 254.2 L116.2 256.0 L119.3 257.4 L122.5 258.6 L125.7 259.4 L128.8 259.8 L132.0 260.0 L135.2 259.8 L138.3 259.4 L141.5 258.6 L144.7 257.4 L147.8 256.0 L151.0 254.2 L154.2 252.1 L157.3 249.7 L160.5 247.0 L163.7 244.0 L166.8 240.6 L170.0 236.9 L173.2 232.9 L176.3 228.6 L179.5 223.9 L182.7 218.9 L185.8 213.6 L189.0 208.0 L192.2 202.1 L195.3 195.8 L198.5 189.2 L201.7 182.3 L204.8 175.1 L208.0 167.6 L211.2 159.7 L214.3 151.5 L217.5 143.0 L220.7 134.2 L223.8 125.1 L227.0 115.6" class="ln" style="stroke:var(--accent);stroke-width:2.2;fill:none"/>
+<circle cx="82" cy="220" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="182" cy="220" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5"/>
+<text x="82" y="238" class="t t-s t-mono" text-anchor="middle">−1</text>
+<text x="182" y="238" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="132" y="312" class="t t-xs t-mono t-m" text-anchor="middle">x² − 1 = (x − 1)(x + 1)</text>
+<rect x="265" y="44" width="235" height="290" rx="10" class="caja"/>
+<text x="382" y="66" class="t t-s t-b" text-anchor="middle">módulo 8: 4 raíces</text>
+<rect x="300" y="84" width="165" height="24" rx="5" class="caja"/>
+<text x="312" y="101" class="t t-s t-mono" text-anchor="start">a = 0</text>
+<text x="455" y="101" class="t t-s t-mono t-m" text-anchor="end">a² − 1 = 7</text>
+<rect x="300" y="112" width="165" height="24" rx="5" class="caja c-apl"/>
+<text x="312" y="129" class="t t-s t-mono" text-anchor="start">a = 1</text>
+<text x="455" y="129" class="t t-s t-mono t-b" text-anchor="end">a² − 1 = 0</text>
+<rect x="300" y="140" width="165" height="24" rx="5" class="caja"/>
+<text x="312" y="157" class="t t-s t-mono" text-anchor="start">a = 2</text>
+<text x="455" y="157" class="t t-s t-mono t-m" text-anchor="end">a² − 1 = 3</text>
+<rect x="300" y="168" width="165" height="24" rx="5" class="caja c-apl"/>
+<text x="312" y="185" class="t t-s t-mono" text-anchor="start">a = 3</text>
+<text x="455" y="185" class="t t-s t-mono t-b" text-anchor="end">a² − 1 = 0</text>
+<rect x="300" y="196" width="165" height="24" rx="5" class="caja"/>
+<text x="312" y="213" class="t t-s t-mono" text-anchor="start">a = 4</text>
+<text x="455" y="213" class="t t-s t-mono t-m" text-anchor="end">a² − 1 = 7</text>
+<rect x="300" y="224" width="165" height="24" rx="5" class="caja c-apl"/>
+<text x="312" y="241" class="t t-s t-mono" text-anchor="start">a = 5</text>
+<text x="455" y="241" class="t t-s t-mono t-b" text-anchor="end">a² − 1 = 0</text>
+<rect x="300" y="252" width="165" height="24" rx="5" class="caja"/>
+<text x="312" y="269" class="t t-s t-mono" text-anchor="start">a = 6</text>
+<text x="455" y="269" class="t t-s t-mono t-m" text-anchor="end">a² − 1 = 3</text>
+<rect x="300" y="280" width="165" height="24" rx="5" class="caja c-apl"/>
+<text x="312" y="297" class="t t-s t-mono" text-anchor="start">a = 7</text>
+<text x="455" y="297" class="t t-s t-mono t-b" text-anchor="end">a² − 1 = 0</text>
+<text x="382" y="322" class="t t-xs t-m" text-anchor="middle">Z/8Z no es dominio</text>
+<rect x="515" y="44" width="230" height="290" rx="10" class="caja"/>
+<text x="630" y="66" class="t t-s t-b" text-anchor="middle">sobre F₅: x⁵ − x</text>
+<rect x="550" y="90" width="160" height="28" rx="5" class="caja c-enl"/>
+<text x="562" y="109" class="t t-s t-mono" text-anchor="start">a = 0</text>
+<text x="700" y="109" class="t t-s t-mono t-b" text-anchor="end">a⁵ − a = 0</text>
+<rect x="550" y="124" width="160" height="28" rx="5" class="caja c-enl"/>
+<text x="562" y="143" class="t t-s t-mono" text-anchor="start">a = 1</text>
+<text x="700" y="143" class="t t-s t-mono t-b" text-anchor="end">a⁵ − a = 0</text>
+<rect x="550" y="158" width="160" height="28" rx="5" class="caja c-enl"/>
+<text x="562" y="177" class="t t-s t-mono" text-anchor="start">a = 2</text>
+<text x="700" y="177" class="t t-s t-mono t-b" text-anchor="end">a⁵ − a = 0</text>
+<rect x="550" y="192" width="160" height="28" rx="5" class="caja c-enl"/>
+<text x="562" y="211" class="t t-s t-mono" text-anchor="start">a = 3</text>
+<text x="700" y="211" class="t t-s t-mono t-b" text-anchor="end">a⁵ − a = 0</text>
+<rect x="550" y="226" width="160" height="28" rx="5" class="caja c-enl"/>
+<text x="562" y="245" class="t t-s t-mono" text-anchor="start">a = 4</text>
+<text x="700" y="245" class="t t-s t-mono t-b" text-anchor="end">a⁵ − a = 0</text>
+<text x="630" y="282" class="t t-s" text-anchor="middle">vale 0 en los 5 puntos,</text>
+<text x="630" y="300" class="t t-s t-b k-apl" text-anchor="middle">pero x⁵ − x ≠ 0</text>
+<text x="630" y="322" class="t t-xs t-m" text-anchor="middle">polinomio ≠ función</text>
+</svg></div><figcaption><b>Cuántas raíces cabe esperar.</b> Sobre <span class="math">\mathbb R</span>, <span class="math">x^2-1</span> tiene <span class="math">2</span> raíces. Sobre <span class="math">\mathbb Z/8\mathbb Z</span> tiene <span class="math">4</span>, porque ese anillo no es dominio. Y sobre <span class="math">\mathbb F_5</span> el polinomio <span class="math">x^5-x</span> vale cero en cinco puntos aunque no es el polinomio cero.</figcaption></figure></section>
+<section><h2>Irreducibilidad: el lema de Gauss y el criterio de Eisenstein</h2><div class="prose"><p>Un polinomio de grado 1 siempre es irreducible. Para los demás, la pregunta depende del cuerpo, y sobre <span class="math">\mathbb Q</span> es difícil: hay infinitos candidatos a factores, con coeficientes en fracciones. El <b>lema de Gauss</b> (<i>Gauss's lemma</i>) la reduce a los enteros, donde se puede razonar módulo un primo.</p><p>Para <span class="math">f\in\mathbb Z[x]</span> no nulo, el <b>contenido</b> (<i>content</i>) <span class="math">\operatorname{cont}(f)</span> es el mcd de sus coeficientes, y <span class="math">f</span> es <b>primitivo</b> (<i>primitive</i>) si <span class="math">\operatorname{cont}(f)=1</span>. Todo <span class="math">f\in\mathbb Q[x]</span> no nulo se escribe <span class="math">f=c\,f_0</span> con <span class="math">c\in\mathbb Q^\times</span> y <span class="math">f_0\in\mathbb Z[x]</span> primitivo, único salvo signo: se multiplica por un denominador común y se divide entre el contenido.</p></div><div class="enunciado enunciado-teorema" id="c09-gauss"><p class="enunciado-t"><b>Teorema 9.8</b> <span class="nombre">(lema de Gauss)</span></p><p>(a) El producto de dos polinomios primitivos de <span class="math">\mathbb Z[x]</span> es primitivo. (b) Si <span class="math">f\in\mathbb Z[x]</span> es primitivo y <span class="math">f=gh</span> con <span class="math">g,h\in\mathbb Q[x]</span>, existen <span class="math">g_0,h_0\in\mathbb Z[x]</span> primitivos, múltiplos de <span class="math">g</span> y <span class="math">h</span> por constantes racionales, con <span class="math">f=\pm g_0h_0</span>. En particular, un polinomio primitivo es irreducible en <span class="math">\mathbb Z[x]</span> si y solo si lo es en <span class="math">\mathbb Q[x]</span>.</p></div><div class="prose"><p>La idea es reducir módulo <span class="math">p</span>: <span class="math">\mathbb F_p[x]</span> es un dominio, y un primo que dividiera a todos los coeficientes de un producto de primitivos dejaría un producto de polinomios no nulos igual a cero.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-gauss">Teorema 9.8</a></summary><p>(a) Sean <span class="math">f,g</span> primitivos y supongamos que un primo <span class="math">p</span> divide a todos los coeficientes de <span class="math">fg</span>. Reduciendo módulo <span class="math">p</span>, <span class="math">\bar f\,\bar g=0</span> en <span class="math">\mathbb F_p[x]</span>, que es un dominio, luego <span class="math">\bar f=0</span> o <span class="math">\bar g=0</span>: <span class="math">p</span> divide a todos los coeficientes de <span class="math">f</span> o de <span class="math">g</span>, contra la hipótesis. (b) Se escribe <span class="math">g=c\,g_0</span> y <span class="math">h=d\,h_0</span> con <span class="math">g_0,h_0</span> primitivos y <span class="math">c,d\in\mathbb Q</span>. Entonces <span class="math">f=cd\,g_0h_0</span> con <span class="math">g_0h_0</span> primitivo por (a). Pero <span class="math">f</span> también es primitivo, y comparando contenidos, <span class="math">\lvert cd\rvert=1</span>. La última afirmación sale de aquí: una factorización racional con factores de grado menor da otra con enteros, y recíprocamente.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c09-ej-gauss"><p class="enunciado-t"><b>Ejemplo 9.9</b> <span class="nombre">(del racional al entero)</span></p><p>Sobre <span class="math">\mathbb Q</span>, <span class="math">x^2+\tfrac16x-\tfrac13=\bigl(x+\tfrac23\bigr)\bigl(x-\tfrac12\bigr)</span>. Multiplicando por <span class="math">6</span> se obtiene el polinomio primitivo <span class="math">6x^2+x-2</span>, y los factores se llevan a enteros, <span class="math">3x+2</span> y <span class="math">2x-1</span>: <span class="math">6x^2+x-2=(3x+2)(2x-1)</span>. Las fracciones se reparten entre los factores: <span class="math">\tfrac16=\tfrac13\cdot\tfrac12</span>.</p></div><div class="lab" id="09-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El lema de Gauss: factoriza un polinomio con coeficientes racionales y mira cómo se lleva a una factorización con enteros</h3></div><p class="hint">Elige un polinomio de grado 2 o 3 con coeficientes racionales. El laboratorio saca el denominador común, el contenido y el polinomio primitivo, factoriza (si se puede) sobre <span class="math">\mathbb Q</span> y muestra cómo las fracciones de los factores se juntan en una sola constante <span class="math">\pm1</span>.</p><style>
+[id="09-lab-3"] .aa9c-fila{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:4px 0}
+[id="09-lab-3"] .aa9c-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);flex:1 1 260px}
+[id="09-lab-3"] .aa9c-fila input[type=text]{font:600 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="09-lab-3"] .aa9c-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+[id="09-lab-3"] .aa9c-par>div{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font:500 .9rem var(--f-mono);overflow-x:auto}
+[id="09-lab-3"] .aa9c-par>div b{display:block;font:700 .74rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+[id="09-lab-3"] .aa9c-par .q{border-color:var(--accent);background:var(--accent-soft)}
+[id="09-lab-3"] .aa9c-par .z{border-color:var(--good);background:var(--good-soft)}
+@media (max-width:640px){[id="09-lab-3"] .aa9c-par{grid-template-columns:minmax(0,1fr)}}
+[id="09-lab-3"] .readout .big{display:block}
+[id="09-lab-3"] canvas{max-width:100%}
+</style>
+<div class="aa9c-fila">
+  <label>f con coeficientes racionales, de mayor a menor grado (grado 2 o 3), por ejemplo 1, 1/6, -1/3
+    <input type="text" id="aa9c-f" value="1, 1/6, -1/3" spellcheck="false" autocomplete="off"></label>
+</div>
+<div class="opciones">
+  <label>Un ejemplo
+    <select id="aa9c-pre">
+      <option value="1, 1/6, -1/3">x² + x/6 − 1/3 (el del capítulo)</option>
+      <option value="1, -17/6, -5/6, 1">x³ − 17x²/6 − 5x/6 + 1 (tres raíces racionales)</option>
+      <option value="1/2, 0, -2">x²/2 − 2</option>
+      <option value="1, 0, -2">x² − 2 (sin raíces racionales)</option>
+      <option value="1, 0, 1, 1">x³ + x + 1 (irreducible)</option>
+      <option value="1/3, 1/6, -1/3, -1/6">x³/3 + x²/6 − x/3 − 1/6</option>
+    </select></label>
+</div>
+<div class="aa9c-par" id="aa9c-par"></div>
+<canvas id="aa9c-cv" role="img" aria-label="Gráfica del polinomio con sus raíces racionales marcadas sobre el eje horizontal."></canvas>
+<p class="hint">Se saca el denominador común y el contenido para llegar a un polinomio primitivo con coeficientes enteros; sus factores racionales se buscan entre las raíces ±d/e (d divide al término constante, e al coeficiente principal) y resultan ser primitivos con coeficientes enteros.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f sobre ℚ (factores mónicos)</span><span><i style="background:var(--good)"></i>f sobre ℤ (factores primitivos)</span><span><i style="background:var(--warm)"></i>raíces racionales</span></div>
+<div class="readout texto" id="aa9c-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="El camino del lema de Gauss con un ejemplo. De un polinomio f con coeficientes racionales, x al cuadrado más un sexto de x menos un tercio, se pasa multiplicando por el denominador común seis a un polinomio primitivo con coeficientes enteros, 6x al cuadrado más x menos 2. Sus factores racionales, x más dos tercios y x menos un medio, se escriben cada uno como constante por un primitivo, 3x más 2 y 2x menos 1. El producto de primitivos es primitivo, módulo p. Por tanto las constantes se compensan y 6x al cuadrado más x menos 2 es 3x más 2 por 2x menos 1 en los enteros.">
+<defs><marker id="m09-d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL LEMA DE GAUSS PASO A PASO</text>
+<text x="190" y="56" class="t t-s t-b k-red" text-anchor="middle">el argumento</text>
+<text x="570" y="56" class="t t-s t-b k-enl" text-anchor="middle">el ejemplo</text>
+<rect x="20" y="74" width="340" height="42" rx="10" class="caja c-red"/>
+<text x="190" y="100" class="t t-s" text-anchor="middle">f ∈ Q[x]</text>
+<rect x="400" y="74" width="340" height="42" rx="10" class="caja c-red"/>
+<text x="570" y="100" class="t t-s t-mono" text-anchor="middle">x² + x/6 − 1/3</text>
+<path d="M190 117 L190 130" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<path d="M570 117 L570 130" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<rect x="20" y="132" width="340" height="42" rx="10" class="caja c-red"/>
+<text x="190" y="158" class="t t-s" text-anchor="middle">× denominador común, ÷ contenido</text>
+<rect x="400" y="132" width="340" height="42" rx="10" class="caja c-red"/>
+<text x="570" y="158" class="t t-s t-mono" text-anchor="middle">× 6 = 6x² + x − 2   (contenido 1)</text>
+<path d="M190 175 L190 188" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<path d="M570 175 L570 188" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<rect x="20" y="190" width="340" height="42" rx="10" class="caja c-red"/>
+<text x="190" y="216" class="t t-s" text-anchor="middle">f₀ primitivo en Z[x]</text>
+<rect x="400" y="190" width="340" height="42" rx="10" class="caja c-red"/>
+<text x="570" y="216" class="t t-s t-mono" text-anchor="middle">f₀ = 6x² + x − 2</text>
+<path d="M190 233 L190 246" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<path d="M570 233 L570 246" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<rect x="20" y="248" width="340" height="42" rx="10" class="caja c-enl"/>
+<text x="190" y="274" class="t t-s" text-anchor="middle">f₀ = g·h en Q[x]; g = c·g₀, h = d·h₀</text>
+<rect x="400" y="248" width="340" height="42" rx="10" class="caja c-enl"/>
+<text x="570" y="274" class="t t-s t-mono" text-anchor="middle">(x + 2/3)(x − 1/2)  →  (3x+2), (2x−1)</text>
+<path d="M190 291 L190 304" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<path d="M570 291 L570 304" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<rect x="20" y="306" width="340" height="42" rx="10" class="caja c-enl"/>
+<text x="190" y="332" class="t t-s" text-anchor="middle">g₀h₀ primitivo (mód p, F_p[x] dominio)</text>
+<rect x="400" y="306" width="340" height="42" rx="10" class="caja c-enl"/>
+<text x="570" y="332" class="t t-s t-mono" text-anchor="middle">(3x+2)(2x−1) primitivo</text>
+<path d="M190 349 L190 362" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<path d="M570 349 L570 362" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d5-accent)"/>
+<rect x="20" y="364" width="340" height="42" rx="10" class="caja c-fis"/>
+<text x="190" y="390" class="t t-s" text-anchor="middle">|cd| = 1: f₀ = ± g₀h₀ en Z[x]</text>
+<rect x="400" y="364" width="340" height="42" rx="10" class="caja c-fis"/>
+<text x="570" y="390" class="t t-s t-mono" text-anchor="middle">6x² + x − 2 = (3x + 2)(2x − 1)</text>
+<text x="380" y="428" class="t t-s t-b" text-anchor="middle">factorizar sobre Q o sobre Z es lo mismo cuando el polinomio es primitivo</text>
+</svg></div><figcaption><b>El camino del lema de Gauss.</b> De <span class="math">f\in\mathbb Q[x]</span> se pasa a un primitivo de <span class="math">\mathbb Z[x]</span>, cuyas factorizaciones racionales se pueden llevar a enteros: factorizar sobre <span class="math">\mathbb Q</span> y sobre <span class="math">\mathbb Z</span> es lo mismo.</figcaption></figure><div class="prose"><p>El lema abre la puerta al <b>criterio de Eisenstein</b> (<i>Eisenstein's criterion</i>), el más usado para probar que un polinomio es irreducible.</p></div><div class="enunciado enunciado-teorema" id="c09-eisenstein"><p class="enunciado-t"><b>Teorema 9.10</b> <span class="nombre">(criterio de Eisenstein)</span></p><p>Sea <span class="math">f=a_nx^n+\cdots+a_1x+a_0\in\mathbb Z[x]</span> y <span class="math">p</span> un primo con <span class="math">p\nmid a_n</span>, <span class="math">p\mid a_i</span> para todo <span class="math">i&lt;n</span> y <span class="math">p^2\nmid a_0</span>. Entonces <span class="math">f</span> es irreducible en <span class="math">\mathbb Q[x]</span> (si <span class="math">f</span> es primitivo, también en <span class="math">\mathbb Z[x]</span>).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-eisenstein">Teorema 9.10</a></summary><p>Sea <span class="math">f</span> primitivo (se divide por el contenido si no). Si <span class="math">f=gh</span> con <span class="math">g,h\in\mathbb Q[x]</span> de grado <span class="math">\ge1</span>, por el lema de Gauss se puede suponer <span class="math">g=b_rx^r+\cdots+b_0</span> y <span class="math">h=c_sx^s+\cdots+c_0</span> en <span class="math">\mathbb Z[x]</span>, con <span class="math">r,s\ge1</span>. Módulo <span class="math">p</span>, <span class="math">\bar f=\bar a_nx^n</span>, así que <span class="math">\bar g\bar h=\bar a_nx^n</span> en <span class="math">\mathbb F_p[x]</span>. Como <span class="math">p\nmid a_n=b_rc_s</span>, <span class="math">\deg\bar g=r</span> y <span class="math">\deg\bar h=s</span>. Por la factorización única en <span class="math">\mathbb F_p[x]</span>, el único irreducible mónico que divide a <span class="math">x^n</span> es <span class="math">x</span>, luego <span class="math">\bar g=\bar b_rx^r</span> y <span class="math">\bar h=\bar c_sx^s</span>: sus términos de menor grado se anulan módulo <span class="math">p</span>. Como <span class="math">r,s\ge1</span>, <span class="math">p\mid b_0</span> y <span class="math">p\mid c_0</span>, y entonces <span class="math">p^2\mid b_0c_0=a_0</span>: contradicción.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c09-ej-eisenstein"><p class="enunciado-t"><b>Ejemplo 9.11</b> <span class="nombre">(tres usos de Eisenstein)</span></p><p>(1) <span class="math">x^n-2</span> es irreducible sobre <span class="math">\mathbb Q</span> para todo <span class="math">n\ge1</span> (con <span class="math">p=2</span>). (2) <span class="math">x^5-4x+2</span> también, con <span class="math">p=2</span> (es el polinomio del <a href="14-hacia-galois.html">capítulo 14</a>). (3) Con un <b>truco</b>: <span class="math">f</span> es irreducible si y solo si <span class="math">f(x+1)</span> lo es (cambiar <span class="math">x</span> por <span class="math">x+1</span> es un isomorfismo de anillos). Para <span class="math">x^4+x^3+x^2+x+1</span> no hay primo que funcione, pero <span class="math">f(x+1)=x^4+5x^3+10x^2+10x+5</span> cumple Eisenstein con <span class="math">p=5</span>. Y con <span class="math">x^4+1</span>: <span class="math">f(x+1)=x^4+4x^3+6x^2+4x+2</span>, con <span class="math">p=2</span>. Así que <b><span class="math">x^4+1</span> es irreducible sobre <span class="math">\mathbb Q</span></b>, aunque no tiene ninguna raíz racional... ni siquiera real.</p></div><div class="prose"><p>Eisenstein es suficiente, no necesario: <span class="math">x^3+x+1</span> es irreducible sobre <span class="math">\mathbb Q</span> (no tiene raíces racionales <span class="math">\pm1</span>) y ningún desplazamiento <span class="math">x\mapsto x+a</span> le da un primo de Eisenstein.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Eisenstein: elige un primo y los coeficientes y mira si el criterio garantiza la irreducibilidad</h3></div><p class="hint">Escribe los coeficientes de un polinomio de grado hasta 5 y elige un primo <span class="math">p</span> (y un desplazamiento <span class="math">x\mapsto x+a</span> si quieres). Cada coeficiente se pinta según se cumple o no la condición, y la lectura dice si el criterio garantiza la irreducibilidad o si el resultado queda abierto.</p><style>
+[id="09-lab-2"] .aa9b-fila{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:4px 0}
+[id="09-lab-2"] .aa9b-fila label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="09-lab-2"] .aa9b-fila input[type=number],[id="09-lab-2"] .aa9b-fila select{font:600 .95rem var(--f-mono);padding:4px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="09-lab-2"] .aa9b-fila input[type=number]{width:4.2em;text-align:center}
+[id="09-lab-2"] .aa9b-cel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;max-width:100%}
+[id="09-lab-2"] .aa9b-cel div{border:2px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;background:var(--card);min-width:0}
+[id="09-lab-2"] .aa9b-cel div b{display:block;font:700 .74rem var(--f-display);color:var(--muted)}
+[id="09-lab-2"] .aa9b-cel div i{display:block;font:700 1.1rem var(--f-mono);font-style:normal;margin:2px 0}
+[id="09-lab-2"] .aa9b-cel div small{display:block;font:500 .72rem/1.25 var(--f-display);color:var(--muted)}
+[id="09-lab-2"] .aa9b-cel .ok{border-color:var(--good);background:var(--good-soft)}
+[id="09-lab-2"] .aa9b-cel .no{border-color:var(--warm);background:var(--warm-soft)}
+[id="09-lab-2"] .readout .big{display:block}
+</style>
+<div class="aa9b-fila">
+  <label>Grado <select id="aa9b-n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+  <span id="aa9b-co" class="aa9b-fila" role="group" aria-label="Coeficientes"></span>
+</div>
+<div class="aa9b-fila">
+  <label>Primo p <select id="aa9b-p"></select></label>
+  <label>Desplazar x ↦ x + <input type="number" id="aa9b-s" min="-4" max="4" step="1" value="0"></label>
+</div>
+<div class="btns" id="aa9b-pre"></div>
+<div class="readout texto" id="aa9b-pol"></div>
+<div class="aa9b-cel" id="aa9b-cel" role="group" aria-label="Condiciones de Eisenstein coeficiente por coeficiente"></div>
+<p class="hint">Cada casilla es un coeficiente del polinomio (ya desplazado). Verde: cumple lo que Eisenstein pide en ese lugar. Naranja: no lo cumple. El criterio garantiza la irreducibilidad solo si las tres condiciones son verdes a la vez.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>cumple</span><span><i style="background:var(--warm)"></i>no cumple (el criterio no concluye)</span></div>
+<div class="readout texto" id="aa9b-out" aria-live="polite"></div></div><figure class="fig fig-esquema" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 410" role="img" aria-label="Cómo se lee el criterio de Eisenstein con el polinomio 3x a la cuarta más 10x al cubo menos 15x al cuadrado más 5x menos 10 y el primo 5. El coeficiente principal, 3, no es divisible entre 5. Los coeficientes 10, menos 15 y 5 sí son divisibles entre 5. El término constante, menos 10, es divisible entre 5 pero no entre 25. Módulo 5 el polinomio queda como 3x a la cuarta. Si fuera producto de dos polinomios de grado al menos uno, cada factor sería una constante por una potencia de x módulo 5, así que 5 dividiría a los dos términos constantes y 25 al constante de f, que es falso.">
+<defs><marker id="m09-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m09-d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EISENSTEIN CON p = 5:  3x⁴ + 10x³ − 15x² + 5x − 10</text>
+<text x="120" y="70" class="t t-b t-mono" text-anchor="middle">x⁴</text>
+<rect x="70" y="80" width="100" height="44" rx="8" class="caja c-apl"/>
+<text x="120" y="108" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="120" y="146" class="t t-s" text-anchor="middle">5 no divide</text>
+<text x="240" y="70" class="t t-b t-mono" text-anchor="middle">x³</text>
+<rect x="190" y="80" width="100" height="44" rx="8" class="caja c-enl"/>
+<text x="240" y="108" class="t t-b t-mono" text-anchor="middle">10</text>
+<text x="240" y="146" class="t t-s" text-anchor="middle">5 divide</text>
+<text x="360" y="70" class="t t-b t-mono" text-anchor="middle">x²</text>
+<rect x="310" y="80" width="100" height="44" rx="8" class="caja c-enl"/>
+<text x="360" y="108" class="t t-b t-mono" text-anchor="middle">−15</text>
+<text x="360" y="146" class="t t-s" text-anchor="middle">5 divide</text>
+<text x="480" y="70" class="t t-b t-mono" text-anchor="middle">x</text>
+<rect x="430" y="80" width="100" height="44" rx="8" class="caja c-enl"/>
+<text x="480" y="108" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="480" y="146" class="t t-s" text-anchor="middle">5 divide</text>
+<text x="600" y="70" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="550" y="80" width="100" height="44" rx="8" class="caja c-fis"/>
+<text x="600" y="108" class="t t-b t-mono" text-anchor="middle">−10</text>
+<text x="600" y="146" class="t t-s" text-anchor="middle">5 divide</text>
+<text x="600" y="164" class="t t-s t-b k-fis" text-anchor="middle">25 no divide</text>
+<rect x="40" y="200" width="300" height="74" rx="8" class="caja c-red"/>
+<text x="190" y="232" class="t t-s t-b" text-anchor="middle">Módulo 5:</text>
+<text x="190" y="250" class="t t-s t-mono" text-anchor="middle">f ≡ 3x⁴  en F₅[x]</text>
+<rect x="420" y="200" width="300" height="74" rx="8" class="caja c-red"/>
+<text x="570" y="232" class="t t-s t-b" text-anchor="middle">Si f = g·h, módulo 5:</text>
+<text x="570" y="250" class="t t-s t-mono" text-anchor="middle">g ≡ b·xʳ,  h ≡ c·xˢ,  r, s ≥ 1</text>
+<path d="M342 237 L416 237" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d6-accent)"/>
+<rect x="40" y="304" width="300" height="74" rx="8" class="caja c-enl"/>
+<text x="190" y="336" class="t t-s t-mono" text-anchor="middle">Entonces 5 | b₀ y 5 | c₀</text>
+<text x="190" y="354" class="t t-s t-mono" text-anchor="middle">y 25 | b₀c₀ = a₀</text>
+<rect x="420" y="304" width="300" height="74" rx="8" class="caja c-apl"/>
+<text x="570" y="336" class="t t-s t-b k-apl" text-anchor="middle">Pero 25 ∤ a₀ = −10</text>
+<text x="570" y="354" class="t t-s t-m" text-anchor="middle">contradicción: f es irreducible</text>
+<path d="M190 276 L190 300" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d6-accent)"/>
+<path d="M570 276 L570 300" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m09-d6-accent)"/>
+<path d="M342 341 L416 341" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#m09-d6-warm)"/>
+<text x="380" y="400" class="t t-xs t-m" text-anchor="middle">la hipótesis del criterio: 5 ∤ a₄, 5 | a₃, a₂, a₁, a₀ y 25 ∤ a₀</text>
+</svg></div><figcaption><b>Cómo se lee Eisenstein.</b> El primo <span class="math">p</span> no divide al coeficiente principal, divide a todos los demás, y <span class="math">p^2</span> no divide al término constante. Módulo <span class="math">p</span>, el polinomio queda reducido a <span class="math">\bar a_nx^n</span>, y de ahí sale el choque.</figcaption></figure></section>
+<section><h2>Irreducibles sobre Q, R, C y Z/pZ</h2><div class="prose"><p>La irreducibilidad <b>depende del cuerpo</b>: <span class="math">x^2+1</span> es irreducible sobre <span class="math">\mathbb R</span> y se parte sobre <span class="math">\mathbb C</span>. Esto es lo que se sabe en cada cuerpo.</p></div><div class="enunciado enunciado-proposicion" id="c09-irreducibles"><p class="enunciado-t"><b>Proposición 9.12</b> <span class="nombre">(irreducibles sobre <span class="math">\mathbb C</span>, <span class="math">\mathbb R</span>, <span class="math">\mathbb Q</span> y <span class="math">\mathbb F_p</span>)</span></p><ol class="steps"><li><span>Sobre <span class="math">\mathbb C</span>, los irreducibles son exactamente los de grado <span class="math">1</span>. (Es el <b>teorema fundamental del álgebra</b> (<i>fundamental theorem of algebra</i>): todo polinomio no constante tiene una raíz compleja; no se demuestra aquí.)</span></li><li><span>Sobre <span class="math">\mathbb R</span>, los irreducibles son los de grado <span class="math">1</span> y los de grado <span class="math">2</span> con discriminante negativo.</span></li><li><span>Sobre <span class="math">\mathbb Q</span> hay irreducibles de <b>todo</b> grado <span class="math">n\ge1</span>, por ejemplo <span class="math">x^n-2</span>.</span></li><li><span>Sobre <span class="math">\mathbb F_p</span> hay irreducibles de todo grado <span class="math">n</span> (el <a href="12-cuerpos-finitos.html">capítulo 12</a> lo demuestra, <a class="ref" href="12-cuerpos-finitos.html#c12-existencia">Teorema 12.13</a>).</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-irreducibles">Proposición 9.12</a></summary><p>(2) Sea <span class="math">f\in\mathbb R[x]</span> no constante. Por (1) tiene una raíz <span class="math">z\in\mathbb C</span>. Si <span class="math">z</span> es real, <span class="math">(x-z)\mid f</span>. Si no, <span class="math">\bar z</span> también es raíz de <span class="math">f</span> (los coeficientes son reales) y <span class="math">(x-z)(x-\bar z)=x^2-2\operatorname{Re}(z)x+\lvert z\rvert^2</span> es un polinomio real de grado <span class="math">2</span> que divide a <span class="math">f</span>. Entonces un irreducible real tiene grado <span class="math">1</span> o <span class="math">2</span>; y uno de grado <span class="math">2</span> no tiene raíces reales: su discriminante es negativo. (3) Eisenstein con <span class="math">p=2</span>. (4) Es el teorema citado.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="c09-grado-23"><p class="enunciado-t"><b>Proposición 9.13</b> <span class="nombre">(grado 2 o 3: basta buscar raíces)</span></p><p>Un polinomio <span class="math">f\in K[x]</span> de grado <span class="math">2</span> o <span class="math">3</span> es irreducible si y solo si no tiene raíces en <span class="math">K</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-grado-23">Proposición 9.13</a></summary><p>Si tiene raíz <span class="math">a</span>, <span class="math">(x-a)</span> es un factor propio. Recíprocamente, si <span class="math">f=gh</span> con factores de grado <span class="math">\ge1</span>, la suma de los grados es <span class="math">2</span> o <span class="math">3</span>, así que uno de los dos tiene grado <span class="math">1</span>, es decir, <span class="math">f</span> tiene una raíz en <span class="math">K</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para grado 4 o más <b>no basta</b>: <span class="math">x^4+4=(x^2-2x+2)(x^2+2x+2)</span> no tiene raíces racionales y es reducible. Con la proposición se listan los irreducibles pequeños sobre <span class="math">\mathbb F_p</span>: sobre <span class="math">\mathbb F_2</span> el único irreducible mónico de grado 2 es <span class="math">x^2+x+1</span> (los otros tres cuadráticos, <span class="math">x^2</span>, <span class="math">x^2+1=(x+1)^2</span> y <span class="math">x^2+x=x(x+1)</span>, tienen raíz), y los de grado 3 son <span class="math">x^3+x+1</span> y <span class="math">x^3+x^2+1</span>. Sobre <span class="math">\mathbb F_3</span> hay <span class="math">3</span> de grado 2 (<span class="math">x^2+1</span>, <span class="math">x^2+x-1</span>, <span class="math">x^2-x-1</span>) y <span class="math">8</span> de grado 3.</p><p>También hay un criterio de reducción: si <span class="math">f\in\mathbb Z[x]</span> es mónico y su reducción módulo algún primo <span class="math">p</span> es irreducible (del mismo grado), entonces <span class="math">f</span> es irreducible en <span class="math">\mathbb Q[x]</span>. El recíproco es <b>falso</b>, y el ejemplo es el de siempre.</p></div><div class="enunciado enunciado-ejemplo" id="c09-ej-x4"><p class="enunciado-t"><b>Ejemplo 9.14</b> <span class="nombre">(<span class="math">x^4+1</span> en todos los cuerpos)</span></p><p>Sobre <span class="math">\mathbb Q</span> es irreducible (Eisenstein con el desplazamiento). Sobre <span class="math">\mathbb R</span> se parte en dos cuadráticos, <span class="math">x^4+1=(x^2+\sqrt2x+1)(x^2-\sqrt2x+1)</span>, y sobre <span class="math">\mathbb C</span> en cuatro lineales. Módulo <span class="math">p</span> se parte para <b>todo primo</b>: módulo <span class="math">2</span> es <span class="math">(x+1)^4</span>; módulo <span class="math">3</span>, <span class="math">(x^2+x-1)(x^2-x-1)</span>; módulo <span class="math">5</span>, <span class="math">(x^2+2)(x^2-2)</span>; módulo <span class="math">7</span>, <span class="math">(x^2+3x+1)(x^2-3x+1)</span>. Por eso la reducción módulo <span class="math">p</span> <b>no</b> decide: <span class="math">x^4+1</span> es irreducible sobre <span class="math">\mathbb Q</span> aunque módulo ningún primo lo sea. Y <span class="math">x^2+1</span>: irreducible sobre <span class="math">\mathbb Q</span>, <span class="math">\mathbb R</span> y <span class="math">\mathbb F_3</span>; reducible sobre <span class="math">\mathbb C</span> (<span class="math">(x-i)(x+i)</span>), <span class="math">\mathbb F_2</span> (<span class="math">(x+1)^2</span>) y <span class="math">\mathbb F_5</span> (<span class="math">(x-2)(x+2)</span>).</p></div><figure class="fig fig-comparacion" id="09-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="La factorización de x a la cuarta más 1 y de x al cuadrado más 1 según el cuerpo. Sobre Q: x a la cuarta más 1 es irreducible y x al cuadrado más 1 también. Sobre R: x a la cuarta más 1 es producto de x al cuadrado más raíz de 2 por x más 1 y x al cuadrado menos raíz de 2 por x más 1, y x al cuadrado más 1 es irreducible. Sobre C: cuatro factores lineales y dos factores x menos i y x más i. Módulo 2: x más 1 a la cuarta y x más 1 al cuadrado. Módulo 3: x al cuadrado más x menos 1 por x al cuadrado menos x menos 1, y x al cuadrado más 1 irreducible. Módulo 5: x al cuadrado más 2 por x al cuadrado menos 2, y x menos 2 por x más 2. Módulo 7: x al cuadrado más 3x más 1 por x al cuadrado menos 3x más 1, y x al cuadrado más 1 irreducible.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL MISMO POLINOMIO, SEGÚN EL CUERPO</text>
+<rect x="20" y="44" width="90" height="34" rx="8" class="caja"/>
+<text x="65" y="66" class="t t-s t-b" text-anchor="middle">cuerpo</text>
+<rect x="116" y="44" width="380" height="34" rx="8" class="caja"/>
+<text x="306" y="66" class="t t-b t-mono" text-anchor="middle">x⁴ + 1</text>
+<rect x="502" y="44" width="238" height="34" rx="8" class="caja"/>
+<text x="621" y="66" class="t t-b t-mono" text-anchor="middle">x² + 1</text>
+<rect x="20" y="86" width="90" height="40" rx="8" class="caja"/>
+<text x="65" y="112" class="t t-b t-mono" text-anchor="middle">Q</text>
+<rect x="116" y="86" width="380" height="40" rx="6" class="caja c-apl"/>
+<text x="306" y="112" class="t t-s t-mono" text-anchor="middle">irreducible</text>
+<rect x="502" y="86" width="238" height="40" rx="6" class="caja c-apl"/>
+<text x="621" y="112" class="t t-s t-mono" text-anchor="middle">irreducible</text>
+<rect x="20" y="132" width="90" height="40" rx="8" class="caja"/>
+<text x="65" y="158" class="t t-b t-mono" text-anchor="middle">R</text>
+<rect x="116" y="132" width="380" height="40" rx="6" class="caja c-enl"/>
+<text x="306" y="158" class="t t-s t-mono" text-anchor="middle">(x² + √2·x + 1)(x² − √2·x + 1)</text>
+<rect x="502" y="132" width="238" height="40" rx="6" class="caja c-apl"/>
+<text x="621" y="158" class="t t-s t-mono" text-anchor="middle">irreducible</text>
+<rect x="20" y="178" width="90" height="40" rx="8" class="caja"/>
+<text x="65" y="204" class="t t-b t-mono" text-anchor="middle">C</text>
+<rect x="116" y="178" width="380" height="40" rx="6" class="caja c-enl"/>
+<text x="306" y="204" class="t t-s t-mono" text-anchor="middle">cuatro factores lineales</text>
+<rect x="502" y="178" width="238" height="40" rx="6" class="caja c-enl"/>
+<text x="621" y="204" class="t t-s t-mono" text-anchor="middle">(x − i)(x + i)</text>
+<rect x="20" y="224" width="90" height="40" rx="8" class="caja"/>
+<text x="65" y="250" class="t t-b t-mono" text-anchor="middle">F₂</text>
+<rect x="116" y="224" width="380" height="40" rx="6" class="caja c-enl"/>
+<text x="306" y="250" class="t t-s t-mono" text-anchor="middle">(x + 1)⁴</text>
+<rect x="502" y="224" width="238" height="40" rx="6" class="caja c-enl"/>
+<text x="621" y="250" class="t t-s t-mono" text-anchor="middle">(x + 1)²</text>
+<rect x="20" y="270" width="90" height="40" rx="8" class="caja"/>
+<text x="65" y="296" class="t t-b t-mono" text-anchor="middle">F₃</text>
+<rect x="116" y="270" width="380" height="40" rx="6" class="caja c-enl"/>
+<text x="306" y="296" class="t t-s t-mono" text-anchor="middle">(x² + x − 1)(x² − x − 1)</text>
+<rect x="502" y="270" width="238" height="40" rx="6" class="caja c-apl"/>
+<text x="621" y="296" class="t t-s t-mono" text-anchor="middle">irreducible</text>
+<rect x="20" y="316" width="90" height="40" rx="8" class="caja"/>
+<text x="65" y="342" class="t t-b t-mono" text-anchor="middle">F₅</text>
+<rect x="116" y="316" width="380" height="40" rx="6" class="caja c-enl"/>
+<text x="306" y="342" class="t t-s t-mono" text-anchor="middle">(x² + 2)(x² − 2)</text>
+<rect x="502" y="316" width="238" height="40" rx="6" class="caja c-enl"/>
+<text x="621" y="342" class="t t-s t-mono" text-anchor="middle">(x − 2)(x + 2)</text>
+<rect x="20" y="362" width="90" height="40" rx="8" class="caja"/>
+<text x="65" y="388" class="t t-b t-mono" text-anchor="middle">F₇</text>
+<rect x="116" y="362" width="380" height="40" rx="6" class="caja c-enl"/>
+<text x="306" y="388" class="t t-s t-mono" text-anchor="middle">(x² + 3x + 1)(x² − 3x + 1)</text>
+<rect x="502" y="362" width="238" height="40" rx="6" class="caja c-apl"/>
+<text x="621" y="388" class="t t-s t-mono" text-anchor="middle">irreducible</text>
+<rect x="20" y="414" width="12" height="12" rx="3" class="caja c-apl"/>
+<text x="40" y="424" class="t t-xs" text-anchor="start">irreducible</text>
+<rect x="140" y="414" width="12" height="12" rx="3" class="caja c-enl"/>
+<text x="160" y="424" class="t t-xs" text-anchor="start">se parte</text>
+<text x="740" y="424" class="t t-xs t-m" text-anchor="end">Eisenstein: x⁴ + 1 es irreducible sobre Q</text>
+</svg></div><figcaption><b>La factorización depende del cuerpo.</b> <span class="math">x^4+1</span> y <span class="math">x^2+1</span> sobre <span class="math">\mathbb Q</span>, <span class="math">\mathbb R</span>, <span class="math">\mathbb C</span> y algunos <span class="math">\mathbb F_p</span>: el mismo polinomio, factorizaciones distintas.</figcaption></figure><div class="lab" id="09-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Irreducible depende del cuerpo: elige x⁴ + 1 o x² + 1 y mira su factorización sobre Q, R, C y Z/pZ lado a lado</h3></div><p class="hint">Elige el polinomio (<span class="math">x^4+1</span> o <span class="math">x^2+1</span>) y un primo <span class="math">p</span>. Se muestra la factorización sobre <span class="math">\mathbb Q</span>, <span class="math">\mathbb R</span>, <span class="math">\mathbb C</span> y <span class="math">\mathbb F_p</span>, y para <span class="math">\mathbb F_p</span> el cálculo exacto: la lista de raíces y de factores cuadráticos que dividen al polinomio.</p><style>
+[id="09-lab-4"] .aa9d-fs{display:flex;flex-wrap:wrap;gap:6px}
+[id="09-lab-4"] .aa9d-fs button{font:700 .86rem var(--f-mono);min-width:2.6em;padding:5px 7px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+[id="09-lab-4"] .aa9d-fs button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+[id="09-lab-4"] .aa9d-fs .irr{border-color:var(--c-apl);background:var(--c-apl-s)}
+[id="09-lab-4"] .aa9d-fs .par{border-color:var(--good);background:var(--good-soft)}
+[id="09-lab-4"] .aa9d-fs .rep{border-color:var(--accent);background:var(--accent-soft)}
+[id="09-lab-4"] .aa9d-tab{display:grid;gap:6px}
+[id="09-lab-4"] .aa9d-tab div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);align-items:center;font:500 .88rem var(--f-mono);overflow-x:auto}
+[id="09-lab-4"] .aa9d-tab div b{font:700 .85rem var(--f-display)}
+[id="09-lab-4"] .aa9d-tab .irr{border-color:var(--c-apl);background:var(--c-apl-s)}
+[id="09-lab-4"] .aa9d-tab .par{border-color:var(--good);background:var(--good-soft)}
+[id="09-lab-4"] .aa9d-tab .rep{border-color:var(--accent);background:var(--accent-soft)}
+[id="09-lab-4"] .readout .big{display:block}
+[id="09-lab-4"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Polinomio
+    <select id="aa9d-f"><option value="4" selected>x⁴ + 1</option><option value="2">x² + 1</option></select></label>
+  <label>Primo p para ℤ/pℤ
+    <select id="aa9d-p"></select></label>
+</div>
+<div class="aa9d-tab" id="aa9d-tab" aria-live="polite"></div>
+<canvas id="aa9d-cv" role="img" aria-label="Plano complejo con la circunferencia unidad y las raíces del polinomio. Las raíces conjugadas se unen con un segmento: cada segmento es un factor cuadrático con coeficientes reales."></canvas>
+<p class="hint">Arriba, el mismo polinomio sobre cuatro cuerpos. Debajo, todos los primos hasta 61 con la forma en que el polinomio se factoriza módulo cada uno: toca uno para verlo con detalle.</p>
+<div class="aa9d-fs" id="aa9d-fs" role="group" aria-label="Primos y cómo se factoriza el polinomio módulo cada uno"></div>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>irreducible módulo p</span><span><i style="background:var(--good)"></i>se parte en factores distintos</span><span><i style="background:var(--accent)"></i>con un factor repetido</span></div>
+<div class="readout texto" id="aa9d-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Factorizar polinomios en el software.</b> Los programas de álgebra computacional factorizan sobre <span class="math">\mathbb Q</span> en tres pasos. Primero factorizan el polinomio módulo un primo con el algoritmo de <b>Berlekamp</b> (1967) o el de <b>Cantor y Zassenhaus</b> (1981), que trabajan con <span class="math">x^{p^d}-x</span> y mcd, justo como esta sección. Luego <b>levantan</b> esa factorización a módulo <span class="math">p^k</span> con el lema de Hensel (idea de Zassenhaus, 1969). Y por último recombinan los factores módulo <span class="math">p^k</span> hasta hallar los que son factores verdaderos sobre <span class="math">\mathbb Z</span>; ese paso puede ser exponencial, y el algoritmo <b>LLL</b> (Lenstra, Lenstra y Lovász, 1982) y la recombinación de van Hoeij (2002) lo hacen polinomial. Es lo que corre dentro de bibliotecas como FLINT, de PARI/GP y de SymPy (<code>factor_list</code>). La práctica de abajo muestra el primer paso en pequeño.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>División, mcd y factorización de polinomios con SymPy</h3></div><p>Vas a dividir con resto, calcular el mcd y la identidad de Bézout de los polinomios de este capítulo, y a factorizar <span class="math">x^4+1</span> sobre <span class="math">\mathbb Q</span> y módulo varios primos. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>polinomios.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""División, máximo común divisor y factorización de polinomios con SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python polinomios.py</span>
+<span class="ln">"""</span>
+<span class="ln">import warnings</span>
+<span class="ln">from itertools import product</span>
+<span class="ln"></span>
+<span class="ln">from sympy import Poly, div, factor_list, gcd, gcdex, primerange, symbols</span>
+<span class="ln"></span>
+<span class="ln">warnings.filterwarnings("ignore")  # SymPy avisa de un cambio futuro al ordenar factores módulo p</span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln"></span>
+<span class="ln"># 1. División, mcd e identidad de Bézout sobre Q</span>
+<span class="ln">f = Poly(x**4 - x**3 - 4 * x**2 - 3 * x - 1, x)</span>
+<span class="ln">g = Poly(x**3 - x**2 - 3 * x - 1, x)</span>
+<span class="ln">q, r = div(f, g)</span>
+<span class="ln">print("cociente:", q.as_expr(), "  resto:", r.as_expr())</span>
+<span class="ln">print("mcd(f, g):", gcd(f, g).as_expr())</span>
+<span class="ln">s, t, d = gcdex(f, g)</span>
+<span class="ln">print("Bezout:  (", s.as_expr(), ") f + (", t.as_expr(), ") g =", d.as_expr())</span>
+<span class="ln"></span>
+<span class="ln"># 2. x^4 + 1: irreducible sobre Q, pero reducible módulo todo primo</span>
+<span class="ln">h = x**4 + 1</span>
+<span class="ln">print("sobre Q:", factor_list(h))</span>
+<span class="ln">for p in primerange(2, 14):</span>
+<span class="ln">    print("mod", p, ":", factor_list(h, modulus=p))</span>
+<span class="ln"></span>
+<span class="ln"># 3. Irreducibles mónicos de grado n sobre F_p, por fuerza bruta</span>
+<span class="ln">def irreducibles(p, n):</span>
+<span class="ln">    todos = (Poly([1, *c], x, modulus=p) for c in product(range(p), repeat=n))</span>
+<span class="ln">    return [m.as_expr() for m in todos if m.is_irreducible]</span>
+<span class="ln"></span>
+<span class="ln">print("grado 2 sobre F_2:", irreducibles(2, 2))</span>
+<span class="ln">print("grado 3 sobre F_2:", irreducibles(2, 3))</span>
+<span class="ln">print("grado 2 sobre F_3:", irreducibles(3, 2))</span>
+<span class="ln">print("grado 3 sobre F_3:", len(irreducibles(3, 3)), "polinomios")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python polinomios.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 polinomios.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">cociente: x   resto: -x**2 - 2*x - 1</span>
+<span class="ln">mcd(f, g): x + 1</span>
+<span class="ln">Bezout:  ( x/2 - 3/2 ) f + ( -x**2/2 + 3*x/2 + 1/2 ) g = x + 1</span>
+<span class="ln">sobre Q: (1, [(x**4 + 1, 1)])</span>
+<span class="ln">mod 2 : (1, [(x + 1, 4)])</span>
+<span class="ln">mod 3 : (1, [(x**2 + x - 1, 1), (x**2 - x - 1, 1)])</span>
+<span class="ln">mod 5 : (1, [(x**2 + 2, 1), (x**2 - 2, 1)])</span>
+<span class="ln">mod 7 : (1, [(x**2 + 3*x + 1, 1), (x**2 - 3*x + 1, 1)])</span>
+<span class="ln">mod 11 : (1, [(x**2 + 3*x - 1, 1), (x**2 - 3*x - 1, 1)])</span>
+<span class="ln">mod 13 : (1, [(x**2 + 5, 1), (x**2 - 5, 1)])</span>
+<span class="ln">grado 2 sobre F_2: [x**2 + x + 1]</span>
+<span class="ln">grado 3 sobre F_2: [x**3 + x + 1, x**3 + x**2 + 1]</span>
+<span class="ln">grado 2 sobre F_3: [x**2 + 1, x**2 + x - 1, x**2 - x - 1]</span>
+<span class="ln">grado 3 sobre F_3: 8 polinomios</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el cociente y el resto son los del ejemplo del texto, el mcd es <span class="math">x+1</span> y los coeficientes de Bézout, <span class="math">\tfrac12(x-3)</span> y <span class="math">\tfrac12(-x^2+3x+1)</span>, son los mismos que se obtuvieron a mano. <span class="math">x^4+1</span> es irreducible sobre <span class="math">\mathbb Q</span> (un solo factor) pero se factoriza <b>módulo todo primo</b> de la lista: en <span class="math">(x+1)^4</span> módulo <span class="math">2</span>, y en dos cuadráticos módulo los demás. Las cuentas por fuerza bruta confirman que hay <span class="math">1</span>, <span class="math">2</span>, <span class="math">3</span> y <span class="math">8</span> irreducibles mónicos de los grados indicados.</p></div></section>
+<section><h2>K[x]/(p) es un cuerpo si p es irreducible</h2><div class="prose"><p>En <span class="math">\mathbb Z</span>, <span class="math">\mathbb Z/n\mathbb Z</span> es un cuerpo cuando <span class="math">n</span> es primo (<a class="ref" href="06-anillos-e-ideales.html#c06-cociente-primo-maximal">Teorema 6.19</a>). En <span class="math">K[x]</span>, el papel de <span class="math">n</span> lo hace un polinomio <span class="math">p</span> y el de «primo», un irreducible. El anillo cociente (<i>quotient ring</i>) <span class="math">K[x]/(p)</span> (ideales y cocientes: <a class="ref" href="06-anillos-e-ideales.html#c06-cociente">Definición 6.12</a>) tiene como elementos las clases de polinomios módulo <span class="math">p</span>; y cada clase tiene un <b>único</b> representante de grado menor que <span class="math">d=\deg p</span>, el resto de dividir entre <span class="math">p</span>.</p></div><div class="enunciado enunciado-teorema" id="c09-cociente-cuerpo"><p class="enunciado-t"><b>Teorema 9.15</b> <span class="nombre">(<span class="math">K[x]/(p)</span> es cuerpo si y solo si <span class="math">p</span> es irreducible)</span></p><p>Sea <span class="math">K</span> un cuerpo y <span class="math">p\in K[x]</span> de grado <span class="math">d\ge1</span>. Entonces <span class="math">K[x]/(p)</span> es un cuerpo si y solo si <span class="math">p</span> es irreducible. En ese caso, las clases de <span class="math">1,x,\dots,x^{d-1}</span> forman una base de <span class="math">K[x]/(p)</span> como espacio vectorial sobre <span class="math">K</span> (dimensión <span class="math">d</span>), y la clase <span class="math">\bar x</span> es una raíz de <span class="math">p</span> en ese cuerpo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-cociente-cuerpo">Teorema 9.15</a></summary><p>(<span class="math">\Leftarrow</span>) Sea <span class="math">p</span> irreducible y <span class="math">\bar f\ne0</span>, es decir <span class="math">p\nmid f</span>. Entonces <span class="math">\operatorname{mcd}(f,p)</span> divide a <span class="math">p</span>, y es <span class="math">1</span> o <span class="math">p</span> (salvo constante); no puede ser <span class="math">p</span>, porque <span class="math">p\nmid f</span>. Por Bézout (<a class="ref" href="#c09-euclides">Teorema 9.5</a>) <span class="math">uf+vp=1</span>, y módulo <span class="math">p</span>, <span class="math">\bar u\bar f=\bar1</span>: <span class="math">\bar f</span> es invertible. (<span class="math">\Rightarrow</span>) Si <span class="math">p=ab</span> con <span class="math">\deg a,\deg b&lt;d</span>, entonces <span class="math">\bar a,\bar b\ne0</span> (por grado, <span class="math">p</span> no los divide) pero <span class="math">\bar a\bar b=\bar p=0</span>: hay divisores de cero y no es cuerpo. La base: todo resto de grado menor que <span class="math">d</span> es combinación de <span class="math">1,x,\dots,x^{d-1}</span>, de manera única (por la unicidad de <a class="ref" href="#c09-euclideo">Teorema 9.1</a>). Por último, <span class="math">p(\bar x)=\overline{p(x)}=\bar0</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es la versión polinomial de «<span class="math">p</span> primo <span class="math">\Rightarrow</span> <span class="math">\mathbb Z/p\mathbb Z</span> es cuerpo», y el inverso sale de Euclides, como el inverso modular. El teorema equivale a que <span class="math">(p)</span> es maximal, la caracterización general de <a class="ref" href="06-anillos-e-ideales.html#c06-cociente-primo-maximal">Teorema 6.19</a>.</p></div><div class="enunciado enunciado-ejemplo" id="c09-ej-cociente"><p class="enunciado-t"><b>Ejemplo 9.16</b> <span class="nombre">(tres cuerpos fabricados con polinomios)</span></p><p>(1) <span class="math">\mathbb Q[x]/(x^2-2)</span> tiene base <span class="math">1,\bar x</span> y <span class="math">\bar x^2=2</span>: es <span class="math">\mathbb Q(\sqrt2)=\{a+b\sqrt2\}</span>. El inverso de <span class="math">1+\bar x</span> sale de <span class="math">(1+x)(x-1)=x^2-1\equiv1</span>: es <span class="math">\bar x-1</span>, o sea <span class="math">\frac1{1+\sqrt2}=\sqrt2-1</span>. (2) <span class="math">\mathbb F_2[x]/(x^2+x+1)</span> tiene exactamente cuatro elementos, <span class="math">0,1,\bar x,\bar x+1</span>, y <span class="math">\bar x(\bar x+1)=\bar x^2+\bar x=1</span>: es un cuerpo de <span class="math">4</span> elementos, que no es <span class="math">\mathbb Z/4\mathbb Z</span> (el <a href="12-cuerpos-finitos.html">capítulo 12</a> lo estudia). (3) En cambio <span class="math">\mathbb F_2[x]/(x^2+1)</span> <b>no</b> es cuerpo: <span class="math">x^2+1=(x+1)^2</span> y <span class="math">(\bar x+1)^2=0</span>.</p></div><figure class="fig fig-esquema" id="09-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="El anillo cociente K[x] módulo p. Arriba, un polinomio cualquiera f se reduce a su resto de dividir entre p, de grado menor que d, con d coeficientes en K. A la izquierda, si p es irreducible, cada resto distinto de cero tiene inverso por Bézout, u f más v p igual a 1, y el cociente es un cuerpo; el ejemplo es F2[x] módulo x al cuadrado más x más 1, con cuatro elementos. A la derecha, si p es producto de dos factores de grado menor, hay divisores de cero, a barra por b barra igual a cero; el ejemplo es F2[x] módulo x al cuadrado más 1, donde x más 1 al cuadrado es cero.">
+<defs><marker id="m09-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">K[x]/(p): LOS RESTOS MÓDULO p</text>
+<rect x="30" y="48" width="230" height="64" rx="8" class="caja c-red"/>
+<text x="145" y="75" class="t t-s t-b t-mono" text-anchor="middle">K[x]</text>
+<text x="145" y="93" class="t t-s t-m" text-anchor="middle">todos los polinomios f</text>
+<rect x="410" y="48" width="330" height="64" rx="8" class="caja c-red"/>
+<text x="575" y="75" class="t t-s t-b t-mono" text-anchor="middle">K[x]/(p), d = deg p</text>
+<text x="575" y="93" class="t t-s t-mono" text-anchor="middle">restos de grado &lt; d</text>
+<path d="M262 80 L406 80" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m09-d8-accent)"/>
+<text x="334" y="70" class="t t-xs t-mono" text-anchor="middle">f ↦ resto de f ÷ p</text>
+<text x="574" y="134" class="t t-xs t-m" text-anchor="middle">d coeficientes en K: base 1, x, …, x^(d−1)</text>
+<rect x="30" y="170" width="340" height="190" rx="8" class="caja c-enl"/>
+<text x="200" y="204" class="t t-s t-b k-enl" text-anchor="middle">p irreducible</text>
+<text x="200" y="230" class="t t-s" text-anchor="middle">todo resto ≠ 0 tiene inverso:</text>
+<text x="200" y="256" class="t t-s t-mono" text-anchor="middle">u·f + v·p = 1  ⇒  ū·f̄ = 1</text>
+<text x="200" y="282" class="t t-s t-b" text-anchor="middle">K[x]/(p) es un CUERPO</text>
+<text x="200" y="308" class="t t-s t-m" text-anchor="middle">ej.: F₂[x]/(x² + x + 1):</text>
+<text x="200" y="334" class="t t-s t-mono" text-anchor="middle">0, 1, x̄, x̄+1  y  x̄(x̄+1) = 1</text>
+<rect x="390" y="170" width="340" height="190" rx="8" class="caja c-apl"/>
+<text x="560" y="204" class="t t-s t-b k-apl" text-anchor="middle">p = a·b, factores propios</text>
+<text x="560" y="230" class="t t-s" text-anchor="middle">hay divisores de cero:</text>
+<text x="560" y="256" class="t t-s t-mono" text-anchor="middle">ā·b̄ = p̄ = 0</text>
+<text x="560" y="282" class="t t-s t-b" text-anchor="middle">K[x]/(p) NO es cuerpo</text>
+<text x="560" y="308" class="t t-s t-m" text-anchor="middle">ej.: F₂[x]/(x² + 1):</text>
+<text x="560" y="334" class="t t-s t-mono" text-anchor="middle">(x̄ + 1)² = x̄² + 1 = 0</text>
+<text x="380" y="392" class="t t-s t-b" text-anchor="middle">en el cuerpo, x̄ es una raíz de p: p(x̄) = 0</text>
+<text x="380" y="414" class="t t-xs t-m" text-anchor="middle">se fabrica una raíz que no estaba en K</text>
+</svg></div><figcaption><b>El cociente <span class="math">K[x]/(p)</span>.</b> Todo polinomio se reduce a su resto de grado menor que <span class="math">\deg p</span>. Si <span class="math">p</span> es irreducible, cada resto no nulo tiene inverso, y el símbolo <span class="math">x</span> se vuelve una raíz de <span class="math">p</span>.</figcaption></figure><div class="prose"><p>En otras palabras, <b>todo polinomio irreducible tiene una raíz en algún cuerpo más grande</b>, y ese cuerpo se construye. Es la semilla del <a href="11-extensiones-de-cuerpos.html">capítulo 11</a> (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-simple">Teorema 11.9</a>).</p></div></section>
+<section><h2>Construir los complejos como R[x]/(x² + 1)</h2><div class="prose"><p>El polinomio <span class="math">x^2+1</span> es irreducible sobre <span class="math">\mathbb R</span> (no tiene raíces reales: <a class="ref" href="#c09-grado-23">Proposición 9.13</a>). El teorema anterior da entonces un cuerpo de dimensión <span class="math">2</span> sobre <span class="math">\mathbb R</span> donde <span class="math">x^2+1</span> tiene una raíz. Es el de los complejos.</p></div><div class="enunciado enunciado-teorema" id="c09-complejos"><p class="enunciado-t"><b>Teorema 9.17</b> <span class="nombre">(<span class="math">\mathbb C\cong\mathbb R[x]/(x^2+1)</span>)</span></p><p>La función <span class="math">\mathbb R[x]/(x^2+1)\to\mathbb C</span> que manda la clase <span class="math">a+b\bar x</span> a <span class="math">a+bi</span> es un isomorfismo de cuerpos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-complejos">Teorema 9.17</a></summary><p>Por <a class="ref" href="#c09-cociente-cuerpo">Teorema 9.15</a>, cada elemento se escribe de una sola manera como <span class="math">a+b\bar x</span> con <span class="math">a,b\in\mathbb R</span>, así que la función está bien definida y es biyectiva. Conserva la suma, coordenada a coordenada. Para el producto, <span class="math">(a+b\bar x)(c+d\bar x)=ac+(ad+bc)\bar x+bd\,\bar x^2</span> y, como <span class="math">\bar x^2=-1</span> en el cociente, esto es <span class="math">(ac-bd)+(ad+bc)\bar x</span>, que va a <span class="math">(ac-bd)+(ad+bc)i=(a+bi)(c+di)</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La construcción <b>no supone que exista <span class="math">\sqrt{-1}</span></b>: la fabrica. Con ella la regla <span class="math">i^2=-1</span> deja de ser un truco y es la reducción módulo <span class="math">x^2+1</span> (<a href="https://aaramirez.github.io/mate-numeros/10-complejos.html" target="_blank" rel="noopener">Sistemas numéricos</a> construyó los complejos como pares de reales; es lo mismo, escrito con polinomios). Con otros polinomios cuadráticos sale lo que se espera: <span class="math">\mathbb R[x]/(x^2-1)\cong\mathbb R\times\mathbb R</span> (se parte: <span class="math">x^2-1=(x-1)(x+1)</span>) y <span class="math">\mathbb R[x]/(x^2)</span>, los números duales (<i>dual numbers</i>), que tiene un elemento <span class="math">\bar x\ne0</span> con <span class="math">\bar x^2=0</span>.</p></div><figure class="fig fig-comparacion" id="09-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Dos maneras de multiplicar lo mismo. A la izquierda, en R[x] módulo x al cuadrado más 1: 1 más 2x por 3 más x es 3 más 7x más 2x al cuadrado, y como x al cuadrado vale menos 1 módulo x al cuadrado más 1, el resultado es 1 más 7x. A la derecha, en los complejos: 1 más 2i por 3 más i es 3 más 7i más 2i al cuadrado, y como i al cuadrado es menos 1, el resultado es 1 más 7i. En el centro, la correspondencia a más b x con a más b i, con x al cuadrado igual a i al cuadrado igual a menos 1.">
+<defs><marker id="m09-d9-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m09-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">R[x]/(x² + 1) ≅ C: EL MISMO PRODUCTO</text>
+<text x="170" y="62" class="t t-s t-b k-red" text-anchor="middle">polinomios módulo x² + 1</text>
+<text x="590" y="62" class="t t-s t-b k-enl" text-anchor="middle">números complejos</text>
+<rect x="30" y="80" width="280" height="50" rx="10" class="caja c-red"/>
+<text x="170" y="111" class="t t-mono" text-anchor="middle">(1 + 2x)(3 + x)</text>
+<rect x="450" y="80" width="280" height="50" rx="10" class="caja c-enl"/>
+<text x="590" y="111" class="t t-mono" text-anchor="middle">(1 + 2i)(3 + i)</text>
+<path d="M312 105 L448 105" class="ln" style="stroke:var(--accent);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#m09-d9-accent)" marker-start="url(#m09-d9-accent)"/>
+<path d="M170 131 L170 148" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#m09-d9-muted)"/>
+<path d="M590 131 L590 148" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#m09-d9-muted)"/>
+<rect x="30" y="150" width="280" height="50" rx="10" class="caja c-red"/>
+<text x="170" y="181" class="t t-mono" text-anchor="middle">= 3 + 7x + 2x²</text>
+<rect x="450" y="150" width="280" height="50" rx="10" class="caja c-enl"/>
+<text x="590" y="181" class="t t-mono" text-anchor="middle">= 3 + 7i + 2i²</text>
+<path d="M312 175 L448 175" class="ln" style="stroke:var(--accent);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#m09-d9-accent)" marker-start="url(#m09-d9-accent)"/>
+<path d="M170 201 L170 218" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#m09-d9-muted)"/>
+<path d="M590 201 L590 218" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#m09-d9-muted)"/>
+<rect x="30" y="220" width="280" height="50" rx="10" class="caja c-red"/>
+<text x="170" y="251" class="t t-mono" text-anchor="middle">x² ≡ −1:  3 + 7x − 2</text>
+<rect x="450" y="220" width="280" height="50" rx="10" class="caja c-enl"/>
+<text x="590" y="251" class="t t-mono" text-anchor="middle">i² = −1:  3 + 7i − 2</text>
+<path d="M312 245 L448 245" class="ln" style="stroke:var(--accent);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#m09-d9-accent)" marker-start="url(#m09-d9-accent)"/>
+<path d="M170 271 L170 288" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#m09-d9-muted)"/>
+<path d="M590 271 L590 288" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#m09-d9-muted)"/>
+<rect x="30" y="290" width="280" height="50" rx="10" class="caja c-fis"/>
+<text x="170" y="321" class="t t-mono" text-anchor="middle">= 1 + 7x</text>
+<rect x="450" y="290" width="280" height="50" rx="10" class="caja c-fis"/>
+<text x="590" y="321" class="t t-mono" text-anchor="middle">= 1 + 7i</text>
+<path d="M312 315 L448 315" class="ln" style="stroke:var(--accent);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#m09-d9-accent)" marker-start="url(#m09-d9-accent)"/>
+<text x="380" y="97" class="t t-xs t-mono t-b" text-anchor="middle">a + bx ↔ a + bi</text>
+<text x="380" y="167" class="t t-xs t-mono t-b" text-anchor="middle">x ↔ i</text>
+<text x="380" y="237" class="t t-xs t-mono t-b" text-anchor="middle">x² ≡ −1 ↔ i² = −1</text>
+<text x="380" y="307" class="t t-xs t-mono t-b" text-anchor="middle">los dos coinciden</text>
+<text x="380" y="396" class="t t-s t-b" text-anchor="middle">no se supuso que existiera √−1: la fabrica x² + 1</text>
+<text x="380" y="418" class="t t-xs t-m" text-anchor="middle">reducir módulo x² + 1 es aplicar la regla i² = −1</text>
+</svg></div><figcaption><b>Dos maneras de multiplicar lo mismo.</b> A la izquierda, <span class="math">(1+2x)(3+x)</span> en <span class="math">\mathbb R[x]</span> y su reducción módulo <span class="math">x^2+1</span>; a la derecha, <span class="math">(1+2i)(3+i)</span>. El resultado, <span class="math">1+7x</span> o <span class="math">1+7i</span>, es el mismo.</figcaption></figure><div class="lab" id="09-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>C como R[x]/(x² + 1): multiplica dos polinomios lineales, reduce módulo x² + 1 y compara con el producto de los complejos</h3></div><p class="hint">Elige <span class="math">a+bx</span> y <span class="math">c+dx</span>. Se multiplican como polinomios, se reduce el <span class="math">x^2</span> con la división entre <span class="math">x^2+1</span> y se compara con el producto de <span class="math">a+bi</span> y <span class="math">c+di</span> en el plano complejo. (Un selector extra deja cambiar el módulo a <span class="math">x^2-1</span> o <span class="math">x^2</span>, para ver qué se rompe.)</p><style>
+[id="09-lab-5"] .aa9e-fila{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:4px 0}
+[id="09-lab-5"] .aa9e-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="09-lab-5"] .aa9e-fila label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="09-lab-5"] .aa9e-fila input[type=number]{width:4.4em;font:600 .95rem var(--f-mono);padding:4px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="09-lab-5"] .aa9e-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+[id="09-lab-5"] .aa9e-par>div{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font:500 .9rem var(--f-mono);overflow-x:auto;display:grid;gap:3px}
+[id="09-lab-5"] .aa9e-par>div b{font:700 .74rem var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+[id="09-lab-5"] .aa9e-par .pol{border-color:var(--accent);background:var(--accent-soft)}
+[id="09-lab-5"] .aa9e-par .cx{border-color:var(--c-apl);background:var(--c-apl-s)}
+@media (max-width:640px){[id="09-lab-5"] .aa9e-par{grid-template-columns:minmax(0,1fr)}}
+[id="09-lab-5"] .readout .big{display:block}
+[id="09-lab-5"] canvas{max-width:100%}
+</style>
+<div class="aa9e-fila">
+  <b>Primer polinomio</b>
+  <label>a <input type="number" id="aa9e-a" min="-4" max="4" step="0.5" value="1"></label>
+  <label>b <input type="number" id="aa9e-b" min="-4" max="4" step="0.5" value="2"></label>
+  <b>Segundo</b>
+  <label>c <input type="number" id="aa9e-c" min="-4" max="4" step="0.5" value="3"></label>
+  <label>d <input type="number" id="aa9e-d" min="-4" max="4" step="0.5" value="1"></label>
+</div>
+<div class="opciones">
+  <label>Se reduce módulo
+    <select id="aa9e-m"><option value="1" selected>x² + 1 (irreducible sobre ℝ)</option><option value="-1">x² − 1 (extra: se parte)</option><option value="0">x² (extra: factor repetido)</option></select></label>
+</div>
+<div class="aa9e-par" id="aa9e-par"></div>
+<canvas id="aa9e-cv" role="img" aria-label="Plano complejo con los números a más b i y c más d i, su producto complejo y el punto que forman los coeficientes del producto reducido módulo el polinomio elegido."></canvas>
+<p class="hint">(a + bx)(c + dx) se multiplica como polinomios y se reduce con la división entre el módulo. Si el módulo es x² + 1, el resultado cae exactamente en el producto de los complejos (a + bi)(c + di). Con otros módulos, no.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>a + bi</span><span><i style="background:var(--c-apl)"></i>c + di</span><span><i style="background:var(--good)"></i>(a + bi)(c + di) en ℂ</span><span><i style="background:var(--warm)"></i>el producto reducido, como punto (coeficiente de 1, coeficiente de x)</span></div>
+<div class="readout texto" id="aa9e-out" aria-live="polite"></div></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c09-ejr-1"><p class="enunciado-t"><b>Ejercicio 9.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Divide <span class="math">f=2x^4-x^3+3x-5</span> entre <span class="math">g=x^2-x+1</span> sobre <span class="math">\mathbb Q</span>. Da cociente y resto y comprueba <span class="math">f=gq+r</span>.</p></div><details class="pista"><summary>Pista</summary><p>Mata el término principal con <span class="math">2x^2\cdot g</span> y sigue con lo que quede.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">2x^2\cdot g=2x^4-2x^3+2x^2</span>, y queda <span class="math">x^3-2x^2+3x-5</span>; luego <span class="math">x\cdot g=x^3-x^2+x</span> y queda <span class="math">-x^2+2x-5</span>; luego <span class="math">-1\cdot g</span> y queda <span class="math">x-4</span>, de grado menor que <span class="math">2</span>. Entonces <span class="math">q=2x^2+x-1</span> y <span class="math">r=x-4</span>. Se comprueba: <span class="math">(x^2-x+1)(2x^2+x-1)=2x^4-x^3+2x-1</span>, y sumando <span class="math">x-4</span> se recupera <span class="math">f</span>.</p></details><div class="ejercicio" id="c09-ejr-2"><p class="enunciado-t"><b>Ejercicio 9.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\operatorname{mcd}(x^4-1,\ x^3-1)</span> sobre <span class="math">\mathbb Q</span> con el algoritmo de Euclides.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x^4-1=x(x^3-1)+(x-1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x^4-1=x\,(x^3-1)+(x-1)</span> y <span class="math">x^3-1=(x^2+x+1)(x-1)</span>, resto <span class="math">0</span>. El último resto no nulo es <span class="math">x-1</span>: <span class="math">\operatorname{mcd}=x-1</span>. Es la única raíz común.</p></details><div class="ejercicio" id="c09-ejr-3"><p class="enunciado-t"><b>Ejercicio 9.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide si <span class="math">x^3+x+1</span> y <span class="math">x^3+x^2+1</span> son irreducibles sobre <span class="math">\mathbb F_2</span>, y si <span class="math">x^2+1</span> lo es sobre <span class="math">\mathbb F_3</span> y sobre <span class="math">\mathbb F_5</span>.</p></div><details class="pista"><summary>Pista</summary><p>Grado 2 o 3: basta buscar raíces (<a class="ref" href="#c09-grado-23">Proposición 9.13</a>).</p></details><details class="solucion"><summary>Solución</summary><p>Sobre <span class="math">\mathbb F_2</span>, <span class="math">x^3+x+1</span> vale <span class="math">1</span> en <span class="math">0</span> y en <span class="math">1</span> (<span class="math">1+1+1=1</span>): sin raíces, irreducible. Igual <span class="math">x^3+x^2+1</span> (vale <span class="math">1</span> en <span class="math">0</span> y <span class="math">1+1+1=1</span> en <span class="math">1</span>). Sobre <span class="math">\mathbb F_3</span>, <span class="math">x^2+1</span> vale <span class="math">1,2,2</span> en <span class="math">0,1,2</span>: irreducible. Sobre <span class="math">\mathbb F_5</span>, <span class="math">2^2+1=5=0</span>: reducible, <span class="math">(x-2)(x+2)</span>.</p></details><div class="ejercicio" id="c09-ejr-4"><p class="enunciado-t"><b>Ejercicio 9.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra con Eisenstein que <span class="math">x^4+x^3+x^2+x+1</span> es irreducible sobre <span class="math">\mathbb Q</span> y, más en general, que <span class="math">\Phi_p(x)=x^{p-1}+\cdots+x+1</span> lo es para todo primo <span class="math">p</span>.</p></div><details class="pista"><summary>Pista</summary><p>Sustituye <span class="math">x\mapsto x+1</span> y usa <span class="math">\Phi_p(x)=\frac{x^p-1}{x-1}</span>; los coeficientes de <span class="math">(x+1)^p-1</span> son <span class="math">\binom pk</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\Phi_p(x+1)=\frac{(x+1)^p-1}{x}=\sum_{k=1}^{p}\binom pk x^{k-1}=x^{p-1}+\binom p{p-1}x^{p-2}+\cdots+\binom p2x+p</span>. Todos los coeficientes salvo el principal son múltiplos de <span class="math">p</span> (porque <span class="math">p\mid\binom pk</span> si <span class="math">0&lt;k&lt;p</span>) y el término constante es <span class="math">p</span>, no múltiplo de <span class="math">p^2</span>. Eisenstein con <span class="math">p</span>.</p></details><div class="ejercicio" id="c09-ejr-5"><p class="enunciado-t"><b>Ejercicio 9.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Factoriza <span class="math">6x^2+x-2</span> en <span class="math">\mathbb Z[x]</span> y explica con el lema de Gauss qué le pasa a <span class="math">x^2+\tfrac16x-\tfrac13</span> sobre <span class="math">\mathbb Q</span>.</p></div><details class="pista"><summary>Pista</summary><p>Busca dos enteros que sumen <span class="math">1</span> y multipliquen <span class="math">-12</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">6x^2+x-2=6x^2+4x-3x-2=(3x+2)(2x-1)</span>. Dividiendo entre <span class="math">6</span>: <span class="math">x^2+\tfrac16x-\tfrac13=(x+\tfrac23)(x-\tfrac12)</span>. Es primitivo y se factoriza sobre <span class="math">\mathbb Q</span>, luego sobre <span class="math">\mathbb Z</span> con factores <span class="math">3x+2</span> y <span class="math">2x-1</span> (<a class="ref" href="#c09-gauss">Teorema 9.8</a>).</p></details><div class="ejercicio" id="c09-ejr-6"><p class="enunciado-t"><b>Ejercicio 9.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathbb Q[x]/(x^2-2)</span>, calcula el inverso de <span class="math">3+\bar x</span> con el algoritmo de Euclides.</p></div><details class="pista"><summary>Pista</summary><p>Busca <span class="math">u</span> con <span class="math">u\,(3+x)\equiv1\pmod{x^2-2}</span>. Divide <span class="math">x^2-2</span> entre <span class="math">x+3</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x^2-2=(x+3)(x-3)+7</span>, así que <span class="math">(x+3)(3-x)=9-x^2=7-(x^2-2)\equiv7</span>. Entonces <span class="math">(3+\bar x)\cdot\frac{3-\bar x}7=1</span>: el inverso es <span class="math">\frac{3-\bar x}{7}</span>, o sea <span class="math">\frac1{3+\sqrt2}=\frac{3-\sqrt2}{7}</span>.</p></details><div class="ejercicio" id="c09-ejr-7"><p class="enunciado-t"><b>Ejercicio 9.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\mathbb R[x]/(x^2-1)</span> no es un cuerpo y que es isomorfo a <span class="math">\mathbb R\times\mathbb R</span>.</p></div><details class="pista"><summary>Pista</summary><p>Manda la clase de <span class="math">f</span> a <span class="math">(f(1),f(-1))</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\bar x-1</span> y <span class="math">\bar x+1</span> son no nulos y su producto es <span class="math">\bar x^2-1=0</span>: hay divisores de cero. La función <span class="math">\bar f\mapsto(f(1),f(-1))</span> está bien definida (si <span class="math">(x^2-1)\mid f-g</span> entonces <span class="math">f-g</span> vale cero en <span class="math">\pm1</span>), conserva sumas y productos, y es biyectiva: <span class="math">a+b\bar x\mapsto(a+b,a-b)</span> tiene inversa <span class="math">(s,t)\mapsto\frac{s+t}2+\frac{s-t}2\bar x</span>.</p></details><div class="ejercicio" id="c09-ejr-8"><p class="enunciado-t"><b>Ejercicio 9.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">p</span> un primo y <span class="math">f\in\mathbb Z[x]</span> mónico. Demuestra que si <span class="math">f</span> módulo <span class="math">p</span> es irreducible en <span class="math">\mathbb F_p[x]</span> entonces <span class="math">f</span> es irreducible en <span class="math">\mathbb Q[x]</span>, y usa <span class="math">x^3+x+1</span> para un caso concreto.</p></div><details class="pista"><summary>Pista</summary><p>Una factorización de <span class="math">f</span> sobre <span class="math">\mathbb Z</span> (por Gauss) se reduce módulo <span class="math">p</span> conservando los grados, porque <span class="math">f</span> es mónico.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">f=gh</span> en <span class="math">\mathbb Q[x]</span> con grados menores, por Gauss se puede suponer <span class="math">g,h\in\mathbb Z[x]</span> y, como <span class="math">f</span> es mónico, mónicos. Reduciendo módulo <span class="math">p</span> queda <span class="math">\bar f=\bar g\bar h</span> con grados iguales a los originales: factorización propia en <span class="math">\mathbb F_p[x]</span>, contra la hipótesis. Para <span class="math">x^3+x+1</span> módulo <span class="math">2</span> (irreducible por <a class="ref" href="#c09-grado-23">Proposición 9.13</a>), es irreducible sobre <span class="math">\mathbb Q</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Euclides y Bézout con verificación</h3></div><div class="code-copia"><pre><code>Dame dos polinomios de grado 4 y 3 con coeficientes enteros que tengan un factor común. Yo calculo el mcd y la identidad de Bézout a mano, sin que me adelantes la respuesta; luego comprueba cada paso, y si me equivoqué, dime en qué división. Al final pídeme que lo verifique con `gcdex` de SymPy.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Eisenstein sirve aquí?</h3></div><div class="code-copia"><pre><code>Propón cinco polinomios con coeficientes enteros y para cada uno pídeme que diga si Eisenstein con algún primo (con o sin desplazar $x\mapsto x+a$) garantiza la irreducibilidad sobre $\mathbb Q$. No me des la respuesta: guíame con preguntas, y en los casos donde falla pídeme que pruebe con raíces racionales o con la reducción módulo $p$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cocientar K[x] por un polinomio irreducible fabrica un cuerpo donde ese polinomio tiene raíz.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué <span class="math">K[x]</span> es un dominio euclídeo?</summary><p>Porque se puede dividir con resto, <span class="math">f=gq+r</span> con <span class="math">r=0</span> o <span class="math">\deg r&lt;\deg g</span>, usando que <span class="math">K</span> es cuerpo para invertir el coeficiente principal.</p></details><details><summary>¿Qué dice la identidad de Bézout para polinomios?</summary><p><span class="math">\operatorname{mcd}(f,g)=uf+vg</span> para algunos <span class="math">u,v\in K[x]</span>, que salen de subir por el algoritmo de Euclides.</p></details><details><summary>¿Cuántas raíces puede tener un polinomio de grado <span class="math">n</span> sobre un cuerpo?</summary><p>A lo sumo <span class="math">n</span>; en <span class="math">\mathbb Z/8\mathbb Z</span> falla porque no es dominio (<span class="math">x^2-1</span> tiene cuatro raíces).</p></details><details><summary>¿Qué afirma el lema de Gauss?</summary><p>Un polinomio con coeficientes enteros primitivo es irreducible sobre <span class="math">\mathbb Z</span> si y solo si lo es sobre <span class="math">\mathbb Q</span> (el producto de primitivos es primitivo).</p></details><details><summary>¿Cuándo garantiza Eisenstein la irreducibilidad?</summary><p>Si <span class="math">p</span> no divide al coeficiente principal, divide a todos los demás y <span class="math">p^2</span> no divide al término constante.</p></details><details><summary>¿Cuándo basta buscar raíces para decidir la irreducibilidad?</summary><p>En grado <span class="math">2</span> o <span class="math">3</span>; en grado <span class="math">4</span> o más no basta (<span class="math">x^4+4</span> no tiene raíces racionales y es reducible).</p></details><details><summary>¿Por qué <span class="math">\mathbb C\cong\mathbb R[x]/(x^2+1)</span>?</summary><p>Porque <span class="math">x^2+1</span> es irreducible sobre <span class="math">\mathbb R</span>, así que el cociente es un cuerpo de dimensión <span class="math">2</span> donde <span class="math">\bar x^2=-1</span>, que se identifica con <span class="math">a+bi</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se demuestra el teorema fundamental del álgebra y por qué todas las demostraciones usan algo de análisis?<small>Pista: busca «fundamental theorem of algebra proof Liouville topological».</small></li><li>¿Qué es el resultante de dos polinomios y qué relación tiene con su mcd?<small>Pista: busca «resultant Sylvester matrix gcd».</small></li><li>¿Por qué el polinomio ciclotómico <span class="math">\Phi_n(x)</span> es irreducible sobre <span class="math">\mathbb Q</span> para todo <span class="math">n</span> y no solo para <span class="math">n</span> primo?<small>Pista: busca «cyclotomic polynomial irreducibility proof».</small></li><li>¿Qué es la factorización libre de cuadrados y por qué es el primer paso de los programas que factorizan?<small>Pista: busca «square-free factorization polynomial gcd derivative».</small></li><li>¿Cuántos polinomios mónicos irreducibles de grado <span class="math">n</span> hay sobre <span class="math">\mathbb F_p</span>, y cómo se cuentan con la fórmula de Gauss y la inversión de Möbius?<small>Pista: busca «number of irreducible polynomials over finite field Moebius».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Polynomial_greatest_common_divisor" target="_blank" rel="noopener">Polynomial greatest common divisor <small>el algoritmo de Euclides para polinomios y sus variantes, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Gauss%27s_lemma_(polynomial)" target="_blank" rel="noopener">Gauss's lemma (polynomials) <small>los enunciados sobre contenido y primitivos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Eisenstein%27s_criterion" target="_blank" rel="noopener">Eisenstein's criterion <small>el criterio, la demostración y el truco del desplazamiento, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Factorization_of_polynomials" target="_blank" rel="noopener">Factorization of polynomials <small>Berlekamp, Cantor-Zassenhaus, Hensel y LLL, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/polys/basics.html" target="_blank" rel="noopener">Polinomios en SymPy <small>documentación de <code>Poly</code>, <code>gcd</code> y <code>factor_list</code>, en inglés</small></a><a class="vid" href="https://flintlib.org/" target="_blank" rel="noopener">FLINT <small>la biblioteca que factoriza polinomios sobre enteros y cuerpos finitos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Polynomial_ring" target="_blank" rel="noopener">Polynomial ring, en Wikipedia <small>anillos de polinomios, división y factorización, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>$('#aa9a-'+id);
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    one(){return this.n===1&&this.d===1;}
+    neg(){return this.n<0;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  // polinomios: arreglo de Fr de menor a mayor grado, sin ceros al final
+  const trim=p=>{p=p.slice();while(p.length&&p[p.length-1].z())p.pop();return p;};
+  const deg=p=>p.length-1;
+  const padd=(p,q)=>trim(Array.from({length:Math.max(p.length,q.length)},(_,i)=>(p[i]||fr(0)).add(q[i]||fr(0))));
+  const psub=(p,q)=>trim(Array.from({length:Math.max(p.length,q.length)},(_,i)=>(p[i]||fr(0)).sub(q[i]||fr(0))));
+  const pmul=(p,q)=>{if(!p.length||!q.length)return [];const r=Array.from({length:p.length+q.length-1},()=>fr(0));p.forEach((a,i)=>q.forEach((b,j)=>{r[i+j]=r[i+j].add(a.mul(b));}));return trim(r);};
+  const pdiv=(f,g)=>{let r=f.slice(),q=Array.from({length:Math.max(1,f.length)},()=>fr(0));
+    while(r.length&&r.length>=g.length){const k=r.length-g.length,c=r[r.length-1].div(g[g.length-1]);q[k]=c;
+      r=psub(r,pmul([...Array(k).fill(fr(0)),c],g));}
+    return {q:trim(q),r};};
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const sup=n=>String(n).split('').map(c=>SUP[+c]).join('');
+  const fs=c=>{const a=Math.abs(c.n),t=c.d===1?String(a):a+'/'+c.d;return t;};
+  const ps=p=>{if(!p.length)return '0';const t=[];
+    for(let k=p.length-1;k>=0;k--){const c=p[k];if(c.z())continue;
+      const unit=Math.abs(c.n)===1&&c.d===1;
+      let m;
+      if(k===0)m=fs(c);
+      else{const co=unit?'':(c.d===1?fs(c):'('+fs(c)+')');m=co+'x'+(k===1?'':sup(k));}
+      t.push({neg:c.neg(),m});}
+    return t.map((u,i)=>(i===0?(u.neg?'−':''):(u.neg?' − ':' + '))+u.m).join('');};
+  const parse=s=>{const t=s.split(/[,;\s]+/).filter(x=>x!=='');if(!t.length)return null;const r=[];
+    for(const x of t){const m=x.replace('−','-').match(/^(-?\d+)(?:\/(\d+))?$/);if(!m)return null;if(m[2]!==undefined&&+m[2]===0)return null;r.push(fr(+m[1],m[2]===undefined?1:+m[2]));}
+    return trim(r.reverse());};
+  let seq=[]; // restos: [{p,etiqueta}]
+  const dib=canvasWidget(el('cv'),w=>w<520?0.7:0.34,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!seq.length)return;
+    const n=seq.length,mx=Math.max(1,...seq.map(s=>Math.max(0,deg(s.p)))),l=40,r=10,t=14,b=34;
+    const bw=Math.min(54,(w-l-r)/n-8),ph=h-t-b;
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';
+    ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');ctx.textAlign='right';
+    for(let g=0;g<=mx;g++){const y=t+ph-g*ph/(mx+0.4);ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(w-r,y);ctx.stroke();ctx.fillText(String(g),l-6,y);}
+    seq.forEach((s,i)=>{const d=s.p.length?deg(s.p):-1,x=l+(i+0.5)*(w-l-r)/n,hh=d<0?3:(d+0.6)*ph/(mx+0.4);
+      ctx.fillStyle=s.mcd?tok('--good'):(i<2?tok('--accent'):tok('--c-apl'));
+      ctx.beginPath();ctx.roundRect(x-bw/2,t+ph-hh,bw,hh,4);ctx.fill();
+      ctx.fillStyle=tok('--ink');ctx.textAlign='center';if(d>=0)ctx.fillText(String(d),x,t+ph-hh-9);
+      ctx.fillStyle=tok('--muted');ctx.fillText(s.nom,x,t+ph+14);});
+    ctx.save();ctx.translate(12,t+ph/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillStyle=tok('--muted');ctx.fillText('grado',0,0);ctx.restore();
+  });
+  function leer(){
+    const f=parse(el('f').value),g=parse(el('g').value),o=el('out'),P=el('pasos');
+    P.innerHTML='';seq=[];
+    if(!f||!g||!f.length||!g.length){o.innerHTML='<span class="warn">Escribe dos polinomios no nulos: números enteros o fracciones como 1/2, separados por comas (de mayor a menor grado).</span>';dib();return;}
+    let A=f,B=g;
+    seq.push({p:A,nom:'f'});seq.push({p:B,nom:'g'});
+    let cambio=false;
+    if(deg(A)<deg(B)){const t=A;A=B;B=t;seq[0]={p:A,nom:'f'};seq[1]={p:B,nom:'g'};cambio=true;}
+    // Bézout: u0 f + v0 g = f; u1 f + v1 g = g
+    let u0=[fr(1)],v0=[],u1=[],v1=[fr(1)],r0=A,r1=B,k=0;
+    const pasos=[];
+    while(r1.length){
+      const {q,r}=pdiv(r0,r1);k++;
+      pasos.push({a:r0,b:r1,q,r,k});
+      const u2=psub(u0,pmul(q,u1)),v2=psub(v0,pmul(q,v1));
+      u0=u1;v0=v1;u1=u2;v1=v2;r0=r1;r1=r;
+      seq.push({p:r,nom:'r'+k});
+      if(k>40)break;}
+    seq[seq.length-1].nom='r=0';
+    seq[seq.length-2].mcd=true;
+    // r0 es el último resto no nulo; u0,v0 sus coeficientes (de la iteración anterior): recalcular
+    const sc=r0[r0.length-1];
+    const dmon=r0.map(c=>c.div(sc)),U=u0.map(c=>c.div(sc)),V=v0.map(c=>c.div(sc));
+    pasos.forEach(s=>{const d=document.createElement('div');d.className='aa9a-paso'+(s.r.length?'':' u');
+      d.innerHTML='<small>paso '+s.k+'</small>'+ps(s.a)+'  =  ('+ps(s.q)+')·('+ps(s.b)+')  +  ('+(s.r.length?ps(s.r):'0')+')';P.appendChild(d);});
+    const L=[];
+    if(cambio)L.push('<span>Se intercambiaron los dos para que f tenga el mayor grado; el mcd no cambia.</span>');
+    L.push('<span class="big">mcd(f, g) = '+ps(dmon)+'</span>');
+    const rel=deg(dmon)===0;
+    L.push('<span>'+(pasos.length)+' '+(pasos.length===1?'división':'divisiones')+'; los grados de los restos bajan: '+seq.filter(s=>s.p.length).map(s=>deg(s.p)).join(' → ')+' → resto 0.</span>');
+    const chk=padd(pmul(U,A),pmul(V,B));
+    const okb=chk.length===dmon.length&&chk.every((c,i)=>c.n===dmon[i].n&&c.d===dmon[i].d);
+    L.push('<span>Bézout: ('+ps(U)+')·f + ('+ps(V)+')·g = '+ps(dmon)+'  '+(okb?'(comprobado multiplicando y sumando: ✓)':'(¡no cuadra!)')+'</span>');
+    L.push('<span class="ok">'+(rel?'f y g son primos relativos: el mcd es 1, sin raíces comunes (ni siquiera complejas: Euclides no depende del cuerpo).':'f y g comparten el factor '+ps(dmon)+': sus raíces comunes son las de ese polinomio.')+'</span>');
+    o.innerHTML=L.join('');dib();
+  }
+  el('f').addEventListener('input',leer);el('g').addEventListener('input',leer);
+  el('pre').addEventListener('change',e=>{const [a,b]=e.target.value.split('|');el('f').value=a.replace(/,/g,', ');el('g').value=b.replace(/,/g,', ');leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const el=id=>$('#aa9c-'+id);
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const mcm=(a,b)=>a/mg(a,b)*b;
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const sup=n=>String(n).split('').map(c=>SUP[+c]).join('');
+  const sg=n=>n<0?'−'+(-n):String(n);
+  const fs=c=>c.d===1?String(Math.abs(c.n)):Math.abs(c.n)+'/'+c.d;
+  // polinomio de Fr, coeficientes de mayor a menor grado
+  const ps=a=>{const t=[];const N=a.length-1;
+    a.forEach((c,i)=>{const k=N-i;if(c.z())return;const unit=Math.abs(c.n)===1&&c.d===1;
+      let m;if(k===0)m=fs(c);else{const co=unit?'':(c.d===1?fs(c):'('+fs(c)+')');m=co+'x'+(k===1?'':sup(k));}
+      t.push({neg:c.n<0,m});});
+    return t.length?t.map((u,i)=>(i===0?(u.neg?'−':''):(u.neg?' − ':' + '))+u.m).join(''):'0';};
+  const pi=a=>ps(a.map(x=>fr(x))); // polinomio entero (mayor a menor)
+  const parse=s=>{const t=s.split(/[,;\s]+/).filter(x=>x!=='');if(!t.length)return null;const r=[];
+    for(const x of t){const m=x.replace('−','-').match(/^(-?\d+)(?:\/(\d+))?$/);if(!m)return null;if(m[2]!==undefined&&+m[2]===0)return null;r.push(fr(+m[1],m[2]===undefined?1:+m[2]));}
+    while(r.length&&r[0].z())r.shift();return r;};
+  // división exacta en Z[x]: a, b de mayor a menor; devuelve cociente o null
+  const divZ=(a,b)=>{let r=a.slice();const q=[];
+    while(r.length>=b.length){if(r[0]%b[0]!==0)return null;const c=r[0]/b[0];q.push(c);for(let i=0;i<b.length;i++)r[i]-=c*b[i];r.shift();}
+    return r.every(v=>v===0)?q:null;};
+  const divisores=n=>{n=Math.abs(n);const r=[];for(let d=1;d<=n;d++)if(n%d===0)r.push(d);return r;};
+  let datos=null;
+  function calcula(f){
+    const N=f.length-1;
+    let D=1;f.forEach(c=>{D=mcm(D,c.d);});
+    const ent=f.map(c=>c.n*(D/c.d));
+    let cont=ent.reduce((g,v)=>mg(g,v),0);
+    const f0=ent.map(v=>v/cont);
+    // factores primitivos
+    const fac=[];let h=f0.slice();const raices=[];
+    let sig=1;
+    for(;;){
+      if(h.length<=1)break;
+      let hallado=null;
+      if(h[h.length-1]===0){hallado=[0,1];}
+      else{
+        const an=h[0],a0=h[h.length-1];
+        outer:for(const e of divisores(an))for(const d of divisores(a0))for(const s of [1,-1]){
+          if(mg(d,e)!==1)continue;
+          // raíz s*d/e: ¿h(s d/e)=0? multiplicando: sum h_i d^(k) e^(n-k)
+          const n=h.length-1;let v=0;h.forEach((c,i)=>{const k=n-i;v+=c*Math.pow(s*d,k)*Math.pow(e,n-k);});
+          if(v===0){hallado=[s*d,e];break outer;}}}
+      if(!hallado)break;
+      const [d,e]=hallado;
+      const g=[e,-d]; // e x − d
+      const q=divZ(h,g);
+      if(!q)break; // no debería pasar (lema de Gauss)
+      fac.push(g);raices.push(fr(d,e));h=q;}
+    let resto=null;
+    if(h.length>1)resto=h;else if(h.length===1&&h[0]!==1)sig=h[0];
+    return {N,D,cont,f0,fac,raices,resto,sig,f};
+  }
+  const dib=canvasWidget(el('cv'),w=>w<520?0.8:0.42,(ctx,w,h)=>{
+    if(!datos){ctx.clearRect(0,0,w,h);return;}
+    const f=datos.f,rs=datos.raices.map(r=>r.v());
+    const ev=x=>f.reduce((s,c)=>s*x+c.v(),0);
+    let lo=-3,hi=3;rs.forEach(r=>{lo=Math.min(lo,r-1);hi=Math.max(hi,r+1);});
+    let y0=Infinity,y1=-Infinity;for(let i=0;i<=80;i++){const y=ev(lo+(hi-lo)*i/80);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+    y0=Math.max(y0,-15);y1=Math.min(y1,15);if(y1-y0<2){y0-=1;y1+=1;}
+    const F=frame(ctx,w,h,{x0:lo,x1:hi,y0:Math.min(y0,-.5),y1:Math.max(y1,.5),etiqueta:n=>Lab.short(n).replace('.',',').replace('-','−')});
+    curve(ctx,F,ev,tok('--accent'),2.6);
+    rs.forEach(r=>{dot(ctx,F.X(r),F.Y(0),tok('--warm'),6.5);});
+    ctx.font='12px '+tok('--f-mono');ctx.fillStyle=tok('--warm');ctx.textAlign='center';ctx.textBaseline='top';
+    datos.raices.forEach(r=>ctx.fillText(r.d===1?sg(r.n):sg(r.n)+'/'+r.d,F.X(r.v()),F.Y(0)+9));
+  });
+  function leer(){
+    const f=parse(el('f').value),P=el('par'),o=el('out');
+    if(!f||f.length<3||f.length>4){datos=null;P.innerHTML='';o.innerHTML='<span class="warn">Escribe de 3 a 4 coeficientes racionales (grado 2 o 3), separados por comas, con el primero distinto de 0. Ejemplo: 1, 1/6, -1/3.</span>';dib();return;}
+    const d=datos=calcula(f);
+    const lcf=f[0];
+    // factores mónicos sobre Q
+    const mon=d.fac.map(g=>[fr(1),fr(g[1],g[0])]);
+    let monRest=null;if(d.resto){const l=d.resto[0];monRest=d.resto.map(v=>fr(v,l));}
+    const nF=d.fac.length+(d.resto?1:0),pa=t=>nF>1?'('+t+')':t;
+    const partesQ=mon.map(m=>pa(ps(m))).concat(monRest?[pa(ps(monRest))]:[]);
+    const partesZ=d.fac.map(g=>pa(pi(g))).concat(d.resto?[pa(pi(d.resto))]:[]);
+    // constante global sobre Z: f = (cont/D) * sig * prod(primitivos)
+    const k=fr(d.cont*d.sig,d.D);
+    P.innerHTML='<div class="q"><b>Sobre ℚ (factores mónicos)</b>f = '+(lcf.n===1&&lcf.d===1?'':'('+(lcf.n<0?'−':'')+fs(lcf)+')·')+(partesQ.join('·')||'1')+'</div><div class="z"><b>Sobre ℤ (factores primitivos)</b>f = '+(k.n===1&&k.d===1?'':'('+(k.n<0?'−':'')+fs(k)+')·')+(partesZ.join('·')||'1')+'</div>';
+    const L=[];
+    L.push('<span class="big">f = '+ps(f)+'</span>');
+    L.push('<span>Denominador común D = '+d.D+'. D·f = '+pi(f.map(c=>c.n*(d.D/c.d)))+', de contenido '+d.cont+'. El polinomio primitivo es f₀ = '+pi(d.f0)+'  y  f = '+(d.cont===d.D?'f₀':'('+(d.D===1?d.cont:d.cont+'/'+d.D)+')·f₀')+'.</span>');
+    if(d.fac.length){
+      L.push('<span>Raíces racionales encontradas (±d/e, con d | término constante y e | coeficiente principal de f₀): '+d.raices.map(r=>r.d===1?sg(r.n):sg(r.n)+'/'+r.d).join(', ')+'. Cada raíz d/e da el factor primitivo e·x − d: '+d.fac.map(g=>pi(g)).join(',  ')+'.</span>');
+      L.push('<span class="ok">Lema de Gauss en acción: al dividir f₀ entre cada factor primitivo el cociente sale con coeficientes <b>enteros</b> sin haberlo pedido, y el producto de primitivos es primitivo. Las fracciones de los factores mónicos ('+mon.map(m=>fs(m[1])).join(', ')+') se juntan en una sola constante: f = ('+(k.n<0?'−':'')+fs(k)+')·'+partesZ.join('·')+(d.resto?'':'')+'.</span>');}
+    else L.push('<span>f₀ no tiene raíces racionales.</span>');
+    if(d.resto){L.push('<span>'+(d.N<=3?'Lo que queda, '+pi(d.resto)+', no tiene raíces racionales y su grado es '+(d.resto.length-1)+' ≤ 3: es irreducible sobre ℚ (y, por Gauss, sobre ℤ).':'Queda un factor de grado '+(d.resto.length-1)+'.')+'</span>');}
+    L.push('<span class="ok">'+(d.resto&&d.fac.length===0?'f es irreducible sobre ℚ.':d.fac.length===d.N?'f se parte en factores lineales: '+d.N+' raíces racionales.':'f se factoriza sobre ℚ y sobre ℤ con los factores de arriba; los exponentes coinciden en las dos factorizaciones.')+'</span>');
+    o.innerHTML=L.join('');dib();
+  }
+  el('f').addEventListener('input',leer);
+  el('pre').addEventListener('change',e=>{el('f').value=e.target.value;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const el=id=>$('#aa9b-'+id);
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const sg=n=>n<0?'−'+(-n):String(n);
+  const sup=n=>String(n).split('').map(c=>SUP[+c]).join('');
+  const PR=[2,3,5,7,11,13];
+  const primos=[];for(let q=2;q<=61;q++){let ok=true;for(let d=2;d*d<=q;d++)if(q%d===0){ok=false;break;}if(ok)primos.push(q);}
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  let n=3,c=[1,0,1,1]; // c[k] = coeficiente de x^k
+  let p=2,s=0;
+  PR.forEach(q=>{const o=document.createElement('option');o.value=q;o.textContent=q;el('p').appendChild(o);});
+  const pol=(a)=>{const t=[];for(let k=a.length-1;k>=0;k--){const v=a[k];if(v===0)continue;const m=k===0?String(Math.abs(v)):(Math.abs(v)===1?'':String(Math.abs(v)))+'x'+(k===1?'':sup(k));t.push({neg:v<0,m});}
+    return t.length?t.map((u,i)=>(i===0?(u.neg?'−':''):(u.neg?' − ':' + '))+u.m).join(''):'0';};
+  const desplaza=(a,h)=>{ // f(x+h)
+    let r=[0];for(let k=a.length-1;k>=0;k--){ // Horner: r = r*(x+h) + a[k]
+      const nr=Array(r.length+1).fill(0);r.forEach((v,i)=>{nr[i+1]+=v;nr[i]+=v*h;});nr[0]+=a[k];r=nr;}
+    while(r.length>1&&r[r.length-1]===0)r.pop();return r;};
+  const crea=()=>{const co=el('co');co.innerHTML='';
+    for(let k=n;k>=0;k--){const l=document.createElement('label');l.innerHTML=(k===0?'1':k===1?'x':'x'+sup(k))+' ';
+      const i=document.createElement('input');i.type='number';i.min=-99;i.max=99;i.step=1;i.id='aa9b-c'+k;i.value=c[k]||0;i.setAttribute('aria-label','coeficiente de x elevado a '+k);
+      i.addEventListener('input',e=>{const v=parseFloat(e.target.value);if(Number.isFinite(v)){c[k]=Math.max(-99,Math.min(99,Math.round(v)));leer();}});
+      l.appendChild(i);co.appendChild(l);}};
+  const cumple=(b,q)=>{ // b[k]: coeficientes ya desplazados
+    const N=b.length-1;if(N<1)return {ok:false,celdas:[]};
+    const ce=[];
+    for(let k=N;k>=0;k--){
+      if(k===N)ce.push({k,ok:b[k]%q!==0,txt:q+(b[k]%q!==0?' no divide':' divide')+' al coeficiente principal'});
+      else if(k===0)ce.push({k,ok:b[0]%q===0&&b[0]%(q*q)!==0,txt:(b[0]%q===0?q+' divide':q+' no divide')+(b[0]%q===0?', y '+(q*q)+(b[0]%(q*q)!==0?' no':'')+' divide':'')});
+      else ce.push({k,ok:b[k]%q===0,txt:q+(b[k]%q===0?' divide':' no divide')});}
+    return {ok:ce.every(x=>x.ok),celdas:ce};};
+  function leer(){
+    n=+el('n').value;p=+el('p').value;s=Math.max(-4,Math.min(4,Math.round(parseFloat(el('s').value)||0)));
+    const f=c.slice(0,n+1);while(f.length<n+1)f.push(0);
+    if(f[n]===0){el('pol').innerHTML='<span class="warn">El coeficiente de x'+(n>1?sup(n):'')+' no puede ser 0: es el coeficiente principal.</span>';el('cel').innerHTML='';el('out').innerHTML='';return;}
+    const b=desplaza(f,s);
+    el('pol').innerHTML='<span class="big">f(x) = '+pol(f)+(s?'   →   f(x '+(s<0?'− ':'+ ')+Math.abs(s)+') = '+pol(b):'')+'</span>';
+    const r=cumple(b,p);
+    const cel=el('cel');cel.innerHTML='';
+    r.celdas.forEach(x=>{const d=document.createElement('div');d.className=x.ok?'ok':'no';d.innerHTML='<b>x'+(x.k===0?'⁰':x.k===1?'':sup(x.k))+'</b><i>'+sg(b[x.k])+'</i><small>'+x.txt+'</small>';cel.appendChild(d);});
+    const cont=b.reduce((g,v)=>mg(g,v),0);
+    const L=[];
+    if(r.ok){L.push('<span class="ok">Eisenstein con p = '+p+(s?' y el desplazamiento '+(s<0?'−':'+')+Math.abs(s):'')+': se cumplen las tres condiciones. Entonces el polinomio es irreducible sobre ℚ'+(s?' (y f también: desplazar x ↦ x + '+s+' es un isomorfismo de anillos)':'')+(cont===1?'; además es primitivo, así que también es irreducible en ℤ[x].':'; su contenido es '+cont+' (se divide antes de aplicar el criterio).')+'</span>');
+      const red=b.map(v=>((v%p)+p)%p);L.push('<span>Módulo '+p+' el polinomio queda en '+pol(red.map((v,k)=>k===b.length-1?v:0))+' = '+red[b.length-1]+'·x'+(n>1?sup(n):'')+': por eso cualquier factorización de f deja términos constantes múltiplos de '+p+', y el producto sería múltiplo de '+(p*p)+', pero el término constante no lo es.</span>');}
+    else{const malos=r.celdas.filter(x=>!x.ok).map(x=>'x'+(x.k===0?'⁰':x.k===1?'':sup(x.k)));L.push('<span class="warn">El criterio no se cumple con p = '+p+(s?' y desplazamiento '+s:'')+' (falla en '+malos.join(', ')+'). Eso <b>no</b> dice que f sea reducible: solo que este criterio no concluye.</span>');}
+    // búsqueda de otros primos y desplazamientos
+    const hall=[];
+    for(let h=-3;h<=3;h++){const bb=desplaza(f,h);primos.forEach(q=>{if(cumple(bb,q).ok)hall.push({h,q});});}
+    if(hall.length)L.push('<span>Con el polinomio escrito arriba (sin desplazar), Eisenstein funciona con '+(hall.some(x=>x.h===0)?'p = '+hall.filter(x=>x.h===0).map(x=>x.q).join(', '):'ningún primo')+'. Probando desplazamientos de −3 a 3 y primos hasta 61, sirven: '+hall.slice(0,6).map(x=>(x.h===0?'(sin desplazar, p = '+x.q+')':'(x ↦ x '+(x.h<0?'− ':'+ ')+Math.abs(x.h)+', p = '+x.q+')')).join(', ')+(hall.length>6?', …':'')+'.</span>');
+    else L.push('<span>Probé desplazamientos de −3 a 3 y todos los primos hasta 61: ningún par (x ↦ x + h, p) cumple Eisenstein. Si el polinomio es irreducible, hay que demostrarlo de otra manera (raíces racionales en grado 2 o 3, reducción módulo un primo…).</span>');
+    el('out').innerHTML=L.join('');
+  }
+  const PRE=[['x⁴ + 1',[1,0,0,0,1],0,2],['x⁵ − 4x + 2',[2,-4,0,0,0,1],0,2],['x⁴ + x³ + x² + x + 1',[1,1,1,1,1],0,5],['x³ + x + 1',[1,1,0,1],0,3],['3x⁴ + 10x³ − 15x² + 5x − 10',[-10,5,-15,10,3],0,5],['x² + 1',[1,0,1],0,2]];
+  PRE.forEach(([t,co,sh,pp])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{n=co.length-1;c=co.slice();el('n').value=n;el('s').value=sh;el('p').value=pp;crea();leer();});el('pre').appendChild(b);});
+  el('n').addEventListener('change',()=>{n=+el('n').value;while(c.length<n+1)c.push(0);if(c[n]===0)c[n]=1;crea();leer();});
+  el('p').addEventListener('change',leer);el('s').addEventListener('input',leer);
+  el('p').value=2;crea();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const el=id=>$('#aa9d-'+id);
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const sup=n=>String(n).split('').map(c=>SUP[+c]).join('');
+  const primos=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61];
+  primos.forEach(q=>{const o=document.createElement('option');o.value=q;o.textContent=q;el('p').appendChild(o);});
+  const sim=(v,p)=>{v=((v%p)+p)%p;return v>p/2?v-p:v;};
+  // polinomios mod p: arreglos de menor a mayor grado
+  const trim=a=>{while(a.length&&a[a.length-1]===0)a.pop();return a;};
+  const pdiv=(a,g,p)=>{ // g mónico; devuelve {q,r}
+    let r=a.slice(),q=Array(Math.max(1,a.length-g.length+1)).fill(0);
+    while(r.length>=g.length){const k=r.length-g.length,c=r[r.length-1];q[k]=c;for(let i=0;i<g.length;i++)r[i+k]=((r[i+k]-c*g[i])%p+p)%p;trim(r);}
+    return {q:trim(q),r};};
+  const inv=(a,p)=>{for(let x=1;x<p;x++)if(a*x%p===1)return x;return 0;};
+  function factorMod(f,p){
+    let h=f.map(v=>((v%p)+p)%p);trim(h);const res=[];
+    for(let d=1;2*d<=h.length-1;d++){
+      const tot=Math.pow(p,d);
+      for(let idx=0;idx<tot&&2*d<=h.length-1;idx++){
+        const g=[];let t=idx;for(let i=0;i<d;i++){g.push(t%p);t=Math.floor(t/p);}g.push(1);
+        let m=0;
+        for(;;){if(h.length<g.length)break;const {q,r}=pdiv(h,g,p);if(r.length)break;h=q;m++;if(2*d>h.length-1&&h.length>1&&h.length-1<d)break;}
+        if(m)res.push([g,m]);}}
+    if(h.length>1){const l=h[h.length-1],il=inv(l,p);const hm=h.map(v=>v*il%p);const ex=res.find(x=>x[0].length===hm.length&&x[0].every((v,i)=>v===hm[i]));if(ex)ex[1]++;else res.push([hm,1]);}
+    return res;}
+  const pstr=(g,p)=>{const t=[];for(let k=g.length-1;k>=0;k--){const v=sim(g[k],p);if(v===0)continue;const a=Math.abs(v);const m=k===0?String(a):(a===1?'':String(a))+'x'+(k===1?'':sup(k));t.push({neg:v<0,m});}
+    return t.map((u,i)=>(i===0?(u.neg?'−':''):(u.neg?' − ':' + '))+u.m).join('')||'0';};
+  const fstr=(res,p)=>res.map(([g,m])=>'('+pstr(g,p)+')'+(m>1?sup(m):'')).join('');
+  const tipo=res=>res.length===1&&res[0][1]===1?'irr':(res.some(x=>x[1]>1)?'rep':'par');
+  const raicesFp=(f,p)=>{const r=[];for(let a=0;a<p;a++){let v=0;for(let k=f.length-1;k>=0;k--)v=(v*a+f[k])%p;if(((v%p)+p)%p===0)r.push(a);}return r;};
+  const POL={4:[1,0,0,0,1],2:[1,0,1]};
+  let g=4,p=5;
+  const cache={};
+  const fm=(g_,q)=>{const k=g_+'-'+q;if(!cache[k])cache[k]=factorMod(POL[g_],q);return cache[k];};
+  const dib=canvasWidget(el('cv'),w=>w<520?0.9:0.5,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-2.8,x1:2.8,y0:-1.4,y1:1.4,equal:true,etiqueta:n=>Lab.short(n).replace('.',',').replace('-','−')});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.setLineDash([5,5]);ctx.beginPath();ctx.arc(F.X(0),F.Y(0),F.X(1)-F.X(0),0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+    const N=g,rs=[];for(let k=0;k<N;k++){const th=Math.PI*(2*k+1)/N;rs.push([Math.cos(th),Math.sin(th)]);}
+    const cols=[tok('--accent'),tok('--c-apl')];
+    const up=rs.filter(r=>r[1]>0);
+    up.forEach((r,i)=>{ctx.strokeStyle=cols[i%2];ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(F.X(r[0]),F.Y(r[1]));ctx.lineTo(F.X(r[0]),F.Y(-r[1]));ctx.stroke();});
+    rs.forEach(r=>{const i=up.findIndex(u=>u[0]===r[0]);dot(ctx,F.X(r[0]),F.Y(r[1]),cols[(i<0?up.findIndex(u=>Math.abs(u[0]-r[0])<1e-9):i)%2],7);});
+  });
+  function leer(){
+    const q=p,res=fm(g,q),t=tipo(res),rz=raicesFp(POL[g],q);
+    const fx=g===4?'x⁴ + 1':'x² + 1';
+    const rows=[];
+    if(g===4){
+      rows.push(['ℚ','irr','irreducible (Eisenstein con p = 2 después de x ↦ x + 1)']);
+      rows.push(['ℝ','par','(x² + √2·x + 1)(x² − √2·x + 1)']);
+      rows.push(['ℂ','par','(x − ζ)(x − ζ³)(x − ζ⁵)(x − ζ⁷), con ζ = (1 + i)/√2']);
+    }else{
+      rows.push(['ℚ','irr','irreducible (sin raíces racionales, grado 2)']);
+      rows.push(['ℝ','irr','irreducible (sin raíces reales)']);
+      rows.push(['ℂ','par','(x − i)(x + i)']);
+    }
+    rows.push(['ℤ/'+q+'ℤ',t,fstr(res,q)]);
+    const T=el('tab');T.innerHTML='';
+    rows.forEach(([c,k,tx])=>{const d=document.createElement('div');d.className=k;d.innerHTML='<b>'+c+'</b><span>'+tx+'</span>';T.appendChild(d);});
+    // chips
+    const C=el('fs');C.innerHTML='';
+    primos.forEach(pp=>{const r=fm(g,pp),b=document.createElement('button');b.type='button';b.className=tipo(r);b.textContent=pp;b.setAttribute('aria-pressed',pp===q?'true':'false');
+      b.setAttribute('aria-label','p = '+pp+': '+(tipo(r)==='irr'?'irreducible':tipo(r)==='rep'?'factor repetido':'se parte'));
+      b.addEventListener('click',()=>{p=pp;el('p').value=pp;leer();});C.appendChild(b);});
+    const n=primos.filter(pp=>tipo(fm(g,pp))==='irr').length;
+    const L=[];
+    L.push('<span class="big">'+fx+' módulo '+q+':  '+fstr(res,q)+'</span>');
+    L.push('<span>Raíces en ℤ/'+q+'ℤ: '+(rz.length?rz.join(', '):'ninguna')+'. '+(res.length===1&&res[0][1]===1?'No tiene factores propios: es irreducible sobre ℤ/'+q+'ℤ.':'Tiene '+res.reduce((s,x)=>s+x[1],0)+' factor'+(res.reduce((s,x)=>s+x[1],0)===1?'':'es')+' irreducible'+(res.reduce((s,x)=>s+x[1],0)===1?'':'s')+' (contando multiplicidad), de grados '+res.flatMap(x=>Array(x[1]).fill(x[0].length-1)).join(', ')+'.')+'</span>');
+    if(g===4)L.push('<span class="ok">x⁴ + 1 no es irreducible módulo ninguno de los 18 primos de la lista: módulo cada primo se parte (o repite un factor, como en p = 2), y sin embargo es irreducible sobre ℚ. Mirar un solo primo no decide.</span>');
+    else L.push('<span class="ok">x² + 1 es irreducible módulo '+n+' primos de la lista: exactamente los p ≡ 3 (mód 4). Módulo 2 tiene un factor repetido, (x + 1)², y módulo los p ≡ 1 (mód 4) se parte porque −1 es un cuadrado.</span>');
+    el('out').innerHTML=L.join('');dib();
+  }
+  el('f').addEventListener('change',e=>{g=+e.target.value;leer();});
+  el('p').addEventListener('change',e=>{p=+e.target.value;leer();});
+  el('p').value=5;
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow}=window.Lab;
+  const el=id=>$('#aa9e-'+id);
+  const dec=(x)=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const term=(u,v,s)=>{
+    if(v===0)return dec(u);
+    const av=Math.abs(v),t=(av===1?'':dec(av))+s;
+    if(u===0)return (v<0?'−':'')+t;
+    return dec(u)+(v<0?' − ':' + ')+t;};
+  let a=1,b=2,c=3,d=1,m=1;
+  const sq=(m,s)=>m===1?'x² + 1':m===-1?'x² − 1':'x²';
+  const dib=canvasWidget(el('cv'),w=>w<520?0.9:0.55,(ctx,w,h)=>{
+    const R=Math.max(4,Math.ceil(Math.max(Math.abs(a*c-b*d),Math.abs(a*d+b*c),Math.abs(a),Math.abs(b),Math.abs(c),Math.abs(d),Math.abs(a*c-m*b*d),Math.abs(a*d+b*c))+1));
+    const xr=R*w/h;const F=frame(ctx,w,h,{x0:-xr,x1:xr,y0:-R,y1:R,equal:true,etiqueta:n=>Lab.short(n).replace('.',',').replace('-','−')});
+    const P=(x,y,col,lw)=>arrow(ctx,F.X(0),F.Y(0),F.X(x),F.Y(y),col,lw||2.5);
+    P(a,b,tok('--muted'),2);P(c,d,tok('--c-apl'),2);
+    const zr=a*c-b*d,zi=a*d+b*c;
+    P(zr,zi,tok('--good'),3);
+    const r0=a*c-m*b*d,r1=a*d+b*c;
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(F.X(r0),F.Y(r1),11,0,2*Math.PI);ctx.stroke();
+    dot(ctx,F.X(r0),F.Y(r1),tok('--warm'),4.5);
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';ctx.textAlign='left';
+    ctx.fillStyle=tok('--muted');ctx.fillText('a+bi',F.X(a)+8,F.Y(b)-10);
+    ctx.fillStyle=tok('--c-apl');ctx.fillText('c+di',F.X(c)+8,F.Y(d)+12);
+  });
+  function leer(){
+    const q=(id,lo,hi)=>Math.max(lo,Math.min(hi,parseFloat(el(id).value)));
+    const va=q('a',-4,4),vb=q('b',-4,4),vc=q('c',-4,4),vd=q('d',-4,4);
+    if([va,vb,vc,vd].some(v=>!Number.isFinite(v)))return;
+    a=Math.round(va*2)/2;b=Math.round(vb*2)/2;c=Math.round(vc*2)/2;d=Math.round(vd*2)/2;m=+el('m').value;
+    const x2=b*d,x1=a*d+b*c,x0=a*c;
+    const r0=x0-m*x2,r1=x1;
+    const zr=a*c-b*d,zi=a*d+b*c;
+    const coin=Math.abs(r0-zr)<1e-9&&Math.abs(r1-zi)<1e-9;
+    el('par').innerHTML=
+      '<div class="pol"><b>Polinomios, módulo '+sq(m)+'</b><span>('+term(a,b,'x')+')·('+term(c,d,'x')+')</span><span>= '+dec(x0)+' + '+dec(x1)+'x + '+dec(x2)+'x²</span><span>x² ≡ '+(m===0?'0':dec(-m))+'  ⇒  '+dec(x2)+'x² ≡ '+dec(-m*x2)+'</span><span>= <em style="font-style:normal;font-weight:700;color:var(--ink)">'+term(r0,r1,'x')+'</em></span></div>'+
+      '<div class="cx"><b>Números complejos</b><span>('+term(a,b,'i')+')·('+term(c,d,'i')+')</span><span>= '+dec(x0)+' + '+dec(x1)+'i + '+dec(x2)+'i²</span><span>i² = −1  ⇒  '+dec(x2)+'i² = '+dec(-x2)+'</span><span>= <em style="font-style:normal;font-weight:700;color:var(--ink)">'+term(zr,zi,'i')+'</em></span></div>';
+    const L=[];
+    if(m===1)L.push('<span class="ok">Coinciden: el producto reducido '+term(r0,r1,'x')+' tiene los mismos coeficientes que '+term(zr,zi,'i')+' (siempre, para cualquier a, b, c y d). Por eso ℝ[x]/(x² + 1) y ℂ son el mismo cuerpo, con x ↔ i.</span>');
+    else if(coin)L.push('<span>Aquí coinciden por casualidad (por ejemplo cuando bd = 0), pero no en general: prueba otros valores.</span>');
+    else L.push('<span class="warn">No coinciden: el producto reducido es '+term(r0,r1,'x')+' y el complejo es '+term(zr,zi,'i')+'. Con módulo '+sq(m)+' el cociente no es ℂ.</span>');
+    if(m===-1)L.push('<span>ℝ[x]/(x² − 1): como x² − 1 = (x − 1)(x + 1), hay divisores de cero: (x − 1)(x + 1) = 0 con los dos factores no nulos. Este cociente es isomorfo a ℝ × ℝ (f ↦ (f(1), f(−1))), no es un cuerpo. Compruébalo: (f·g)(1) = f(1)·g(1) = '+dec((a+b)*(c+d))+' y (f·g)(−1) = '+dec((a-b)*(c-d))+'; el producto reducido vale en 1: '+dec(r0+r1)+' y en −1: '+dec(r0-r1)+'.</span>');
+    if(m===0)L.push('<span>ℝ[x]/(x²): la clase de x cumple x·x = 0 con x ≠ 0, un divisor de cero (los números duales). Tampoco es un cuerpo.</span>');
+    if(m===1)L.push('<span>x² + 1 no tiene raíces reales, así que es irreducible sobre ℝ y el cociente es un cuerpo: cada a + bx ≠ 0 tiene inverso, (a − bx)/(a² + b²).</span>');
+    el('out').innerHTML=L.join('');dib();
+  }
+  ['a','b','c','d'].forEach(k=>el(k).addEventListener('input',leer));
+  el('m').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

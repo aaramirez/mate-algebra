@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupos · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="grupos">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 14</span><h1>Grupos, subgrupos y grupos cíclicos</h1><p class="lede">Gira un cuadrado de cartón 90 grados, o dale la vuelta: cabe en el mismo hueco. Hay ocho maneras de hacerlo, y se pueden encadenar, no hacer nada o deshacer la última. Esas tres propiedades, dichas con cuidado, son la definición de grupo, la estructura que aparece en las simetrías, en el reloj, en las matrices invertibles y en las barajadas de un mazo. Este capítulo parte del cuadrado, extrae los axiomas, prueba lo que se deduce de ellos y estudia los grupos más sencillos: los que se generan con un solo elemento.</p><p class="descargas"><a href="01-grupos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Las simetrías del cuadrado: girar y reflejar</h2><div class="prose"><p>Toma un cuadrado de cartón y apóyalo en un hueco que tiene justo su forma. Escribe un 1 en la esquina superior derecha y sigue en sentido antihorario: 2, 3, 4. Dibuja además una F en el centro: es una marca sin simetría, para notar cuándo el cuadrado se ha reflejado y no solo girado. Una <b>simetría</b> (<i>symmetry</i>) del cuadrado es cualquier manera de levantarlo y volver a ponerlo en el hueco: el cuadrado ocupa el mismo lugar aunque los números hayan cambiado de esquina.</p><p>Hay exactamente ocho. El vértice 1 puede ir a cualquiera de las 4 esquinas, y entonces el 2 solo puede quedar en una de las dos contiguas (los vecinos tienen que seguir siendo vecinos): <span class="math">4\times2=8</span>. Cuatro son giros: <span class="math">e</span> (no hacer nada), <span class="math">r</span> (un giro de <span class="math">90^\circ</span> antihorario), <span class="math">r^2</span> y <span class="math">r^3</span>. Las otras cuatro son reflejos: <span class="math">s</span> (en el eje horizontal), <span class="math">rs</span> (en la diagonal que pasa por los vértices 1 y 3), <span class="math">r^2s</span> (en el eje vertical) y <span class="math">r^3s</span> (en la diagonal que pasa por 2 y 4).</p></div><figure class="fig fig-esquema" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 390" role="img" aria-label="Las ocho simetrías del cuadrado con vértices numerados 1, 2, 3 y 4 en sentido antihorario y una letra F para ver los reflejos. Primera fila, los cuatro giros: la identidad e, el giro r de noventa grados, r al cuadrado de ciento ochenta y r al cubo de doscientos setenta. Segunda fila, los cuatro reflejos: s en el eje horizontal, r s en la diagonal que pasa por los vértices uno y tres, r al cuadrado s en el eje vertical y r al cubo s en la diagonal que pasa por los vértices dos y cuatro. Debajo de cada una, su nombre y su permutación de los vértices.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS OCHO SIMETRÍAS DEL CUADRADO (GRUPO D₄)</text>
+<path d="M139.0 48.0 L51.0 48.0 L51.0 136.0 L139.0 136.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M139.0 48.0 L51.0 48.0 L51.0 136.0 L139.0 136.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M82.7 116.2 L82.7 67.8 L113.5 67.8" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M82.7 91.1 L104.7 91.1" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="127.6" y="62.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="62.4" y="62.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="62.4" y="128.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="127.6" y="128.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="95" y="164" class="t t-b t-mono" text-anchor="middle">e</text>
+<text x="95" y="182" class="t t-s t-mono" text-anchor="middle">id</text>
+<text x="95" y="198" class="t t-xs t-m" text-anchor="middle">no mover</text>
+<path d="M329.0 48.0 L241.0 48.0 L241.0 136.0 L329.0 136.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M241.0 48.0 L241.0 136.0 L329.0 136.0 L329.0 48.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M309.2 104.3 L260.8 104.3 L260.8 73.5" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M284.1 104.3 L284.1 82.3" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="252.4" y="62.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="252.4" y="128.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="317.6" y="128.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="317.6" y="62.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="285" y="164" class="t t-b t-mono" text-anchor="middle">r</text>
+<text x="285" y="182" class="t t-s t-mono" text-anchor="middle">(1 2 3 4)</text>
+<text x="285" y="198" class="t t-xs t-m" text-anchor="middle">giro de 90°</text>
+<path d="M519.0 48.0 L431.0 48.0 L431.0 136.0 L519.0 136.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M431.0 136.0 L519.0 136.0 L519.0 48.0 L431.0 48.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M487.3 67.8 L487.3 116.2 L456.5 116.2" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M487.3 92.9 L465.3 92.9" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="442.4" y="128.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="507.6" y="128.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="507.6" y="62.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="442.4" y="62.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="475" y="164" class="t t-b t-mono" text-anchor="middle">r²</text>
+<text x="475" y="182" class="t t-s t-mono" text-anchor="middle">(1 3)(2 4)</text>
+<text x="475" y="198" class="t t-xs t-m" text-anchor="middle">giro de 180°</text>
+<path d="M709.0 48.0 L621.0 48.0 L621.0 136.0 L709.0 136.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M709.0 136.0 L709.0 48.0 L621.0 48.0 L621.0 136.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M640.8 79.7 L689.2 79.7 L689.2 110.5" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M665.9 79.7 L665.9 101.7" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="697.6" y="128.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="697.6" y="62.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="632.4" y="62.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="632.4" y="128.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="665" y="164" class="t t-b t-mono" text-anchor="middle">r³</text>
+<text x="665" y="182" class="t t-s t-mono" text-anchor="middle">(1 4 3 2)</text>
+<text x="665" y="198" class="t t-xs t-m" text-anchor="middle">giro de 270°</text>
+<path d="M139.0 218.0 L51.0 218.0 L51.0 306.0 L139.0 306.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M139.0 306.0 L51.0 306.0 L51.0 218.0 L139.0 218.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M82.7 237.8 L82.7 286.2 L113.5 286.2" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M82.7 262.9 L104.7 262.9" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="127.6" y="298.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="62.4" y="298.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="62.4" y="232.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="127.6" y="232.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M41 262 L149 262" style="fill:none;stroke:var(--good);stroke-width:2" stroke-dasharray="6 4"/>
+<text x="95" y="334" class="t t-b t-mono" text-anchor="middle">s</text>
+<text x="95" y="352" class="t t-s t-mono" text-anchor="middle">(1 4)(2 3)</text>
+<text x="95" y="368" class="t t-xs t-m" text-anchor="middle">reflejo horizontal</text>
+<path d="M329.0 218.0 L241.0 218.0 L241.0 306.0 L329.0 306.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M329.0 218.0 L329.0 306.0 L241.0 306.0 L241.0 218.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M260.8 274.3 L309.2 274.3 L309.2 243.5" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M285.9 274.3 L285.9 252.3" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="317.6" y="232.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="317.6" y="298.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="252.4" y="298.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="252.4" y="232.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M231 316 L339 208" style="fill:none;stroke:var(--good);stroke-width:2" stroke-dasharray="6 4"/>
+<text x="285" y="334" class="t t-b t-mono" text-anchor="middle">rs</text>
+<text x="285" y="352" class="t t-s t-mono" text-anchor="middle">(2 4)</text>
+<text x="285" y="368" class="t t-xs t-m" text-anchor="middle">reflejo diagonal 1-3</text>
+<path d="M519.0 218.0 L431.0 218.0 L431.0 306.0 L519.0 306.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M431.0 218.0 L519.0 218.0 L519.0 306.0 L431.0 306.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M487.3 286.2 L487.3 237.8 L456.5 237.8" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M487.3 261.1 L465.3 261.1" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="442.4" y="232.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="507.6" y="232.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="507.6" y="298.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="442.4" y="298.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M475 316 L475 208" style="fill:none;stroke:var(--good);stroke-width:2" stroke-dasharray="6 4"/>
+<text x="475" y="334" class="t t-b t-mono" text-anchor="middle">r²s</text>
+<text x="475" y="352" class="t t-s t-mono" text-anchor="middle">(1 2)(3 4)</text>
+<text x="475" y="368" class="t t-xs t-m" text-anchor="middle">reflejo vertical</text>
+<path d="M709.0 218.0 L621.0 218.0 L621.0 306.0 L709.0 306.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M621.0 306.0 L621.0 218.0 L709.0 218.0 L709.0 306.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M689.2 249.7 L640.8 249.7 L640.8 280.5" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M664.1 249.7 L664.1 271.7" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="632.4" y="298.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="632.4" y="232.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="697.6" y="232.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="697.6" y="298.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M611 208 L719 316" style="fill:none;stroke:var(--good);stroke-width:2" stroke-dasharray="6 4"/>
+<text x="665" y="334" class="t t-b t-mono" text-anchor="middle">r³s</text>
+<text x="665" y="352" class="t t-s t-mono" text-anchor="middle">(1 3)</text>
+<text x="665" y="368" class="t t-xs t-m" text-anchor="middle">reflejo diagonal 2-4</text>
+</svg></div><figcaption><b>Los ocho movimientos.</b> Cuatro giros (fila de arriba) y cuatro reflejos (fila de abajo, con su eje punteado). Debajo de cada uno, su nombre y su permutación de los vértices.</figcaption></figure><div class="prose"><p>Dos símbolos bastan para escribirlas todas: <span class="math">r</span> y <span class="math">s</span>. Aquí hay una convención que dura todo el curso: <b>se compone de derecha a izquierda</b>, igual que las funciones. Así, <span class="math">rs</span> significa «primero <span class="math">s</span>, después <span class="math">r</span>».</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El cuadrado que se mueve: aplica giros y reflexiones, compón dos y mira cuál de las ocho simetrías resulta</h3></div><p class="hint">Elige la primera y la segunda simetría. El laboratorio dibuja el cuadrado después de cada una, dice cuál de las ocho es el resultado y qué pasa si se invierte el orden.</p><style>
+[id="01-lab-1"] .aa1a-fila{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:6px 0}
+[id="01-lab-1"] .aa1a-fila b{font:700 .85rem var(--f-display);color:var(--muted);min-width:5.6em}
+[id="01-lab-1"] .aa1a-chip{font:600 .9rem var(--f-mono);padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+[id="01-lab-1"] .aa1a-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[id="01-lab-1"] .aa1a-chip.res[aria-pressed="true"]{border-color:var(--good);background:var(--good-soft);color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+[id="01-lab-1"] canvas{max-width:100%}
+[id="01-lab-1"] .readout .big{display:block}
+</style>
+<div class="aa1a-fila"><b>Primero</b><span id="aa1a-p" role="group" aria-label="Primera simetría que se aplica"></span></div>
+<div class="aa1a-fila"><b>Después</b><span id="aa1a-q" role="group" aria-label="Segunda simetría que se aplica"></span></div>
+<div class="btns">
+  <button class="primary" id="aa1a-sw">Intercambiar el orden</button>
+  <button id="aa1a-sig">El resultado pasa a ser el «primero»</button>
+  <button id="aa1a-az">Otra pareja al azar</button>
+  <label>semilla <input type="number" id="aa1a-seed" min="1" max="9999" step="1" value="7" style="width:5em"></label>
+</div>
+<canvas id="aa1a-cv" role="img" aria-label="Tres cuadrados con vértices numerados y una F: la posición inicial, el cuadrado después de la primera simetría, y el cuadrado después de las dos simetrías compuestas, con el eje de reflexión punteado cuando la simetría es un reflejo."></canvas>
+<div class="legend"><span><i style="background:var(--muted)"></i>posición original</span><span><i style="background:var(--accent)"></i>después de la primera</span><span><i style="background:var(--good)"></i>después de las dos (el resultado)</span><span><i style="background:var(--warm)"></i>números de los vértices</span></div>
+<p class="hint">Elige la primera y la segunda simetría con los botones: el cuadrado del centro muestra lo que hace la primera y el de la derecha lo que hacen las dos. «Intercambiar el orden» prueba la composición al revés: si el resultado cambia, esas dos simetrías no conmutan.</p>
+<div class="readout texto" id="aa1a-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="c01-ej-cuadrado"><p class="enunciado-t"><b>Ejemplo 1.1</b> <span class="nombre">(rs y sr)</span></p><p>Se sigue cada vértice. Para <span class="math">rs</span>: <span class="math">s</span> manda <span class="math">1\mapsto4</span> y después <span class="math">r</span> manda <span class="math">4\mapsto1</span>, así que el 1 queda quieto; <span class="math">2\mapsto3\mapsto4</span>; <span class="math">3\mapsto2\mapsto3</span>; <span class="math">4\mapsto1\mapsto2</span>. El resultado es el reflejo <span class="math">(2\ 4)</span>, el de la diagonal que pasa por 1 y 3. Para <span class="math">sr</span>, el orden contrario: <span class="math">1\mapsto2\mapsto3</span>, <span class="math">3\mapsto4\mapsto1</span>, <span class="math">2\mapsto3\mapsto2</span> y <span class="math">4\mapsto1\mapsto4</span>, que es <span class="math">(1\ 3)=r^3s</span>. Entonces <span class="math">rs\neq sr</span>.</p></div><figure class="fig fig-comparacion" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Dos caminos con las mismas dos operaciones. A la izquierda, r s: primero se aplica el reflejo s en el eje horizontal y después el giro r de noventa grados, y el resultado es el reflejo en la diagonal que pasa por los vértices uno y tres, la permutación dos cuatro. A la derecha, s r: primero el giro r y después el reflejo s, y el resultado es el reflejo en la otra diagonal, la permutación uno tres. Los resultados son distintos: el orden importa y el grupo no es conmutativo.">
+<defs><marker id="m01-d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL ORDEN IMPORTA: r s ≠ s r</text>
+<path d="M90.0 110.0 L30.0 110.0 L30.0 170.0 L90.0 170.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M90.0 110.0 L30.0 110.0 L30.0 170.0 L90.0 170.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M51.6 156.5 L51.6 123.5 L72.6 123.5" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M51.6 139.4 L66.6 139.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="82.2" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="37.8" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="37.8" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="82.2" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M230.0 110.0 L170.0 110.0 L170.0 170.0 L230.0 170.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M230.0 170.0 L170.0 170.0 L170.0 110.0 L230.0 110.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M191.6 123.5 L191.6 156.5 L212.6 156.5" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M191.6 140.6 L206.6 140.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="222.2" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="177.8" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="177.8" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="222.2" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M370.0 110.0 L310.0 110.0 L310.0 170.0 L370.0 170.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M370.0 110.0 L370.0 170.0 L310.0 170.0 L310.0 110.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M323.5 148.4 L356.5 148.4 L356.5 127.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M340.6 148.4 L340.6 133.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="362.2" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="362.2" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="317.8" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="317.8" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M98 140 L162 140" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d2-a)"/>
+<path d="M238 140 L302 140" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d2-a)"/>
+<text x="130" y="124" class="t t-s t-b t-mono" text-anchor="middle">primero s</text>
+<text x="270" y="124" class="t t-s t-b t-mono" text-anchor="middle">después r</text>
+<text x="60" y="196" class="t t-s t-mono" text-anchor="middle">e</text>
+<text x="200" y="196" class="t t-s t-mono" text-anchor="middle">s = (1 4)(2 3)</text>
+<text x="340" y="196" class="t t-s t-mono" text-anchor="middle">rs = (2 4)</text>
+<path d="M450.0 110.0 L390.0 110.0 L390.0 170.0 L450.0 170.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M450.0 110.0 L390.0 110.0 L390.0 170.0 L450.0 170.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M411.6 156.5 L411.6 123.5 L432.6 123.5" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M411.6 139.4 L426.6 139.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="442.2" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="397.8" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="397.8" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="442.2" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M590.0 110.0 L530.0 110.0 L530.0 170.0 L590.0 170.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M530.0 110.0 L530.0 170.0 L590.0 170.0 L590.0 110.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M576.5 148.4 L543.5 148.4 L543.5 127.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M559.4 148.4 L559.4 133.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="537.8" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="537.8" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="582.2" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="582.2" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M730.0 110.0 L670.0 110.0 L670.0 170.0 L730.0 170.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M670.0 170.0 L670.0 110.0 L730.0 110.0 L730.0 170.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M716.5 131.6 L683.5 131.6 L683.5 152.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M699.4 131.6 L699.4 146.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="677.8" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="677.8" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="722.2" y="121.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="722.2" y="165.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M458 140 L522 140" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d2-a)"/>
+<path d="M598 140 L662 140" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d2-a)"/>
+<text x="490" y="124" class="t t-s t-b t-mono" text-anchor="middle">primero r</text>
+<text x="630" y="124" class="t t-s t-b t-mono" text-anchor="middle">después s</text>
+<text x="420" y="196" class="t t-s t-mono" text-anchor="middle">e</text>
+<text x="560" y="196" class="t t-s t-mono" text-anchor="middle">r = (1 2 3 4)</text>
+<text x="700" y="196" class="t t-s t-mono" text-anchor="middle">sr = (1 3)</text>
+<text x="200" y="70" class="t t-b t-mono" text-anchor="middle">r s  (derecha a izquierda)</text>
+<text x="560" y="70" class="t t-b t-mono" text-anchor="middle">s r</text>
+<rect x="40" y="236" width="680" height="66" rx="10" class="caja c-red"/>
+<text x="380" y="262" class="t t-s" text-anchor="middle">El mismo par de movimientos, dos órdenes, dos resultados: r s = (2 4) pero s r = (1 3) = r³ s.</text>
+<text x="380" y="284" class="t t-s t-m" text-anchor="middle">Un grupo no tiene por qué ser conmutativo. En D₄ se cumple s r = r⁻¹ s = r³ s.</text>
+</svg></div><figcaption><b>El orden importa.</b> Los mismos dos movimientos en orden distinto dan reflejos distintos: <span class="math">rs=(2\ 4)</span> y <span class="math">sr=(1\ 3)</span>.</figcaption></figure><div class="prose"><p>Mira lo que ya se cumple sin haber dicho nada más. Dos simetrías compuestas dan otra de las ocho; hay una que no mueve nada, <span class="math">e</span>; y cada una se deshace con otra (<span class="math">r</span> con <span class="math">r^3</span>, y cada reflejo consigo mismo). En cambio, no se cumple que el orden no importe. Las relaciones <span class="math">r^4=s^2=e</span> y <span class="math">sr=r^{-1}s=r^3s</span> lo resumen todo: cualquier producto de <span class="math">r</span> y <span class="math">s</span> se reduce a una de las ocho formas <span class="math">r^ks^j</span>.</p><p>Este conjunto de ocho simetrías con la composición se llama aquí <span class="math">D_4</span>, el <b>grupo diedral</b> (<i>dihedral group</i>) del cuadrado. En general <span class="math">D_n</span> es el grupo de simetrías de un polígono regular de <span class="math">n</span> lados y tiene <span class="math">2n</span> elementos. Muchos libros lo llaman <span class="math">D_{2n}</span> y en ese caso el cuadrado sería <span class="math">D_8</span>; aquí el subíndice cuenta los lados.</p></div></section>
+<section><h2>Los axiomas de grupo y primeras consecuencias</h2><div class="prose"><p>El cuadrado no es especial: en las simetrías de un triángulo, en las horas de un reloj o en las matrices invertibles se cumplen las mismas propiedades. Para hablar de todos a la vez, hay que decir qué se necesita y nada más.</p></div><div class="enunciado enunciado-definicion" id="c01-operacion"><p class="enunciado-t"><b>Definición 1.2</b> <span class="nombre">(operación binaria)</span></p><p>Una <b>operación binaria</b> (<i>binary operation</i>) en un conjunto <span class="math">G</span> es una regla que a cada par ordenado <span class="math">(a,b)</span> de elementos de <span class="math">G</span> le asigna un elemento <span class="math">ab</span> de <span class="math">G</span>. Que el resultado esté otra vez en <span class="math">G</span> se llama <b>clausura</b> (<i>closure</i>) o cierre.</p></div><div class="enunciado enunciado-definicion" id="c01-grupo"><p class="enunciado-t"><b>Definición 1.3</b> <span class="nombre">(grupo)</span></p><p>Un <b>grupo</b> (<i>group</i>) es un conjunto <span class="math">G</span> con una operación binaria que cumple:</p><ol class="steps"><li><span><b>Asociatividad</b> (<i>associativity</i>): <span class="math">(ab)c=a(bc)</span> para todos <span class="math">a,b,c\in G</span>.</span></li><li><span><b>Neutro</b> (<i>identity element</i>): existe <span class="math">e\in G</span> con <span class="math">ea=ae=a</span> para todo <span class="math">a\in G</span>.</span></li><li><span><b>Inversos</b> (<i>inverse</i>): para cada <span class="math">a\in G</span> existe <span class="math">a^{-1}\in G</span> con <span class="math">aa^{-1}=a^{-1}a=e</span>.</span></li></ol></div><div class="enunciado enunciado-definicion" id="c01-abeliano"><p class="enunciado-t"><b>Definición 1.4</b> <span class="nombre">(grupo abeliano)</span></p><p>Un grupo es <b>abeliano</b> o conmutativo (<i>abelian group</i>, por Niels Henrik Abel) si además <span class="math">ab=ba</span> para todos <span class="math">a,b</span>.</p></div><div class="prose"><p><span class="math">D_4</span> es un grupo no abeliano: <span class="math">rs\ne sr</span>. Cuando la operación es una suma se escribe <span class="math">a+b</span>, el neutro es <span class="math">0</span> y el inverso es <span class="math">-a</span>; en ese caso <span class="math">ka</span> hace el papel de <span class="math">a^k</span>. Los grupos aditivos son casi siempre abelianos.</p><p>Los tres axiomas parecen poco, pero alcanzan para que el cálculo con grupos funcione como el de siempre, con una excepción: no se puede cambiar el orden de los factores.</p></div><div class="enunciado enunciado-teorema" id="c01-consecuencias"><p class="enunciado-t"><b>Teorema 1.5</b> <span class="nombre">(primeras consecuencias)</span></p><p>En un grupo <span class="math">G</span>:</p><ol class="steps"><li><span>El neutro es único.</span></li><li><span>Cada elemento tiene un único inverso.</span></li><li><span><span class="math">(a^{-1})^{-1}=a</span> y <span class="math">(ab)^{-1}=b^{-1}a^{-1}</span>.</span></li><li><span><b>Cancelación:</b> si <span class="math">ab=ac</span> entonces <span class="math">b=c</span>; si <span class="math">ba=ca</span> entonces <span class="math">b=c</span>.</span></li><li><span>Para <span class="math">a,b\in G</span>, la ecuación <span class="math">ax=b</span> tiene una única solución, <span class="math">x=a^{-1}b</span> (y <span class="math">xa=b</span> tiene la suya, <span class="math">x=ba^{-1}</span>).</span></li></ol></div><div class="prose"><p>La idea es siempre la misma: si dos objetos cumplen la misma propiedad, se comparan con un tercero. La regla <span class="math">(ab)^{-1}=b^{-1}a^{-1}</span> es la de los calcetines y los zapatos: te pones primero el calcetín y luego el zapato, y para deshacerlo se saca primero el zapato.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-consecuencias">Teorema 1.5</a></summary><p>(1) Si <span class="math">e</span> y <span class="math">e'</span> son neutros, <span class="math">e=ee'=e'</span>. (2) Si <span class="math">b</span> y <span class="math">c</span> son inversos de <span class="math">a</span>, entonces <span class="math">b=be=b(ac)=(ba)c=ec=c</span>. (3) La igualdad <span class="math">a^{-1}a=aa^{-1}=e</span> dice que <span class="math">a</span> es un inverso de <span class="math">a^{-1}</span>, y por (2) es el único. Además <span class="math">(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=aa^{-1}=e</span>, y de la misma manera <span class="math">(b^{-1}a^{-1})(ab)=e</span>: por (2), <span class="math">b^{-1}a^{-1}</span> es el inverso de <span class="math">ab</span>. (4) Si <span class="math">ab=ac</span>, se multiplica por <span class="math">a^{-1}</span> a la izquierda: <span class="math">b=a^{-1}(ab)=a^{-1}(ac)=c</span>; el otro caso es simétrico. (5) <span class="math">a(a^{-1}b)=b</span>, así que <span class="math">x=a^{-1}b</span> es solución; si <span class="math">ax=b</span> también, <span class="math">ax=a(a^{-1}b)</span> y la cancelación da <span class="math">x=a^{-1}b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c01-ej-ecuacion"><p class="enunciado-t"><b>Ejemplo 1.6</b> <span class="nombre">(resolver una ecuación en D₄)</span></p><p>¿Qué simetría <span class="math">x</span> cumple <span class="math">rx=s</span>? Por el punto 5, <span class="math">x=r^{-1}s=r^3s</span>, y se comprueba con la figura: primero el reflejo <span class="math">r^3s=(1\ 3)</span> y después el giro <span class="math">r</span> dan <span class="math">(1\ 4)(2\ 3)=s</span>. Es la misma idea que despejar en <span class="math">\mathbb R</span>, pero hay que multiplicar por <span class="math">r^{-1}</span> <i>por la izquierda</i> y el resultado es <span class="math">r^{-1}s</span>, no <span class="math">sr^{-1}</span> (que valdría <span class="math">rs</span>).</p></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Los cuatro axiomas de un grupo, cada uno con su ejemplo en las simetrías del cuadrado. Cierre: al componer dos simetrías se obtiene otra simetría, por ejemplo r por s es el reflejo diagonal. Asociatividad: al componer tres movimientos da igual cuáles dos se agrupan primero, a b c igual a a b c con otro paréntesis; lo que no se puede cambiar es el orden. Elemento neutro: existe e, no mover el cuadrado, que no cambia nada al componer. Inverso: cada simetría se deshace con otra, el giro r con r al cubo y el reflejo s consigo mismo. Al final se aclara que no se pide que ab sea igual a ba.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS CUATRO AXIOMAS DE GRUPO, CON EL CUADRADO</text>
+<rect x="30" y="50" width="340" height="118" rx="10" class="caja c-red"/>
+<text x="200" y="78" class="t t-b" text-anchor="middle">1. Cierre</text>
+<text x="200" y="106" class="t t-s t-mono" text-anchor="middle">a, b en G  ⇒  ab en G</text>
+<text x="200" y="134" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">Dos simetrías compuestas</text>
+<text x="200" y="152" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">dan otra simetría: r s = (2 4)</text>
+<rect x="390" y="50" width="340" height="118" rx="10" class="caja c-enl"/>
+<text x="560" y="78" class="t t-b" text-anchor="middle">2. Asociatividad</text>
+<text x="560" y="106" class="t t-s t-mono" text-anchor="middle">(ab)c = a(bc)</text>
+<text x="560" y="134" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">Se puede agrupar como se quiera,</text>
+<text x="560" y="152" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">pero sin cambiar el orden de a, b, c</text>
+<rect x="30" y="190" width="340" height="118" rx="10" class="caja c-fis"/>
+<text x="200" y="218" class="t t-b" text-anchor="middle">3. Elemento neutro</text>
+<text x="200" y="246" class="t t-s t-mono" text-anchor="middle">existe e con ea = ae = a</text>
+<text x="200" y="274" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">e es «no mover el cuadrado»:</text>
+<text x="200" y="292" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">componer con e no cambia nada</text>
+<rect x="390" y="190" width="340" height="118" rx="10" class="caja c-apl"/>
+<text x="560" y="218" class="t t-b" text-anchor="middle">4. Inversos</text>
+<text x="560" y="246" class="t t-s t-mono" text-anchor="middle">para cada a existe a⁻¹: a a⁻¹ = a⁻¹ a = e</text>
+<text x="560" y="274" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">r se deshace con r³ (r r³ = e),</text>
+<text x="560" y="292" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">s se deshace con s (s s = e)</text>
+<rect x="30" y="330" width="700" height="70" rx="10" class="caja"/>
+<text x="380" y="358" class="t t-b" text-anchor="middle">Lo que NO se pide: que ab = ba.</text>
+<text x="380" y="382" class="t t-s t-m" text-anchor="middle">Si además ab = ba para todo par, el grupo se llama abeliano (los giros del cuadrado lo son; con los reflejos, no).</text>
+</svg></div><figcaption><b>Los axiomas con el cuadrado.</b> Cada axioma con su ejemplo en <span class="math">D_4</span>, y lo que no se pide: que <span class="math">ab=ba</span>.</figcaption></figure><div class="prose"><p>Un conjunto con una operación puede fallar de varias maneras. La resta de enteros no es asociativa (<span class="math">(5-3)-2=0</span> pero <span class="math">5-(3-2)=4</span>) y no tiene neutro; el producto de <span class="math">\mathbb Z/6\mathbb Z</span> tiene neutro (el 1) pero el 2 no tiene inverso, porque <span class="math">2b</span> nunca vale 1 módulo 6. El laboratorio prueba los axiomas en varios casos y muestra el cálculo que rompe el que falla.</p></div><div class="lab" id="01-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Es grupo? Elige un conjunto y una operación (la resta en Z, el producto en Z/6Z) y mira al laboratorio encontrar el axioma que falla</h3></div><p class="hint">Elige una estructura de la lista. El laboratorio prueba clausura, asociatividad, neutro e inversos y, si uno falla, muestra el cálculo concreto que lo rompe.</p><style>
+[id="01-lab-3"] .aa1c-tabla{display:inline-grid;width:max-content;gap:2px;font:600 .85rem var(--f-mono);max-width:100%}
+[id="01-lab-3"] .aa1c-tabla span{min-width:2.1em;text-align:center;padding:4px 3px;border-radius:5px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+[id="01-lab-3"] .aa1c-tabla .h{background:transparent;border-color:transparent;color:var(--muted);font-weight:700}
+[id="01-lab-3"] .aa1c-tabla .x{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+[id="01-lab-3"] .aa1c-tabla .u{background:var(--good-soft);border-color:var(--good)}
+[id="01-lab-3"] .aa1c-tabla .hx{color:var(--warm);border-color:var(--warm);background:var(--warm-soft)}
+[id="01-lab-3"] .aa1c-sc{overflow-x:auto;max-width:100%;padding:4px 0}
+[id="01-lab-3"] .aa1c-ck{margin:8px 0;padding:0;list-style:none;display:grid;gap:5px}
+[id="01-lab-3"] .aa1c-ck li{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+[id="01-lab-3"] .aa1c-ck li.ok{border-color:var(--good);background:var(--good-soft)}
+[id="01-lab-3"] .aa1c-ck li.no{border-color:var(--warm);background:var(--warm-soft)}
+[id="01-lab-3"] .aa1c-ck li.na{color:var(--muted)}
+[id="01-lab-3"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Conjunto y operación
+    <select id="aa1c-sel"></select></label>
+</div>
+<ul class="aa1c-ck" id="aa1c-ck" aria-live="polite"></ul>
+<div class="aa1c-t" style="font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px" id="aa1c-tt"></div>
+<div class="aa1c-sc"><div id="aa1c-tab" class="aa1c-tabla" role="img" aria-label="Tabla de la operación con los primeros elementos del conjunto: las celdas en rojo salen del conjunto y las de la fila o columna del neutro, en verde."></div></div>
+<div class="legend"><span><i style="background:var(--warm)"></i>resultado fuera del conjunto, o elemento sin inverso</span><span><i style="background:var(--good)"></i>resultado igual al neutro</span></div>
+<p class="hint">Elige una estructura. El laboratorio prueba los cuatro axiomas con todos los elementos del conjunto (o, si es infinito, con los de una ventana) y cuando uno falla muestra el cálculo que lo rompe.</p>
+<div class="readout texto" id="aa1c-out" aria-live="polite"></div></div></section>
+<section><h2>Ejemplos: enteros, enteros módulo n, matrices invertibles, permutaciones</h2><div class="prose"><p><b>Los enteros.</b> <span class="math">(\mathbb Z,+)</span> es un grupo abeliano infinito: el neutro es <span class="math">0</span> y el inverso de <span class="math">a</span> es <span class="math">-a</span>. Los naturales <span class="math">0,1,2,\dots</span> con la suma no lo son: el 1 no tiene inverso.</p><p><b>Los enteros módulo <span class="math">n</span>.</b> Piensa en un reloj de <span class="math">n</span> horas. Sus elementos son <span class="math">0,1,\dots,n-1</span> y la suma es «sumar y volver al principio si te pasas»: es el resto de dividir la suma entre <span class="math">n</span>. Se escribe <span class="math">\mathbb Z/n\mathbb Z</span> (<i>integers modulo n</i>); la construcción formal con clases de congruencia está en <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas</a>. Es un grupo abeliano de orden <span class="math">n</span> con neutro <span class="math">0</span> e inverso <span class="math">-a=n-a</span>. En <span class="math">\mathbb Z/12\mathbb Z</span>, <span class="math">8+7=15=3</span>.</p><p>Es el mismo grupo que las rotaciones de un reloj: girar <span class="math">k</span> veces <span class="math">360^\circ/n</span> y volver a empezar. Las rotaciones de un polígono regular de <span class="math">n</span> lados se componen igual que las horas del reloj, y por eso se dirá que son «el mismo grupo» (el capítulo 3 precisa qué significa).</p><p><b>Las unidades módulo <span class="math">n</span>.</b> El producto no da grupo en todo <span class="math">\mathbb Z/n\mathbb Z</span>, porque el <span class="math">0</span> no tiene inverso (ni el 2 en <span class="math">\mathbb Z/6\mathbb Z</span>). Pero sí en las <b>unidades</b> (<i>units</i>) <span class="math">(\mathbb Z/n\mathbb Z)^\times</span>: las clases <span class="math">a</span> cuyo máximo común divisor (mcd, <i>greatest common divisor</i>) con <span class="math">n</span> es 1, <span class="math">\operatorname{mcd}(a,n)=1</span>. Tienen inverso por la identidad de Bézout (<a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a>), y el producto de dos unidades es unidad porque <span class="math">(ab)^{-1}=b^{-1}a^{-1}</span>. Por ejemplo <span class="math">(\mathbb Z/8\mathbb Z)^\times=\{1,3,5,7\}</span>: <span class="math">3\cdot3=5\cdot5=7\cdot7=1</span> y <span class="math">3\cdot5=7</span>. Su orden es <span class="math">\varphi(n)</span>, donde <span class="math">\varphi</span> es la función de Euler (<i>Euler's totient function</i>), que cuenta los enteros de 1 a <span class="math">n</span> primos con <span class="math">n</span>.</p><p><b>El grupo de Klein</b> (<i>Klein four-group</i>)<b>.</b> <span class="math">V_4=\{e,a,b,c\}</span> tiene <span class="math">a^2=b^2=c^2=e</span> y el producto de dos distintos da el tercero. Es el grupo <span class="math">\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z</span> (pares con suma por coordenadas, el <b>producto directo</b>, <i>direct product</i>), y tiene la misma estructura que <span class="math">(\mathbb Z/8\mathbb Z)^\times</span>.</p><p><b>Matrices invertibles.</b> Las matrices <span class="math">n\times n</span> invertibles con coeficientes reales y el producto forman el <b>grupo lineal</b> <span class="math">GL_n(\mathbb R)</span> (<i>general linear group</i>): el neutro es la identidad, el inverso es la matriz inversa y la clausura sale de <span class="math">(AB)^{-1}=B^{-1}A^{-1}</span>. Las de determinante 1 forman <span class="math">SL_n(\mathbb R)</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html" target="_blank" rel="noopener">Álgebra lineal</a>: el determinante del producto es el producto de determinantes). Para <span class="math">n\ge2</span> no son abelianos:</p><div class="math-display">\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\begin{pmatrix}1&amp;0\\1&amp;1\end{pmatrix}=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}\neq\begin{pmatrix}1&amp;1\\1&amp;2\end{pmatrix}=\begin{pmatrix}1&amp;0\\1&amp;1\end{pmatrix}\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}.</div><p><b>Permutaciones.</b> Una permutación de <span class="math">\{1,\dots,n\}</span> es una biyección de ese conjunto en sí mismo. Con la composición forman el <b>grupo simétrico</b> <span class="math">S_n</span> (<i>symmetric group</i>), con <span class="math">n!</span> elementos; el <a href="04-grupo-simetrico.html">capítulo 4</a> lo estudia a fondo. En <span class="math">S_3</span>, componiendo de derecha a izquierda, <span class="math">(1\ 2)(2\ 3)=(1\ 2\ 3)</span> pero <span class="math">(2\ 3)(1\ 2)=(1\ 3\ 2)</span>: es no abeliano, y con seis elementos es el menor grupo no abeliano. El cubo de Rubik es también un grupo de permutaciones: los seis giros de cara generan un grupo con <span class="math">43\,252\,003\,274\,489\,856\,000</span> elementos.</p></div><figure class="fig fig-mapa" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Un mapa de ejemplos de grupos según dos preguntas: si son finitos o infinitos y si son abelianos o no. Finitos y abelianos: los enteros módulo n con la suma, las unidades módulo n con el producto y el grupo de Klein V cuatro. Infinitos y abelianos: los enteros con la suma, y los reales y complejos no nulos con el producto. Finitos y no abelianos: el grupo simétrico S tres, los grupos diedrales D n con n al menos tres, el grupo alternante A cuatro y el grupo del cubo de Rubik. Infinitos y no abelianos: las matrices invertibles GL n de R y su subgrupo SL n de R para n al menos dos.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DÓNDE VIVEN LOS GRUPOS: CUATRO FAMILIAS DE EJEMPLOS</text>
+<text x="255" y="62" class="t t-xs t-b t-m" text-anchor="middle">ABELIANO  (ab = ba)</text>
+<text x="560" y="62" class="t t-xs t-b t-m" text-anchor="middle">NO ABELIANO</text>
+<text x="24" y="150" class="t t-xs t-b t-m" text-anchor="start">FINITO</text>
+<text x="24" y="322" class="t t-xs t-b t-m" text-anchor="start">INFINITO</text>
+<rect x="110" y="74" width="290" height="150" rx="10" class="caja c-enl"/>
+<text x="255" y="110" class="t t-s" text-anchor="middle">Z/nZ con la suma (el reloj)</text>
+<text x="255" y="138" class="t t-s" text-anchor="middle">(Z/nZ)ˣ con el producto</text>
+<text x="255" y="166" class="t t-s" text-anchor="middle">V₄, el grupo de Klein</text>
+<text x="255" y="194" class="t t-s" text-anchor="middle">las rotaciones de un n-ágono</text>
+<rect x="410" y="74" width="320" height="150" rx="10" class="caja c-red"/>
+<text x="570" y="110" class="t t-s" text-anchor="middle">S₃, S₄, … (permutaciones)</text>
+<text x="570" y="138" class="t t-s" text-anchor="middle">Dₙ, las simetrías del n-ágono</text>
+<text x="570" y="166" class="t t-s" text-anchor="middle">A₄ y los pares de Sₙ</text>
+<text x="570" y="194" class="t t-s" text-anchor="middle">el cubo de Rubik</text>
+<rect x="110" y="246" width="290" height="150" rx="10" class="caja c-fis"/>
+<text x="255" y="282" class="t t-s" text-anchor="middle">Z con la suma</text>
+<text x="255" y="310" class="t t-s" text-anchor="middle">R, Q, C con la suma</text>
+<text x="255" y="338" class="t t-s" text-anchor="middle">Rˣ y Cˣ con el producto</text>
+<text x="255" y="366" class="t t-s" text-anchor="middle">el círculo de los complejos de módulo 1</text>
+<rect x="410" y="246" width="320" height="150" rx="10" class="caja c-apl"/>
+<text x="570" y="282" class="t t-s" text-anchor="middle">GL₂(R), las matrices 2×2 invertibles</text>
+<text x="570" y="310" class="t t-s" text-anchor="middle">SL₂(R), las de determinante 1</text>
+<text x="570" y="338" class="t t-s" text-anchor="middle">GLₙ(R) y SLₙ(R) con n ≥ 2</text>
+<text x="570" y="366" class="t t-s" text-anchor="middle">el grupo de todas las biyecciones de R</text>
+</svg></div><figcaption><b>Dónde viven los grupos.</b> Los ejemplos del capítulo según dos preguntas: finito o infinito, abeliano o no.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Cómo guarda un grupo una computadora.</b> Nadie lista los <span class="math">4{,}3\times10^{19}</span> elementos del grupo del cubo: el programa guarda solo los seis generadores. GAP (<i>Groups, Algorithms, Programming</i>), el sistema de álgebra computacional para grupos, y el módulo <code>sympy.combinatorics</code> describen un grupo de permutaciones con un conjunto pequeño de generadores y usan el algoritmo de Schreier-Sims, que construye una cadena de estabilizadores. Con ella se calcula el orden, se decide si una permutación pertenece al grupo y se listan elementos sin recorrerlo todo. En SymPy, <code>PermutationGroup(rubik_cube_generators()).order()</code> da el número de arriba en una fracción de segundo.</p></div></section>
+<section><h2>La tabla de Cayley</h2><div class="prose"><p>Para un grupo finito hay una manera de ver toda la operación de un vistazo, igual que la tabla de multiplicar.</p></div><div class="enunciado enunciado-definicion" id="c01-cayley"><p class="enunciado-t"><b>Definición 1.7</b> <span class="nombre">(tabla de Cayley)</span></p><p>La <b>tabla de Cayley</b> (<i>Cayley table</i>) de un grupo finito <span class="math">G=\{g_1,\dots,g_n\}</span> es la tabla de <span class="math">n\times n</span> cuya entrada en la fila <span class="math">g_i</span> y la columna <span class="math">g_j</span> es el producto <span class="math">g_ig_j</span>.</p></div><div class="prose"><p>La tabla de <span class="math">\mathbb Z/4\mathbb Z</span> y la de <span class="math">V_4</span> son los dos grupos de orden 4. Coloreadas, cada resultado con su color, se ve a simple vista que son distintas: en <span class="math">\mathbb Z/4\mathbb Z</span> la diagonal alterna <span class="math">0,2,0,2</span>; en <span class="math">V_4</span> la diagonal es toda <span class="math">e</span>.</p></div><figure class="fig fig-comparacion" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 404" role="img" aria-label="Las tablas de Cayley de los dos grupos de orden cuatro, coloreadas por elemento. A la izquierda, los enteros módulo cuatro con la suma, con elementos cero, uno, dos y tres; a la derecha, el grupo de Klein V cuatro con elementos e, a, b y c. En ambas tablas cada color aparece exactamente una vez en cada fila y en cada columna, es decir, son cuadrados latinos, y las dos son simétricas respecto de la diagonal porque los grupos son abelianos. La diferencia: en Z sobre cuatro la diagonal contiene dos cero dos cero, y 1 más 1 da 2, así que 1 tiene orden cuatro; en V cuatro la diagonal es toda e, y cada elemento distinto de e tiene orden dos.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS TABLAS DE CAYLEY DE LOS DOS GRUPOS DE ORDEN 4</text>
+<text x="155" y="66" class="t t-b" text-anchor="middle">Z/4Z con la suma</text>
+<text x="63" y="107" class="t t-b t-m" text-anchor="middle">+</text>
+<text x="109" y="107" class="t t-b t-mono" text-anchor="middle">0</text>
+<text x="63" y="153" class="t t-b t-mono" text-anchor="middle">0</text>
+<text x="155" y="107" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="63" y="199" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="201" y="107" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="63" y="245" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="247" y="107" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="63" y="291" class="t t-b t-mono" text-anchor="middle">3</text>
+<rect x="87" y="127" width="44" height="44" rx="4" style="fill:var(--c-red-s);stroke:none;stroke-width:1.2"/>
+<text x="109" y="153" class="t t-mono" text-anchor="middle">0</text>
+<rect x="133" y="127" width="44" height="44" rx="4" style="fill:var(--c-enl-s);stroke:none;stroke-width:1.2"/>
+<text x="155" y="153" class="t t-mono" text-anchor="middle">1</text>
+<rect x="179" y="127" width="44" height="44" rx="4" style="fill:var(--c-fis-s);stroke:none;stroke-width:1.2"/>
+<text x="201" y="153" class="t t-mono" text-anchor="middle">2</text>
+<rect x="225" y="127" width="44" height="44" rx="4" style="fill:var(--c-apl-s);stroke:none;stroke-width:1.2"/>
+<text x="247" y="153" class="t t-mono" text-anchor="middle">3</text>
+<rect x="87" y="173" width="44" height="44" rx="4" style="fill:var(--c-enl-s);stroke:none;stroke-width:1.2"/>
+<text x="109" y="199" class="t t-mono" text-anchor="middle">1</text>
+<rect x="133" y="173" width="44" height="44" rx="4" style="fill:var(--c-fis-s);stroke:none;stroke-width:1.2"/>
+<text x="155" y="199" class="t t-mono" text-anchor="middle">2</text>
+<rect x="179" y="173" width="44" height="44" rx="4" style="fill:var(--c-apl-s);stroke:none;stroke-width:1.2"/>
+<text x="201" y="199" class="t t-mono" text-anchor="middle">3</text>
+<rect x="225" y="173" width="44" height="44" rx="4" style="fill:var(--c-red-s);stroke:none;stroke-width:1.2"/>
+<text x="247" y="199" class="t t-mono" text-anchor="middle">0</text>
+<rect x="87" y="219" width="44" height="44" rx="4" style="fill:var(--c-fis-s);stroke:none;stroke-width:1.2"/>
+<text x="109" y="245" class="t t-mono" text-anchor="middle">2</text>
+<rect x="133" y="219" width="44" height="44" rx="4" style="fill:var(--c-apl-s);stroke:none;stroke-width:1.2"/>
+<text x="155" y="245" class="t t-mono" text-anchor="middle">3</text>
+<rect x="179" y="219" width="44" height="44" rx="4" style="fill:var(--c-red-s);stroke:none;stroke-width:1.2"/>
+<text x="201" y="245" class="t t-mono" text-anchor="middle">0</text>
+<rect x="225" y="219" width="44" height="44" rx="4" style="fill:var(--c-enl-s);stroke:none;stroke-width:1.2"/>
+<text x="247" y="245" class="t t-mono" text-anchor="middle">1</text>
+<rect x="87" y="265" width="44" height="44" rx="4" style="fill:var(--c-apl-s);stroke:none;stroke-width:1.2"/>
+<text x="109" y="291" class="t t-mono" text-anchor="middle">3</text>
+<rect x="133" y="265" width="44" height="44" rx="4" style="fill:var(--c-red-s);stroke:none;stroke-width:1.2"/>
+<text x="155" y="291" class="t t-mono" text-anchor="middle">0</text>
+<rect x="179" y="265" width="44" height="44" rx="4" style="fill:var(--c-enl-s);stroke:none;stroke-width:1.2"/>
+<text x="201" y="291" class="t t-mono" text-anchor="middle">1</text>
+<rect x="225" y="265" width="44" height="44" rx="4" style="fill:var(--c-fis-s);stroke:none;stroke-width:1.2"/>
+<text x="247" y="291" class="t t-mono" text-anchor="middle">2</text>
+<text x="535" y="66" class="t t-b" text-anchor="middle">V₄ (grupo de Klein)</text>
+<text x="443" y="107" class="t t-b t-m" text-anchor="middle">·</text>
+<text x="489" y="107" class="t t-b t-mono" text-anchor="middle">e</text>
+<text x="443" y="153" class="t t-b t-mono" text-anchor="middle">e</text>
+<text x="535" y="107" class="t t-b t-mono" text-anchor="middle">a</text>
+<text x="443" y="199" class="t t-b t-mono" text-anchor="middle">a</text>
+<text x="581" y="107" class="t t-b t-mono" text-anchor="middle">b</text>
+<text x="443" y="245" class="t t-b t-mono" text-anchor="middle">b</text>
+<text x="627" y="107" class="t t-b t-mono" text-anchor="middle">c</text>
+<text x="443" y="291" class="t t-b t-mono" text-anchor="middle">c</text>
+<rect x="467" y="127" width="44" height="44" rx="4" style="fill:var(--c-red-s);stroke:none;stroke-width:1.2"/>
+<text x="489" y="153" class="t t-mono" text-anchor="middle">e</text>
+<rect x="513" y="127" width="44" height="44" rx="4" style="fill:var(--c-enl-s);stroke:none;stroke-width:1.2"/>
+<text x="535" y="153" class="t t-mono" text-anchor="middle">a</text>
+<rect x="559" y="127" width="44" height="44" rx="4" style="fill:var(--c-fis-s);stroke:none;stroke-width:1.2"/>
+<text x="581" y="153" class="t t-mono" text-anchor="middle">b</text>
+<rect x="605" y="127" width="44" height="44" rx="4" style="fill:var(--c-apl-s);stroke:none;stroke-width:1.2"/>
+<text x="627" y="153" class="t t-mono" text-anchor="middle">c</text>
+<rect x="467" y="173" width="44" height="44" rx="4" style="fill:var(--c-enl-s);stroke:none;stroke-width:1.2"/>
+<text x="489" y="199" class="t t-mono" text-anchor="middle">a</text>
+<rect x="513" y="173" width="44" height="44" rx="4" style="fill:var(--c-red-s);stroke:none;stroke-width:1.2"/>
+<text x="535" y="199" class="t t-mono" text-anchor="middle">e</text>
+<rect x="559" y="173" width="44" height="44" rx="4" style="fill:var(--c-apl-s);stroke:none;stroke-width:1.2"/>
+<text x="581" y="199" class="t t-mono" text-anchor="middle">c</text>
+<rect x="605" y="173" width="44" height="44" rx="4" style="fill:var(--c-fis-s);stroke:none;stroke-width:1.2"/>
+<text x="627" y="199" class="t t-mono" text-anchor="middle">b</text>
+<rect x="467" y="219" width="44" height="44" rx="4" style="fill:var(--c-fis-s);stroke:none;stroke-width:1.2"/>
+<text x="489" y="245" class="t t-mono" text-anchor="middle">b</text>
+<rect x="513" y="219" width="44" height="44" rx="4" style="fill:var(--c-apl-s);stroke:none;stroke-width:1.2"/>
+<text x="535" y="245" class="t t-mono" text-anchor="middle">c</text>
+<rect x="559" y="219" width="44" height="44" rx="4" style="fill:var(--c-red-s);stroke:none;stroke-width:1.2"/>
+<text x="581" y="245" class="t t-mono" text-anchor="middle">e</text>
+<rect x="605" y="219" width="44" height="44" rx="4" style="fill:var(--c-enl-s);stroke:none;stroke-width:1.2"/>
+<text x="627" y="245" class="t t-mono" text-anchor="middle">a</text>
+<rect x="467" y="265" width="44" height="44" rx="4" style="fill:var(--c-apl-s);stroke:none;stroke-width:1.2"/>
+<text x="489" y="291" class="t t-mono" text-anchor="middle">c</text>
+<rect x="513" y="265" width="44" height="44" rx="4" style="fill:var(--c-fis-s);stroke:none;stroke-width:1.2"/>
+<text x="535" y="291" class="t t-mono" text-anchor="middle">b</text>
+<rect x="559" y="265" width="44" height="44" rx="4" style="fill:var(--c-enl-s);stroke:none;stroke-width:1.2"/>
+<text x="581" y="291" class="t t-mono" text-anchor="middle">a</text>
+<rect x="605" y="265" width="44" height="44" rx="4" style="fill:var(--c-red-s);stroke:none;stroke-width:1.2"/>
+<text x="627" y="291" class="t t-mono" text-anchor="middle">e</text>
+<text x="150" y="344" class="t t-s t-mono" text-anchor="middle">diagonal: 0 2 0 2   →   1 + 1 = 2, 1 + 1 + 1 + 1 = 0</text>
+<text x="150" y="364" class="t t-s t-m" text-anchor="middle">el 1 tiene orden 4</text>
+<text x="530" y="344" class="t t-s t-mono" text-anchor="middle">diagonal: e e e e   →   x x = e para todo x</text>
+<text x="530" y="364" class="t t-s t-m" text-anchor="middle">ninguno tiene orden 4: no es cíclico</text>
+<text x="380" y="392" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">Cada color aparece una vez por fila y por columna (cuadrado latino).</text>
+</svg></div><figcaption><b>Dos grupos de orden 4.</b> Las tablas de <span class="math">\mathbb Z/4\mathbb Z</span> y de <span class="math">V_4</span> con un color por elemento. Las dos son cuadrados latinos (<i>Latin squares</i>: cada elemento aparece una vez por fila y por columna) y simétricas, pero sus diagonales las distinguen.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c01-latino"><p class="enunciado-t"><b>Proposición 1.8</b> <span class="nombre">(la tabla es un cuadrado latino)</span></p><p>En la tabla de Cayley de un grupo cada elemento aparece exactamente una vez en cada fila y una vez en cada columna. El grupo es abeliano si y solo si la tabla es simétrica respecto de la diagonal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-latino">Proposición 1.8</a></summary><p>En la fila de <span class="math">a</span> aparece <span class="math">b</span> exactamente cuando <span class="math">ax=b</span> para alguna columna <span class="math">x</span>, y por <a class="ref" href="#c01-consecuencias">Teorema 1.5</a> esa ecuación tiene una única solución: <span class="math">b</span> aparece una vez. Con las columnas es igual, con <span class="math">xa=b</span>. La entrada <span class="math">(a,b)</span> es <span class="math">ab</span> y la <span class="math">(b,a)</span> es <span class="math">ba</span>; son iguales para todo par si y solo si la tabla es simétrica. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El recíproco no vale: hay cuadrados latinos que no son tablas de grupo. La tabla de la resta en <span class="math">\mathbb Z/3\mathbb Z</span> es un cuadrado latino, pero la resta no es asociativa. La tabla sirve para ver y para pequeños casos; para grupos grandes ni cabe: la del grupo del cubo tendría más de <span class="math">10^{39}</span> entradas. En el laboratorio se ve con <span class="math">\mathbb Z/6\mathbb Z</span>, <span class="math">S_3</span>, <span class="math">D_4</span>, <span class="math">(\mathbb Z/8\mathbb Z)^\times</span> y <span class="math">A_4</span>, y la opción «por bloques» anticipa los subgrupos de la sección siguiente.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tablas de Cayley coloreadas: elige un grupo pequeño y mira sus subgrupos como bloques de color</h3></div><p class="hint">Elige un grupo y colorea cada celda por el elemento que contiene. Con «por bloques», elige un subgrupo H y mira la tabla reordenada: H forma un cuadro cerrado en una esquina.</p><style>
+[id="01-lab-2"] .aa1b-sc{overflow-x:auto;max-width:100%;padding:4px 0}
+[id="01-lab-2"] .aa1b-t{display:inline-grid;width:max-content;gap:2px;font:600 var(--aa1b-fs,.8rem) var(--f-mono)}
+[id="01-lab-2"] .aa1b-t span{min-width:var(--aa1b-w,2.2em);text-align:center;padding:4px 2px;border-radius:5px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+[id="01-lab-2"] .aa1b-t .h{background:transparent;border-color:transparent;color:var(--muted);font-weight:700}
+[id="01-lab-2"] .aa1b-t .hH{color:var(--accent)}
+[id="01-lab-2"] .aa1b-t .sepc{margin-left:8px}
+[id="01-lab-2"] .aa1b-t .sepf{margin-top:6px}
+[id="01-lab-2"] .readout .big{display:block}
+[id="01-lab-2"] .aa1b-ch{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0}
+</style>
+<div class="opciones">
+  <label>Grupo <select id="aa1b-g">
+    <option value="z4">ℤ/4ℤ (suma)</option><option value="v4">V₄ (Klein)</option><option value="z6">ℤ/6ℤ (suma)</option><option value="s3">S₃ (permutaciones de 3)</option>
+    <option value="u8">(ℤ/8ℤ)ˣ (unidades, producto)</option><option value="d4" selected>D₄ (simetrías del cuadrado)</option><option value="a4">A₄ (permutaciones pares de 4)</option></select></label>
+  <label>Colorear <select id="aa1b-m"><option value="el">por elemento (cada resultado, su color)</option><option value="sub">por bloques de un subgrupo H</option></select></label>
+  <label id="aa1b-hl">Subgrupo H <select id="aa1b-h"></select></label>
+</div>
+<div class="aa1b-sc"><div id="aa1b-tab" class="aa1b-t" role="img" aria-label="Tabla de Cayley del grupo elegido, con cada celda coloreada según el elemento que contiene o según la clase del subgrupo elegido a la que pertenece."></div></div>
+<div class="legend" id="aa1b-lg"></div>
+<p class="hint">Cada celda es el producto «fila · columna». Con «por elemento», cada elemento tiene su color (hay hasta 8 colores: en A₄ se repiten, y el nombre escrito en cada celda desambigua): en un grupo, cada elemento aparece una vez por fila y por columna. Con «por bloques», filas y columnas se reordenan con H primero y el cuadro superior izquierdo (H × H, con borde) muestra que H se queda dentro de sí mismo; el color de cada celda es el bloque de H al que pertenece el producto.</p>
+<div class="readout texto" id="aa1b-out" aria-live="polite"></div></div></section>
+<section><h2>Subgrupos y el criterio para reconocerlos</h2><div class="prose"><p>Dentro de un grupo suele haber grupos más pequeños. Los giros del cuadrado, <span class="math">\{e,r,r^2,r^3\}</span>, se componen entre sí sin salir del conjunto, tienen neutro y se deshacen: son un grupo dentro de <span class="math">D_4</span>.</p></div><div class="enunciado enunciado-definicion" id="c01-subgrupo"><p class="enunciado-t"><b>Definición 1.9</b> <span class="nombre">(subgrupo)</span></p><p>Un subconjunto <span class="math">H</span> de un grupo <span class="math">G</span> es un <b>subgrupo</b> (<i>subgroup</i>) si, con la operación de <span class="math">G</span>, es un grupo. Se escribe <span class="math">H\le G</span>. Siempre son subgrupos <span class="math">\{e\}</span> y <span class="math">G</span> (los <b>triviales</b>).</p></div><div class="prose"><p>Algunos ejemplos: los pares son un subgrupo de <span class="math">(\mathbb Z,+)</span> y, más en general, los múltiplos <span class="math">n\mathbb Z</span>; <span class="math">\{e,s\}</span> es un subgrupo de <span class="math">D_4</span>; <span class="math">SL_n(\mathbb R)\le GL_n(\mathbb R)</span>. No lo son los impares en <span class="math">\mathbb Z</span> (la suma de dos impares es par) ni <span class="math">\{e,r,s\}</span> en <span class="math">D_4</span> (porque <span class="math">rs\notin\{e,r,s\}</span>).</p><p>Comprobar los tres axiomas cada vez es innecesario: asociatividad se hereda de <span class="math">G</span>. Basta una sola condición.</p></div><div class="enunciado enunciado-teorema" id="c01-criterio"><p class="enunciado-t"><b>Teorema 1.10</b> <span class="nombre">(criterio del subgrupo)</span></p><p>Un subconjunto <span class="math">H</span> de un grupo <span class="math">G</span> es un subgrupo si y solo si <span class="math">H\ne\varnothing</span> y <span class="math">ab^{-1}\in H</span> para todos <span class="math">a,b\in H</span>. Si <span class="math">H</span> es finito y no vacío, basta que <span class="math">ab\in H</span> para todos <span class="math">a,b\in H</span>.</p></div><div class="prose"><p>La idea: con <span class="math">a=b</span> sale el neutro, con <span class="math">a=e</span> salen los inversos y, con inversos, el producto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-criterio">Teorema 1.10</a></summary><p>(<span class="math">\Rightarrow</span>) Si <span class="math">H</span> es subgrupo y <span class="math">a,b\in H</span>, entonces <span class="math">b^{-1}\in H</span> y <span class="math">ab^{-1}\in H</span> por clausura. (<span class="math">\Leftarrow</span>) Como <span class="math">H\ne\varnothing</span>, hay un <span class="math">a\in H</span> y <span class="math">e=aa^{-1}\in H</span>. Para <span class="math">b\in H</span>, <span class="math">b^{-1}=eb^{-1}\in H</span>. Para <span class="math">a,b\in H</span>, <span class="math">b^{-1}\in H</span> y <span class="math">ab=a(b^{-1})^{-1}\in H</span>. La asociatividad la hereda de <span class="math">G</span>. Versión finita: si <span class="math">a\in H</span>, las potencias <span class="math">a,a^2,a^3,\dots</span> están en <span class="math">H</span>, que es finito, así que <span class="math">a^i=a^j</span> con <span class="math">i&lt;j</span> y cancelando <span class="math">a^{j-i}=e</span>. Entonces <span class="math">e\in H</span> y <span class="math">a^{-1}=a^{j-i-1}\in H</span> (si <span class="math">j-i=1</span>, <span class="math">a=e</span> y <span class="math">a^{-1}=e</span>). Con la clausura de <span class="math">H</span>, el criterio se cumple. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Diagrama de flujo del criterio del subgrupo. Se parte de un subconjunto H de un grupo G. Primero se comprueba que H tiene al menos un elemento. Después se eligen dos elementos cualesquiera a y b de H y se calcula a por b inverso. Si ese producto está siempre en H, entonces H es un subgrupo; si para algún par queda fuera, H no es un subgrupo. A la derecha tres ejemplos: H igual a e, r al cuadrado es un subgrupo; H igual a e, r, s no lo es porque r por s inverso, que es r s, queda fuera; los enteros impares no lo son porque tres menos uno es dos, que es par. Un atajo: si H es finito basta comprobar que el producto de dos elementos de H está en H.">
+<defs><marker id="m01-d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CRITERIO DEL SUBGRUPO: ¿ES H UN SUBGRUPO DE G?</text>
+<rect x="30" y="50" width="300" height="66" rx="10" class="caja c-red"/>
+<text x="180" y="78" class="t t-b" text-anchor="middle">1. H no vacío</text>
+<text x="180" y="100" class="t t-s t-m" text-anchor="middle">basta con que e esté en H</text>
+<rect x="30" y="138" width="300" height="66" rx="10" class="caja c-enl"/>
+<text x="180" y="166" class="t t-b" text-anchor="middle">2. Elige a, b en H</text>
+<text x="180" y="188" class="t t-s t-m" text-anchor="middle">cualesquiera, incluso iguales</text>
+<rect x="30" y="226" width="300" height="66" rx="10" class="caja c-fis"/>
+<text x="180" y="254" class="t t-b" text-anchor="middle">3. Calcula  a b⁻¹</text>
+<text x="180" y="276" class="t t-s t-m" text-anchor="middle">(en suma:  a − b)</text>
+<path d="M180 116 L180 138" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d6-a)"/>
+<path d="M180 204 L180 226" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d6-a)"/>
+<rect x="30" y="314" width="300" height="52" rx="10" class="caja c-apl"/>
+<text x="180" y="335" class="t t-b" text-anchor="middle">¿a b⁻¹ está en H</text>
+<text x="180" y="354" class="t t-b" text-anchor="middle">para todos los pares a, b?</text>
+<path d="M180 292 L180 312" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d6-a)"/>
+<rect x="30" y="386" width="140" height="40" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="100" y="411" class="t t-b" text-anchor="middle">sí: H ≤ G</text>
+<rect x="190" y="386" width="140" height="40" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="260" y="411" class="t t-s t-b" text-anchor="middle">no: no es subgrupo</text>
+<path d="M120 366 L100 384" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d6-a)"/>
+<path d="M240 366 L260 384" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d6-a)"/>
+<rect x="370" y="50" width="360" height="90" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="550" y="76" class="t t-b t-mono t-s" text-anchor="middle">H = {e, r²}  en D₄</text>
+<text x="550" y="98" class="t t-s t-mono" text-anchor="middle">r²·(r²)⁻¹ = e,  e·(r²)⁻¹ = r²,  …</text>
+<text x="550" y="120" class="t t-s t-m" text-anchor="middle">todo queda en H:  es subgrupo</text>
+<rect x="370" y="154" width="360" height="90" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="550" y="180" class="t t-b t-mono t-s" text-anchor="middle">H = {e, r, s}  en D₄</text>
+<text x="550" y="202" class="t t-s t-mono" text-anchor="middle">r·s⁻¹ = r s,  que no está en H</text>
+<text x="550" y="224" class="t t-s t-m" text-anchor="middle">falla un par:  no es subgrupo</text>
+<rect x="370" y="258" width="360" height="90" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="550" y="284" class="t t-b t-mono t-s" text-anchor="middle">H = los impares  en  (Z, +)</text>
+<text x="550" y="306" class="t t-s t-mono" text-anchor="middle">3 − 1 = 2  no es impar</text>
+<text x="550" y="328" class="t t-s t-m" text-anchor="middle">falla un par:  no es subgrupo</text>
+<rect x="370" y="362" width="360" height="64" rx="10" class="caja c-red"/>
+<text x="550" y="388" class="t t-b t-s" text-anchor="middle">Atajo si H es finito:</text>
+<text x="550" y="410" class="t t-s" text-anchor="middle">basta comprobar que  a b  está en H</text>
+</svg></div><figcaption><b>El criterio como proceso.</b> Se elige un par cualquiera y se calcula <span class="math">ab^{-1}</span>; un solo par que se salga basta para descartar a <span class="math">H</span>.</figcaption></figure><div class="prose"><p>Si <span class="math">S</span> es un conjunto de elementos de <span class="math">G</span>, el menor subgrupo que lo contiene es el <b>subgrupo generado</b> por <span class="math">S</span>, <span class="math">\langle S\rangle</span> (<i>generated subgroup</i>): todos los productos de elementos de <span class="math">S</span> y de sus inversos. Con ello se pueden listar los subgrupos de <span class="math">D_4</span>. Hay diez, y la figura los ordena por inclusión.</p></div><div class="enunciado enunciado-ejemplo" id="c01-ej-centro"><p class="enunciado-t"><b>Ejemplo 1.11</b> <span class="nombre">(el centro de un grupo)</span></p><p>El <b>centro</b> (<i>center</i>) de <span class="math">G</span> es <span class="math">Z(G)=\{z\in G: zg=gz\text{ para todo }g\in G\}</span>. Es un subgrupo: <span class="math">e\in Z(G)</span> y, si <span class="math">a,b\in Z(G)</span>, también <span class="math">b^{-1}\in Z(G)</span> (de <span class="math">bg=gb</span> se llega a <span class="math">gb^{-1}=b^{-1}g</span>), de modo que <span class="math">ab^{-1}g=a\,gb^{-1}=g\,ab^{-1}</span> para todo <span class="math">g</span>. Un grupo es abeliano si y solo si <span class="math">Z(G)=G</span>. En <span class="math">D_4</span>, solo <span class="math">e</span> y <span class="math">r^2</span> conmutan con los ocho elementos: <span class="math">Z(D_4)=\{e,r^2\}</span>, el giro de media vuelta. La práctica de la sección siguiente lo confirma.</p></div><figure class="fig fig-mapa" id="01-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Diagrama de los diez subgrupos del grupo D cuatro de las simetrías del cuadrado, de arriba hacia abajo según su tamaño; una línea une un subgrupo con otro que contiene directamente. Arriba el grupo completo de orden ocho. Debajo, tres subgrupos de orden cuatro: el de los giros generado por r, el de los ejes con e, r al cuadrado, s y r al cuadrado s, y el de las diagonales con e, r al cuadrado, r s y r al cubo s. Debajo, cinco subgrupos de orden dos generados por s, r al cuadrado s, r al cuadrado, r s y r al cubo s. Abajo, el subgrupo trivial con solo e. El subgrupo generado por r al cuadrado está dentro de los tres de orden cuatro.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS DIEZ SUBGRUPOS DE D₄ (ORDEN 8)</text>
+<path d="M380 93 L380 147" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M380 93 L130 147" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M380 93 L630 147" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M380 193 L380 257" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M130 193 L62 257" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M130 193 L196 257" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M130 193 L380 257" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M630 193 L564 257" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M630 193 L698 257" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M630 193 L380 257" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M62 303 L380 360" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M196 303 L380 360" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M380 303 L380 360" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M564 303 L380 360" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M698 303 L380 360" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<rect x="280" y="47" width="200" height="46" rx="8" class="caja c-apl"/>
+<text x="380" y="67" class="t t-b t-mono t-s" text-anchor="middle">D₄</text>
+<text x="380" y="83" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">orden 8</text>
+<rect x="285" y="147" width="190" height="46" rx="8" class="caja c-red"/>
+<text x="380" y="167" class="t t-b t-mono t-s" text-anchor="middle">⟨r⟩</text>
+<text x="380" y="183" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, r, r², r³}</text>
+<rect x="35" y="147" width="190" height="46" rx="8" class="caja c-red"/>
+<text x="130" y="167" class="t t-b t-mono t-s" text-anchor="middle">{e, r², s, r²s}</text>
+<text x="130" y="183" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">los ejes</text>
+<rect x="535" y="147" width="190" height="46" rx="8" class="caja c-red"/>
+<text x="630" y="167" class="t t-b t-mono t-s" text-anchor="middle">{e, r², rs, r³s}</text>
+<text x="630" y="183" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">las diagonales</text>
+<rect x="10" y="257" width="104" height="46" rx="8" class="caja c-enl"/>
+<text x="62" y="277" class="t t-b t-mono t-s" text-anchor="middle">⟨s⟩</text>
+<text x="62" y="293" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, s}</text>
+<rect x="144" y="257" width="104" height="46" rx="8" class="caja c-enl"/>
+<text x="196" y="277" class="t t-b t-mono t-s" text-anchor="middle">⟨r²s⟩</text>
+<text x="196" y="293" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, r²s}</text>
+<rect x="328" y="257" width="104" height="46" rx="8" class="caja c-enl"/>
+<text x="380" y="277" class="t t-b t-mono t-s" text-anchor="middle">⟨r²⟩</text>
+<text x="380" y="293" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, r²}</text>
+<rect x="512" y="257" width="104" height="46" rx="8" class="caja c-enl"/>
+<text x="564" y="277" class="t t-b t-mono t-s" text-anchor="middle">⟨rs⟩</text>
+<text x="564" y="293" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, rs}</text>
+<rect x="646" y="257" width="104" height="46" rx="8" class="caja c-enl"/>
+<text x="698" y="277" class="t t-b t-mono t-s" text-anchor="middle">⟨r³s⟩</text>
+<text x="698" y="293" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{e, r³s}</text>
+<rect x="320" y="360" width="120" height="40" rx="8" class="caja c-fis"/>
+<text x="380" y="377" class="t t-b t-mono t-s" text-anchor="middle">{e}</text>
+<text x="380" y="393" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">orden 1</text>
+<text x="380" y="424" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">Normales: {e}, ⟨r²⟩, los tres de orden 4 y D₄ (capítulo 2). Los cuatro reflejos ⟨s⟩, ⟨r²s⟩, ⟨rs⟩, ⟨r³s⟩ no lo son.</text>
+</svg></div><figcaption><b>Los diez subgrupos de <span class="math">D_4</span></b>, de arriba hacia abajo según su tamaño. Una línea une un subgrupo con el que contiene directamente.</figcaption></figure><div class="prose"><p>Los tamaños que aparecen son 1, 2, 4 y 8, y ninguno es 3, 5, 6 o 7. No es casualidad y el <a href="02-lagrange-y-cocientes.html">capítulo 2</a> lo demuestra.</p></div></section>
+<section><h2>Orden de un elemento</h2><div class="prose"><p>Si se aplica <span class="math">r</span> una y otra vez, el cuadrado vuelve al inicio a la cuarta vez. Si se aplica <span class="math">s</span>, vuelve a la segunda. Ese número de pasos es el orden.</p></div><div class="enunciado enunciado-definicion" id="c01-orden"><p class="enunciado-t"><b>Definición 1.12</b> <span class="nombre">(orden de un elemento)</span></p><p>Las <b>potencias</b> de <span class="math">g</span> se definen por <span class="math">g^0=e</span>, <span class="math">g^{k+1}=g^kg</span> y <span class="math">g^{-k}=(g^{-1})^k</span>, y cumplen <span class="math">g^mg^n=g^{m+n}</span> y <span class="math">(g^m)^n=g^{mn}</span>. El <b>orden</b> (<i>order</i>) de <span class="math">g</span>, <span class="math">\operatorname{ord}(g)</span>, es el menor entero <span class="math">k\ge1</span> con <span class="math">g^k=e</span>; si no existe, se dice que <span class="math">g</span> tiene orden infinito. El <b>orden del grupo</b> <span class="math">|G|</span> es el número de sus elementos.</p></div><div class="prose"><p>En <span class="math">D_4</span>: <span class="math">\operatorname{ord}(e)=1</span>, <span class="math">\operatorname{ord}(r)=\operatorname{ord}(r^3)=4</span> y los otros cinco (<span class="math">r^2,s,rs,r^2s,r^3s</span>) tienen orden 2. En <span class="math">\mathbb Z/12\mathbb Z</span>, con la suma, el orden de <span class="math">8</span> es 3 (<span class="math">8,16=4,12=0</span>). En <span class="math">(\mathbb Z,+)</span> todo elemento distinto de 0 tiene orden infinito.</p><p>El orden de un producto no se deduce de los órdenes de los factores. En <span class="math">D_4</span>, <span class="math">s</span> y <span class="math">rs</span> tienen orden 2 y su producto <span class="math">s(rs)=r^3</span> tiene orden 4. Si los factores conmutan hay más control, pero en general <span class="math">\operatorname{ord}(ab)</span> puede ser cualquier cosa.</p></div><figure class="fig fig-esquema" id="01-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 450" role="img" aria-label="El orden de los elementos de D cuatro. Arriba, las potencias de r: e, r, r al cuadrado y r al cubo son cuatro posiciones distintas del cuadrado, y r a la cuarta vuelve a e, así que el orden de r es cuatro. En medio, las potencias de s: e, s y de nuevo e, así que el orden de s es dos. Abajo, la clasificación de los ocho elementos por su orden: uno de orden uno, que es e; cinco de orden dos, que son r al cuadrado, s, r s, r al cuadrado s y r al cubo s; y dos de orden cuatro, que son r y r al cubo. Todos los órdenes dividen a ocho, el orden del grupo.">
+<defs><marker id="m01-d8-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL ORDEN DE UN ELEMENTO: CUÁNTAS POTENCIAS ANTES DE VOLVER A e</text>
+<path d="M106.0 64.0 L34.0 64.0 L34.0 136.0 L106.0 136.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M106.0 64.0 L34.0 64.0 L34.0 136.0 L106.0 136.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M59.9 119.8 L59.9 80.2 L85.1 80.2" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M59.9 99.3 L77.9 99.3" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="96.6" y="76.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="43.4" y="76.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="43.4" y="130.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="96.6" y="130.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="70" y="154" class="t t-b t-mono t-s" text-anchor="middle">e = r⁰</text>
+<path d="M116 100 L164 100" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d8-a)"/>
+<path d="M246.0 64.0 L174.0 64.0 L174.0 136.0 L246.0 136.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M174.0 64.0 L174.0 136.0 L246.0 136.0 L246.0 64.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M229.8 110.1 L190.2 110.1 L190.2 84.9" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M209.3 110.1 L209.3 92.1" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="183.4" y="76.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="183.4" y="130.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="236.6" y="130.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="236.6" y="76.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="210" y="154" class="t t-b t-mono t-s" text-anchor="middle">r</text>
+<path d="M256 100 L304 100" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d8-a)"/>
+<path d="M386.0 64.0 L314.0 64.0 L314.0 136.0 L386.0 136.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M314.0 136.0 L386.0 136.0 L386.0 64.0 L314.0 64.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M360.1 80.2 L360.1 119.8 L334.9 119.8" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M360.1 100.7 L342.1 100.7" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="323.4" y="130.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="376.6" y="130.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="376.6" y="76.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="323.4" y="76.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="350" y="154" class="t t-b t-mono t-s" text-anchor="middle">r²</text>
+<path d="M396 100 L444 100" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d8-a)"/>
+<path d="M526.0 64.0 L454.0 64.0 L454.0 136.0 L526.0 136.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M526.0 136.0 L526.0 64.0 L454.0 64.0 L454.0 136.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M470.2 89.9 L509.8 89.9 L509.8 115.1" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M490.7 89.9 L490.7 107.9" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="516.6" y="130.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="516.6" y="76.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="463.4" y="76.9" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="463.4" y="130.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="490" y="154" class="t t-b t-mono t-s" text-anchor="middle">r³</text>
+<path d="M490 168 Q490 206 280 206 Q70 206 70 172" style="fill:none;stroke:var(--warm);stroke-width:2" stroke-dasharray="6 4" marker-end="url(#m01-d8-a)"/>
+<text x="280" y="226" class="t t-s t-m" text-anchor="middle">r⁴ = e: vuelve al inicio</text>
+<rect x="590" y="64" width="150" height="74" rx="10" class="caja c-red"/>
+<text x="665" y="94" class="t t-b t-mono" text-anchor="middle">ord(r) = 4</text>
+<text x="665" y="118" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">r, r², r³, r⁴ = e</text>
+<path d="M100.0 260.0 L40.0 260.0 L40.0 320.0 L100.0 320.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M100.0 260.0 L40.0 260.0 L40.0 320.0 L100.0 320.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M61.6 306.5 L61.6 273.5 L82.6 273.5" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M61.6 289.4 L76.6 289.4" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="92.2" y="271.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="47.8" y="271.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="47.8" y="315.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="92.2" y="315.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="70" y="338" class="t t-b t-mono t-s" text-anchor="middle">e = s⁰</text>
+<path d="M240.0 260.0 L180.0 260.0 L180.0 320.0 L240.0 320.0Z" style="fill:none;stroke:var(--muted);stroke-width:1.3" stroke-dasharray="5 4"/>
+<path d="M240.0 320.0 L180.0 320.0 L180.0 260.0 L240.0 260.0Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2"/>
+<path d="M201.6 273.5 L201.6 306.5 L222.6 306.5" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<path d="M201.6 290.6 L216.6 290.6" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+<text x="232.2" y="315.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="187.8" y="315.7" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="187.8" y="271.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="232.2" y="271.3" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="210" y="338" class="t t-b t-mono t-s" text-anchor="middle">s</text>
+<path d="M110 290 L170 290" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d8-a)"/>
+<text x="140" y="274" class="t t-s t-b t-mono" text-anchor="middle">s</text>
+<path d="M210 256 Q140 222 70 256" style="fill:none;stroke:var(--warm);stroke-width:2" stroke-dasharray="6 4" marker-end="url(#m01-d8-a)"/>
+<text x="140" y="230" class="t t-s t-m" text-anchor="middle">s² = e</text>
+<rect x="590" y="253" width="150" height="74" rx="10" class="caja c-enl"/>
+<text x="665" y="283" class="t t-b t-mono" text-anchor="middle">ord(s) = 2</text>
+<text x="665" y="307" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">s, s² = e</text>
+<rect x="30" y="364" width="220" height="70" rx="10" class="caja c-fis"/>
+<text x="140" y="388" class="t t-b" text-anchor="middle">orden 1</text>
+<text x="140" y="412" class="t t-s t-mono" text-anchor="middle">e</text>
+<rect x="270" y="364" width="270" height="70" rx="10" class="caja c-enl"/>
+<text x="405" y="388" class="t t-b" text-anchor="middle">orden 2 (cinco)</text>
+<text x="405" y="412" class="t t-s t-mono" text-anchor="middle">r², s, rs, r²s, r³s</text>
+<rect x="560" y="364" width="170" height="70" rx="10" class="caja c-red"/>
+<text x="645" y="388" class="t t-b" text-anchor="middle">orden 4 (dos)</text>
+<text x="645" y="412" class="t t-s t-mono" text-anchor="middle">r, r³</text>
+</svg></div><figcaption><b>Las potencias de <span class="math">r</span> y de <span class="math">s</span>.</b> <span class="math">r</span> recorre cuatro posiciones y vuelve; <span class="math">s</span> recorre dos. Abajo, los ocho elementos clasificados por su orden.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c01-orden-prop"><p class="enunciado-t"><b>Proposición 1.13</b> <span class="nombre">(potencias y orden)</span></p><p>Sea <span class="math">g</span> un elemento de orden finito <span class="math">n</span>. Entonces <span class="math">g^k=e</span> si y solo si <span class="math">n\mid k</span>. Por tanto <span class="math">g^i=g^j</span> si y solo si <span class="math">n\mid i-j</span>, y <span class="math">e,g,\dots,g^{n-1}</span> son distintos y son todas las potencias de <span class="math">g</span>. En un grupo finito todo elemento tiene orden finito.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-orden-prop">Proposición 1.13</a></summary><p>Se divide: <span class="math">k=qn+t</span> con <span class="math">0\le t&lt;n</span>. Entonces <span class="math">g^k=(g^n)^qg^t=g^t</span>, que es <span class="math">e</span> solo si <span class="math">t=0</span>, porque <span class="math">n</span> es el menor exponente positivo con <span class="math">g^n=e</span>. Para <span class="math">g^i=g^j</span> se multiplica por <span class="math">g^{-j}</span> y se aplica lo anterior a <span class="math">k=i-j</span>. Las potencias <span class="math">g^0,\dots,g^{n-1}</span> son distintas por esto, y cualquier otra, <span class="math">g^k=g^t</span> con <span class="math">t</span> el resto. Si <span class="math">G</span> es finito, las potencias <span class="math">g,g^2,g^3,\dots</span> se repiten: <span class="math">g^i=g^j</span> con <span class="math">i&lt;j</span>, así que <span class="math">g^{j-i}=e</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="01-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El orden de un elemento: elige un elemento de Z/12Z o de las simetrías del cuadrado y mira sus potencias girar hasta volver a la identidad</h3></div><p class="hint">Elige el grupo y un elemento <span class="math">g</span>. El laboratorio dibuja <span class="math">g,g^2,g^3,\dots</span> hasta volver a la identidad y compara el orden con el del grupo.</p><style>
+[id="01-lab-4"] .aa1d-fila{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:6px 0}
+[id="01-lab-4"] .aa1d-fila b{font:700 .85rem var(--f-display);color:var(--muted);min-width:5.6em}
+[id="01-lab-4"] .aa1d-chip{font:600 .9rem var(--f-mono);padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;min-width:2.4em}
+[id="01-lab-4"] .aa1d-chip[aria-pressed="true"]{border-color:var(--warm);background:var(--warm-soft);color:var(--warm);box-shadow:inset 0 0 0 1px var(--warm)}
+[id="01-lab-4"] canvas{max-width:100%}
+[id="01-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grupo <select id="aa1d-g"><option value="z12">ℤ/12ℤ con la suma (el reloj)</option><option value="d4">D₄, las simetrías del cuadrado</option></select></label>
+  <label>Mostrar hasta la potencia k = <input type="range" id="aa1d-k" min="0" max="12" step="1" value="12"> <output id="aa1d-k-o"></output></label>
+</div>
+<div class="aa1d-fila"><b>Elemento g</b><span id="aa1d-els" role="group" aria-label="Elemento del que se calculan las potencias"></span></div>
+<div class="btns"><button class="primary" id="aa1d-paso">Avanzar una potencia</button><button id="aa1d-rei">Volver a la identidad</button></div>
+<canvas id="aa1d-cv" role="img" aria-label="Las potencias del elemento elegido: en el reloj de doce puntos, los múltiplos de g unidos por flechas hasta volver al cero; en las simetrías del cuadrado, una fila de cuadrados con g elevado a cero, uno, dos, y así hasta volver a la identidad."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>el elemento g elegido</span><span><i style="background:var(--accent)"></i>las potencias que ya se recorrieron</span><span><i style="background:var(--good)"></i>la identidad, adonde se vuelve</span></div>
+<p class="hint">Elige un elemento y mueve k (o pulsa «Avanzar»): cada flecha aplica g una vez más. El orden es el primer k ≥ 1 en que se vuelve al punto de partida.</p>
+<div class="readout texto" id="aa1d-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los elementos de D₄ y su orden con SymPy</h3></div><p>Vas a construir <span class="math">D_4</span> con <code>DihedralGroup(4)</code>, listar sus ocho elementos con su orden y comprobar que cada orden divide a 8. Necesitas Python 3.10 o más reciente. Los comandos crean la carpeta <code>algebra-abstracta</code>, con un entorno virtual, que usan también las prácticas de los demás capítulos.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>d4.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Las ocho simetrías del cuadrado con sympy.combinatorics.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python d4.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy.combinatorics import Permutation</span>
+<span class="ln">from sympy.combinatorics.named_groups import DihedralGroup</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def ciclos(p):</span>
+<span class="ln">    """Notación de ciclos sin los puntos fijos; la identidad se escribe id."""</span>
+<span class="ln">    return "".join("(" + " ".join(map(str, c)) + ")" for c in p.cyclic_form) or "id"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">G = DihedralGroup(4)</span>
+<span class="ln">print("orden de D4:", G.order(), "  abeliano:", G.is_abelian)</span>
+<span class="ln">print("elementos (permutaciones de los vértices 0, 1, 2, 3) y su orden:")</span>
+<span class="ln">for g in sorted(G.elements, key=lambda p: (p.order(), p.array_form)):</span>
+<span class="ln">    print("  ", ciclos(g).ljust(12), "orden", g.order())</span>
+<span class="ln">print("todos los órdenes dividen a", G.order(), ":", all(G.order() % g.order() == 0 for g in G.elements))</span>
+<span class="ln"></span>
+<span class="ln"># SymPy numera desde 0 y p*q aplica primero p y después q. El producto «r s» del texto</span>
+<span class="ln"># (primero s, después r) se escribe entonces s*r.</span>
+<span class="ln">r = Permutation(0, 1, 2, 3)</span>
+<span class="ln">s = Permutation(0, 3)(1, 2)</span>
+<span class="ln">print("r s =", ciclos(s * r), "  s r =", ciclos(r * s))</span>
+<span class="ln">print("centro:", [ciclos(g) for g in G.center().elements])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python d4.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 d4.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">orden de D4: 8   abeliano: False</span>
+<span class="ln">elementos (permutaciones de los vértices 0, 1, 2, 3) y su orden:</span>
+<span class="ln">   id           orden 1</span>
+<span class="ln">   (1 3)        orden 2</span>
+<span class="ln">   (0 1)(2 3)   orden 2</span>
+<span class="ln">   (0 2)        orden 2</span>
+<span class="ln">   (0 2)(1 3)   orden 2</span>
+<span class="ln">   (0 3)(1 2)   orden 2</span>
+<span class="ln">   (0 1 2 3)    orden 4</span>
+<span class="ln">   (0 3 2 1)    orden 4</span>
+<span class="ln">todos los órdenes dividen a 8 : True</span>
+<span class="ln">r s = (1 3)   s r = (0 2)</span>
+<span class="ln">centro: ['id', '(0 2)(1 3)']</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> hay un elemento de orden 1, cinco de orden 2 y dos de orden 4, y los tres números (1, 2, 4) dividen a 8. SymPy numera los vértices desde 0, así que <span class="math">(0\ 1\ 2\ 3)</span> es el <span class="math">r=(1\ 2\ 3\ 4)</span> del texto, y <span class="math">r s=(2\ 4)</span> aparece como <span class="math">(1\ 3)</span>. El centro, los elementos que conmutan con todos, es <span class="math">\{e,r^2\}</span>. Y como <span class="math">r s\ne s r</span>, el grupo no es abeliano.</p></div></section>
+<section><h2>Grupos cíclicos y sus subgrupos, con demostración</h2><div class="prose"><p>El grupo más simple es el que se arma con un solo elemento: sus potencias.</p></div><div class="enunciado enunciado-definicion" id="c01-ciclico"><p class="enunciado-t"><b>Definición 1.14</b> <span class="nombre">(grupo cíclico)</span></p><p>Un grupo <span class="math">G</span> es <b>cíclico</b> (<i>cyclic group</i>) si existe <span class="math">g\in G</span> con <span class="math">G=\langle g\rangle=\{g^k:k\in\mathbb Z\}</span>. Ese <span class="math">g</span> es un <b>generador</b> (<i>generator</i>).</p></div><div class="prose"><p>Los giros <span class="math">\{e,r,r^2,r^3\}=\langle r\rangle</span> son cíclicos; <span class="math">\mathbb Z=\langle1\rangle</span> también (y <span class="math">-1</span> es otro generador); <span class="math">\mathbb Z/n\mathbb Z=\langle1\rangle</span>. <span class="math">V_4</span> y <span class="math">D_4</span> no son cíclicos: ningún elemento tiene orden 4 en <span class="math">V_4</span> ni orden 8 en <span class="math">D_4</span>. Si <span class="math">\operatorname{ord}(g)=n</span>, <a class="ref" href="#c01-orden-prop">Proposición 1.13</a> dice que <span class="math">\langle g\rangle</span> tiene exactamente <span class="math">n</span> elementos. Todo grupo cíclico es abeliano, porque <span class="math">g^ig^j=g^{i+j}=g^jg^i</span>.</p><p>¿Qué elementos de <span class="math">\mathbb Z/12\mathbb Z</span> generan todo? El 1, claro, pero el 5 también (<span class="math">5,10,3,8,1,6,11,4,9,2,7,0</span>), y el 2 no (<span class="math">2,4,\dots,10,0</span> solo alcanza seis).</p></div><div class="enunciado enunciado-lema" id="c01-orden-potencia"><p class="enunciado-t"><b>Lema 1.15</b> <span class="nombre">(el orden de una potencia)</span></p><p>Si <span class="math">\operatorname{ord}(g)=n</span> y <span class="math">d=\operatorname{mcd}(n,k)</span>, entonces <span class="math">\operatorname{ord}(g^k)=n/d</span>. En particular, en <span class="math">\mathbb Z/n\mathbb Z</span> el elemento <span class="math">k</span> tiene orden <span class="math">n/\operatorname{mcd}(n,k)</span> y es generador si y solo si <span class="math">\operatorname{mcd}(k,n)=1</span>: hay <span class="math">\varphi(n)</span> generadores.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-orden-potencia">Lema 1.15</a></summary><p>Por <a class="ref" href="#c01-orden-prop">Proposición 1.13</a>, <span class="math">(g^k)^m=e</span> si y solo si <span class="math">n\mid km</span>, es decir, <span class="math">\tfrac nd\mid\tfrac kd\,m</span>. Como <span class="math">\tfrac nd</span> y <span class="math">\tfrac kd</span> son primos entre sí, por el lema de Euclides (<a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a>) esto equivale a <span class="math">\tfrac nd\mid m</span>. El menor <span class="math">m\ge1</span> es <span class="math">n/d</span>. Para <span class="math">\mathbb Z/n\mathbb Z</span> se toma <span class="math">g=1</span>, de orden <span class="math">n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un ejemplo que se usará en el capítulo siguiente: <span class="math">(\mathbb Z/7\mathbb Z)^\times=\{1,\dots,6\}</span> es cíclico, porque las potencias de <span class="math">3</span> son <span class="math">3,2,6,4,5,1</span> y recorren las seis unidades. En cambio <span class="math">(\mathbb Z/8\mathbb Z)^\times</span> no lo es: cada elemento al cuadrado da <span class="math">1</span>.</p><p>Ahora el resultado central del capítulo. Dice que dentro de un grupo cíclico no hay sorpresas: todos los subgrupos son cíclicos y están en correspondencia con los divisores del orden.</p></div><div class="enunciado enunciado-teorema" id="c01-subgrupos-ciclico"><p class="enunciado-t"><b>Teorema 1.16</b> <span class="nombre">(subgrupos de un grupo cíclico)</span></p><p>Sea <span class="math">G=\langle g\rangle</span> cíclico.</p><ol class="steps"><li><span>Todo subgrupo de <span class="math">G</span> es cíclico.</span></li><li><span>Si <span class="math">|G|=n</span>, para cada divisor <span class="math">d</span> de <span class="math">n</span> hay exactamente un subgrupo de orden <span class="math">d</span>, el <span class="math">\langle g^{n/d}\rangle</span>, y no hay otros subgrupos. Por tanto <span class="math">\mathbb Z/n\mathbb Z</span> tiene tantos subgrupos como divisores tiene <span class="math">n</span>.</span></li><li><span>Los subgrupos de <span class="math">(\mathbb Z,+)</span> son los <span class="math">n\mathbb Z=\langle n\rangle</span>, con <span class="math">n\ge0</span>.</span></li></ol></div><div class="prose"><p>La idea: en un subgrupo <span class="math">H</span> se toma la menor potencia positiva de <span class="math">g</span> que cae en <span class="math">H</span>, y se ve, dividiendo, que todas las demás son múltiplos suyos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-subgrupos-ciclico">Teorema 1.16</a></summary><p>(1) Sea <span class="math">H\le G</span>. Si <span class="math">H=\{e\}</span>, es <span class="math">\langle e\rangle</span>. Si no, hay una potencia <span class="math">g^k\in H</span> con <span class="math">k\ne0</span>, y como <span class="math">g^{-k}\in H</span> también, hay potencias positivas en <span class="math">H</span>: sea <span class="math">m</span> el menor exponente positivo con <span class="math">g^m\in H</span>. Claro que <span class="math">\langle g^m\rangle\subseteq H</span>. Recíprocamente, si <span class="math">g^k\in H</span>, se divide <span class="math">k=qm+t</span> con <span class="math">0\le t&lt;m</span>: <span class="math">g^t=g^k(g^m)^{-q}\in H</span>, y por minimalidad de <span class="math">m</span> debe ser <span class="math">t=0</span>, así que <span class="math">g^k=(g^m)^q</span>. Entonces <span class="math">H=\langle g^m\rangle</span>. (2) Con <span class="math">|G|=n</span> se tiene <span class="math">g^n=e\in H</span>, y el mismo argumento con <span class="math">k=n</span> da <span class="math">m\mid n</span>. El subgrupo <span class="math">\langle g^m\rangle</span> tiene orden <span class="math">n/m</span> por <a class="ref" href="#c01-orden-potencia">Lema 1.15</a> (con <span class="math">\operatorname{mcd}(n,m)=m</span>). Así, un subgrupo de orden <span class="math">d</span> cumple <span class="math">n/m=d</span>, o sea <span class="math">m=n/d</span>: es <span class="math">\langle g^{n/d}\rangle</span>, y este existe para todo <span class="math">d\mid n</span>. (3) Es el mismo argumento con <span class="math">G=\mathbb Z</span>: <span class="math">m</span> es el menor entero positivo en <span class="math">H</span> y <span class="math">H=m\mathbb Z</span>; el único otro caso es <span class="math">H=\{0\}=0\mathbb Z</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-mapa" id="01-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="El diagrama de subgrupos de Z sobre doce Z: hay exactamente uno por cada divisor de doce. Arriba el grupo completo, generado por 1, de orden doce y con cuatro generadores: 1, 5, 7 y 11. Debajo, el subgrupo generado por 2, de orden seis, con los elementos 0, 2, 4, 6, 8, 10, y el generado por 3, de orden cuatro, con 0, 3, 6, 9. Debajo, el generado por 4, de orden tres con 0, 4, 8, y el generado por 6, de orden dos con 0 y 6. Abajo, el subgrupo trivial con solo el cero. Cada elemento genera uno de ellos, así que sumando los generadores de cada subgrupo se obtiene doce: 4 más 2 más 2 más 2 más 1 más 1.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS SUBGRUPOS DE Z/12Z: UNO POR CADA DIVISOR DE 12</text>
+<path d="M260 98 L180 128" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M260 98 L400 128" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M180 192 L100 230" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M180 192 L330 230" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M400 192 L330 230" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M100 294 L215 340" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M330 294 L215 340" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<rect x="160" y="34" width="200" height="64" rx="8" class="caja c-apl"/>
+<text x="260" y="56" class="t t-b t-mono t-s" text-anchor="middle">⟨1⟩ = todo</text>
+<text x="260" y="72" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">orden 12</text>
+<text x="260" y="88" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">generadores 1, 5, 7, 11</text>
+<rect x="80" y="128" width="200" height="64" rx="8" class="caja c-red"/>
+<text x="180" y="150" class="t t-b t-mono t-s" text-anchor="middle">⟨2⟩</text>
+<text x="180" y="166" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{0, 2, 4, 6, 8, 10}</text>
+<text x="180" y="182" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">orden 6 · gen. 2, 10</text>
+<rect x="300" y="128" width="200" height="64" rx="8" class="caja c-red"/>
+<text x="400" y="150" class="t t-b t-mono t-s" text-anchor="middle">⟨3⟩</text>
+<text x="400" y="166" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{0, 3, 6, 9}</text>
+<text x="400" y="182" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">orden 4 · gen. 3, 9</text>
+<rect x="0" y="230" width="200" height="64" rx="8" class="caja c-enl"/>
+<text x="100" y="252" class="t t-b t-mono t-s" text-anchor="middle">⟨4⟩</text>
+<text x="100" y="268" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{0, 4, 8}</text>
+<text x="100" y="284" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">orden 3 · gen. 4, 8</text>
+<rect x="230" y="230" width="200" height="64" rx="8" class="caja c-enl"/>
+<text x="330" y="252" class="t t-b t-mono t-s" text-anchor="middle">⟨6⟩</text>
+<text x="330" y="268" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">{0, 6}</text>
+<text x="330" y="284" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">orden 2 · gen. 6</text>
+<rect x="115" y="340" width="200" height="64" rx="8" class="caja c-fis"/>
+<text x="215" y="362" class="t t-b t-mono t-s" text-anchor="middle">⟨0⟩ = {0}</text>
+<text x="215" y="378" class="t t-xs t-mono" text-anchor="middle" style="letter-spacing:0">orden 1</text>
+<text x="215" y="394" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">generador 0</text>
+<rect x="540" y="244" width="200" height="130" rx="10" class="caja c-red"/>
+<text x="640" y="272" class="t t-s t-b" text-anchor="middle">Cada elemento genera</text>
+<text x="640" y="290" class="t t-s t-b" text-anchor="middle">exactamente un subgrupo:</text>
+<text x="640" y="318" class="t t-mono" text-anchor="middle">4 + 2 + 2 + 2 + 1 + 1</text>
+<text x="640" y="340" class="t t-mono" text-anchor="middle">= 12 = |Z/12Z|</text>
+<text x="640" y="362" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">(suma de φ(d), d | 12)</text>
+</svg></div><figcaption><b>Los seis subgrupos de <span class="math">\mathbb Z/12\mathbb Z</span></b>, uno por cada divisor de 12, con sus elementos y sus generadores.</figcaption></figure><div class="lab" id="01-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Subgrupos de un cíclico: elige n y mira el diagrama de subgrupos de Z/nZ, uno por cada divisor de n</h3></div><p class="hint">Elige <span class="math">n</span> y toca un nodo del diagrama. El laboratorio muestra los elementos del subgrupo, sus generadores y cuáles subgrupos contiene o están dentro de él.</p><style>
+[id="01-lab-5"] canvas{max-width:100%;cursor:pointer}
+[id="01-lab-5"] .readout .big{display:block}
+[id="01-lab-5"] .aa1e-els{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+[id="01-lab-5"] .aa1e-els b{font:600 .85rem var(--f-mono);padding:2px 7px;border-radius:6px;background:var(--accent-soft);color:var(--ink)}
+[id="01-lab-5"] .aa1e-els b.gen{background:var(--good-soft);box-shadow:inset 0 0 0 1px var(--good)}
+</style>
+<div class="opciones">
+  <label>n = <input type="range" id="aa1e-n" min="1" max="60" step="1" value="12"> <output id="aa1e-n-o"></output></label>
+  <label>Subgrupo <select id="aa1e-s"></select></label>
+</div>
+<canvas id="aa1e-cv" role="img" aria-label="Diagrama de subgrupos de Z sobre n Z: un nodo por cada divisor d de n, que representa el subgrupo generado por d con n entre d elementos; el grupo completo arriba, el subgrupo trivial abajo, y líneas entre un subgrupo y los que contiene directamente."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>el subgrupo elegido</span><span><i style="background:var(--accent)"></i>los subgrupos contenidos en él</span><span><i style="background:var(--muted)"></i>los que lo contienen</span></div>
+<p class="hint">Mueve n y toca un nodo (o usa la lista) para ver sus elementos. Hay un nodo por cada divisor de n y ninguno más: ningún otro subconjunto de ℤ/nℤ es subgrupo.</p>
+<div class="readout texto" id="aa1e-out" aria-live="polite"></div></div><div class="prose"><p>Un corolario que se verá reaparecer en los cuerpos finitos: contando cada elemento de <span class="math">\mathbb Z/n\mathbb Z</span> según el subgrupo que genera,</p><div class="math-display" id="eq:c01-gauss">\sum_{d\mid n}\varphi(d)=n.\tag{1.1}</div><p>En efecto, cada uno de los <span class="math">n</span> elementos genera un único subgrupo cíclico; el subgrupo de orden <span class="math">d</span> tiene <span class="math">\varphi(d)</span> generadores por el lema y no comparte generadores con los otros. Con <span class="math">n=12</span>: <span class="math">\varphi(1)+\varphi(2)+\varphi(3)+\varphi(4)+\varphi(6)+\varphi(12)=1+1+2+2+2+4=12</span>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c01-ejr-1"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla el orden de <span class="math">6</span> en <span class="math">\mathbb Z/15\mathbb Z</span> y el de <span class="math">4</span> en <span class="math">\mathbb Z/10\mathbb Z</span> (con la suma). ¿Cuál es generador?</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">\operatorname{ord}(k)=n/\operatorname{mcd}(n,k)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{ord}(6)=15/\operatorname{mcd}(15,6)=15/3=5</span> y <span class="math">\operatorname{ord}(4)=10/\operatorname{mcd}(10,4)=10/2=5</span>. Ninguno es generador (haría falta orden <span class="math">15</span> y <span class="math">10</span>).</p></details><div class="ejercicio" id="c01-ejr-2"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En <span class="math">D_4</span> calcula <span class="math">rsr^{-1}</span> y <span class="math">srs</span>, con la composición de derecha a izquierda.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">sr=r^{-1}s</span> y, en general, <span class="math">sr^k=r^{-k}s</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">rsr^{-1}=r(sr^3)=r(rs)=r^2s</span>, porque <span class="math">sr^3=r^{-3}s=rs</span>. Y <span class="math">srs=(sr)s=r^{-1}s\,s=r^{-1}=r^3</span>.</p></details><div class="ejercicio" id="c01-ejr-3"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">g^2=e</span> para todo <span class="math">g</span> de un grupo <span class="math">G</span>, entonces <span class="math">G</span> es abeliano.</p></div><details class="pista"><summary>Pista</summary><p>Cada elemento es su propio inverso. Mira <span class="math">(ab)^{-1}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">a,b\in G</span>: <span class="math">ab=(ab)^{-1}=b^{-1}a^{-1}=ba</span>, porque cada elemento coincide con su inverso.</p></details><div class="ejercicio" id="c01-ejr-4"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">(ab)^2=a^2b^2</span> si y solo si <span class="math">ab=ba</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">(ab)^2=abab</span> y cancela.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">abab=aabb</span> equivale, cancelando <span class="math">a</span> a la izquierda y <span class="math">b</span> a la derecha, a <span class="math">ba=ab</span>.</p></details><div class="ejercicio" id="c01-ejr-5"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathbb R</span> se define <span class="math">a*b=a+b+1</span>. Demuestra que <span class="math">(\mathbb R,*)</span> es un grupo. ¿Cuál es el neutro y el inverso de <span class="math">3</span>?</p></div><details class="pista"><summary>Pista</summary><p>Busca <span class="math">e</span> con <span class="math">a*e=a</span> y despeja el inverso de <span class="math">a*x=e</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Es asociativa: <span class="math">(a*b)*c=a+b+c+2=a*(b*c)</span>. Como <span class="math">a*e=a+e+1=a</span> da <span class="math">e=-1</span> (y conmuta, así que vale por los dos lados), el neutro es <span class="math">-1</span>. El inverso de <span class="math">a</span> cumple <span class="math">a+x+1=-1</span>, es decir <span class="math">x=-a-2</span>; el de <span class="math">3</span> es <span class="math">-5</span>, y en efecto <span class="math">3*(-5)=-1</span>.</p></details><div class="ejercicio" id="c01-ejr-6"><p class="enunciado-t"><b>Ejercicio 1.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Lista todos los subgrupos de <span class="math">\mathbb Z/20\mathbb Z</span> con su orden y sus generadores.</p></div><details class="pista"><summary>Pista</summary><p>Hay uno por cada divisor de <span class="math">20</span>; el de orden <span class="math">d</span> es <span class="math">\langle 20/d\rangle</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Divisores de <span class="math">20</span>: <span class="math">1,2,4,5,10,20</span>. Los subgrupos son <span class="math">\langle0\rangle</span> (orden 1), <span class="math">\langle10\rangle</span> (orden 2), <span class="math">\langle5\rangle=\{0,5,10,15\}</span> (orden 4), <span class="math">\langle4\rangle</span> (orden 5), <span class="math">\langle2\rangle</span> (orden 10) y <span class="math">\langle1\rangle</span> (orden 20). Sus generadores son, por ejemplo, <span class="math">5,15</span> para el de orden 4, y <span class="math">1,3,7,9,11,13,17,19</span> para el total.</p></details><div class="ejercicio" id="c01-ejr-7"><p class="enunciado-t"><b>Ejercicio 1.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que la unión de dos subgrupos <span class="math">H,K</span> de <span class="math">G</span> es un subgrupo si y solo si <span class="math">H\subseteq K</span> o <span class="math">K\subseteq H</span>.</p></div><details class="pista"><summary>Pista</summary><p>Si ninguno contiene al otro, toma <span class="math">h\in H\setminus K</span> y <span class="math">k\in K\setminus H</span> y mira <span class="math">hk</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si uno contiene al otro, la unión es el mayor, un subgrupo. Supón <span class="math">H\cup K</span> subgrupo con <span class="math">h\in H\setminus K</span> y <span class="math">k\in K\setminus H</span>. Entonces <span class="math">hk\in H\cup K</span>. Si <span class="math">hk\in H</span>, <span class="math">k=h^{-1}(hk)\in H</span>, absurdo; si <span class="math">hk\in K</span>, <span class="math">h=(hk)k^{-1}\in K</span>, absurdo.</p></details><div class="ejercicio" id="c01-ejr-8"><p class="enunciado-t"><b>Ejercicio 1.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que un grupo finito de orden par tiene un elemento de orden <span class="math">2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Agrupa cada elemento con su inverso. ¿Cuántos son su propio inverso?</p></details><details class="solucion"><summary>Solución</summary><p>Los elementos con <span class="math">g\ne g^{-1}</span> se reparten en parejas <span class="math">\{g,g^{-1}\}</span>, así que su cantidad es par. Como <span class="math">|G|</span> es par, la cantidad de elementos con <span class="math">g=g^{-1}</span>, es decir con <span class="math">g^2=e</span>, también es par. Uno de ellos es <span class="math">e</span>, luego hay otro <span class="math">g\ne e</span> con <span class="math">g^2=e</span>: orden <span class="math">2</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Axiomas y contraejemplos</h3></div><div class="code-copia"><pre><code>Dame diez pares (conjunto, operación) y y pídeme que decida yo cuáles son grupos. No me digas la respuesta: para cada uno, pídeme que pruebe asociatividad, neutro e inversos y que, si uno falla, dé un cálculo concreto que lo rompa. Después revisa mis respuestas y señálame dónde hice trampa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar una demostración de subgrupos</h3></div><div class="code-copia"><pre><code>Voy a escribir mi demostración de que los subgrupos de un grupo cíclico son cíclicos. Léela como un profesor estricto: marca cada paso que no justifiqué (la división con resto, la minimalidad del exponente) y dime qué falta, sin escribirla tú por mí.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un grupo es un conjunto de acciones que se componen, tienen neutro y se pueden deshacer.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son los tres axiomas de un grupo?</summary><p>Asociatividad, un neutro <span class="math">e</span> y un inverso para cada elemento.</p></details><details><summary>¿Qué se puede decir de <span class="math">(ab)^{-1}</span>?</summary><p>Es <span class="math">b^{-1}a^{-1}</span>, con el orden invertido.</p></details><details><summary>¿Cómo reconoce una tabla de Cayley que el grupo es abeliano?</summary><p>Es simétrica respecto de la diagonal.</p></details><details><summary>¿Qué criterio basta para reconocer un subgrupo?</summary><p><span class="math">H\ne\varnothing</span> y <span class="math">ab^{-1}\in H</span> para todos <span class="math">a,b\in H</span>.</p></details><details><summary>¿Cuál es el orden de <span class="math">r</span> en <span class="math">D_4</span>? ¿Y de <span class="math">s</span>?</summary><p><span class="math">\operatorname{ord}(r)=4</span> y <span class="math">\operatorname{ord}(s)=2</span>.</p></details><details><summary>¿Cuántos subgrupos tiene <span class="math">\mathbb Z/12\mathbb Z</span>?</summary><p>Seis, uno por cada divisor de 12.</p></details><details><summary>¿Por qué <span class="math">V_4</span> no es cíclico?</summary><p>Todos sus elementos distintos de <span class="math">e</span> tienen orden 2: ninguno genera el grupo de orden 4.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una presentación de un grupo, <span class="math">\langle r,s\mid r^4,s^2,srsr\rangle</span>, y cómo se obtiene <span class="math">D_4</span> de ella?<small>Pista: busca «presentation of a group generators and relations».</small></li><li>¿Qué es un semigrupo o un monoide, y qué pasa con los axiomas si se pierden los inversos?<small>Pista: busca «semigroup monoid group difference».</small></li><li>¿Qué es un conjunto generador fuerte y una base de un grupo de permutaciones, y por qué permiten decidir si una permutación está en el grupo?<small>Pista: busca «base and strong generating set permutation group».</small></li><li>¿Qué son los 17 grupos de papel tapiz y los 230 grupos espaciales de los cristales?<small>Pista: busca «wallpaper group» y «space group crystallography».</small></li><li>¿Qué es la clasificación de los grupos finitos simples y por qué su demostración ocupa miles de páginas?<small>Pista: busca «classification of finite simple groups».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Group_(mathematics)" target="_blank" rel="noopener">Group (mathematics) <small>definición, ejemplos y breve historia del concepto, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cayley_table" target="_blank" rel="noopener">Cayley table <small>las tablas de los grupos pequeños y el cuadrado latino, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Dihedral_group" target="_blank" rel="noopener">Dihedral group <small>las simetrías de los polígonos regulares, en inglés</small></a><a class="vid" href="https://nathancarter.github.io/group-explorer/" target="_blank" rel="noopener">Group Explorer <small>programa en el navegador que dibuja tablas de Cayley y diagramas de subgrupos, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/combinatorics/named_groups.html" target="_blank" rel="noopener">Grupos con nombre en SymPy <small><code>DihedralGroup</code>, <code>CyclicGroup</code> y los demás, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Abstract_algebra" target="_blank" rel="noopener">Abstract algebra <small>panorama de las estructuras del curso, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mm=(A,B)=>[[A[0][0]*B[0][0]+A[0][1]*B[1][0],A[0][0]*B[0][1]+A[0][1]*B[1][1]],[A[1][0]*B[0][0]+A[1][1]*B[1][0],A[1][0]*B[0][1]+A[1][1]*B[1][1]]];
+  const E=[[1,0],[0,1]],R=[[0,-1],[1,0]],S=[[1,0],[0,-1]],R2=mm(R,R),R3=mm(R,R2);
+  const EL=[['e',E],['r',R],['r²',R2],['r³',R3],['s',S],['rs',mm(R,S)],['r²s',mm(R2,S)],['r³s',mm(R3,S)]];
+  const V=[[1,1],[-1,1],[-1,-1],[1,-1]];
+  const ap=(M,p)=>[M[0][0]*p[0]+M[0][1]*p[1],M[1][0]*p[0]+M[1][1]*p[1]];
+  const idx=M=>EL.findIndex(([n,N])=>N[0][0]===M[0][0]&&N[0][1]===M[0][1]&&N[1][0]===M[1][0]&&N[1][1]===M[1][1]);
+  const perm=M=>V.map(v=>{const q=ap(M,v);return V.findIndex(w=>w[0]===q[0]&&w[1]===q[1]);});
+  const ciclos=p=>{const vis=[],out=[];for(let i=0;i<4;i++){if(vis[i]||p[i]===i){vis[i]=1;continue;}const c=[];let j=i;while(!vis[j]){vis[j]=1;c.push(j+1);j=p[j];}out.push('('+c.join(' ')+')');}return out.join('')||'id';};
+  const esReflejo=i=>i>=4;
+  const EJE=[null,null,null,null,[1,0],[1,1],[0,1],[1,-1]];
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  let p=4,q=1;
+  function chips(id,get,set,cls){const c=$(id);c.innerHTML='';EL.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';b.className='aa1a-chip'+(cls?' '+cls:'');b.textContent=n;b.setAttribute('aria-pressed',get()===i?'true':'false');b.addEventListener('click',()=>{set(i);leer();});c.appendChild(b);});}
+  function dibCuad(ctx,cx,cy,h,M,idxEl,col,ref){
+    ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();V.forEach((v,i)=>{const x=cx+h*v[0],y=cy-h*v[1];i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.stroke();ctx.restore();
+    if(ref)return;
+    if(idxEl!==null&&esReflejo(idxEl)){const a=EJE[idxEl],L=h*1.5;ctx.save();ctx.setLineDash([6,4]);ctx.strokeStyle=tok('--good');ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx-a[0]*L,cy+a[1]*L);ctx.lineTo(cx+a[0]*L,cy-a[1]*L);ctx.stroke();ctx.restore();}
+    ctx.strokeStyle=tok(col);ctx.fillStyle=rgba(col,.14);ctx.lineWidth=2.6;ctx.beginPath();V.forEach((v,i)=>{const w=ap(M,v),x=cx+h*w[0],y=cy-h*w[1];i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=2.6;ctx.lineCap='round';ctx.lineJoin='round';
+    [[[-.28,-.55],[-.28,.55],[.42,.55]],[[-.28,.02],[.22,.02]]].forEach(seq=>{ctx.beginPath();seq.forEach((pt,i)=>{const w=ap(M,pt),x=cx+h*w[0],y=cy-h*w[1];i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();});
+    ctx.font='700 '+Math.max(11,Math.round(h*.3))+'px '+tok('--f-body');ctx.fillStyle=tok('--warm');ctx.textAlign='center';ctx.textBaseline='middle';
+    V.forEach((v,i)=>{const w=ap(M,v);ctx.fillText(String(i+1),cx+h*w[0]*.76,cy-h*w[1]*.76);});
+  }
+  const dib=canvasWidget($('#aa1a-cv'),w=>w<520?.5:.36,(ctx,w,h)=>{
+    const cw=w/3,hh=Math.min(cw*.30,h*.30),cy=h*.46;
+    const Mp=EL[p][1],Mr=mm(EL[q][1],Mp),ir=idx(Mr);
+    const cs=[cw*.5,cw*1.5,cw*2.5];
+    dibCuad(ctx,cs[0],cy,hh,E,null,'--muted',true);
+    dibCuad(ctx,cs[0],cy,hh,E,0,'--muted',false);
+    dibCuad(ctx,cs[1],cy,hh,Mp,p,'--accent',false);
+    dibCuad(ctx,cs[2],cy,hh,Mr,ir,'--good',false);
+    ctx.font='600 '+(w<520?12:14)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=tok('--ink');
+    ctx.fillText('e',cs[0],h*.9);ctx.fillText(EL[p][0],cs[1],h*.9);ctx.fillText(EL[ir][0],cs[2],h*.9);
+    [[cs[0]+hh*1.35,cs[1]-hh*1.35],[cs[1]+hh*1.35,cs[2]-hh*1.35]].forEach(([a,b],k)=>{const y=cy;ctx.strokeStyle=tok('--accent');ctx.fillStyle=tok('--accent');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a,y);ctx.lineTo(b-4,y);ctx.stroke();ctx.beginPath();ctx.moveTo(b,y);ctx.lineTo(b-8,y-4);ctx.lineTo(b-8,y+4);ctx.fill();
+      ctx.fillStyle=tok('--muted');ctx.font='600 12px '+tok('--f-body');ctx.fillText(k?'después '+EL[q][0]:'primero '+EL[p][0],(a+b)/2,y-hh*.55);});
+  });
+  function leer(){
+    chips('#aa1a-p',()=>p,i=>{p=i;});chips('#aa1a-q',()=>q,i=>{q=i;});
+    const Mr=mm(EL[q][1],EL[p][1]),ir=idx(Mr),Mo=mm(EL[p][1],EL[q][1]),io=idx(Mo);
+    const a=EL[p][0],b=EL[q][0],L=[];
+    L.push('<span class="big">'+b+' '+a+' = '+EL[ir][0]+'  (primero '+a+', después '+b+'). Como permutación de los vértices: '+ciclos(perm(Mr))+'.</span>');
+    L.push('<span>Al revés, '+a+' '+b+' = '+EL[io][0]+'. '+(ir===io?'<span class="ok">Aquí da lo mismo: estas dos simetrías conmutan.</span>':'<span class="warn">Resultado distinto: '+b+' '+a+' ≠ '+a+' '+b+'. El orden importa.</span>')+'</span>');
+    L.push('<span>El resultado es una de las ocho simetrías ('+EL[ir][0]+'), así que la composición no se sale del grupo. '+(esReflejo(ir)?'Es un reflejo (el eje punteado verde).':'Es un giro.')+'</span>');
+    $('#aa1a-out').innerHTML=L.join('');dib();}
+  $('#aa1a-sw').addEventListener('click',()=>{const t=p;p=q;q=t;leer();});
+  $('#aa1a-sig').addEventListener('click',()=>{p=idx(mm(EL[q][1],EL[p][1]));leer();});
+  $('#aa1a-az').addEventListener('click',()=>{const sd=Math.max(1,Math.min(9999,Math.round(+$('#aa1a-seed').value)||1));const r=mulberry32(sd);p=Math.floor(r()*8);q=Math.floor(r()*8);$('#aa1a-seed').value=sd+1;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const r=(a,b)=>{const o=[];for(let i=a;i<=b;i++)o.push(i);return o;};
+  const mn=x=>String(x).replace('-','−');
+  const ent=Number.isInteger;
+  const ST=[
+    {n:'Los enteros con la suma, (ℤ, +)',s:'+',ts:r(-6,6),tb:r(-3,3),en:ent,op:(a,b)=>a+b,inf:true,ex:'ℤ'},
+    {n:'Los enteros con la resta, (ℤ, −)',s:'−',ts:r(-6,6),tb:r(-3,3),en:ent,op:(a,b)=>a-b,inf:true},
+    {n:'Los naturales 0, 1, 2, … con la suma',s:'+',ts:r(0,8),tb:r(0,6),en:x=>ent(x)&&x>=0,op:(a,b)=>a+b,inf:true},
+    {n:'Los enteros con el producto, (ℤ, ×)',s:'×',ts:r(-6,6),tb:r(-3,3),en:ent,op:(a,b)=>a*b,inf:true},
+    {n:'Los impares con la suma',s:'+',ts:[-5,-3,-1,1,3,5],tb:[-3,-1,1,3],en:x=>ent(x)&&Math.abs(x)%2===1,op:(a,b)=>a+b,inf:true},
+    {n:'{−1, 0, 1} con la suma',s:'+',ts:[-1,0,1],tb:[-1,0,1],en:x=>x===-1||x===0||x===1,op:(a,b)=>a+b},
+    {n:'ℤ/6ℤ con la suma',s:'+',ts:r(0,5),tb:r(0,5),en:x=>ent(x)&&x>=0&&x<6,op:(a,b)=>(a+b)%6},
+    {n:'ℤ/6ℤ con el producto',s:'×',ts:r(0,5),tb:r(0,5),en:x=>ent(x)&&x>=0&&x<6,op:(a,b)=>(a*b)%6},
+    {n:'{1, 2, 3, 4, 5} ⊂ ℤ/6ℤ con el producto',s:'×',ts:r(1,5),tb:r(1,5),en:x=>ent(x)&&x>=1&&x<6,op:(a,b)=>(a*b)%6},
+    {n:'Las unidades de ℤ/6ℤ, {1, 5}, con el producto',s:'×',ts:[1,5],tb:[1,5],en:x=>x===1||x===5,op:(a,b)=>(a*b)%6},
+    {n:'ℤ/7ℤ sin el 0, con el producto',s:'×',ts:r(1,6),tb:r(1,6),en:x=>ent(x)&&x>=1&&x<7,op:(a,b)=>(a*b)%7}
+  ];
+  const sel=$('#aa1c-sel');ST.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.n;sel.appendChild(o);});
+  const orden=(a)=>a.slice().sort((x,y)=>Math.abs(x)-Math.abs(y)||y-x);
+  function analizar(S){
+    const ts=orden(S.ts),R={};
+    // 1 cierre
+    R.cierre=null;for(const a of ts){for(const b of ts){const c=S.op(a,b);if(!S.en(c)){R.cierre=[a,b,c];break;}}if(R.cierre)break;}
+    // 2 asociatividad
+    R.aso=null;
+    out:for(const a of ts)for(const b of ts)for(const c of ts){const x=S.op(S.op(a,b),c),y=S.op(a,S.op(b,c));if(x!==y){R.aso=[a,b,c,x,y];break out;}}
+    // 3 neutro
+    R.neu=null;R.cand=null;let mejor=null;
+    for(const e of S.ts){let mal=null,cnt=0;for(const a of ts){if(S.op(e,a)!==a||S.op(a,e)!==a){cnt++;if(!mal)mal=a;}}
+      if(cnt===0){R.neu=e;break;}if(!mejor||cnt<mejor.cnt)mejor={e,cnt,mal};}
+    if(R.neu===null)R.cand=mejor;
+    // 4 inversos
+    R.inv=null;R.sinInv=[];
+    if(R.neu!==null){for(const a of ts){const b=S.ts.find(b=>S.op(a,b)===R.neu&&S.op(b,a)===R.neu);if(b===undefined)R.sinInv.push(a);}
+      R.sinInv.sort((x,y)=>(x===0)-(y===0)); // el 0 (sin inverso en todo producto) va al final: se muestra antes otro ejemplo, como el 2 de Z/6Z
+      if(R.sinInv.length)R.inv=R.sinInv[0];}
+    // conmutativo
+    R.conm=ts.every(a=>ts.every(b=>S.op(a,b)===S.op(b,a)));
+    return R;}
+  function leer(){
+    const S=ST[+sel.value],R=analizar(S),s=S.s,L=[],ck=[];
+    const pp=x=>x<0?'('+mn(x)+')':mn(x);const por=(a,b)=>pp(a)+' '+s+' '+pp(b);
+    const okc=R.cierre===null,oka=R.aso===null,okn=R.neu!==null,oki=okn&&R.inv===null;
+    ck.push([okc?'ok':'no','1. Cierre: '+(okc?'todo producto de dos elementos del conjunto queda en el conjunto.':'falla: '+por(R.cierre[0],R.cierre[1])+' = '+mn(R.cierre[2])+', que no está en el conjunto.')]);
+    ck.push([oka?'ok':'no','2. Asociatividad: '+(oka?'(a '+s+' b) '+s+' c = a '+s+' (b '+s+' c) en todos los casos probados.':'falla: ('+por(R.aso[0],R.aso[1])+') '+s+' '+pp(R.aso[2])+' = '+mn(R.aso[3])+', pero '+pp(R.aso[0])+' '+s+' ('+por(R.aso[1],R.aso[2])+') = '+mn(R.aso[4])+'.')]);
+    if(okn)ck.push(['ok','3. Elemento neutro: '+mn(R.neu)+' (cumple '+mn(R.neu)+' '+s+' a = a '+s+' '+mn(R.neu)+' = a para todo a).']);
+    else{const c=R.cand,a=c.mal,izq=S.op(c.e,a)!==a;ck.push(['no','3. Elemento neutro: falla. El mejor candidato, '+mn(c.e)+', no sirve: '+(izq?por(c.e,a)+' = '+mn(S.op(c.e,a)):por(a,c.e)+' = '+mn(S.op(a,c.e)))+', y debería dar '+mn(a)+'.']);}
+    if(!okn)ck.push(['na','4. Inversos: sin neutro no se puede ni preguntar qué significa «inverso».']);
+    else ck.push([oki?'ok':'no','4. Inversos: '+(oki?'cada elemento tiene uno (a '+s+' b = b '+s+' a = '+mn(R.neu)+').':'falla: '+mn(R.sinInv[0])+' no tiene inverso, no hay b con '+mn(R.sinInv[0])+' '+s+' b = '+mn(R.neu)+(R.sinInv.length>1?'. Tampoco lo tienen: '+R.sinInv.slice(1,6).map(mn).join(', ')+(R.sinInv.length>6?'…':'')+'.':'.'))]);
+    $('#aa1c-ck').innerHTML=ck.map(([c,t])=>'<li class="'+c+'">'+(c==='ok'?'✔ ':c==='no'?'✘ ':'— ')+t+'</li>').join('');
+    // tabla
+    const el=S.tb,n=el.length;
+    const t=$('#aa1c-tab');t.style.gridTemplateColumns='repeat('+(n+1)+',auto)';
+    const sinInv=new Set(R.sinInv);
+    let h='<span class="h">'+s+'</span>'+el.map(b=>'<span class="h'+(sinInv.has(b)?' hx':'')+'">'+mn(b)+'</span>').join('');
+    el.forEach(a=>{h+='<span class="h'+(sinInv.has(a)?' hx':'')+'">'+mn(a)+'</span>';el.forEach(b=>{const c=S.op(a,b);h+='<span'+(!S.en(c)?' class="x"':(R.neu!==null&&c===R.neu?' class="u"':''))+'>'+mn(c)+'</span>';});});
+    t.innerHTML=h;
+    $('#aa1c-tt').textContent='Tabla de a '+s+' b'+(S.inf?' (solo los elementos '+mn(el[0])+' a '+mn(el[n-1])+' del conjunto infinito)':'')+': fila a, columna b';
+    // veredicto
+    const g=okc&&oka&&okn&&oki;
+    if(g)L.push('<span class="ok big">Es un grupo'+(R.conm?' abeliano':' (no conmutativo)')+(S.inf?', infinito.':' de orden '+S.ts.length+'.')+(R.conm?' Todos los pares conmutan.':'')+'</span>');
+    else{const f=!okc?'el cierre':!oka?'la asociatividad':!okn?'el elemento neutro':'los inversos';
+      L.push('<span class="warn big">No es un grupo: falla '+f+'.</span>');}
+    if(S.inf)L.push('<span>Con un conjunto infinito se prueban los elementos de la ventana −6 a 6 (o de 0 a 8); un fallo en la ventana es un fallo del conjunto entero, y un éxito se sostiene por el argumento algebraico de siempre (por ejemplo, la suma de enteros es asociativa).</span>');
+    $('#aa1c-out').innerHTML=L.join('');}
+  sel.addEventListener('change',leer);leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,hexRgb}=window.Lab;
+  /* ---- núcleo de grupos finitos (comp(f,g) = f después de g: composición de derecha a izquierda) ---- */
+  const comp=(f,g)=>g.map(x=>f[x]);
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const PAL=['--accent','--good','--warm','--c-apl','--c-red','--c-enl','--c-fis','--c-tra'];
+  const ciclosStr=p=>{const n=p.length,vis=Array(n).fill(false),out=[];
+    for(let i=0;i<n;i++){if(vis[i]||p[i]===i){vis[i]=true;continue;}const c=[];let j=i;while(!vis[j]){vis[j]=true;c.push(j+1);j=p[j];}out.push('('+c.join(' ')+')');}
+    return out.join('')||'e';};
+  const mkG=(nombre,nombres,T,extra)=>{const n=nombres.length;let e=0;
+    for(let i=0;i<n;i++)if(T[i].every((x,j)=>x===j)&&T.every((r,k)=>r[i]===k)){e=i;break;}
+    const inv=nombres.map((_,i)=>T[i].indexOf(e));
+    return Object.assign({nombre,nombres,T,n,e,inv,corto:nombres.map(s=>s.replace(/ /g,''))},extra||{});};
+  const ordenP=p=>{let q=p,k=1;const id=p.map((_,i)=>i);while(q.some((x,i)=>x!==id[i])){q=comp(p,q);k++;}return k;};
+  const desdePerms=(nombre,perms,nombres,extra)=>{const key=p=>p.join(','),idx=new Map(perms.map((p,i)=>[key(p),i]));
+    const T=perms.map(a=>perms.map(b=>idx.get(key(comp(a,b)))));
+    return mkG(nombre,nombres||perms.map(ciclosStr),T,Object.assign({perms},extra||{}));};
+  const cierreP=(gens,n)=>{const id=[...Array(n).keys()],key=p=>p.join(','),seen=new Map([[key(id),id]]);let fr=[id];
+    while(fr.length){const nx=[];for(const p of fr)for(const g of gens){const q=comp(g,p);if(!seen.has(key(q))){seen.set(key(q),q);nx.push(q);}}fr=nx;}
+    return [...seen.values()];};
+  const ordenar=ps=>ps.sort((a,b)=>ordenP(a)-ordenP(b)||ciclosStr(a).length-ciclosStr(b).length||ciclosStr(a).localeCompare(ciclosStr(b)));
+  const GR={
+    z:n=>mkG('Z/'+n+'Z',[...Array(n).keys()].map(String),Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%n)),{aditivo:true}),
+    u8:()=>{const v=[1,3,5,7];return mkG('(Z/8Z)ˣ',v.map(String),v.map(a=>v.map(b=>v.indexOf(a*b%8))),{});},
+    v4:()=>mkG('V₄',['e','a','b','c'],[0,1,2,3].map(i=>[0,1,2,3].map(j=>i^j)),{}),
+    s3:()=>desdePerms('S₃',ordenar(cierreP([[1,0,2],[1,2,0]],3)),null,{}),
+    a4:()=>desdePerms('A₄',ordenar(cierreP([[1,2,0,3],[0,2,3,1]],4)),null,{}),
+    d4:()=>{const r=[1,2,3,0],s=[3,2,1,0],id=[0,1,2,3],r2=comp(r,r),r3=comp(r,r2);
+      const ps=[id,r,r2,r3,s,comp(r,s),comp(r2,s),comp(r3,s)];
+      return desdePerms('D₄',ps,['e','r','r²','r³','s','rs','r²s','r³s'],{});}
+  };
+  const mul=(g,a,b)=>g.T[a][b];
+  const ordenEl=(g,a)=>{let k=1,x=a;while(x!==g.e){x=g.T[x][a];k++;}return k;};
+  const cierreSet=(g,idxs)=>{const S=new Set([g.e,...idxs]);let ch=true;while(ch){ch=false;for(const a of [...S])for(const b of [...S]){const c=g.T[a][b];if(!S.has(c)){S.add(c);ch=true;}}}return S;};
+  const subgrupos=g=>{const n=g.n,res=[];
+    for(let m=1;m<(1<<n);m++){if(!(m>>g.e&1))continue;const els=[];for(let i=0;i<n;i++)if(m>>i&1)els.push(i);
+      let ok=true;for(const a of els){for(const b of els)if(!(m>>g.T[a][b]&1)){ok=false;break;}if(!ok)break;}
+      if(ok)res.push(els);}
+    return res.sort((a,b)=>a.length-b.length||a.join().localeCompare(b.join()));};
+  const izqC=(g,H,a)=>H.map(h=>g.T[a][h]).sort((x,y)=>x-y);
+  const derC=(g,H,a)=>H.map(h=>g.T[h][a]).sort((x,y)=>x-y);
+  const mismo=(A,B)=>A.length===B.length&&A.every((x,i)=>x===B[i]);
+  const nombreSub=(g,H)=>'{'+H.map(i=>g.nombres[i]).join(', ')+'}';
+  const genSub=(g,H)=>{ // un conjunto generador pequeño: busca un elemento o un par
+    const S=new Set(H);if(H.length===1)return [g.e];
+    for(const a of H){if(cierreSet(g,[a]).size===H.length)return [a];}
+    for(const a of H)for(const b of H)if(a<b&&cierreSet(g,[a,b]).size===H.length)return [a,b];
+    return H;};
+  const nombresGen=(g,H)=>{const q=genSub(g,H);return '⟨'+q.map(i=>g.nombres[i]).join(', ')+'⟩';};
+
+  const mk=()=>({z4:GR.z(4),v4:GR.v4(),z6:GR.z(6),s3:GR.s3(),u8:GR.u8(),d4:GR.d4(),a4:GR.a4()});
+  let gs=null,g=null,subs=[],ordenado=null;
+  const selH=$('#aa1b-h'),selG=$('#aa1b-g'),selM=$('#aa1b-m');
+  function elegirGrupo(){
+    gs=gs||mk();g=gs[selG.value];subs=subgrupos(g);
+    selH.innerHTML='';subs.forEach((H,i)=>{const o=document.createElement('option');o.value=i;o.textContent=nombresGen(g,H)+' = '+nombreSub(g,H)+' (orden '+H.length+')';selH.appendChild(o);});
+    const k=subs.findIndex(H=>H.length>1&&H.length<g.n);selH.value=k>=0?k:0;leer();}
+  function leer(){
+    const n=g.n,modo=selM.value,H=subs[+selH.value]||[g.e];
+    $('#aa1b-hl').style.display=modo==='sub'?'':'none';
+    // orden de filas y columnas
+    let ord=[...Array(n).keys()],cosetDe=null,cs=[];
+    if(modo==='sub'){
+      const visto=new Set();ord=[];cosetDe=Array(n);
+      const base=[g.e];
+      [g.e,...[...Array(n).keys()].filter(i=>i!==g.e)].forEach(a=>{if(visto.has(a))return;const C=izqC(g,H,a);C.forEach(x=>visto.add(x));cs.push(C);});
+      cs.forEach((C,k)=>C.forEach(x=>{cosetDe[x]=k;ord.push(x);}));
+      // que H quede primero
+      const kh=cs.findIndex(C=>C.includes(g.e));if(kh>0){const t=cs[kh];cs.splice(kh,1);cs.unshift(t);ord=[];cs.forEach((C,k)=>C.forEach(x=>{cosetDe[x]=k;ord.push(x);}));}
+    }
+    const t=$('#aa1b-tab'),w=n<=6?'2.6em':n<=8?'2.5em':'3.1em';
+    t.style.setProperty('--aa1b-w',w);t.style.setProperty('--aa1b-fs',n>8?'.7rem':'.82rem');
+    t.style.gridTemplateColumns='repeat('+(n+1)+',auto)';
+    const colorDe=x=>modo==='sub'?cosetDe[x]:x;
+    // bordes de separación de bloques
+    const fin=new Set();if(modo==='sub'){let acc=0;cs.forEach(C=>{acc+=C.length;fin.add(acc-1);});}
+    let h='<span class="h">·</span>'+ord.map((b,j)=>'<span class="h'+(modo==='sub'&&cosetDe[b]===0?' hH':'')+(fin.has(j-1)&&j>0?' sepc':'')+'">'+g.corto[b]+'</span>').join('');
+    ord.forEach((a,i)=>{
+      h+='<span class="h'+(modo==='sub'&&cosetDe[a]===0?' hH':'')+(fin.has(i-1)&&i>0?' sepf':'')+'">'+g.corto[a]+'</span>';
+      ord.forEach((b,j)=>{const c=g.T[a][b],k=colorDe(c)%8;
+        const borde=modo==='sub'&&cosetDe[a]===0&&cosetDe[b]===0?';box-shadow:inset 0 0 0 2px '+tok('--accent'):'';
+        h+='<span class="'+((fin.has(j-1)&&j>0)?'sepc ':'')+((fin.has(i-1)&&i>0)?'sepf':'')+'" style="background:'+rgba(PAL[k],.30)+borde+'">'+g.corto[c]+'</span>';});});
+    t.innerHTML=h;
+    // leyenda
+    const lg=$('#aa1b-lg');
+    lg.innerHTML=modo==='sub'?cs.map((C,k)=>'<span><i style="background:'+tok(PAL[k%8])+'"></i>'+(k===0?'H':'bloque '+g.nombres[C[0]]+'H')+'</span>').join(''):[...Array(n).keys()].map(x=>'<span><i style="background:'+tok(PAL[x%8])+'"></i>'+g.corto[x]+'</span>').join('');
+    // lectura
+    const L=[];
+    let lat=true;for(let a=0;a<n;a++){if(new Set(g.T[a]).size!==n)lat=false;if(new Set(g.T.map(r=>r[a])).size!==n)lat=false;}
+    let ab=true;for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(g.T[a][b]!==g.T[b][a])ab=false;
+    L.push('<span class="big">'+g.nombre+' tiene '+n+' elementos. '+(lat?'Cada elemento aparece exactamente una vez en cada fila y en cada columna (cuadrado latino).':'')+'</span>');
+    L.push('<span>'+(ab?'La tabla es simétrica respecto de la diagonal: el grupo es abeliano.':'La tabla no es simétrica: hay pares con a·b ≠ b·a, por ejemplo '+(()=>{for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(g.T[a][b]!==g.T[b][a])return g.corto[a]+'·'+g.corto[b]+' = '+g.corto[g.T[a][b]]+' pero '+g.corto[b]+'·'+g.corto[a]+' = '+g.corto[g.T[b][a]];return '';})()+'.')+'</span>');
+    if(modo==='sub'){
+      const k=H.length,m=cs.length;
+      let unif=true;cs.forEach((A,ia)=>cs.forEach((B,ib)=>{const col=new Set();A.forEach(a=>B.forEach(b=>col.add(cosetDe[g.T[a][b]])));if(col.size>1)unif=false;}));
+      L.push('<span>H = '+nombreSub(g,H)+' es un subgrupo de orden '+k+'. El cuadro con borde (H × H) solo contiene elementos de H: es la tabla de H. La tabla se parte en '+m+' bloques de filas de '+k+' elementos cada uno ('+n+' = '+m+' × '+k+', un hecho que explica el capítulo 2).</span>');
+      L.push(unif?'<span class="ok">Cada cuadro de '+k+'×'+k+' tiene un solo color: los productos de dos bloques caen siempre en un mismo bloque.</span>':'<span class="warn">Hay cuadros de '+k+'×'+k+' con más de un color: el producto de dos bloques no cae en un solo bloque. Con otro subgrupo de este mismo grupo sí lo hace.</span>');
+    }
+    $('#aa1b-out').innerHTML=L.join('');}
+  selG.addEventListener('change',elegirGrupo);selM.addEventListener('change',leer);selH.addEventListener('change',leer);
+  const refresh=()=>{if(g)leer();};new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refresh);
+  elegirGrupo();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb,arrow,dot}=window.Lab;
+  /* ---- núcleo de grupos finitos (comp(f,g) = f después de g: composición de derecha a izquierda) ---- */
+  const comp=(f,g)=>g.map(x=>f[x]);
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const PAL=['--accent','--good','--warm','--c-apl','--c-red','--c-enl','--c-fis','--c-tra'];
+  const ciclosStr=p=>{const n=p.length,vis=Array(n).fill(false),out=[];
+    for(let i=0;i<n;i++){if(vis[i]||p[i]===i){vis[i]=true;continue;}const c=[];let j=i;while(!vis[j]){vis[j]=true;c.push(j+1);j=p[j];}out.push('('+c.join(' ')+')');}
+    return out.join('')||'e';};
+  const mkG=(nombre,nombres,T,extra)=>{const n=nombres.length;let e=0;
+    for(let i=0;i<n;i++)if(T[i].every((x,j)=>x===j)&&T.every((r,k)=>r[i]===k)){e=i;break;}
+    const inv=nombres.map((_,i)=>T[i].indexOf(e));
+    return Object.assign({nombre,nombres,T,n,e,inv,corto:nombres.map(s=>s.replace(/ /g,''))},extra||{});};
+  const ordenP=p=>{let q=p,k=1;const id=p.map((_,i)=>i);while(q.some((x,i)=>x!==id[i])){q=comp(p,q);k++;}return k;};
+  const desdePerms=(nombre,perms,nombres,extra)=>{const key=p=>p.join(','),idx=new Map(perms.map((p,i)=>[key(p),i]));
+    const T=perms.map(a=>perms.map(b=>idx.get(key(comp(a,b)))));
+    return mkG(nombre,nombres||perms.map(ciclosStr),T,Object.assign({perms},extra||{}));};
+  const cierreP=(gens,n)=>{const id=[...Array(n).keys()],key=p=>p.join(','),seen=new Map([[key(id),id]]);let fr=[id];
+    while(fr.length){const nx=[];for(const p of fr)for(const g of gens){const q=comp(g,p);if(!seen.has(key(q))){seen.set(key(q),q);nx.push(q);}}fr=nx;}
+    return [...seen.values()];};
+  const ordenar=ps=>ps.sort((a,b)=>ordenP(a)-ordenP(b)||ciclosStr(a).length-ciclosStr(b).length||ciclosStr(a).localeCompare(ciclosStr(b)));
+  const GR={
+    z:n=>mkG('Z/'+n+'Z',[...Array(n).keys()].map(String),Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%n)),{aditivo:true}),
+    u8:()=>{const v=[1,3,5,7];return mkG('(Z/8Z)ˣ',v.map(String),v.map(a=>v.map(b=>v.indexOf(a*b%8))),{});},
+    v4:()=>mkG('V₄',['e','a','b','c'],[0,1,2,3].map(i=>[0,1,2,3].map(j=>i^j)),{}),
+    s3:()=>desdePerms('S₃',ordenar(cierreP([[1,0,2],[1,2,0]],3)),null,{}),
+    a4:()=>desdePerms('A₄',ordenar(cierreP([[1,2,0,3],[0,2,3,1]],4)),null,{}),
+    d4:()=>{const r=[1,2,3,0],s=[3,2,1,0],id=[0,1,2,3],r2=comp(r,r),r3=comp(r,r2);
+      const ps=[id,r,r2,r3,s,comp(r,s),comp(r2,s),comp(r3,s)];
+      return desdePerms('D₄',ps,['e','r','r²','r³','s','rs','r²s','r³s'],{});}
+  };
+  const mul=(g,a,b)=>g.T[a][b];
+  const ordenEl=(g,a)=>{let k=1,x=a;while(x!==g.e){x=g.T[x][a];k++;}return k;};
+  const cierreSet=(g,idxs)=>{const S=new Set([g.e,...idxs]);let ch=true;while(ch){ch=false;for(const a of [...S])for(const b of [...S]){const c=g.T[a][b];if(!S.has(c)){S.add(c);ch=true;}}}return S;};
+  const subgrupos=g=>{const n=g.n,res=[];
+    for(let m=1;m<(1<<n);m++){if(!(m>>g.e&1))continue;const els=[];for(let i=0;i<n;i++)if(m>>i&1)els.push(i);
+      let ok=true;for(const a of els){for(const b of els)if(!(m>>g.T[a][b]&1)){ok=false;break;}if(!ok)break;}
+      if(ok)res.push(els);}
+    return res.sort((a,b)=>a.length-b.length||a.join().localeCompare(b.join()));};
+  const izqC=(g,H,a)=>H.map(h=>g.T[a][h]).sort((x,y)=>x-y);
+  const derC=(g,H,a)=>H.map(h=>g.T[h][a]).sort((x,y)=>x-y);
+  const mismo=(A,B)=>A.length===B.length&&A.every((x,i)=>x===B[i]);
+  const nombreSub=(g,H)=>'{'+H.map(i=>g.nombres[i]).join(', ')+'}';
+  const genSub=(g,H)=>{ // un conjunto generador pequeño: busca un elemento o un par
+    const S=new Set(H);if(H.length===1)return [g.e];
+    for(const a of H){if(cierreSet(g,[a]).size===H.length)return [a];}
+    for(const a of H)for(const b of H)if(a<b&&cierreSet(g,[a,b]).size===H.length)return [a,b];
+    return H;};
+  const nombresGen=(g,H)=>{const q=genSub(g,H);return '⟨'+q.map(i=>g.nombres[i]).join(', ')+'⟩';};
+
+  const mm=(A,B)=>[[A[0][0]*B[0][0]+A[0][1]*B[1][0],A[0][0]*B[0][1]+A[0][1]*B[1][1]],[A[1][0]*B[0][0]+A[1][1]*B[1][0],A[1][0]*B[0][1]+A[1][1]*B[1][1]]];
+  const E=[[1,0],[0,1]],R=[[0,-1],[1,0]],S=[[1,0],[0,-1]],R2=mm(R,R),R3=mm(R,R2);
+  const MAT={'e':E,'r':R,'r²':R2,'r³':R3,'s':S,'rs':mm(R,S),'r²s':mm(R2,S),'r³s':mm(R3,S)};
+  const V=[[1,1],[-1,1],[-1,-1],[1,-1]];
+  const ap=(M,p)=>[M[0][0]*p[0]+M[0][1]*p[1],M[1][0]*p[0]+M[1][1]*p[1]];
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const grupos={z12:GR.z(12),d4:GR.d4()};
+  let g=grupos.z12,el=1,k=12,kmax=12,pot=[];
+  const selG=$('#aa1d-g'),rk=$('#aa1d-k');
+  function potencias(){pot=[g.e];let x=g.e;const ord=ordenEl(g,el);for(let i=1;i<=ord;i++){x=g.T[x][el];pot.push(x);}return ord;}
+  function chips(){const c=$('#aa1d-els');c.innerHTML='';g.nombres.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='aa1d-chip';b.textContent=n;b.setAttribute('aria-pressed',i===el?'true':'false');b.addEventListener('click',()=>{el=i;k=1;leer();});c.appendChild(b);});}
+  function cuadrado(ctx,cx,cy,h,M,col,ref){
+    ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();V.forEach((v,i)=>{const x=cx+h*v[0],y=cy-h*v[1];i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.stroke();ctx.restore();
+    ctx.strokeStyle=tok(col);ctx.fillStyle=rgba(col,.14);ctx.lineWidth=2.4;ctx.beginPath();V.forEach((v,i)=>{const w=ap(M,v),x=cx+h*w[0],y=cy-h*w[1];i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';
+    [[[-.28,-.55],[-.28,.55],[.42,.55]],[[-.28,.02],[.22,.02]]].forEach(seq=>{ctx.beginPath();seq.forEach((pt,i)=>{const w=ap(M,pt),x=cx+h*w[0],y=cy-h*w[1];i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();});
+    ctx.font='700 '+Math.max(10,Math.round(h*.3))+'px '+tok('--f-body');ctx.fillStyle=tok('--warm');ctx.textAlign='center';ctx.textBaseline='middle';
+    V.forEach((v,i)=>{const w=ap(M,v);ctx.fillText(String(i+1),cx+h*w[0]*.76,cy-h*w[1]*.76);});}
+  const dib=canvasWidget($('#aa1d-cv'),w=>g===grupos.z12?(w<520?.9:.6):(w<520?.42:.3),(ctx,w,h)=>{
+    if(!pot.length)return;
+    if(g===grupos.z12){
+      const n=12,cx=w/2,cy=h/2,rad=Math.min(w,h)*.38,P=i=>[cx+rad*Math.sin(i*2*Math.PI/n),cy-rad*Math.cos(i*2*Math.PI/n)];
+      ctx.strokeStyle=tok('--line');ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,rad,0,7);ctx.stroke();
+      for(let i=0;i<k;i++){const a=P(+g.nombres[pot[i]]),b=P(+g.nombres[pot[i+1]]);const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;
+        const o=i%2?6:-6,nx=-dy/L*o*(i%2?1:1),ny=dx/L*o;
+        arrow(ctx,a[0]+nx*(pot[i+1]===pot[i]?0:1),a[1]+ny,b[0]+nx,b[1]+ny,tok(i+1===k&&pot[k]===g.e?'--good':'--accent'),2.2);}
+      for(let i=0;i<n;i++){const p=P(i),vis=pot.slice(0,k+1).includes(i);
+        dot(ctx,p[0],p[1],i===0?tok('--good'):vis?tok('--accent'):tok('--line'),i===el?8:6);
+        if(i===el){ctx.strokeStyle=tok('--warm');ctx.lineWidth=3;ctx.beginPath();ctx.arc(p[0],p[1],10,0,7);ctx.stroke();}
+        ctx.font='600 13px '+tok('--f-mono');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='middle';const q=[cx+(rad+22)*Math.sin(i*2*Math.PI/n),cy-(rad+22)*Math.cos(i*2*Math.PI/n)];ctx.fillText(String(i),q[0],q[1]);}
+      ctx.font='600 14px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText('g = '+g.nombres[el],cx,cy-8);ctx.fillText('múltiplos: '+pot.slice(0,k+1).map(i=>g.nombres[i]).join(', '),cx,cy+14);
+    }else{
+      const tot=pot.length,cw=w/tot,hh=Math.min(cw*.30,h*.28),cy=h*.46;
+      pot.forEach((x,i)=>{const cx=cw*(i+.5),act=i<=k;ctx.globalAlpha=act?1:.25;
+        cuadrado(ctx,cx,cy,hh,MAT[g.nombres[x]],i===tot-1&&k===tot-1?'--good':'--accent',false);
+        ctx.fillStyle=tok('--ink');ctx.font='600 '+(w<520?11:13)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(i===0?'g⁰ = e':'g'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[i]+(i===tot-1?' = e':''),cx,h*.88);
+        ctx.fillText(g.nombres[x],cx,h*.1);ctx.globalAlpha=1;
+        if(i<tot-1){ctx.globalAlpha=i<k?1:.25;ctx.strokeStyle=tok('--accent');ctx.fillStyle=tok('--accent');ctx.lineWidth=2;const a=cx+hh*1.2,b=cx+cw-hh*1.2;ctx.beginPath();ctx.moveTo(a,cy);ctx.lineTo(b-3,cy);ctx.stroke();ctx.beginPath();ctx.moveTo(b,cy);ctx.lineTo(b-7,cy-4);ctx.lineTo(b-7,cy+4);ctx.fill();ctx.globalAlpha=1;}});
+    }});
+  function leer(){
+    const ord=potencias();kmax=ord;rk.max=ord;if(k>ord)k=ord;if(k<0)k=0;rk.value=k;$('#aa1d-k-o').textContent=k;chips();
+    const L=[],N=g.n,gn=g.nombres[el];
+    const lista=[];for(let i=1;i<=ord;i++)lista.push(g===grupos.z12?(i+'·'+gn+' = '+g.nombres[pot[i]]):('g'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[i]+' = '+g.nombres[pot[i]]));
+    L.push('<span class="big">El orden de '+gn+' es '+ord+': '+(g===grupos.z12?'se necesitan '+ord+' pasos de '+gn+' para volver a 0.':'la primera potencia que da e es g'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[ord]+'.')+'</span>');
+    L.push('<span>Potencias: '+lista.join(' → ')+'.</span>');
+    if(g===grupos.z12){const d=mcd(12,+gn);L.push('<span>Fórmula: orden = 12 / mcd(12, '+gn+') = 12 / '+d+' = '+ord+'. '+(ord===12?'<span class="ok">Es un generador de ℤ/12ℤ.</span>':'Genera un subgrupo de '+ord+' elementos: '+nombreSub(g,[...cierreSet(g,[el])].sort((a,b)=>a-b))+'.')+'</span>');}
+    else L.push('<span>Genera un subgrupo de '+ord+' elementos: '+nombreSub(g,[...cierreSet(g,[el])].sort((a,b)=>a-b))+'.'+(ord===4?' Es el orden mayor posible aquí: ninguna simetría del cuadrado tiene orden 8, así que D₄ no es cíclico.':'')+'</span>');
+    L.push('<span class="'+(N%ord===0?'ok':'warn')+'">El orden del grupo es '+N+' y '+ord+(N%ord===0?' lo divide ('+N+' = '+ord+' × '+(N/ord)+')':' no lo divide')+'. Prueba con otros elementos: el orden de un elemento siempre divide al del grupo (capítulo 2).</span>');
+    $('#aa1d-out').innerHTML=L.join('');dib();}
+  selG.addEventListener('change',()=>{g=grupos[selG.value];el=g===grupos.z12?1:1;k=99;leer();k=ordenEl(g,el);leer();});
+  rk.addEventListener('input',()=>{k=+rk.value;leer();});
+  $('#aa1d-paso').addEventListener('click',()=>{k=k>=kmax?0:k+1;leer();});
+  $('#aa1d-rei').addEventListener('click',()=>{k=0;leer();});
+  const refresh=()=>leer();new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const phi=m=>{let c=0;for(let i=1;i<=m;i++)if(mcd(i,m)===1)c++;return c;};
+  const omega=m=>{let c=0;for(let p=2;m>1;p++)while(m%p===0){m/=p;c++;}return c;};
+  const primos=m=>{const r=[];for(let p=2;m>1;p++)if(m%p===0){r.push(p);while(m%p===0)m/=p;}return r;};
+  let n=12,d=2,nodos=[];const geo={};
+  const rn=$('#aa1e-n'),sel=$('#aa1e-s');
+  function calc(){
+    const divs=[];for(let i=1;i<=n;i++)if(n%i===0)divs.push(i);
+    const niv=omega(n)+1,por=Array.from({length:niv},()=>[]);divs.forEach(x=>por[omega(x)].push(x));
+    nodos=[];por.forEach((L,i)=>L.forEach((x,j)=>nodos.push({d:x,lv:i,j,m:L.length})));
+    return divs;}
+  const dib=canvasWidget($('#aa1e-cv'),w=>w<520?.95:.58,(ctx,w,h)=>{
+    const niv=omega(n)+1,top=34,bot=h-34,P=nd=>[w*(nd.j+1)/(nd.m+1),niv===1?h/2:top+(bot-top)*nd.lv/(niv-1)];
+    const byd=Object.fromEntries(nodos.map(x=>[x.d,x]));
+    const maxm=Math.max(...nodos.map(x=>x.m)),bw=Math.min(96,w/(maxm+1)-4),bh=40;
+    // aristas
+    nodos.forEach(a=>primos(n/a.d).forEach(p=>{const b=byd[a.d*p];if(!b)return;const A=P(a),B=P(b);
+      const sub=a.d%d===0&&b.d%d===0,sup=d%a.d===0&&d%b.d===0;
+      ctx.strokeStyle=sub?tok('--accent'):sup?tok('--muted'):tok('--line');ctx.lineWidth=sub||sup?2.2:1.4;ctx.beginPath();ctx.moveTo(A[0],A[1]+bh/2);ctx.lineTo(B[0],B[1]-bh/2);ctx.stroke();}));
+    nodos.forEach(a=>{const [x,y]=P(a);const es=a.d===d,sub=a.d%d===0&&!es,sup=d%a.d===0&&!es;
+      ctx.beginPath();ctx.roundRect?ctx.roundRect(x-bw/2,y-bh/2,bw,bh,9):ctx.rect(x-bw/2,y-bh/2,bw,bh);
+      ctx.fillStyle=es?rgba('--warm',.2):sub?rgba('--accent',.18):tok('--card');ctx.fill();
+      ctx.lineWidth=es?3:1.6;ctx.strokeStyle=es?tok('--warm'):sub?tok('--accent'):sup?tok('--muted'):tok('--line');ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='700 '+(bw<70?12:14)+'px '+tok('--f-mono');ctx.fillText('⟨'+a.d+'⟩',x,y-6);
+      ctx.font='500 '+(bw<70?10:12)+'px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.fillText('orden '+(n/a.d),x,y+10);});
+    geo.P=P;geo.bw=bw;geo.bh=bh;});
+  function leer(){
+    n=+rn.value;$('#aa1e-n-o').textContent=n;const divs=calc();if(!divs.includes(d))d=divs.includes(2)?2:divs[Math.min(1,divs.length-1)];
+    sel.innerHTML='';divs.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent='⟨'+x+'⟩, orden '+(n/x);sel.appendChild(o);});sel.value=d;
+    const m=n/d,els=[];for(let j=0;j<m;j++)els.push(d*j%n);
+    const gens=[];for(let j=1;j<=m;j++)if(mcd(j,m)===1)gens.push(d*j%n);
+    const L=[];
+    L.push('<span class="big">ℤ/'+n+'ℤ tiene '+divs.length+' subgrupos, uno por cada divisor de '+n+': '+divs.join(', ')+'.</span>');
+    L.push('<span>El subgrupo ⟨'+d+'⟩ tiene '+m+' elementos (el divisor '+m+' de '+n+'):</span><span class="aa1e-els">'+els.slice(0,40).map(x=>'<b class="'+(gens.includes(x)?'gen':'')+'">'+x+'</b>').join('')+(els.length>40?'<b>…</b>':'')+'</span>');
+    L.push('<span>Los elementos en verde generan todo ⟨'+d+'⟩: son '+gens.length+' = φ('+m+'). '+(m===1?'':'Ejemplo: ')+(m>1?'los múltiplos de '+gens[0]+' recorren '+m+' elementos antes de volver a 0.':'')+'</span>');
+    let s=0;divs.forEach(x=>s+=phi(n/x));
+    L.push('<span class="ok">Cada elemento de ℤ/'+n+'ℤ genera exactamente un subgrupo, y ⟨'+'d⟩ tiene φ(n/d) generadores: '+divs.map(x=>phi(n/x)).join(' + ')+' = '+s+' = n.</span>');
+    $('#aa1e-out').innerHTML=L.join('');dib();}
+  rn.addEventListener('input',leer);sel.addEventListener('change',()=>{d=+sel.value;leer();});
+  const cv=$('#aa1e-cv');
+  cv.addEventListener('pointerdown',ev=>{const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+    for(const a of nodos){const [px,py]=geo.P(a);if(Math.abs(x-px)<=geo.bw/2+4&&Math.abs(y-py)<=geo.bh/2+4){d=a.d;leer();break;}}});
+  const refresh=()=>dib();new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  leer();
+})();
+</script>
+</body>
+</html>

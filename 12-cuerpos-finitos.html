@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuerpos finitos · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cuerpos-finitos">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 14</span><h1>Cuerpos finitos</h1><p class="lede">En un reloj de siete horas se suma, se resta, se multiplica y se divide entre todo lo que no es cero, como con los números racionales, pero con solo siete números. ¿Hay relojes así de otros tamaños? De cuatro, de ocho y de nueve horas, sí; de seis, no. Este capítulo muestra que un cuerpo finito siempre tiene una potencia de primo de elementos, que para cada tamaño hay uno solo, que todos sus elementos no nulos son potencias de uno, y que elevar a la p lo mueve sin romper nada. Con ellos funcionan el cifrado AES, las curvas elípticas y los códigos que corrigen un disco rayado.</p><p class="descargas"><a href="12-cuerpos-finitos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Los cuerpos Z/pZ</h2><div class="prose"><p>Un reloj de siete horas suma y resta sin problema, como cualquier reloj. Lo especial del reloj de siete es que también se puede dividir: para cada hora distinta de cero hay otra que la deshace al multiplicar. Un <b>cuerpo</b> (<i>field</i>) es justo eso: un anillo conmutativo con <span class="math">1\neq0</span> donde todo elemento no nulo tiene inverso (<a class="ref" href="06-anillos-e-ideales.html#c06-clases">Definición 6.3</a>). Los cuerpos conocidos, <span class="math">\mathbb Q</span>, <span class="math">\mathbb R</span> y <span class="math">\mathbb C</span>, tienen infinitos elementos. Aquí interesan los que tienen un número finito.</p></div><div class="enunciado enunciado-definicion" id="c12-fp"><p class="enunciado-t"><b>Definición 12.1</b> <span class="nombre">(el cuerpo <span class="math">\mathbb F_p</span>)</span></p><p>Para un primo <span class="math">p</span>, el conjunto <span class="math">\mathbb F_p=\mathbb Z/p\mathbb Z=\{0,1,\dots,p-1\}</span> con la suma y el producto módulo <span class="math">p</span> es el <b>cuerpo primo</b> (<i>prime field</i>) de <span class="math">p</span> elementos.</p></div><div class="enunciado enunciado-proposicion" id="c12-fp-cuerpo"><p class="enunciado-t"><b>Proposición 12.2</b></p><p>Para todo primo <span class="math">p</span>, <span class="math">\mathbb F_p</span> es un cuerpo.</p></div><div class="prose"><p>La idea: el inverso de <span class="math">a</span> sale de la identidad de Bézout.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-fp-cuerpo">Proposición 12.2</a></summary><p><span class="math">\mathbb Z/p\mathbb Z</span> es un anillo conmutativo con <span class="math">1\neq0</span>, así que solo falta el inverso. Sea <span class="math">0&lt;a&lt;p</span>. Como <span class="math">p</span> es primo, <span class="math">\operatorname{mcd}(a,p)=1</span>, y por Bézout (<a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">capítulo 12 de Matemáticas discretas</a>) hay enteros <span class="math">u,v</span> con <span class="math">ua+vp=1</span>. Módulo <span class="math">p</span> queda <span class="math">ua\equiv1</span>: <span class="math">u</span> es el inverso de <span class="math">a</span> (<a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">capítulo 13</a>). Es el caso <span class="math">R=\mathbb Z</span> de <a class="ref" href="06-anillos-e-ideales.html#c06-cociente-primo-maximal">Teorema 6.19</a>: <span class="math">p\mathbb Z</span> es maximal. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbb F_7</span> cada número tiene su pareja: <span class="math">2\cdot4=8\equiv1</span>, <span class="math">3\cdot5=15\equiv1</span>, y <span class="math">1</span> y <span class="math">6</span> son su propio inverso (<span class="math">6\cdot6=36\equiv1</span>). Solo el <span class="math">0</span> se queda sin inverso, como en todo cuerpo.</p></div><figure class="fig fig-esquema" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 400" role="img" aria-label="El reloj de siete horas, Z sobre 7Z. Siete puntos en círculo, del 0 al 6. Cada número distinto de cero se une con su inverso multiplicativo: 2 con 4 porque 2 por 4 es 8, que deja resto 1; 3 con 5 porque 3 por 5 es 15, resto 1; el 1 y el 6 son su propio inverso, 6 por 6 es 36, resto 1. El 0 no tiene inverso. A la derecha, una tabla con cada número, su inverso y el producto módulo 7.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">Z/7Z: TODO NÚMERO NO NULO TIENE INVERSO</text>
+<circle cx="215" cy="215" r="125" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 5"/>
+<path d="M336.9 242.8 L160.8 327.6" class="ln" style="stroke:var(--accent);stroke-width:3"/>
+<path d="M269.2 327.6 L93.1 242.8" class="ln" style="stroke:var(--c-apl);stroke-width:3"/>
+<circle cx="215" cy="90" r="17" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4"/>
+<text x="215" y="95" class="t t-b" text-anchor="middle">0</text>
+<circle cx="312.7" cy="137.1" r="17" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<text x="312.7" y="142.1" class="t t-b" text-anchor="middle">1</text>
+<circle cx="336.9" cy="242.8" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="336.9" y="247.8" class="t t-b" text-anchor="middle">2</text>
+<circle cx="269.2" cy="327.6" r="17" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.4"/>
+<text x="269.2" y="332.6" class="t t-b" text-anchor="middle">3</text>
+<circle cx="160.8" cy="327.6" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4"/>
+<text x="160.8" y="332.6" class="t t-b" text-anchor="middle">4</text>
+<circle cx="93.1" cy="242.8" r="17" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.4"/>
+<text x="93.1" y="247.8" class="t t-b" text-anchor="middle">5</text>
+<circle cx="117.3" cy="137.1" r="17" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<text x="117.3" y="142.1" class="t t-b" text-anchor="middle">6</text>
+<text x="336.7" y="123.1" class="t t-xs" text-anchor="start">su propio inverso</text>
+<text x="93.3" y="159.1" class="t t-xs" text-anchor="end">su propio inverso</text>
+<text x="215" y="62" class="t t-s" text-anchor="middle" style="fill:var(--warm)">0: sin inverso</text>
+<text x="215" y="211" class="t t-mono t-s" text-anchor="middle">2 · 4 = 8 = 1</text>
+<text x="215" y="229" class="t t-mono t-s" text-anchor="middle">3 · 5 = 15 = 1</text>
+<rect x="455" y="80" width="235" height="260" rx="10" class="caja"/>
+<text x="572" y="106" class="t t-b" text-anchor="middle">Inversos en Z/7Z</text>
+<text x="485" y="132" class="t t-s t-m" text-anchor="middle">a</text>
+<text x="545" y="132" class="t t-s t-m" text-anchor="middle">inverso</text>
+<text x="630" y="132" class="t t-s t-m" text-anchor="middle">a · inverso</text>
+<text x="485" y="160" class="t t-mono" text-anchor="middle">1</text>
+<text x="545" y="160" class="t t-mono" text-anchor="middle">1</text>
+<text x="630" y="160" class="t t-mono t-s" text-anchor="middle">1 = 1 (mód 7)</text>
+<text x="485" y="188" class="t t-mono" text-anchor="middle">2</text>
+<text x="545" y="188" class="t t-mono" text-anchor="middle">4</text>
+<text x="630" y="188" class="t t-mono t-s" text-anchor="middle">8 = 1 (mód 7)</text>
+<text x="485" y="216" class="t t-mono" text-anchor="middle">3</text>
+<text x="545" y="216" class="t t-mono" text-anchor="middle">5</text>
+<text x="630" y="216" class="t t-mono t-s" text-anchor="middle">15 = 1 (mód 7)</text>
+<text x="485" y="244" class="t t-mono" text-anchor="middle">4</text>
+<text x="545" y="244" class="t t-mono" text-anchor="middle">2</text>
+<text x="630" y="244" class="t t-mono t-s" text-anchor="middle">8 = 1 (mód 7)</text>
+<text x="485" y="272" class="t t-mono" text-anchor="middle">5</text>
+<text x="545" y="272" class="t t-mono" text-anchor="middle">3</text>
+<text x="630" y="272" class="t t-mono t-s" text-anchor="middle">15 = 1 (mód 7)</text>
+<text x="485" y="300" class="t t-mono" text-anchor="middle">6</text>
+<text x="545" y="300" class="t t-mono" text-anchor="middle">6</text>
+<text x="630" y="300" class="t t-mono t-s" text-anchor="middle">36 = 1 (mód 7)</text>
+<text x="572" y="330" class="t t-s t-m" text-anchor="middle">como 7 es primo, nunca falla</text>
+</svg></div><figcaption><b>El reloj de siete horas.</b> Cada hora no nula se une con su inverso. Como <span class="math">7</span> es primo, no sobra ninguna.</figcaption></figure><div class="prose"><p>En <span class="math">\mathbb F_2=\{0,1\}</span> la suma es el «o exclusivo» (<i>exclusive or</i>, XOR) de los bits y el producto es la «y» (<i>and</i>, AND): el cuerpo más pequeño es la aritmética de un bit. En cambio <span class="math">\mathbb Z/6\mathbb Z</span> no es cuerpo: <span class="math">2\cdot3=0</span> con <span class="math">2,3\neq0</span>, es decir, tiene <b>divisores de cero</b> (<i>zero divisors</i>: números no nulos cuyo producto es <span class="math">0</span>; <a class="ref" href="06-anillos-e-ideales.html#c06-divisor-cero">Definición 6.4</a>). Y <span class="math">\mathbb Z/4\mathbb Z</span> tampoco: <span class="math">2\cdot2=0</span>. ¿Hay otro cuerpo de cuatro elementos, que no sea el reloj de cuatro horas? Lo hay, pero se construye distinto, como se verá en la sección 3.</p></div></section>
+<section><h2>El orden de un cuerpo finito es una potencia de primo</h2><div class="prose"><p>Una analogía: las direcciones de un edificio. Si cada dato necesita <span class="math">n</span> coordenadas y cada coordenada toma <span class="math">p</span> valores, hay <span class="math">p^n</span> datos posibles. Un cuerpo finito se comporta así: sus elementos son <span class="math">n</span>-adas de elementos de <span class="math">\mathbb F_p</span>. La razón es que sumar <span class="math">1</span> muchas veces tiene que terminar en <span class="math">0</span>, y eso fija el <span class="math">p</span>.</p></div><div class="enunciado enunciado-teorema" id="c12-orden"><p class="enunciado-t"><b>Teorema 12.3</b> <span class="nombre">(el orden de un cuerpo finito)</span></p><p>Sea <span class="math">F</span> un cuerpo finito. Entonces la <b>característica</b> (<i>characteristic</i>: el menor <span class="math">m&gt;0</span> con <span class="math">m\cdot1=0</span>) <span class="math">\operatorname{car}(F)=p</span> es un primo y <span class="math">\lvert F\rvert=p^n</span>, donde <span class="math">n=[F:\mathbb F_p]</span> es la dimensión de <span class="math">F</span> como espacio vectorial sobre <span class="math">\mathbb F_p</span>.</p></div><div class="prose"><p>La idea: <span class="math">F</span> contiene a <span class="math">\mathbb F_p</span>, y un espacio vectorial de dimensión <span class="math">n</span> sobre un cuerpo de <span class="math">p</span> elementos tiene <span class="math">p^n</span> vectores.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-orden">Teorema 12.3</a></summary><p>Como <span class="math">F</span> es finito, los múltiplos <span class="math">1,\ 1+1,\ 1+1+1,\dots</span> no pueden ser todos distintos: hay <span class="math">m&gt;0</span> con <span class="math">m\cdot1=0</span>. La característica es entonces un entero positivo, y es un primo <span class="math">p</span> por <a class="ref" href="11-extensiones-de-cuerpos.html#c11-caracteristica">Definición 11.16</a>. El homomorfismo <span class="math">\mathbb Z\to F</span>, <span class="math">k\mapsto k\cdot1</span>, tiene núcleo <span class="math">p\mathbb Z</span>, y su imagen es una copia de <span class="math">\mathbb Z/p\mathbb Z=\mathbb F_p</span> dentro de <span class="math">F</span> (<a class="ref" href="06-anillos-e-ideales.html#c06-homomorfismo">Definición 6.14</a>); la identificamos con <span class="math">\mathbb F_p</span>. Multiplicar elementos de <span class="math">F</span> por escalares de <span class="math">\mathbb F_p</span> hace de <span class="math">F</span> un espacio vectorial sobre <span class="math">\mathbb F_p</span>, de dimensión finita <span class="math">n</span> porque <span class="math">F</span> es finito. Una base <span class="math">e_1,\dots,e_n</span> da una correspondencia uno a uno entre <span class="math">F</span> y <span class="math">\mathbb F_p^n</span>, <span class="math">a_1e_1+\cdots+a_ne_n\leftrightarrow(a_1,\dots,a_n)</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html" target="_blank" rel="noopener">bases y dimensión</a>). Por tanto <span class="math">\lvert F\rvert=p^n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El teorema descarta tamaños: no hay cuerpos de <span class="math">6</span>, <span class="math">10</span>, <span class="math">12</span>, <span class="math">14</span> ni <span class="math">15</span> elementos, porque ninguno es potencia de un primo. Y todos los elementos no nulos de <span class="math">F</span> tienen orden aditivo <span class="math">p</span> (<span class="math">p\cdot a=(p\cdot1)a=0</span>): la suma de un cuerpo finito es siempre la de <span class="math">\mathbb F_p^n</span>, por muy raro que parezca el producto. Tamaños como <span class="math">4</span>, <span class="math">8</span>, <span class="math">9</span>, <span class="math">16</span>, <span class="math">25</span> y <span class="math">27</span> son candidatos; que de verdad existan es el tema de las secciones 3 y 5.</p></div><div class="lab" id="12-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un cuerpo de 6 elementos: mira la tabla del producto de Z/6Z y descubre qué axioma se rompe</h3></div><p class="hint">Elige <span class="math">q</span> de 2 a 16 y mira la tabla del producto de <span class="math">\mathbb Z/q\mathbb Z</span>: las filas sin 1 (elementos sin inverso) y los productos 0 de números no nulos. Con <span class="math">q=6</span> se rompe el inverso; con <span class="math">q=4</span>, <span class="math">8</span> o <span class="math">9</span> a la derecha aparece el cuerpo que sí existe.</p><style>
+[id="12-lab-3"] .aa12c-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:760px){[id="12-lab-3"] .aa12c-par{grid-template-columns:minmax(0,1fr)}}
+[id="12-lab-3"] .aa12c-wrap{overflow-x:auto;max-width:100%}
+[id="12-lab-3"] .aa12c-tb{border-collapse:collapse;font-family:var(--f-mono);font-size:.76rem}
+[id="12-lab-3"] .aa12c-tb th{color:var(--muted);font-weight:700;background:var(--paper);padding:3px 0;min-width:1.9em;border:1px solid var(--line)}
+[id="12-lab-3"] .aa12c-tb th.aa12c-x{background:var(--warm-soft);color:var(--warm)}
+[id="12-lab-3"] .aa12c-tb th.aa12c-h{background:var(--accent-soft);color:var(--accent)}
+[id="12-lab-3"] .aa12c-tb td{text-align:center;padding:3px 0;min-width:1.9em;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+[id="12-lab-3"] .aa12c-tb td.aa12c-z{background:var(--warm-soft);color:var(--warm);font-weight:700}
+[id="12-lab-3"] .aa12c-tb td.aa12c-u{background:var(--good-soft);color:var(--good);font-weight:700}
+[id="12-lab-3"] .aa12c-t{font:700 .82rem var(--f-display);color:var(--muted);margin:4px 0}
+[id="12-lab-3"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Cuántos elementos tendría el cuerpo (q)
+    <select id="aa12c-q"></select></label>
+  <label>Elemento a (su fila)
+    <select id="aa12c-a"></select></label>
+</div>
+<div class="aa12c-par">
+  <div><div class="aa12c-t" id="aa12c-t1">Producto en Z/qZ</div><div class="aa12c-wrap"><table class="aa12c-tb" id="aa12c-tab1" aria-label="Tabla del producto en Z sobre qZ"></table></div></div>
+  <div><div class="aa12c-t" id="aa12c-t2"></div><div class="aa12c-wrap"><table class="aa12c-tb" id="aa12c-tab2" aria-label="Tabla del producto en el cuerpo de q elementos, si existe"></table></div></div>
+</div>
+<div class="legend"><span><i style="background:var(--warm)"></i>producto 0 de dos números no nulos</span><span><i style="background:var(--good)"></i>producto 1 (a y b son inversos)</span></div>
+<p class="hint">Se intenta construir un cuerpo con q elementos usando las clases módulo q. Una fila marcada con ✗ no contiene ningún 1: ese elemento no tiene inverso. Si q es potencia de primo, a la derecha aparece el cuerpo que sí existe, con otra tabla.</p>
+<div class="readout texto" id="aa12c-out" aria-live="polite"></div></div></section>
+<section><h2>Construir GF(pⁿ) como Z/pZ[x]/(f)</h2><div class="prose"><p>Para fabricar <span class="math">\mathbb C</span> se le agrega a <span class="math">\mathbb R</span> una raíz del polinomio irreducible <span class="math">x^2+1</span>: <span class="math">\mathbb C\cong\mathbb R[x]/(x^2+1)</span> (<a class="ref" href="09-anillo-de-polinomios.html#c09-complejos">Teorema 9.17</a>). El truco sirve en cualquier cuerpo, incluidos los finitos.</p></div><div class="enunciado enunciado-teorema" id="c12-construccion"><p class="enunciado-t"><b>Teorema 12.4</b> <span class="nombre">(construcción de <span class="math">\mathbb F_{p^n}</span>)</span></p><p>Sea <span class="math">f\in\mathbb F_p[x]</span> irreducible de grado <span class="math">n</span>. Entonces <span class="math">F=\mathbb F_p[x]/(f)</span> es un cuerpo con <span class="math">p^n</span> elementos. Si <span class="math">\alpha</span> es la clase de <span class="math">x</span>, cada elemento de <span class="math">F</span> se escribe de una sola manera como <span class="math">a_0+a_1\alpha+\cdots+a_{n-1}\alpha^{n-1}</span> con <span class="math">a_i\in\mathbb F_p</span>, y <span class="math">f(\alpha)=0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-construccion">Teorema 12.4</a></summary><p>Que <span class="math">F</span> es un cuerpo es <a class="ref" href="09-anillo-de-polinomios.html#c09-cociente-cuerpo">Teorema 9.15</a>. Por el algoritmo de la división (<a class="ref" href="09-anillo-de-polinomios.html#c09-euclideo">Teorema 9.1</a>), cada clase tiene un único representante de grado menor que <span class="math">n</span>: <span class="math">a_0+\cdots+a_{n-1}x^{n-1}</span>, con <span class="math">n</span> coeficientes de <span class="math">p</span> valores cada uno. Hay <span class="math">p^n</span> clases. Y <span class="math">f(\alpha)</span> es la clase de <span class="math">f(x)</span>, que es <span class="math">0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Se escribe <span class="math">\mathrm{GF}(p^n)</span> por el cuerpo de Galois (<i>Galois field</i>); en la sección 5 se verá que no hace falta decir cuál <span class="math">f</span>. Tres ejemplos, que son los de este capítulo.</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-gf4"><p class="enunciado-t"><b>Ejemplo 12.5</b> <span class="nombre">(GF(4))</span></p><p><span class="math">f=x^2+x+1</span> es irreducible sobre <span class="math">\mathbb F_2</span> (no vale <span class="math">0</span> en <span class="math">0</span> ni en <span class="math">1</span>). Con <span class="math">\omega</span> la clase de <span class="math">x</span>, <span class="math">\mathrm{GF}(4)=\{0,1,\omega,\omega+1\}</span> y <span class="math">\omega^2=\omega+1</span>. Entonces <span class="math">\omega(\omega+1)=\omega^2+\omega=1</span>: <span class="math">\omega</span> y <span class="math">\omega+1</span> son inversos. Es el reloj de cuatro elementos que <span class="math">\mathbb Z/4\mathbb Z</span> no era.</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-gf8"><p class="enunciado-t"><b>Ejemplo 12.6</b> <span class="nombre">(GF(8))</span></p><p><span class="math">f=x^3+x+1</span> es irreducible sobre <span class="math">\mathbb F_2</span>: un cúbico sin raíces no se factoriza (<a class="ref" href="09-anillo-de-polinomios.html#c09-grado-23">Proposición 9.13</a>), y <span class="math">f(0)=f(1)=1</span>. Con <span class="math">\alpha^3=\alpha+1</span>, las potencias de <span class="math">\alpha</span> son <span class="math">\alpha^0=1</span>, <span class="math">\alpha^1=\alpha</span>, <span class="math">\alpha^2</span>, <span class="math">\alpha^3=\alpha+1</span>, <span class="math">\alpha^4=\alpha^2+\alpha</span>, <span class="math">\alpha^5=\alpha^2+\alpha+1</span>, <span class="math">\alpha^6=\alpha^2+1</span>, y <span class="math">\alpha^7=1</span>. Para multiplicar se expande y se reduce: <span class="math">(\alpha^2+1)(\alpha+1)=\alpha^3+\alpha^2+\alpha+1=(\alpha+1)+\alpha^2+\alpha+1=\alpha^2</span>. Con potencias es más corto: <span class="math">\alpha^6\cdot\alpha^3=\alpha^9=\alpha^2</span>. El inverso de <span class="math">\alpha</span> es <span class="math">\alpha^6=\alpha^2+1</span>, porque <span class="math">\alpha(\alpha^2+1)=\alpha^3+\alpha=1</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-gf9"><p class="enunciado-t"><b>Ejemplo 12.7</b> <span class="nombre">(GF(9))</span></p><p><span class="math">x^2+1</span> es irreducible sobre <span class="math">\mathbb F_3</span> (los cuadrados de <span class="math">\mathbb F_3</span> son <span class="math">0</span> y <span class="math">1</span>, nunca <span class="math">-1=2</span>). Con <span class="math">i^2=-1</span>, <span class="math">\mathrm{GF}(9)=\{a+bi:a,b\in\mathbb F_3\}</span>: son los enteros de Gauss módulo <span class="math">3</span> (<span class="math">3\equiv3\pmod4</span> sigue siendo primo en <span class="math">\mathbb Z[i]</span>, <a class="ref" href="08-factorizacion-unica.html#c08-gauss">Definición 8.4</a>). Se calcula como con los complejos: <span class="math">(1+i)^2=1+2i+i^2=2i</span>.</p></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 420" role="img" aria-label="GF(8) como espacio vectorial de dimensión 3 sobre Z sobre 2Z. Un cubo con ocho vértices, uno por cada elemento: cada elemento se escribe a cero más a uno alfa más a dos alfa al cuadrado con coeficientes 0 o 1, y los tres coeficientes dan el vértice. Los ocho vértices son 0, 1, alfa, alfa más 1, alfa al cuadrado, alfa al cuadrado más 1, alfa al cuadrado más alfa y alfa al cuadrado más alfa más 1. Por eso hay dos por dos por dos igual a ocho elementos.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">UN CUERPO DE pⁿ ELEMENTOS ES UN ESPACIO F_p-VECTORIAL: AQUÍ, 2³ = 8</text>
+<path d="M120 330 L290 330" class="ln" style="stroke:var(--accent);stroke-width:2.2"/>
+<path d="M120 330 L120 180" class="ln" style="stroke:var(--good);stroke-width:2.2"/>
+<path d="M120 330 L215 255" class="ln" style="stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:5 4"/>
+<path d="M215 255 L385 255" class="ln" style="stroke:var(--accent);stroke-width:2.2"/>
+<path d="M215 255 L215 105" class="ln" style="stroke:var(--good);stroke-width:2.2"/>
+<path d="M120 180 L290 180" class="ln" style="stroke:var(--accent);stroke-width:2.2"/>
+<path d="M120 180 L215 105" class="ln" style="stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:5 4"/>
+<path d="M215 105 L385 105" class="ln" style="stroke:var(--accent);stroke-width:2.2"/>
+<path d="M290 330 L290 180" class="ln" style="stroke:var(--good);stroke-width:2.2"/>
+<path d="M290 330 L385 255" class="ln" style="stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:5 4"/>
+<path d="M385 255 L385 105" class="ln" style="stroke:var(--good);stroke-width:2.2"/>
+<path d="M290 180 L385 105" class="ln" style="stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:5 4"/>
+<rect x="105.5" y="315" width="29" height="30" rx="8" class="caja" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="120" y="335" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="120" y="360" class="t t-xs t-m" text-anchor="middle">000</text>
+<rect x="196" y="240" width="38" height="30" rx="8" class="caja" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="215" y="260" class="t t-mono t-s" text-anchor="middle">α²</text>
+<text x="215" y="285" class="t t-xs t-m" text-anchor="middle">100</text>
+<rect x="105.5" y="165" width="29" height="30" rx="8" class="caja" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="120" y="185" class="t t-mono t-s" text-anchor="middle">α</text>
+<text x="120" y="158" class="t t-xs t-m" text-anchor="middle">010</text>
+<rect x="187" y="90" width="56" height="30" rx="8" class="caja" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="215" y="110" class="t t-mono t-s" text-anchor="middle">α²+α</text>
+<text x="215" y="83" class="t t-xs t-m" text-anchor="middle">110</text>
+<rect x="275.5" y="315" width="29" height="30" rx="8" class="caja" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="290" y="335" class="t t-mono t-s" text-anchor="middle">1</text>
+<text x="290" y="360" class="t t-xs t-m" text-anchor="middle">001</text>
+<rect x="357" y="240" width="56" height="30" rx="8" class="caja" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="385" y="260" class="t t-mono t-s" text-anchor="middle">α²+1</text>
+<text x="385" y="285" class="t t-xs t-m" text-anchor="middle">101</text>
+<rect x="266.5" y="165" width="47" height="30" rx="8" class="caja" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="290" y="185" class="t t-mono t-s" text-anchor="middle">α+1</text>
+<text x="290" y="158" class="t t-xs t-m" text-anchor="middle">011</text>
+<rect x="348" y="90" width="74" height="30" rx="8" class="caja" style="stroke:var(--ink);stroke-width:1.4"/>
+<text x="385" y="110" class="t t-mono t-s" text-anchor="middle">α²+α+1</text>
+<text x="385" y="83" class="t t-xs t-m" text-anchor="middle">111</text>
+<text x="20" y="50" class="t t-s" text-anchor="start">Cada elemento: a₀ + a₁α + a₂α²,   con a₀, a₁, a₂ en {0, 1}</text>
+<path d="M450 330 L500 330" class="ln" style="stroke:var(--accent);stroke-width:2.2"/>
+<text x="508" y="334" class="t t-s" text-anchor="start">suma 1</text>
+<path d="M450 352 L500 352" class="ln" style="stroke:var(--good);stroke-width:2.2"/>
+<text x="508" y="356" class="t t-s" text-anchor="start">suma α</text>
+<path d="M450 374 L500 374" class="ln" style="stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:5 4"/>
+<text x="508" y="378" class="t t-s" text-anchor="start">suma α²</text>
+<rect x="440" y="90" width="240" height="120" rx="10" class="caja c-apl"/>
+<text x="560" y="118" class="t t-s" text-anchor="middle">2 · 2 · 2 = 8</text>
+<text x="560" y="138" class="t t-s" text-anchor="middle">tres coeficientes, dos</text>
+<text x="560" y="158" class="t t-s" text-anchor="middle">valores cada uno:</text>
+<text x="560" y="178" class="t t-s" text-anchor="middle">|F| = pⁿ, con n = 3</text>
+</svg></div><figcaption><b>GF(8) como espacio de dimensión 3.</b> Cada elemento es <span class="math">a_0+a_1\alpha+a_2\alpha^2</span> con coeficientes <span class="math">0</span> o <span class="math">1</span>: ocho vértices de un cubo. Sumar <span class="math">1</span>, <span class="math">\alpha</span> o <span class="math">\alpha^2</span> es mover un vértice a lo largo de una arista.</figcaption></figure><figure class="fig fig-esquema" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 470" role="img" aria-label="Las potencias de alfa en GF(8) con x al cubo más x más 1. Siete cajas en círculo, cada una la potencia siguiente por alfa: alfa a la 0 es 1; alfa a la 1 es alfa; alfa al cuadrado; alfa al cubo es alfa más 1; alfa a la cuarta es alfa al cuadrado más alfa; alfa a la quinta es alfa al cuadrado más alfa más 1; alfa a la sexta es alfa al cuadrado más 1; y alfa a la séptima vuelve a 1. El cero queda aparte, fuera del círculo.">
+<defs><marker id="m12-d3-pvaraccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">GF(8): TODO ELEMENTO NO NULO ES UNA POTENCIA DE α</text>
+<path d="M408.8 83.4 A172 172 0 0 1 439.7 98.2" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-pvaraccent)"/>
+<path d="M513 190.2 A172 172 0 0 1 520.7 223.6" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-pvaraccent)"/>
+<path d="M494.5 338.3 A172 172 0 0 1 473.1 365.1" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-pvaraccent)"/>
+<path d="M367.1 416.1 A172 172 0 0 1 332.9 416.1" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-pvaraccent)"/>
+<path d="M226.9 365.1 A172 172 0 0 1 205.5 338.3" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-pvaraccent)"/>
+<path d="M179.3 223.6 A172 172 0 0 1 187 190.2" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-pvaraccent)"/>
+<path d="M260.3 98.2 A172 172 0 0 1 291.2 83.4" style="fill:none;stroke:var(--accent);stroke-width:2.2" marker-end="url(#m12-d3-pvaraccent)"/>
+<rect x="304" y="49" width="92" height="48" rx="9" class="caja c-enl"/>
+<text x="350" y="69" class="t t-b t-mono" text-anchor="middle">α⁰</text>
+<text x="350" y="87" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="438.5" y="113.8" width="92" height="48" rx="9" class="caja c-apl"/>
+<text x="484.5" y="133.8" class="t t-b t-mono" text-anchor="middle">α¹</text>
+<text x="484.5" y="151.8" class="t t-s t-mono" text-anchor="middle">α</text>
+<rect x="471.7" y="259.3" width="92" height="48" rx="9" class="caja c-apl"/>
+<text x="517.7" y="279.3" class="t t-b t-mono" text-anchor="middle">α²</text>
+<text x="517.7" y="297.3" class="t t-s t-mono" text-anchor="middle">α²</text>
+<rect x="378.6" y="376" width="92" height="48" rx="9" class="caja c-apl"/>
+<text x="424.6" y="396" class="t t-b t-mono" text-anchor="middle">α³</text>
+<text x="424.6" y="414" class="t t-s t-mono" text-anchor="middle">α + 1</text>
+<rect x="229.4" y="376" width="92" height="48" rx="9" class="caja c-apl"/>
+<text x="275.4" y="396" class="t t-b t-mono" text-anchor="middle">α⁴</text>
+<text x="275.4" y="414" class="t t-s t-mono" text-anchor="middle">α² + α</text>
+<rect x="136.3" y="259.3" width="92" height="48" rx="9" class="caja c-apl"/>
+<text x="182.3" y="279.3" class="t t-b t-mono" text-anchor="middle">α⁵</text>
+<text x="182.3" y="297.3" class="t t-s t-mono" text-anchor="middle">α² + α + 1</text>
+<rect x="169.5" y="113.8" width="92" height="48" rx="9" class="caja c-apl"/>
+<text x="215.5" y="133.8" class="t t-b t-mono" text-anchor="middle">α⁶</text>
+<text x="215.5" y="151.8" class="t t-s t-mono" text-anchor="middle">α² + 1</text>
+<text x="350" y="237" class="t t-b" text-anchor="middle" style="fill:var(--accent)">× α</text>
+<text x="350" y="257" class="t t-s t-m" text-anchor="middle">una vuelta = α⁷ = 1</text>
+<rect x="30" y="410" width="150" height="44" rx="10" class="caja c-red"/>
+<text x="105" y="430" class="t t-s" text-anchor="middle">0 queda aparte:</text>
+<text x="105" y="446" class="t t-s t-mono" text-anchor="middle">0 · α = 0</text>
+<text x="600" y="440" class="t t-s t-mono" text-anchor="end">α³ = α + 1  (de x³ + x + 1 = 0)</text>
+</svg></div><figcaption><b>Las potencias de <span class="math">\alpha</span> en GF(8).</b> Multiplicar por <span class="math">\alpha</span> es dar un paso por el círculo; a los siete pasos se vuelve a <span class="math">1</span>. El <span class="math">0</span> queda aparte.</figcaption></figure><figure class="fig fig-flujo" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 720 330" role="img" aria-label="Cómo se multiplica en GF(8). Paso uno: multiplicar como polinomios con coeficientes módulo 2, alfa al cuadrado más 1 por alfa más 1 da alfa al cubo más alfa al cuadrado más alfa más 1. Paso dos: reducir con alfa al cubo igual a alfa más 1, y el resultado es alfa al cuadrado. Comprobación con potencias: alfa a la sexta por alfa al cubo es alfa a la novena, que es alfa al cuadrado.">
+<defs><marker id="m12-d4-avaraccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">MULTIPLICAR EN GF(8): EXPANDIR Y REDUCIR</text>
+<rect x="20" y="60" width="200" height="150" rx="10" class="caja c-apl"/>
+<text x="120" y="86" class="t t-s t-b" text-anchor="middle">① Multiplicar</text>
+<text x="120" y="118" class="t t-mono t-s" text-anchor="middle">(α² + 1)(α + 1)</text>
+<text x="120" y="142" class="t t-mono t-s" text-anchor="middle">= α³ + α² + α + 1</text>
+<text x="120" y="166" class="t t-mono t-s" text-anchor="middle">(los coeficientes</text>
+<text x="120" y="190" class="t t-s t-m" text-anchor="middle">se suman mód 2)</text>
+<rect x="260" y="60" width="200" height="150" rx="10" class="caja c-tra"/>
+<text x="360" y="86" class="t t-s t-b" text-anchor="middle">② Reducir con α³ = α + 1</text>
+<text x="360" y="118" class="t t-mono t-s" text-anchor="middle">α³ + α² + α + 1</text>
+<text x="360" y="142" class="t t-mono t-s" text-anchor="middle">= (α + 1) + α² + α + 1</text>
+<text x="360" y="166" class="t t-mono t-s" text-anchor="middle">= α² + 2α + 2</text>
+<text x="360" y="190" class="t t-s t-m" text-anchor="middle">= α²   (2 = 0)</text>
+<rect x="500" y="60" width="200" height="150" rx="10" class="caja c-enl"/>
+<text x="600" y="86" class="t t-s t-b" text-anchor="middle">③ Resultado</text>
+<text x="600" y="118" class="t t-mono t-s" text-anchor="middle">α²</text>
+<text x="600" y="142" class="t t-s t-m" text-anchor="middle"></text>
+<text x="600" y="166" class="t t-s t-m" text-anchor="middle">grado menor que 3:</text>
+<text x="600" y="190" class="t t-s t-m" text-anchor="middle">ya está reducido</text>
+<path d="M222 135 L256 135" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m12-d4-avaraccent)"/>
+<path d="M462 135 L496 135" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m12-d4-avaraccent)"/>
+<rect x="120" y="238" width="480" height="70" rx="10" class="caja"/>
+<text x="360" y="262" class="t t-s" text-anchor="middle">Comprobación con potencias:  α² + 1 = α⁶  y  α + 1 = α³</text>
+<text x="360" y="286" class="t t-s t-mono" text-anchor="middle">α⁶ · α³ = α⁹ = α⁷ · α² = α²     (coincide)</text>
+</svg></div><figcaption><b>Multiplicar en GF(8).</b> Se multiplica como polinomios, se reduce con <span class="math">\alpha^3=\alpha+1</span> y se comprueba con las potencias.</figcaption></figure><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>GF(8) por dentro: elige un polinomio irreducible de grado 3 y mira las tablas de suma y producto</h3></div><p class="hint">Elige <span class="math">f</span> de grado 3 sobre <span class="math">\mathbb Z/2\mathbb Z</span> y mira las tablas de <span class="math">\mathrm{GF}(8)</span>. El producto se explica paso a paso; con un polinomio reducible aparecen divisores de cero. Con el otro irreducible sale otra tabla del mismo cuerpo.</p><style>
+[id="12-lab-1"] .aa12a-wrap{overflow-x:auto;max-width:100%}
+[id="12-lab-1"] .aa12a-tb{border-collapse:collapse;font-family:var(--f-mono);font-size:.84rem;table-layout:fixed;width:100%;max-width:500px}
+[id="12-lab-1"] .aa12a-tb th{color:var(--muted);font-weight:700;background:var(--paper);padding:5px 0;border:1px solid var(--line)}
+[id="12-lab-1"] .aa12a-tb td{text-align:center;padding:5px 0;border:1px solid var(--line);cursor:pointer;color:var(--ink);font-weight:600}
+[id="12-lab-1"] .aa12a-tb td.aa12a-z{outline:2px solid var(--warm);outline-offset:-2px}
+[id="12-lab-1"] .aa12a-tb td.aa12a-s{box-shadow:inset 0 0 0 3px var(--ink)}
+[id="12-lab-1"] .aa12a-tb th.aa12a-h{background:var(--accent-soft);color:var(--accent)}
+[id="12-lab-1"] .aa12a-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .8rem var(--f-mono);color:var(--muted)}
+[id="12-lab-1"] .aa12a-leg span i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+[id="12-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Polinomio f de grado 3 sobre Z/2Z
+    <select id="aa12a-f"></select></label>
+  <label>Tabla
+    <select id="aa12a-t"><option value="mul" selected>producto</option><option value="add">suma</option></select></label>
+  <label>a <select id="aa12a-a"></select></label>
+  <label>b <select id="aa12a-b"></select></label>
+</div>
+<div class="aa12a-wrap"><table class="aa12a-tb" id="aa12a-tab" aria-label="Tabla de suma o de producto de los ocho elementos del cociente de Z/2Z[x] por f"></table></div>
+<div class="aa12a-leg" id="aa12a-leg" aria-label="Qué elemento es cada código"></div>
+<p class="hint">Cada elemento es un código del 0 al 7 (los coeficientes de 1, α y α² leídos como un número en base 2). Toca una casilla para elegir a y b. Una casilla con borde naranja es un producto 0 de dos números distintos de cero: con ese polinomio no hay cuerpo.</p>
+<div class="readout texto" id="aa12a-out" aria-live="polite"></div></div><div class="prose"><p>El inverso de un elemento no se busca a ciegas: es el algoritmo de Euclides de siempre. Si <span class="math">a(\alpha)\neq0</span> y <span class="math">f</span> es irreducible, <span class="math">\operatorname{mcd}(a,f)=1</span> y Bézout para polinomios (<a class="ref" href="09-anillo-de-polinomios.html#c09-mcd">Definición 9.4</a>) da <span class="math">u,v</span> con <span class="math">ua+vf=1</span>; al sustituir <span class="math">x=\alpha</span> queda <span class="math">u(\alpha)a(\alpha)=1</span>, porque <span class="math">f(\alpha)=0</span>. Es lo que hace <code>invert</code> en la práctica del final. A mano, cuando se conocen las potencias, es más corto: en <span class="math">\mathrm{GF}(8)</span>, <span class="math">\alpha+1=\alpha^3</span> y entonces <span class="math">(\alpha+1)^{-1}=\alpha^{-3}=\alpha^4=\alpha^2+\alpha</span>.</p></div><figure class="fig fig-flujo" id="12-diagrama-10"><div class="lienzo"><svg viewBox="0 0 720 330" role="img" aria-label="Cómo se invierte alfa más 1 en GF(8) con el algoritmo de Euclides. Paso uno: dividir x al cubo más x más 1 entre x más 1 da cociente x al cuadrado más x y resto 1. Paso dos: despejar el resto, 1 es igual a f más x al cuadrado más x por x más 1, módulo 2. Paso tres: sustituir x por alfa, donde f de alfa vale 0, queda 1 igual a alfa al cuadrado más alfa por alfa más 1, así que el inverso de alfa más 1 es alfa al cuadrado más alfa. Comprobación con potencias: alfa más 1 es alfa al cubo, y su inverso alfa a la menos 3 es alfa a la 4, que es alfa al cuadrado más alfa.">
+<defs><marker id="m12-d10-avaraccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">EL INVERSO DE α + 1 EN GF(8) CON EUCLIDES</text>
+<rect x="20" y="60" width="200" height="150" rx="10" class="caja c-apl"/>
+<text x="120" y="86" class="t t-s t-b" text-anchor="middle">① Dividir f entre a</text>
+<text x="120" y="118" class="t t-mono t-s" text-anchor="middle">f = x³ + x + 1</text>
+<text x="120" y="142" class="t t-mono t-s" text-anchor="middle">a = x + 1</text>
+<text x="120" y="166" class="t t-mono t-s" text-anchor="middle">f = (x² + x)·a + 1</text>
+<text x="120" y="190" class="t t-s t-m" text-anchor="middle">el resto es 1</text>
+<rect x="260" y="60" width="200" height="150" rx="10" class="caja c-tra"/>
+<text x="360" y="86" class="t t-s t-b" text-anchor="middle">② Despejar el resto</text>
+<text x="360" y="118" class="t t-mono t-s" text-anchor="middle">1 = f + (x² + x)·a</text>
+<text x="360" y="142" class="t t-s t-m" text-anchor="middle">(mód 2, el signo</text>
+<text x="360" y="166" class="t t-s t-m" text-anchor="middle">menos no cambia nada)</text>
+<text x="360" y="190" class="t t-s t-m" text-anchor="middle">es la identidad de Bézout</text>
+<rect x="500" y="60" width="200" height="150" rx="10" class="caja c-enl"/>
+<text x="600" y="86" class="t t-s t-b" text-anchor="middle">③ Poner x = α</text>
+<text x="600" y="118" class="t t-mono t-s" text-anchor="middle">f(α) = 0, luego</text>
+<text x="600" y="142" class="t t-mono t-s" text-anchor="middle">1 = (α² + α)(α + 1)</text>
+<text x="600" y="166" class="t t-s t-m" text-anchor="middle">el inverso de α + 1</text>
+<text x="600" y="190" class="t t-s t-b" text-anchor="middle">es α² + α</text>
+<path d="M222 135 L256 135" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m12-d10-avaraccent)"/>
+<path d="M462 135 L496 135" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m12-d10-avaraccent)"/>
+<rect x="120" y="238" width="480" height="70" rx="10" class="caja"/>
+<text x="360" y="262" class="t t-s" text-anchor="middle">Comprobación con potencias:  α + 1 = α³  y  α² + α = α⁴</text>
+<text x="360" y="286" class="t t-s t-mono" text-anchor="middle">α³ · α⁴ = α⁷ = 1     (coincide)</text>
+</svg></div><figcaption><b>El inverso por Euclides.</b> Se divide <span class="math">f</span> entre <span class="math">a=\alpha+1</span>, se despeja el resto <span class="math">1</span> y se sustituye <span class="math">x=\alpha</span>: el inverso de <span class="math">\alpha+1</span> en <span class="math">\mathrm{GF}(8)</span> es <span class="math">\alpha^2+\alpha</span>.</figcaption></figure><div class="prose"><p>Que <span class="math">f</span> sea irreducible es necesario. Con <span class="math">f=x^2+1</span> sobre <span class="math">\mathbb F_2</span>, que se factoriza como <span class="math">(x+1)^2</span>, el cociente <span class="math">\mathbb F_2[x]/(x^2+1)</span> tiene cuatro elementos, pero <span class="math">(\alpha+1)^2=\alpha^2+1=0</span> con <span class="math">\alpha+1\neq0</span>: tiene divisores de cero y no es un cuerpo.</p><p>¿Cómo se sabe que <span class="math">f</span> es irreducible? En grado <span class="math">2</span> y <span class="math">3</span> basta ver que no tiene raíces (<a class="ref" href="09-anillo-de-polinomios.html#c09-grado-23">Proposición 9.13</a>): un factor propio tendría grado <span class="math">1</span>. En grado <span class="math">4</span> ya no basta: <span class="math">x^4+x^2+1=(x^2+x+1)^2</span> sobre <span class="math">\mathbb F_2</span> no tiene raíces y no es irreducible. El laboratorio de abajo prueba todos los polinomios de grado <span class="math">2</span> a <span class="math">4</span>.</p></div><div class="lab" id="12-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Irreducible módulo p? Prueba polinomios de grado 2 y 3 sobre Z/2Z y Z/3Z buscando raíces y mira cuántos quedan</h3></div><p class="hint">Elige <span class="math">p</span> y el grado y mira todos los polinomios mónicos: en verde los irreducibles y en naranja los que se factorizan. Toca uno para ver sus valores y su factorización. Hay uno de grado 2 sobre <span class="math">\mathbb Z/2\mathbb Z</span>, dos de grado 3, tres de grado 2 y ocho de grado 3 sobre <span class="math">\mathbb Z/3\mathbb Z</span>.</p><style>
+[id="12-lab-4"] .aa12d-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow-y:auto;padding:4px 2px}
+[id="12-lab-4"] .aa12d-chip{font:600 .8rem var(--f-mono);padding:5px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+[id="12-lab-4"] .aa12d-chip.aa12d-i{background:var(--good-soft);border-color:var(--good)}
+[id="12-lab-4"] .aa12d-chip.aa12d-r{background:var(--warm-soft);border-color:var(--warm);color:var(--ink)}
+[id="12-lab-4"] .aa12d-chip.aa12d-s{outline:3px solid var(--ink);outline-offset:1px}
+[id="12-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Primo p <select id="aa12d-p"><option value="2" selected>2</option><option value="3">3</option></select></label>
+  <label>Grado <select id="aa12d-d"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
+</div>
+<div class="legend"><span><i style="background:var(--good)"></i>irreducible</span><span><i style="background:var(--warm)"></i>reducible (se factoriza)</span></div>
+<div class="aa12d-chips" id="aa12d-chips" role="group" aria-label="Todos los polinomios mónicos del grado elegido"></div>
+<p class="hint">Cada casilla es un polinomio mónico. Toca una para ver sus valores en Z/pZ (¿tiene raíces?) y su factorización. Con grado 4 aparecen polinomios sin raíces que aun así se factorizan.</p>
+<div class="readout texto" id="aa12d-out" aria-live="polite"></div></div></section>
+<section><h2>El grupo multiplicativo es cíclico: elementos primitivos</h2><div class="prose"><p>En <span class="math">\mathrm{GF}(8)</span> los siete elementos no nulos son <span class="math">\alpha^0,\dots,\alpha^6</span>: un solo elemento los genera a todos, como la manecilla de un reloj que, de paso en paso, visita todas las horas. En <span class="math">\mathbb F_7</span> pasa lo mismo con el <span class="math">3</span>: sus potencias son <span class="math">3,2,6,4,5,1</span>. Esto vale en todo cuerpo finito, y la razón es la cuenta de cuántos elementos tiene cada orden.</p></div><div class="enunciado enunciado-definicion" id="c12-primitivo"><p class="enunciado-t"><b>Definición 12.8</b> <span class="nombre">(elemento primitivo)</span></p><p>Un <b>elemento primitivo</b> (<i>primitive element</i>) de un cuerpo finito <span class="math">F</span> es un generador del grupo multiplicativo <span class="math">F^\times=F\setminus\{0\}</span>: un <span class="math">\gamma</span> cuyas potencias recorren todos los elementos no nulos. Un polinomio irreducible <span class="math">f</span> es <b>primitivo</b> (<i>primitive polynomial</i>) si la clase de <span class="math">x</span> en <span class="math">\mathbb F_p[x]/(f)</span> es un elemento primitivo.</p></div><div class="prose"><p>Para la cuenta hace falta una identidad sobre la función <span class="math">\varphi</span> de Euler.</p></div><div class="enunciado enunciado-lema" id="c12-suma-phi"><p class="enunciado-t"><b>Lema 12.9</b> <span class="nombre">(suma de <span class="math">\varphi</span> sobre los divisores)</span></p><p>Para todo <span class="math">N\ge1</span>, <span class="math">\sum_{d\mid N}\varphi(d)=N</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-suma-phi">Lema 12.9</a></summary><p>Se escriben las <span class="math">N</span> fracciones <span class="math">k/N</span> con <span class="math">1\le k\le N</span> y cada una se simplifica a la forma <span class="math">a/d</span> con <span class="math">\operatorname{mcd}(a,d)=1</span>. El denominador <span class="math">d</span> divide a <span class="math">N</span>, y para cada <span class="math">d\mid N</span> hay exactamente <span class="math">\varphi(d)</span> numeradores <span class="math">a</span> posibles (con <span class="math">1\le a\le d</span> coprimo con <span class="math">d</span>). Contar las fracciones de las dos maneras da <span class="math">N=\sum_{d\mid N}\varphi(d)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c12-ciclico"><p class="enunciado-t"><b>Teorema 12.10</b> <span class="nombre">(el grupo multiplicativo es cíclico)</span></p><p>Para todo cuerpo finito <span class="math">F</span>, el grupo <span class="math">F^\times</span> es cíclico. En particular, <span class="math">F</span> tiene un elemento primitivo, y tiene exactamente <span class="math">\varphi(q-1)</span>, con <span class="math">q=\lvert F\rvert</span>.</p></div><div class="prose"><p>La idea: un polinomio <span class="math">x^d-1</span> tiene a lo sumo <span class="math">d</span> raíces en un cuerpo, así que no puede haber más de <span class="math">\varphi(d)</span> elementos de orden <span class="math">d</span>. Pero la suma de todos esos <span class="math">\varphi(d)</span> ya da el total, de modo que ninguno puede faltar.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-ciclico">Teorema 12.10</a></summary><p>Sea <span class="math">N=q-1=\lvert F^\times\rvert</span>. Para cada <span class="math">d\mid N</span> sea <span class="math">\psi(d)</span> la cantidad de elementos de <span class="math">F^\times</span> de orden <span class="math">d</span>. Se afirma que <span class="math">\psi(d)\le\varphi(d)</span>. Si <span class="math">\psi(d)=0</span> no hay nada que probar. Si no, sea <span class="math">a</span> de orden <span class="math">d</span>. Las potencias <span class="math">1,a,\dots,a^{d-1}</span> son <span class="math">d</span> raíces distintas de <span class="math">x^d-1</span>, que tiene a lo sumo <span class="math">d</span> raíces en un cuerpo (<a class="ref" href="09-anillo-de-polinomios.html#c09-raices">Teorema 9.7</a>): son todas. Un elemento de orden <span class="math">d</span> es raíz de <span class="math">x^d-1</span>, luego es <span class="math">a^k</span> para algún <span class="math">k</span>, y <span class="math">a^k</span> tiene orden <span class="math">d/\operatorname{mcd}(k,d)</span>, que es <span class="math">d</span> si y solo si <span class="math">\operatorname{mcd}(k,d)=1</span>. Hay <span class="math">\varphi(d)</span> valores de <span class="math">k</span> así. Ahora bien, el orden de cada elemento divide a <span class="math">N</span> (<a class="ref" href="02-lagrange-y-cocientes.html#c02-orden-divide">Corolario 2.5</a>), así que <span class="math">\sum_{d\mid N}\psi(d)=N=\sum_{d\mid N}\varphi(d)</span> por <a class="ref" href="#c12-suma-phi">Lema 12.9</a>. Como <span class="math">\psi(d)\le\varphi(d)</span> para todo <span class="math">d</span>, la igualdad de las sumas obliga a <span class="math">\psi(d)=\varphi(d)</span> para todo <span class="math">d</span>. En particular <span class="math">\psi(N)=\varphi(N)\ge1</span>: hay elementos de orden <span class="math">N</span>, y <span class="math">F^\times</span> es cíclico. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c12-ej-primitivos"><p class="enunciado-t"><b>Ejemplo 12.11</b> <span class="nombre">(cuántos primitivos)</span></p><p>En <span class="math">\mathrm{GF}(8)</span> hay <span class="math">\varphi(7)=6</span> elementos primitivos: todos menos <span class="math">0</span> y <span class="math">1</span>. En <span class="math">\mathrm{GF}(9)</span> hay <span class="math">\varphi(8)=4</span>: <span class="math">1+i</span>, <span class="math">1+2i</span>, <span class="math">2+i</span> y <span class="math">2+2i</span>, de orden <span class="math">8</span>, mientras <span class="math">i</span> tiene orden <span class="math">4</span> y <span class="math">2=-1</span> tiene orden <span class="math">2</span>. En <span class="math">\mathrm{GF}(256)</span> hay <span class="math">\varphi(255)=128</span>.</p></div><div class="prose"><p>Ser irreducible no basta para que <span class="math">\alpha</span> sea primitivo. Sobre <span class="math">\mathbb F_2</span>, tanto <span class="math">x^4+x+1</span> como <span class="math">x^4+x^3+x^2+x+1</span> son irreducibles de grado <span class="math">4</span> y dan <span class="math">\mathrm{GF}(16)</span>. Con el primero <span class="math">\alpha</span> tiene orden <span class="math">15</span>, y con el segundo orden <span class="math">5</span>, porque <span class="math">x^5-1=(x-1)(x^4+x^3+x^2+x+1)</span> y entonces <span class="math">\alpha^5=1</span>. El polinomio del cifrado AES (<i>Advanced Encryption Standard</i>), <span class="math">x^8+x^4+x^3+x+1</span>, es otro ejemplo: es irreducible, pero <span class="math">x</span> tiene orden <span class="math">51</span>; el elemento <span class="math">x+1</span> (el byte <code>0x03</code>) sí tiene orden <span class="math">255</span>.</p></div><figure class="fig fig-comparacion" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 720 400" role="img" aria-label="Dos polinomios irreducibles de grado 4 sobre Z sobre 2Z dan GF(16), pero no se comportan igual. Con x a la cuarta más x más 1, alfa tiene orden 15 y sus potencias recorren los quince elementos no nulos en un solo ciclo: es un elemento primitivo. Con x a la cuarta más x al cubo más x al cuadrado más x más 1, alfa tiene orden 5: sus potencias forman un ciclo de cinco elementos y los quince elementos no nulos se reparten en tres ciclos de cinco; alfa no es primitivo.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">IRREDUCIBLE NO BASTA: HAY QUE ELEGIR UN POLINOMIO PRIMITIVO</text>
+<rect x="15" y="40" width="335" height="345" rx="10" class="caja"/>
+<text x="182" y="68" class="t t-b t-mono" text-anchor="middle">f = x⁴ + x + 1</text>
+<text x="182" y="88" class="t t-s" text-anchor="middle">orden de α: 15  (primitivo)</text>
+<path d="M182 120 L222.7 128.6" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M222.7 128.6 L256.3 153.1" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M256.3 153.1 L277.1 189.1" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M277.1 189.1 L281.5 230.5" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M281.5 230.5 L268.6 270" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M268.6 270 L240.8 300.9" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M240.8 300.9 L202.8 317.8" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M202.8 317.8 L161.2 317.8" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M161.2 317.8 L123.2 300.9" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M123.2 300.9 L95.4 270" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M95.4 270 L82.5 230.5" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M82.5 230.5 L86.9 189.1" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M86.9 189.1 L107.7 153.1" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M107.7 153.1 L141.3 128.6" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M141.3 128.6 L182 120" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<circle cx="182" cy="120" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="182" y="124" class="t t-xs" text-anchor="middle" style="letter-spacing:0">0</text>
+<circle cx="222.7" cy="128.6" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="222.7" y="132.6" class="t t-xs" text-anchor="middle" style="letter-spacing:0">1</text>
+<circle cx="256.3" cy="153.1" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="256.3" y="157.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">2</text>
+<circle cx="277.1" cy="189.1" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="277.1" y="193.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">3</text>
+<circle cx="281.5" cy="230.5" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="281.5" y="234.5" class="t t-xs" text-anchor="middle" style="letter-spacing:0">4</text>
+<circle cx="268.6" cy="270" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="268.6" y="274" class="t t-xs" text-anchor="middle" style="letter-spacing:0">5</text>
+<circle cx="240.8" cy="300.9" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="240.8" y="304.9" class="t t-xs" text-anchor="middle" style="letter-spacing:0">6</text>
+<circle cx="202.8" cy="317.8" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="202.8" y="321.8" class="t t-xs" text-anchor="middle" style="letter-spacing:0">7</text>
+<circle cx="161.2" cy="317.8" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="161.2" y="321.8" class="t t-xs" text-anchor="middle" style="letter-spacing:0">8</text>
+<circle cx="123.2" cy="300.9" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="123.2" y="304.9" class="t t-xs" text-anchor="middle" style="letter-spacing:0">9</text>
+<circle cx="95.4" cy="270" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="95.4" y="274" class="t t-xs" text-anchor="middle" style="letter-spacing:0">10</text>
+<circle cx="82.5" cy="230.5" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="82.5" y="234.5" class="t t-xs" text-anchor="middle" style="letter-spacing:0">11</text>
+<circle cx="86.9" cy="189.1" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="86.9" y="193.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">12</text>
+<circle cx="107.7" cy="153.1" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="107.7" y="157.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">13</text>
+<circle cx="141.3" cy="128.6" r="11" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="141.3" y="132.6" class="t t-xs" text-anchor="middle" style="letter-spacing:0">14</text>
+<text x="182" y="214" class="t t-s" text-anchor="middle">un solo ciclo</text>
+<text x="182" y="232" class="t t-s" text-anchor="middle">de 15 = 16 − 1</text>
+<text x="182" y="358" class="t t-s t-m" text-anchor="middle">cada número es el exponente k de αᵏ</text>
+<text x="182" y="374" class="t t-s t-m" text-anchor="middle">los quince son distintos</text>
+<rect x="370" y="40" width="335" height="345" rx="10" class="caja"/>
+<text x="537" y="68" class="t t-b t-mono" text-anchor="middle">f = x⁴ + x³ + x² + x + 1</text>
+<text x="537" y="88" class="t t-s" text-anchor="middle">orden de α: 5  (no es primitivo)</text>
+<path d="M450 118 L499.5 153.9" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M499.5 153.9 L480.6 212.1" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M480.6 212.1 L419.4 212.1" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M419.4 212.1 L400.5 153.9" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<path d="M400.5 153.9 L450 118" class="ln" style="stroke:var(--accent);stroke-width:1.8"/>
+<circle cx="450" cy="118" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="450" y="122" class="t t-xs" text-anchor="middle" style="letter-spacing:0">1</text>
+<circle cx="499.5" cy="153.9" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="499.5" y="157.9" class="t t-xs" text-anchor="middle" style="letter-spacing:0">α</text>
+<circle cx="480.6" cy="212.1" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="480.6" y="216.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">α²</text>
+<circle cx="419.4" cy="212.1" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="419.4" y="216.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">α³</text>
+<circle cx="400.5" cy="153.9" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="400.5" y="157.9" class="t t-xs" text-anchor="middle" style="letter-spacing:0">α⁴</text>
+<path d="M625 118 L674.5 153.9" class="ln" style="stroke:var(--good);stroke-width:1.8"/>
+<path d="M674.5 153.9 L655.6 212.1" class="ln" style="stroke:var(--good);stroke-width:1.8"/>
+<path d="M655.6 212.1 L594.4 212.1" class="ln" style="stroke:var(--good);stroke-width:1.8"/>
+<path d="M594.4 212.1 L575.5 153.9" class="ln" style="stroke:var(--good);stroke-width:1.8"/>
+<path d="M575.5 153.9 L625 118" class="ln" style="stroke:var(--good);stroke-width:1.8"/>
+<circle cx="625" cy="118" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="625" y="122" class="t t-xs" text-anchor="middle" style="letter-spacing:0">β</text>
+<circle cx="674.5" cy="153.9" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="674.5" y="157.9" class="t t-xs" text-anchor="middle" style="letter-spacing:0">·</text>
+<circle cx="655.6" cy="212.1" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="655.6" y="216.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">·</text>
+<circle cx="594.4" cy="212.1" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="594.4" y="216.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">·</text>
+<circle cx="575.5" cy="153.9" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="575.5" y="157.9" class="t t-xs" text-anchor="middle" style="letter-spacing:0">·</text>
+<path d="M537 243 L586.5 278.9" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<path d="M586.5 278.9 L567.6 337.1" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<path d="M567.6 337.1 L506.4 337.1" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<path d="M506.4 337.1 L487.5 278.9" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<path d="M487.5 278.9 L537 243" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<circle cx="537" cy="243" r="13" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.8"/>
+<text x="537" y="247" class="t t-xs" text-anchor="middle" style="letter-spacing:0">γ</text>
+<circle cx="586.5" cy="278.9" r="13" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.8"/>
+<text x="586.5" y="282.9" class="t t-xs" text-anchor="middle" style="letter-spacing:0">·</text>
+<circle cx="567.6" cy="337.1" r="13" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.8"/>
+<text x="567.6" y="341.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">·</text>
+<circle cx="506.4" cy="337.1" r="13" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.8"/>
+<text x="506.4" y="341.1" class="t t-xs" text-anchor="middle" style="letter-spacing:0">·</text>
+<circle cx="487.5" cy="278.9" r="13" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.8"/>
+<text x="487.5" y="282.9" class="t t-xs" text-anchor="middle" style="letter-spacing:0">·</text>
+<text x="537" y="358" class="t t-s t-m" text-anchor="middle">tres ciclos de 5: los 15 no nulos</text>
+<text x="537" y="374" class="t t-xs" text-anchor="middle" style="letter-spacing:0">(β y γ son otros elementos; · = su producto por α)</text>
+</svg></div><figcaption><b>Irreducible no es primitivo.</b> Dos formas de construir GF(16): con <span class="math">x^4+x+1</span> las potencias de <span class="math">\alpha</span> dan una sola vuelta de <span class="math">15</span>; con <span class="math">x^4+x^3+x^2+x+1</span> dan vueltas de <span class="math">5</span> y quedan tres.</figcaption></figure><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Elemento primitivo: eleva un elemento a potencias sucesivas y mira si recorre todo el cuerpo</h3></div><p class="hint">Elige un cuerpo y un elemento. Los no nulos se colocan en un círculo en el orden de las potencias de un elemento primitivo, y las potencias del elemento elegido se unen con flechas: si no es primitivo, forman un polígono regular. La lectura cuenta cuántos elementos hay de cada orden.</p><style>
+[id="12-lab-2"] canvas{max-width:100%}
+[id="12-lab-2"] .readout .big{display:block}
+[id="12-lab-2"] .aa12b-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+</style>
+<div class="opciones">
+  <label>Cuerpo
+    <select id="aa12b-k"></select></label>
+  <label>Elemento a
+    <select id="aa12b-e"></select></label>
+  <label>Potencias mostradas: <output id="aa12b-m-o"></output>
+    <input type="range" id="aa12b-m" min="1" max="8" step="1" value="8"></label>
+</div>
+<canvas id="aa12b-cv" role="img" aria-label="Los elementos no nulos del cuerpo colocados en un círculo, en el orden de las potencias de un elemento primitivo. Las potencias del elemento elegido se unen con flechas: si es primitivo recorren todo el círculo; si no, forman un polígono regular dentro del círculo, que es un subgrupo."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>a (el elemento elegido)</span><span><i style="background:var(--accent)"></i>sus potencias a², a³, …</span><span><i style="background:var(--muted)"></i>el resto de los no nulos</span><span><i style="background:var(--good)"></i>1</span></div>
+<p class="hint">Los números dentro de los puntos son el exponente j de aʲ. Toca un punto para elegir ese elemento, o usa la lista. Con el deslizador reproduces las potencias una a una.</p>
+<div class="readout texto" id="aa12b-out" aria-live="polite"></div></div><div class="prose"><p>Por ejemplo, en <span class="math">\mathbb F_7</span> con <span class="math">\gamma=3</span> las potencias son <span class="math">3^0,\dots,3^5=1,3,2,6,4,5</span> (y <span class="math">3^6=1</span>), y <span class="math">5\cdot4=3^5\cdot3^4=3^9=3^3=6</span>, que es <span class="math">20\bmod7</span>. Un elemento primitivo <span class="math">\gamma</span> convierte el producto en suma: si <span class="math">a=\gamma^i</span> y <span class="math">b=\gamma^j</span>, entonces <span class="math">ab=\gamma^{i+j}</span>, y el exponente solo cuenta módulo <span class="math">q-1</span>. Una tabla de logaritmos (de <span class="math">i</span> a <span class="math">\gamma^i</span> y al revés) multiplica en un cuerpo finito con una suma y dos consultas. Calcular el exponente <span class="math">i</span> dado <span class="math">a</span> es el <b>logaritmo discreto</b> (<i>discrete logarithm</i>), la dificultad en que se apoya Diffie-Hellman (<a href="https://aaramirez.github.io/criptografia/06-diffie-hellman.html" target="_blank" rel="noopener">Criptografía</a>).</p></div></section>
+<section><h2>Existencia y unicidad de GF(pⁿ)</h2><div class="prose"><p>Quedan dos preguntas: ¿existe un cuerpo de <span class="math">p^n</span> elementos para todo <span class="math">p</span> y todo <span class="math">n</span>, y puede haber dos distintos del mismo tamaño? La respuesta a la segunda es la que justifica escribir «el» cuerpo <span class="math">\mathrm{GF}(p^n)</span>. Hace falta un lema que en característica <span class="math">p</span> simplifica todo.</p></div><div class="enunciado enunciado-lema" id="c12-novato"><p class="enunciado-t"><b>Lema 12.12</b> <span class="nombre">(el sueño del novato)</span></p><p>En un anillo conmutativo de característica <span class="math">p</span> primo, <span class="math">(a+b)^p=a^p+b^p</span>, y entonces <span class="math">(a+b)^{p^k}=a^{p^k}+b^{p^k}</span> para todo <span class="math">k\ge1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-novato">Lema 12.12</a></summary><p>Por el binomio, <span class="math">(a+b)^p=\sum_{j=0}^p\binom pj a^jb^{p-j}</span>, y para <span class="math">0&lt;j&lt;p</span> el coeficiente <span class="math">\binom pj=\frac{p!}{j!(p-j)!}</span> es divisible por <span class="math">p</span> (el <span class="math">p</span> del numerador no se cancela con ningún factor del denominador). Esos términos valen <span class="math">0</span>. Para <span class="math">p^k</span> se repite el argumento <span class="math">k</span> veces. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Se le llama el <b>sueño del novato</b> (<i>freshman's dream</i>) porque es lo que un estudiante cree que pasa siempre, y en característica <span class="math">p</span> es verdad.</p></div><div class="enunciado enunciado-teorema" id="c12-existencia"><p class="enunciado-t"><b>Teorema 12.13</b> <span class="nombre">(existencia y unicidad de <span class="math">\mathbb F_{p^n}</span>)</span></p><p>Para cada primo <span class="math">p</span> y cada <span class="math">n\ge1</span> existe un cuerpo con <span class="math">q=p^n</span> elementos, y dos cuerpos con <span class="math">q</span> elementos son isomorfos.</p></div><div class="prose"><p>La idea: un cuerpo de <span class="math">q</span> elementos es exactamente el conjunto de raíces de <span class="math">x^q-x</span>. Se toma el cuerpo de descomposición (<i>splitting field</i>: el cuerpo más chico donde el polinomio se parte en factores lineales) de ese polinomio sobre <span class="math">\mathbb F_p</span> y se queda uno con sus raíces.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-existencia">Teorema 12.13</a></summary><p><i>Existencia.</i> Sea <span class="math">L</span> un cuerpo de descomposición de <span class="math">g=x^q-x</span> sobre <span class="math">\mathbb F_p</span> (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-descomposicion">Definición 11.12</a>). Como <span class="math">g'=qx^{q-1}-1=-1</span> (porque <span class="math">p\mid q</span>), <span class="math">g</span> no tiene raíces repetidas: si <span class="math">(x-a)^2</span> dividiera a <span class="math">g</span>, <span class="math">g'(a)</span> sería <span class="math">0</span>, y no lo es. Entonces <span class="math">g</span> tiene <span class="math">q</span> raíces distintas en <span class="math">L</span>. Sea <span class="math">E</span> el conjunto de esas raíces. Si <span class="math">a^q=a</span> y <span class="math">b^q=b</span>, por <a class="ref" href="#c12-novato">Lema 12.12</a> <span class="math">(a-b)^q=a^q-b^q=a-b</span>, y además <span class="math">(ab)^q=ab</span> y <span class="math">(a^{-1})^q=a^{-1}</span>; también <span class="math">0,1\in E</span>. Así <span class="math">E</span> es un <b>subcuerpo</b> (<i>subfield</i>: un subconjunto que es un cuerpo con las mismas operaciones) de <span class="math">L</span> con <span class="math">q</span> elementos.</p><p><i>Unicidad.</i> Sea <span class="math">F</span> un cuerpo con <span class="math">q</span> elementos. Su grupo <span class="math">F^\times</span> tiene orden <span class="math">q-1</span>, de modo que <span class="math">a^{q-1}=1</span> para todo <span class="math">a\ne0</span> (<a class="ref" href="02-lagrange-y-cocientes.html#c02-orden-divide">Corolario 2.5</a>) y <span class="math">a^q=a</span> para todo <span class="math">a\in F</span>. Entonces <span class="math">g=x^q-x</span> tiene <span class="math">q</span> raíces en <span class="math">F</span>, todas las de <span class="math">F</span>, y <span class="math">g=\prod_{a\in F}(x-a)</span> se descompone en <span class="math">F</span> y <span class="math">F</span> está generado por sus raíces: es un cuerpo de descomposición de <span class="math">g</span> sobre <span class="math">\mathbb F_p</span>. Los cuerpos de descomposición son únicos salvo isomorfismo (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-descomposicion">Definición 11.12</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En particular, distintos polinomios irreducibles del mismo grado dan el mismo cuerpo, con otro disfraz. Los dos irreducibles cúbicos de <span class="math">\mathbb F_2</span> construyen <span class="math">\mathrm{GF}(8)</span>: si <span class="math">\alpha</span> cumple <span class="math">\alpha^3=\alpha+1</span>, las raíces de <span class="math">x^3+x^2+1</span> son <span class="math">\alpha^{-1}=\alpha^6</span>, <span class="math">\alpha^5</span> y <span class="math">\alpha^3</span>, y <span class="math">\beta\mapsto\alpha^6</span> lleva un cuerpo en el otro (el laboratorio 1 la muestra).</p><p>Tres consecuencias. Primera, existen polinomios irreducibles de todo grado sobre <span class="math">\mathbb F_p</span>: si <span class="math">\gamma</span> es un elemento primitivo de <span class="math">\mathrm{GF}(p^n)</span>, entonces <span class="math">\mathrm{GF}(p^n)=\mathbb F_p(\gamma)</span> y el minimal de <span class="math">\gamma</span> tiene grado <span class="math">n</span> (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-simple">Teorema 11.9</a>).</p></div><div class="enunciado enunciado-proposicion" id="c12-subcuerpos"><p class="enunciado-t"><b>Proposición 12.14</b> <span class="nombre">(subcuerpos de <span class="math">\mathbb F_{p^n}</span>)</span></p><p><span class="math">\mathrm{GF}(p^n)</span> contiene un subcuerpo con <span class="math">p^m</span> elementos si y solo si <span class="math">m\mid n</span>, y entonces es único: el conjunto <span class="math">\{a:a^{p^m}=a\}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-subcuerpos">Proposición 12.14</a></summary><p>Si <span class="math">K\subseteq F=\mathrm{GF}(p^n)</span> tiene <span class="math">p^m</span> elementos, la ley de la torre (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-torre">Teorema 11.3</a>) da <span class="math">n=[F:\mathbb F_p]=[F:K]\,[K:\mathbb F_p]=[F:K]\,m</span>, de modo que <span class="math">m\mid n</span>. Recíprocamente, sea <span class="math">m\mid n</span> y <span class="math">S=\{a\in F:a^{p^m}=a\}</span>. Por <a class="ref" href="#c12-novato">Lema 12.12</a> <span class="math">S</span> es un subcuerpo, y tiene <span class="math">p^m</span> elementos: <span class="math">x^{p^m-1}-1</span> divide a <span class="math">x^{p^n-1}-1</span> cuando <span class="math">m\mid n</span>, luego <span class="math">x^{p^m}-x</span> divide a <span class="math">x^{p^n}-x</span>, que tiene <span class="math">p^n</span> raíces distintas en <span class="math">F</span> por la demostración anterior, y todas las raíces de <span class="math">x^{p^m}-x</span> están entre ellas. Un subcuerpo con <span class="math">p^m</span> elementos cumple <span class="math">a^{p^m}=a</span> para todos sus elementos, así que está dentro de <span class="math">S</span> y, por tener el mismo número de elementos, es igual a <span class="math">S</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-mapa" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 700 440" role="img" aria-label="Los subcuerpos de GF(2 a la 12). Un diagrama de divisores de 12: GF(2) con 2 elementos en la base; encima GF(4) y GF(8); luego GF(16) y GF(64); en la cima GF(4096). Hay un subcuerpo por cada divisor del 12 y cada uno contiene a los que corresponden a divisores suyos: GF(4) está en GF(16) y en GF(64), GF(8) está en GF(64) pero no en GF(16).">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">SUBCUERPOS DE GF(2¹²): UNO POR CADA DIVISOR DE 12</text>
+<path d="M350 354 L230 311" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<path d="M350 354 L470 311" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<path d="M230 259 L130 206" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<path d="M230 259 L350 206" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<path d="M470 259 L350 206" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<path d="M130 154 L350 106" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<path d="M350 154 L350 106" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<rect x="280" y="354" width="140" height="52" rx="10" class="caja c-enl"/>
+<text x="350" y="376" class="t t-b" text-anchor="middle">GF(2) = F₂</text>
+<text x="350" y="394" class="t t-s t-m" text-anchor="middle">2 elementos</text>
+<rect x="160" y="259" width="140" height="52" rx="10" class="caja c-apl"/>
+<text x="230" y="281" class="t t-b" text-anchor="middle">GF(2²)</text>
+<text x="230" y="299" class="t t-s t-m" text-anchor="middle">4 elementos</text>
+<rect x="400" y="259" width="140" height="52" rx="10" class="caja c-apl"/>
+<text x="470" y="281" class="t t-b" text-anchor="middle">GF(2³)</text>
+<text x="470" y="299" class="t t-s t-m" text-anchor="middle">8 elementos</text>
+<rect x="60" y="154" width="140" height="52" rx="10" class="caja c-apl"/>
+<text x="130" y="176" class="t t-b" text-anchor="middle">GF(2⁴)</text>
+<text x="130" y="194" class="t t-s t-m" text-anchor="middle">16 elementos</text>
+<rect x="280" y="154" width="140" height="52" rx="10" class="caja c-apl"/>
+<text x="350" y="176" class="t t-b" text-anchor="middle">GF(2⁶)</text>
+<text x="350" y="194" class="t t-s t-m" text-anchor="middle">64 elementos</text>
+<rect x="280" y="54" width="140" height="52" rx="10" class="caja c-red"/>
+<text x="350" y="76" class="t t-b" text-anchor="middle">GF(2¹²)</text>
+<text x="350" y="94" class="t t-s t-m" text-anchor="middle">4096 elementos</text>
+<text x="15" y="80" class="t t-xs t-m" text-anchor="start">d = 12</text>
+<text x="15" y="180" class="t t-xs t-m" text-anchor="start">d = 4, 6</text>
+<text x="15" y="285" class="t t-xs t-m" text-anchor="start">d = 2, 3</text>
+<text x="15" y="380" class="t t-xs t-m" text-anchor="start">d = 1</text>
+<rect x="520" y="150" width="170" height="80" rx="10" class="caja"/>
+<text x="605" y="172" class="t t-s" text-anchor="middle">GF(2ᵐ) ⊆ GF(2ⁿ)</text>
+<text x="605" y="189" class="t t-s" text-anchor="middle">si y solo si m | n</text>
+<text x="605" y="206" class="t t-s" text-anchor="middle">(3 ∤ 4: GF(2³) no cabe</text>
+<text x="605" y="223" class="t t-s" text-anchor="middle">en GF(2⁴))</text>
+</svg></div><figcaption><b>Subcuerpos de GF(2¹²).</b> Uno por cada divisor de <span class="math">12</span>, ordenados por divisibilidad: <span class="math">\mathrm{GF}(2^m)\subseteq\mathrm{GF}(2^n)</span> si y solo si <span class="math">m\mid n</span>.</figcaption></figure><div class="prose"><p>Tercera consecuencia: <span class="math">x^{p^n}-x</span> es el producto de todos los mónicos irreducibles de <span class="math">\mathbb F_p[x]</span> cuyo grado divide a <span class="math">n</span> (cada uno una sola vez). Si <span class="math">N_d</span> es la cantidad de irreducibles mónicos de grado <span class="math">d</span>, comparando grados sale <span class="math">p^n=\sum_{d\mid n}d\,N_d</span>. Con <span class="math">p=3</span>: <span class="math">9=1\cdot3+2N_2</span> da <span class="math">N_2=3</span>, y <span class="math">27=1\cdot3+3N_3</span> da <span class="math">N_3=8</span>. Con <span class="math">p=2</span>: <span class="math">8=1\cdot2+3N_3</span> da <span class="math">N_3=2</span>, y <span class="math">16=2+2\cdot1+4N_4</span> da <span class="math">N_4=3</span>. Son los conteos del laboratorio 4.</p></div></section>
+<section><h2>El automorfismo de Frobenius</h2><div class="prose"><p>Un cuerpo finito tiene una simetría que no existe en <span class="math">\mathbb R</span>: elevar a la <span class="math">p</span>. Aplicarla a una suma es repartirla (<a class="ref" href="#c12-novato">Lema 12.12</a>), y aplicarla a un producto también, de modo que no rompe la estructura. Es el análogo de la conjugación en <span class="math">\mathbb C</span>, que cambia <span class="math">i</span> por <span class="math">-i</span> sin tocar los reales.</p></div><div class="enunciado enunciado-definicion" id="c12-frobenius-def"><p class="enunciado-t"><b>Definición 12.15</b> <span class="nombre">(Frobenius)</span></p><p>El <b>automorfismo de Frobenius</b> (<i>Frobenius endomorphism</i>) de un cuerpo <span class="math">F</span> de característica <span class="math">p</span> es <span class="math">\operatorname{Frob}\colon F\to F</span>, <span class="math">\operatorname{Frob}(a)=a^p</span>.</p></div><div class="enunciado enunciado-teorema" id="c12-frobenius"><p class="enunciado-t"><b>Teorema 12.16</b> <span class="nombre">(el automorfismo de Frobenius)</span></p><p>Sea <span class="math">F=\mathrm{GF}(p^n)</span>. Entonces <span class="math">\operatorname{Frob}</span> es un isomorfismo de <span class="math">F</span> en sí mismo que deja fijos exactamente los elementos de <span class="math">\mathbb F_p</span>, y <span class="math">\operatorname{Frob}^k=\mathrm{id}</span> si y solo si <span class="math">n\mid k</span>: genera un grupo cíclico de orden <span class="math">n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-frobenius">Teorema 12.16</a></summary><p>Conserva el producto, <span class="math">(ab)^p=a^pb^p</span>, la suma por <a class="ref" href="#c12-novato">Lema 12.12</a> y <span class="math">\operatorname{Frob}(1)=1</span>: es un homomorfismo de cuerpos. Es inyectivo (su núcleo es un ideal propio del cuerpo <span class="math">F</span>, luego <span class="math">\{0\}</span>) y, como <span class="math">F</span> es finito, también sobreyectivo. Un elemento queda fijo si <span class="math">a^p=a</span>, es decir, si es raíz de <span class="math">x^p-x</span>, que tiene a lo sumo <span class="math">p</span> raíces (<a class="ref" href="09-anillo-de-polinomios.html#c09-raices">Teorema 9.7</a>); los <span class="math">p</span> elementos de <span class="math">\mathbb F_p</span> lo son por <a class="ref" href="02-lagrange-y-cocientes.html#c02-fermat-euler">Teorema 2.8</a>, luego son todas. Por último, <span class="math">\operatorname{Frob}^k(a)=a^{p^k}</span>, y <span class="math">\operatorname{Frob}^k=\mathrm{id}</span> significa que los <span class="math">p^n</span> elementos de <span class="math">F</span> son raíces de <span class="math">x^{p^k}-x</span>: eso exige <span class="math">p^n\le p^k</span>, es decir, <span class="math">k\ge n</span>. Y <span class="math">\operatorname{Frob}^n=\mathrm{id}</span> porque <span class="math">a^{p^n}=a</span> en <span class="math">F</span> (sección 5). Entonces <span class="math">\operatorname{Frob}^k=\mathrm{id}</span> si y solo si <span class="math">n\mid k</span>: si <span class="math">k=sn+r</span> con <span class="math">0\le r&lt;n</span>, <span class="math">\operatorname{Frob}^k=\operatorname{Frob}^r</span>, que solo es la identidad si <span class="math">r=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c12-ej-frob9"><p class="enunciado-t"><b>Ejemplo 12.17</b> <span class="nombre">(Frobenius en GF(9))</span></p><p>Como <span class="math">p=3</span>, <span class="math">\operatorname{Frob}(a+bi)=(a+bi)^3=a^3+b^3i^3=a-bi</span> (porque <span class="math">a^3=a</span>, <span class="math">b^3=b</span> en <span class="math">\mathbb F_3</span> y <span class="math">i^3=-i</span>). Deja fijos <span class="math">0,1,2</span>, y como permutación de los nueve elementos es <span class="math">(i\ \ 2i)(1+i\ \ 1+2i)(2+i\ \ 2+2i)</span>, de orden <span class="math">2=n</span>. Es la conjugación compleja de <span class="math">\mathrm{GF}(9)</span> sobre <span class="math">\mathbb F_3</span>.</p></div><figure class="fig fig-esquema" id="12-diagrama-7"><div class="lienzo"><svg viewBox="0 0 700 410" role="img" aria-label="El automorfismo de Frobenius en GF(9), que manda a en a al cubo. Fija los tres elementos de Z sobre 3Z: 0, 1 y 2. Intercambia i con menos i, 1 más i con 1 menos i, y 2 más i con 2 menos i. Como permutación de los nueve elementos son tres puntos fijos y tres transposiciones, de orden 2. A la derecha, la conjugación compleja, que fija los reales e intercambia a más bi con a menos bi.">
+<defs><marker id="m12-d7-pvargood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m12-d7-avaraccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">FROBENIUS EN GF(9): a ↦ a³</text>
+<rect x="15" y="40" width="150" height="320" rx="10" class="caja c-enl"/>
+<text x="90" y="66" class="t t-b t-s" text-anchor="middle">F₃ = {0, 1, 2}</text>
+<text x="90" y="84" class="t t-s" text-anchor="middle">fijos: a³ = a</text>
+<circle cx="90" cy="140" r="20" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<text x="90" y="145" class="t t-b" text-anchor="middle">0</text>
+<path d="M110 128 C 150 100 150 180 110 152" style="fill:none;stroke:var(--good);stroke-width:1.6" marker-end="url(#m12-d7-pvargood)"/>
+<circle cx="90" cy="220" r="20" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<text x="90" y="225" class="t t-b" text-anchor="middle">1</text>
+<path d="M110 208 C 150 180 150 260 110 232" style="fill:none;stroke:var(--good);stroke-width:1.6" marker-end="url(#m12-d7-pvargood)"/>
+<circle cx="90" cy="300" r="20" style="fill:var(--card);stroke:var(--good);stroke-width:2.4"/>
+<text x="90" y="305" class="t t-b" text-anchor="middle">2</text>
+<path d="M110 288 C 150 260 150 340 110 312" style="fill:none;stroke:var(--good);stroke-width:1.6" marker-end="url(#m12-d7-pvargood)"/>
+<rect x="190" y="40" width="300" height="320" rx="10" class="caja"/>
+<text x="340" y="66" class="t t-b t-s" text-anchor="middle">El resto: pares que se intercambian</text>
+<circle cx="250" cy="130" r="28" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="250" y="135" class="t t-b t-s" text-anchor="middle">i</text>
+<circle cx="430" cy="130" r="28" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="430" y="135" class="t t-b t-s" text-anchor="middle">−i</text>
+<path d="M280 124 L398 124" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m12-d7-avaraccent)"/>
+<path d="M400 138 L282 138" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m12-d7-avaraccent)"/>
+<circle cx="250" cy="210" r="28" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="250" y="215" class="t t-b t-s" text-anchor="middle">1 + i</text>
+<circle cx="430" cy="210" r="28" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="430" y="215" class="t t-b t-s" text-anchor="middle">1 − i</text>
+<path d="M280 204 L398 204" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m12-d7-avaraccent)"/>
+<path d="M400 218 L282 218" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m12-d7-avaraccent)"/>
+<circle cx="250" cy="290" r="28" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="250" y="295" class="t t-b t-s" text-anchor="middle">2 + i</text>
+<circle cx="430" cy="290" r="28" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="430" y="295" class="t t-b t-s" text-anchor="middle">2 − i</text>
+<path d="M280 284 L398 284" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m12-d7-avaraccent)"/>
+<path d="M400 298 L282 298" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m12-d7-avaraccent)"/>
+<text x="340" y="380" class="t t-s t-mono" text-anchor="middle">Frob = (i −i)(1+i 1−i)(2+i 2−i), de orden 2</text>
+<rect x="515" y="40" width="175" height="320" rx="10" class="caja c-apl"/>
+<text x="602" y="66" class="t t-b t-s" text-anchor="middle">Lo mismo, en C</text>
+<text x="602" y="100" class="t t-s" text-anchor="middle">conjugación:</text>
+<text x="602" y="120" class="t t-s" text-anchor="middle">a + bi ↦ a − bi</text>
+<text x="602" y="140" class="t t-s" text-anchor="middle"></text>
+<text x="602" y="160" class="t t-s" text-anchor="middle">fija R,</text>
+<text x="602" y="180" class="t t-s" text-anchor="middle">intercambia</text>
+<text x="602" y="200" class="t t-s" text-anchor="middle">i con −i,</text>
+<text x="602" y="220" class="t t-s" text-anchor="middle">es de orden 2</text>
+<text x="602" y="240" class="t t-s" text-anchor="middle"></text>
+<text x="602" y="260" class="t t-s" text-anchor="middle">GF(9) ⊃ F₃ se</text>
+<text x="602" y="280" class="t t-s" text-anchor="middle">parece a C ⊃ R</text>
+</svg></div><figcaption><b>Frobenius en GF(9).</b> Fija los tres elementos de <span class="math">\mathbb F_3</span> e intercambia los otros seis por parejas, igual que la conjugación en <span class="math">\mathbb C</span> fija a <span class="math">\mathbb R</span>.</figcaption></figure><div class="prose"><p>Frobenius mueve las raíces de un polinomio entre sí: si <span class="math">f\in\mathbb F_p[x]</span> y <span class="math">f(\beta)=0</span>, entonces <span class="math">f(\beta^p)=f(\beta)^p=0</span> (porque los coeficientes de <span class="math">f</span> son fijos). En <span class="math">\mathrm{GF}(8)</span>, <span class="math">\alpha</span>, <span class="math">\alpha^2</span> y <span class="math">\alpha^4</span> son las tres raíces de <span class="math">x^3+x+1</span> y <span class="math">\alpha^3,\alpha^6,\alpha^5</span> las de <span class="math">x^3+x^2+1</span>: Frobenius las recorre en ciclo. Esos «conjugados» y el grupo que forman son la entrada al <a href="14-hacia-galois.html">capítulo 14</a>, donde <span class="math">\operatorname{Gal}(\mathrm{GF}(p^n)/\mathbb F_p)</span> resulta ser este mismo grupo cíclico de orden <span class="math">n</span>.</p></div><div class="lab" id="12-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Frobenius: aplica x ↦ xᵖ a cada elemento de GF(9) y mira la permutación que deja fijo a Z/3Z</h3></div><p class="hint">Elige un cuerpo y la potencia <span class="math">k</span>: se dibuja la permutación <span class="math">a\mapsto a^{p^k}</span>. Con <span class="math">\mathrm{GF}(9)</span> y <span class="math">k=1</span> se ve la permutación del ejemplo. Los elementos fijos son el subcuerpo <span class="math">\mathrm{GF}(p^{\operatorname{mcd}(k,n)})</span>, y la órbita de un elemento da las raíces de su polinomio minimal.</p><style>
+[id="12-lab-5"] canvas{max-width:100%}
+[id="12-lab-5"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Cuerpo <select id="aa12e-c"></select></label>
+  <label>Potencia k de Frobenius: <output id="aa12e-k-o"></output>
+    <input type="range" id="aa12e-k" min="1" max="6" step="1" value="1"></label>
+  <label>Elemento a (su órbita) <select id="aa12e-e"></select></label>
+</div>
+<canvas id="aa12e-cv" role="img" aria-label="Los elementos del cuerpo en un círculo. Cada flecha va de un elemento a su imagen por la potencia elegida del automorfismo de Frobenius, que eleva a la p. Los elementos fijos, que forman un subcuerpo, llevan un aro verde y no tienen flecha."></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>fijos (el subcuerpo)</span><span><i style="background:var(--accent)"></i>se mueven</span><span><i style="background:var(--warm)"></i>el elemento a</span></div>
+<p class="hint">Frob(a) = aᵖ. La potencia k aplica Frob k veces: a ↦ a^(pᵏ). Con k = n, el grado del cuerpo, todo vuelve a su lugar. Toca un punto para elegir a.</p>
+<div class="readout texto" id="aa12e-out" aria-live="polite"></div></div></section>
+<section><h2>Donde se usan: AES y curvas elípticas (en Criptografía) y códigos correctores (en Teoría de la información)</h2><div class="prose"><p>Los cuerpos finitos nacieron en la teoría de números y llegaron a la computadora en el siglo XX.</p></div><figure class="fig fig-esquema" id="12-diagrama-8"><div class="lienzo"><svg viewBox="0 0 740 330" role="img" aria-label="Cinco fechas de los cuerpos finitos. 1640: Fermat enuncia su pequeño teorema, que es el grupo multiplicativo de Z sobre pZ. 1830: Galois introduce las imaginarias de las congruencias, los cuerpos de p a la n elementos. 1893: Moore demuestra que son todos los cuerpos finitos. 1960: Reed y Solomon construyen códigos con polinomios sobre cuerpos finitos. 2001: el estándar AES usa GF(2 a la 8).">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">CINCO FECHAS</text>
+<path d="M30 170 L710 170" class="ln" style="stroke:var(--muted);stroke-width:2.4"/>
+<circle cx="90" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M90 170 L90 125" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="20" y="50" width="140" height="75" rx="9" class="caja c-apl"/>
+<text x="90" y="72" class="t t-b" text-anchor="middle">1640</text>
+<text x="90" y="90" class="t t-s t-b" text-anchor="middle">Fermat</text>
+<text x="90" y="106" class="t t-xs" text-anchor="middle" style="letter-spacing:0">aᵖ⁻¹ ≡ 1 (mód p)</text>
+<text x="90" y="118" class="t t-xs" text-anchor="middle" style="letter-spacing:0">el grupo de Z/pZ</text>
+<circle cx="225" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M225 170 L225 215" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="155" y="222" width="140" height="75" rx="9" class="caja c-enl"/>
+<text x="225" y="244" class="t t-b" text-anchor="middle">1830</text>
+<text x="225" y="262" class="t t-s t-b" text-anchor="middle">Galois</text>
+<text x="225" y="278" class="t t-xs" text-anchor="middle" style="letter-spacing:0">cuerpos de pⁿ elementos</text>
+<text x="225" y="290" class="t t-xs" text-anchor="middle" style="letter-spacing:0">las «imaginarias»</text>
+<circle cx="370" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M370 170 L370 125" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="300" y="50" width="140" height="75" rx="9" class="caja c-apl"/>
+<text x="370" y="72" class="t t-b" text-anchor="middle">1893</text>
+<text x="370" y="90" class="t t-s t-b" text-anchor="middle">Moore</text>
+<text x="370" y="106" class="t t-xs" text-anchor="middle" style="letter-spacing:0">no hay otros cuerpos</text>
+<text x="370" y="118" class="t t-xs" text-anchor="middle" style="letter-spacing:0">finitos: los de Galois</text>
+<circle cx="515" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M515 170 L515 215" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="445" y="222" width="140" height="75" rx="9" class="caja c-enl"/>
+<text x="515" y="244" class="t t-b" text-anchor="middle">1960</text>
+<text x="515" y="262" class="t t-s t-b" text-anchor="middle">Reed y Solomon</text>
+<text x="515" y="278" class="t t-xs" text-anchor="middle" style="letter-spacing:0">códigos con polinomios</text>
+<text x="515" y="290" class="t t-xs" text-anchor="middle" style="letter-spacing:0">sobre GF(q)</text>
+<circle cx="650" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M650 170 L650 125" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="580" y="50" width="140" height="75" rx="9" class="caja c-apl"/>
+<text x="650" y="72" class="t t-b" text-anchor="middle">2001</text>
+<text x="650" y="90" class="t t-s t-b" text-anchor="middle">AES</text>
+<text x="650" y="106" class="t t-xs" text-anchor="middle" style="letter-spacing:0">bytes como elementos</text>
+<text x="650" y="118" class="t t-xs" text-anchor="middle" style="letter-spacing:0">de GF(2⁸)</text>
+</svg></div><figcaption><b>Cinco fechas.</b> De Fermat a AES: el grupo de <span class="math">\mathbb Z/p\mathbb Z</span>, la idea de Galois, la clasificación de Moore, los códigos de Reed y Solomon y el estándar de cifrado.</figcaption></figure><div class="prose"><p>Hoy son la aritmética de la computadora, porque un byte es un elemento de <span class="math">\mathrm{GF}(2^8)</span> con solo reinterpretar sus bits. El cifrado AES trata cada byte como un polinomio de grado a lo sumo <span class="math">7</span> sobre <span class="math">\mathbb F_2</span> y multiplica módulo <span class="math">x^8+x^4+x^3+x+1</span> (el byte <code>0x11B</code>). Su <b>caja S</b> (<i>S-box</i>: la tabla fija que sustituye cada byte) empieza invirtiendo cada byte en ese cuerpo, y el ejemplo de la especificación es que el inverso de <code>0x53</code> es <code>0xCA</code>. El resto de AES se explica en <a href="https://aaramirez.github.io/criptografia/03-cifrados-de-bloque.html" target="_blank" rel="noopener">Criptografía</a>. Las curvas elípticas son ecuaciones cuyos puntos tienen coordenadas en <span class="math">\mathbb F_p</span> (con <span class="math">p</span> grande) o en <span class="math">\mathrm{GF}(2^m)</span>, y sus operaciones usan inversos en el cuerpo; se tratan en <a href="https://aaramirez.github.io/criptografia/08-curvas-elipticas.html" target="_blank" rel="noopener">el capítulo de curvas elípticas</a>. Los códigos Reed-Solomon, que corrigen errores en códigos QR (<i>quick response</i>), discos ópticos y sistemas RAID (<i>redundant array of independent disks</i>) de nivel 6, trabajan con símbolos de <span class="math">\mathrm{GF}(2^8)</span> y con palabras que son polinomios; están en <a href="https://aaramirez.github.io/teoria-de-la-informacion/11-codigos-algebraicos.html" target="_blank" rel="noopener">Teoría de la información</a>.</p></div><figure class="fig fig-mapa" id="12-diagrama-9"><div class="lienzo"><svg viewBox="0 0 720 440" role="img" aria-label="Un mismo objeto, el cuerpo finito, en tres lugares. En el centro, los cuerpos GF(p a la n). Arriba a la izquierda, AES: cada byte es un elemento de GF(2 a la 8) con el polinomio x a la octava más x a la cuarta más x al cubo más x más 1, y su caja S usa el inverso. Arriba a la derecha, las curvas elípticas: puntos con coordenadas en Z sobre p, con p grande, o en GF(2 a la m). Abajo, los códigos Reed-Solomon de los QR, los discos y RAID 6: símbolos en GF(2 a la 8) y palabras como polinomios. Los tres se explican en los cursos de Criptografía y de Teoría de la información.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">UN MISMO OBJETO, TRES USOS</text>
+<rect x="250" y="175" width="220" height="80" rx="12" class="caja c-red"/>
+<text x="360" y="205" class="t t-b" text-anchor="middle">Cuerpos finitos</text>
+<text x="360" y="225" class="t t-s t-mono" text-anchor="middle">GF(pⁿ) = Fₚ[x]/(f)</text>
+<text x="360" y="243" class="t t-xs" text-anchor="middle" style="letter-spacing:0">suma, resta, producto y división</text>
+<rect x="20" y="55" width="300" height="100" rx="10" class="caja c-apl"/>
+<text x="170" y="81" class="t t-b t-s" text-anchor="middle">AES</text>
+<text x="170" y="103" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">Criptografía, cap. 3</text>
+<text x="170" y="120" class="t t-s" text-anchor="middle">cada byte es un elemento de GF(2⁸)</text>
+<text x="170" y="137" class="t t-s" text-anchor="middle">f = x⁸ + x⁴ + x³ + x + 1</text>
+<rect x="400" y="55" width="300" height="100" rx="10" class="caja c-tra"/>
+<text x="550" y="81" class="t t-b t-s" text-anchor="middle">Curvas elípticas</text>
+<text x="550" y="103" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">Criptografía, cap. 8</text>
+<text x="550" y="120" class="t t-s" text-anchor="middle">coordenadas en Fₚ (p grande)</text>
+<text x="550" y="137" class="t t-s" text-anchor="middle">o en GF(2ᵐ)</text>
+<rect x="210" y="300" width="300" height="100" rx="10" class="caja c-enl"/>
+<text x="360" y="326" class="t t-b t-s" text-anchor="middle">Reed-Solomon</text>
+<text x="360" y="348" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">Teoría de la información, cap. 11</text>
+<text x="360" y="365" class="t t-s" text-anchor="middle">símbolos en GF(2⁸): QR, discos, RAID 6</text>
+<text x="360" y="382" class="t t-s" text-anchor="middle">la palabra es un polinomio</text>
+<path d="M170 155 L295 175" class="ln" style="stroke:var(--muted);stroke-width:2"/>
+<path d="M550 155 L425 175" class="ln" style="stroke:var(--muted);stroke-width:2"/>
+<path d="M360 255 L360 300" class="ln" style="stroke:var(--muted);stroke-width:2"/>
+</svg></div><figcaption><b>Un mismo objeto, tres usos.</b> En el centro, los cuerpos finitos; alrededor, tres lugares donde se calcula con ellos.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Multiplicar en GF(2⁸) rápido.</b> Multiplicar dos bytes como polinomios y reducir cuesta unas cuantas operaciones. Las implementaciones de software usan el elemento primitivo de la sección 4: guardan una tabla de potencias <span class="math">\gamma^i</span> y otra de logaritmos, y <span class="math">ab=\gamma^{(\log a+\log b)\bmod255}</span> se reduce a dos consultas y una suma. Los procesadores modernos llevan el cálculo en el circuito: las instrucciones AES-NI (<i>AES new instructions</i>) aplican una ronda de AES completa (incluida la inversión de la caja S), y PCLMULQDQ hace el producto «sin acarreo» de polinomios sobre <span class="math">\mathbb F_2</span>, que es la multiplicación de <span class="math">\mathrm{GF}(2^{128})</span> con la que funciona el modo GCM (<i>Galois/Counter Mode</i>) de autenticación (con el polinomio <span class="math">x^{128}+x^7+x^2+x+1</span>). Todos los estándares usan cuerpos isomorfos por la sección 5, aunque con otro polinomio: AES usa <code>0x11B</code> y los códigos QR y RAID 6 suelen usar <code>0x11D</code>, que corresponde a <span class="math">x^8+x^4+x^3+x^2+1</span>. El cifrado en sí está en Criptografía.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>GF(2⁸) con el polinomio de AES: el inverso de 0x53</h3></div><p>Vas a construir <span class="math">\mathrm{GF}(2^8)</span> con SymPy, invertir el byte <code>0x53</code>, repetir el cálculo con una potencia, aplicar la transformación afín de la caja S y comparar los órdenes de <code>0x02</code> y <code>0x03</code>. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala (instala <code>sympy</code> y <code>numpy</code>). Existe también el paquete <code>galois</code>, que hace esto mismo con tablas, pero aquí se usa solo SymPy.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>gf256.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""GF(2^8) con el polinomio de AES: el inverso de 0x53, la caja S y el orden de 0x02 y 0x03.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python gf256.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import Poly, invert, symbols</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln">AES = Poly(x**8 + x**4 + x**3 + x + 1, x, modulus=2)</span>
+<span class="ln">print("x^8 + x^4 + x^3 + x + 1 es irreducible sobre Z/2Z:", AES.is_irreducible)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def poly(b):</span>
+<span class="ln">    """El byte 0x53 = 01010011 es el polinomio x^6 + x^4 + x + 1."""</span>
+<span class="ln">    return Poly(sum(((b &gt;&gt; i) &amp; 1) * x**i for i in range(8)), x, modulus=2)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def byte(p):</span>
+<span class="ln">    return sum(int(c) &lt;&lt; i for i, c in enumerate(reversed(p.all_coeffs())))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def mul(a, b):</span>
+<span class="ln">    return (a * b).rem(AES)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">a = poly(0x53)</span>
+<span class="ln">inv = invert(a, AES)</span>
+<span class="ln">print("inverso de 0x53:", hex(byte(inv)))</span>
+<span class="ln">print("0x53 * inverso =", mul(a, inv).as_expr())</span>
+<span class="ln"></span>
+<span class="ln"># El mismo inverso por otro camino: a^254 = a^(-1), porque a^255 = 1</span>
+<span class="ln">r, base, e = poly(1), a, 254</span>
+<span class="ln">while e:</span>
+<span class="ln">    if e &amp; 1:</span>
+<span class="ln">        r = mul(r, base)</span>
+<span class="ln">    base = mul(base, base)</span>
+<span class="ln">    e &gt;&gt;= 1</span>
+<span class="ln">print("0x53^254:", hex(byte(r)))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def sbox(b):</span>
+<span class="ln">    """La caja S de AES: el inverso en GF(2^8) y después una transformación afín."""</span>
+<span class="ln">    v = byte(invert(poly(b), AES)) if b else 0</span>
+<span class="ln">    rot = lambda w, k: ((w &lt;&lt; k) | (w &gt;&gt; (8 - k))) &amp; 0xFF</span>
+<span class="ln">    return v ^ rot(v, 1) ^ rot(v, 2) ^ rot(v, 3) ^ rot(v, 4) ^ 0x63</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("S(0x53) =", hex(sbox(0x53)))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def orden(b):</span>
+<span class="ln">    k, c = 1, poly(b)</span>
+<span class="ln">    while c != poly(1):</span>
+<span class="ln">        c = mul(c, poly(b))</span>
+<span class="ln">        k += 1</span>
+<span class="ln">    return k</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("orden de 0x02 (la clase de x):", orden(0x02))</span>
+<span class="ln">print("orden de 0x03 (x + 1):", orden(0x03))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 59 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python gf256.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 gf256.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">x^8 + x^4 + x^3 + x + 1 es irreducible sobre Z/2Z: True</span>
+<span class="ln">inverso de 0x53: 0xca</span>
+<span class="ln">0x53 * inverso = 1</span>
+<span class="ln">0x53^254: 0xca</span>
+<span class="ln">S(0x53) = 0xed</span>
+<span class="ln">orden de 0x02 (la clase de x): 51</span>
+<span class="ln">orden de 0x03 (x + 1): 255</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el polinomio de AES es irreducible, así que <span class="math">\mathbb F_2[x]/(f)</span> es un cuerpo de <span class="math">256</span> elementos; el inverso de <code>0x53</code> es <code>0xCA</code> (el ejemplo de FIPS (<i>Federal Information Processing Standards</i>) 197) y se obtiene también como <span class="math">a^{254}</span>, porque <span class="math">a^{255}=1</span> por Lagrange. La caja S manda <code>0x53</code> a <code>0xED</code> después de la transformación afín: el cálculo del inverso es la parte del cuerpo finito, y la afín es lineal. Y <code>0x02</code> tiene orden <span class="math">51</span>, mientras que <code>0x03</code> tiene orden <span class="math">255</span>: el polinomio es irreducible pero no primitivo, como en el ejemplo de <span class="math">\mathrm{GF}(16)</span>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c12-ejr-1"><p class="enunciado-t"><b>Ejercicio 12.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla el inverso de <span class="math">5</span> en <span class="math">\mathbb F_{13}</span> y resuelve <span class="math">5x+3=1</span> en <span class="math">\mathbb F_{13}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Busca <span class="math">u</span> con <span class="math">5u\equiv1\pmod{13}</span> mirando la lista <span class="math">1,14,27,40,\dots</span> (sumas de <span class="math">13</span> a partir de <span class="math">1</span>) hasta hallar un múltiplo de <span class="math">5</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">5\cdot8=40=3\cdot13+1</span>, así que <span class="math">5^{-1}=8</span>. De <span class="math">5x=1-3=-2=11</span> sale <span class="math">x=11\cdot8=88\equiv10</span>. Comprobación: <span class="math">5\cdot10+3=53=4\cdot13+1</span>.</p></details><div class="ejercicio" id="c12-ejr-2"><p class="enunciado-t"><b>Ejercicio 12.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuáles de estos tamaños pueden ser el orden de un cuerpo finito: <span class="math">12</span>, <span class="math">16</span>, <span class="math">27</span>, <span class="math">49</span>, <span class="math">100</span>, <span class="math">121</span>? En los que sí, di <span class="math">p</span> y <span class="math">n</span>.</p></div><details class="pista"><summary>Pista</summary><p>Factoriza cada número: debe ser potencia de un solo primo.</p></details><details class="solucion"><summary>Solución</summary><p>Sí: <span class="math">16=2^4</span>, <span class="math">27=3^3</span>, <span class="math">49=7^2</span>, <span class="math">121=11^2</span>. No: <span class="math">12=2^2\cdot3</span> y <span class="math">100=2^2\cdot5^2</span> no son potencias de un primo.</p></details><div class="ejercicio" id="c12-ejr-3"><p class="enunciado-t"><b>Ejercicio 12.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathrm{GF}(8)=\mathbb F_2[x]/(x^3+x+1)</span> calcula <span class="math">(\alpha^2+\alpha)(\alpha^2+1)</span> y el inverso de <span class="math">\alpha^2+\alpha</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe los elementos como potencias de <span class="math">\alpha</span>: <span class="math">\alpha^2+\alpha=\alpha^4</span> y <span class="math">\alpha^2+1=\alpha^6</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El producto es <span class="math">\alpha^{10}=\alpha^3=\alpha+1</span>. El inverso de <span class="math">\alpha^4</span> es <span class="math">\alpha^{-4}=\alpha^3=\alpha+1</span>. Comprobación: <span class="math">(\alpha^2+\alpha)(\alpha+1)=\alpha^3+\alpha^2+\alpha^2+\alpha=\alpha^3+\alpha=1</span>.</p></details><div class="ejercicio" id="c12-ejr-4"><p class="enunciado-t"><b>Ejercicio 12.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Decide cuáles de <span class="math">x^2+1</span>, <span class="math">x^2+x+1</span> y <span class="math">x^2+x+2</span> dan un cuerpo de <span class="math">9</span> elementos al hacer el cociente de <span class="math">\mathbb F_3[x]</span>. Para el que no lo da, halla un divisor de cero.</p></div><details class="pista"><summary>Pista</summary><p>En grado <span class="math">2</span> basta buscar raíces en <span class="math">\mathbb F_3</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x^2+1</span>: valores <span class="math">1,2,2</span>, irreducible. <span class="math">x^2+x+2</span>: valores <span class="math">2,1,2</span>, irreducible. <span class="math">x^2+x+1</span>: valores <span class="math">1,0,1</span>, tiene la raíz <span class="math">x=1</span>, y es <span class="math">(x-1)^2</span> módulo <span class="math">3</span>. En el cociente, <span class="math">\alpha-1\neq0</span> cumple <span class="math">(\alpha-1)^2=0</span>: divisor de cero (nilpotente).</p></details><div class="ejercicio" id="c12-ejr-5"><p class="enunciado-t"><b>Ejercicio 12.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathrm{GF}(16)=\mathbb F_2[x]/(x^4+x+1)</span> comprueba que <span class="math">\alpha^5=\alpha^2+\alpha</span>, que <span class="math">\omega=\alpha^5</span> cumple <span class="math">\omega^2+\omega+1=0</span>, y deduce que <span class="math">\{0,1,\alpha^5,\alpha^{10}\}</span> es un subcuerpo con <span class="math">4</span> elementos.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\alpha^4=\alpha+1</span>, luego <span class="math">\alpha^5=\alpha^2+\alpha</span>. Para <span class="math">\omega^2</span>, eleva al cuadrado término a término (sueño del novato).</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\alpha^5=\alpha\cdot\alpha^4=\alpha^2+\alpha</span>. <span class="math">\omega^2=\alpha^4+\alpha^2=\alpha^2+\alpha+1</span>, así que <span class="math">\omega^2+\omega+1=(\alpha^2+\alpha+1)+(\alpha^2+\alpha)+1=0</span>. Entonces <span class="math">\omega</span> es raíz de <span class="math">x^2+x+1</span> y <span class="math">\mathbb F_2(\omega)\cong\mathrm{GF}(4)</span> tiene <span class="math">4</span> elementos; son <span class="math">0</span>, <span class="math">1</span>, <span class="math">\omega=\alpha^5</span> y <span class="math">\omega^2=\alpha^{10}</span>. Concuerda con <a class="ref" href="#c12-subcuerpos">Proposición 12.14</a>: <span class="math">2\mid4</span>.</p></details><div class="ejercicio" id="c12-ejr-6"><p class="enunciado-t"><b>Ejercicio 12.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra el teorema de Wilson, <span class="math">(p-1)!\equiv-1\pmod p</span>, escribiendo <span class="math">x^{p-1}-1</span> como producto en <span class="math">\mathbb F_p[x]</span>.</p></div><details class="pista"><summary>Pista</summary><p>Los elementos de <span class="math">\mathbb F_p^\times</span> son las raíces de <span class="math">x^{p-1}-1</span> (Fermat). Compara los términos constantes.</p></details><details class="solucion"><summary>Solución</summary><p>Por Fermat los <span class="math">p-1</span> elementos de <span class="math">\mathbb F_p^\times</span> son raíces de <span class="math">x^{p-1}-1</span>, de grado <span class="math">p-1</span>, mónico: <span class="math">x^{p-1}-1=\prod_{a=1}^{p-1}(x-a)</span>. El término constante del producto es <span class="math">(-1)^{p-1}(p-1)!</span> y el del polinomio es <span class="math">-1</span>. Si <span class="math">p</span> es impar, <span class="math">(-1)^{p-1}=1</span> y <span class="math">(p-1)!=-1</span>. Si <span class="math">p=2</span>, <span class="math">1!=1=-1</span> en <span class="math">\mathbb F_2</span>.</p></details><div class="ejercicio" id="c12-ejr-7"><p class="enunciado-t"><b>Ejercicio 12.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">\beta</span> una raíz de <span class="math">x^3+x+1</span> en <span class="math">\mathrm{GF}(8)</span>. Demuestra que <span class="math">\beta^2</span> y <span class="math">\beta^4</span> también son raíces, y que <span class="math">\beta^8=\beta</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para el primero, usa que <span class="math">f(\beta^2)=f(\beta)^2</span> por <a class="ref" href="#c12-novato">Lema 12.12</a> y que los coeficientes de <span class="math">f</span> valen <span class="math">0</span> o <span class="math">1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>En <span class="math">\mathbb F_2</span>, <span class="math">(\beta^3+\beta+1)^2=\beta^6+\beta^2+1=f(\beta^2)</span> por el sueño del novato (y <span class="math">1^2=1</span>). Como <span class="math">f(\beta)=0</span>, <span class="math">f(\beta^2)=0</span>; igual con <span class="math">\beta^2</span> y se obtiene <span class="math">f(\beta^4)=0</span>. Además <span class="math">\beta^8=\beta</span> porque <span class="math">\beta^7=1</span> (<span class="math">\beta\neq0</span> en un cuerpo con <span class="math">8</span> elementos). Son tres raíces: <span class="math">\beta,\beta^2,\beta^4</span>, y como <span class="math">f</span> tiene grado <span class="math">3</span>, son todas.</p></details><div class="ejercicio" id="c12-ejr-8"><p class="enunciado-t"><b>Ejercicio 12.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Cuenta cuántos polinomios mónicos irreducibles de grado <span class="math">4</span> hay sobre <span class="math">\mathbb F_3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">p^n=\sum_{d\mid n}d\,N_d</span> con <span class="math">p=3</span>, <span class="math">n=4</span>, y los valores de <span class="math">N_1</span> y <span class="math">N_2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">N_1=3</span> (<span class="math">x</span>, <span class="math">x+1</span>, <span class="math">x+2</span>) y <span class="math">N_2=3</span> (de <span class="math">9=3+2N_2</span>). Entonces <span class="math">81=1\cdot3+2\cdot3+4N_4</span>, es decir <span class="math">4N_4=72</span> y <span class="math">N_4=18</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Construir un cuerpo a mano</h3></div><div class="code-copia"><pre><code>Quiero construir $\mathrm{GF}(9)$ con el polinomio $x^2+x+2$ sobre $\mathbb F_3$ y no con $x^2+1$. Guíame sin darme las respuestas: pídeme primero comprobar que es irreducible, después hacer la tabla de potencias de $\alpha$ y por último buscar el isomorfismo con $\mathbb F_3[i]$ (una raíz de $x^2+x+2$ dentro de $\mathbb F_3[i]$). Luego verifica mi tabla con SymPy.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Primitivo o no</h3></div><div class="code-copia"><pre><code>Dame tres polinomios irreducibles de grado $4$ sobre $\mathbb F_2$ y, sin decirme cuáles son primitivos, pídeme calcular el orden de $\alpha$ en cada uno. Corrige mis cuentas y explícame con el teorema de Lagrange por qué solo pueden salir los órdenes $5$ o $15$ (y no $3$), y qué cambiaría si el cuerpo fuera $\mathrm{GF}(32)$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Hay un único cuerpo de <span class="math">p^n</span> elementos, y en él todo elemento no nulo es potencia de uno solo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuántos elementos puede tener un cuerpo finito?</summary><p>Una potencia de un primo, <span class="math">p^n</span>, donde <span class="math">p</span> es la característica y <span class="math">n</span> la dimensión sobre <span class="math">\mathbb F_p</span>.</p></details><details><summary>¿Cuándo es <span class="math">\mathbb Z/n\mathbb Z</span> un cuerpo?</summary><p>Cuando <span class="math">n</span> es primo; si no, tiene divisores de cero.</p></details><details><summary>¿Cómo se construye <span class="math">\mathrm{GF}(p^n)</span>?</summary><p>Como <span class="math">\mathbb F_p[x]/(f)</span> con <span class="math">f</span> irreducible de grado <span class="math">n</span> sobre <span class="math">\mathbb F_p</span>.</p></details><details><summary>¿Qué es un elemento primitivo, y cuántos hay?</summary><p>Un generador de <span class="math">F^\times</span>; hay <span class="math">\varphi(q-1)</span> en un cuerpo de <span class="math">q</span> elementos.</p></details><details><summary>¿Por qué hay un solo cuerpo de <span class="math">p^n</span> elementos salvo isomorfismo?</summary><p>Es el cuerpo de descomposición de <span class="math">x^{p^n}-x</span> sobre <span class="math">\mathbb F_p</span>, y esos son únicos.</p></details><details><summary>¿Qué hace Frobenius y qué deja fijo?</summary><p><span class="math">a\mapsto a^p</span> es un automorfismo de orden <span class="math">n</span> de <span class="math">\mathrm{GF}(p^n)</span> que deja fijo exactamente a <span class="math">\mathbb F_p</span>.</p></details><details><summary>¿Qué subcuerpos tiene <span class="math">\mathrm{GF}(p^n)</span>?</summary><p>Uno de <span class="math">p^m</span> elementos por cada divisor <span class="math">m</span> de <span class="math">n</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un registro de desplazamiento con retroalimentación lineal (<i>linear-feedback shift register</i>, LFSR) y por qué su polinomio de retroalimentación tiene que ser primitivo para que el periodo sea máximo?<small>Pista: busca «LFSR primitive polynomial maximal period».</small></li><li>¿Cómo se reduce el producto de <span class="math">255</span> bits módulo <span class="math">x^{128}+x^7+x^2+x+1</span> para volver a <span class="math">128</span> bits en la autenticación de GCM (la función llamada <i>Galois hash</i>)?<small>Pista: busca «GCM galois hash reduction carry-less multiplication».</small></li><li>¿Qué es un polinomio de Conway y por qué se usa para que los <span class="math">\mathrm{GF}(p^m)</span> queden metidos de forma compatible dentro de los <span class="math">\mathrm{GF}(p^n)</span>?<small>Pista: busca «Conway polynomials finite fields compatible embeddings».</small></li><li>¿Cómo se calcula el logaritmo discreto en un cuerpo finito y por qué los de característica pequeña son más vulnerables?<small>Pista: busca «function field sieve quasi-polynomial discrete logarithm».</small></li><li>¿Qué cuenta la hipótesis de Riemann para curvas sobre cuerpos finitos que demostró Weil?<small>Pista: busca «Weil conjectures curves over finite fields Hasse bound».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Finite_field" target="_blank" rel="noopener">Finite field <small>definición, construcción, clasificación y aplicaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Finite_field_arithmetic" target="_blank" rel="noopener">Finite field arithmetic <small>suma y producto en <span class="math">\mathrm{GF}(2^n)</span> con tablas de logaritmos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Frobenius_endomorphism" target="_blank" rel="noopener">Frobenius endomorphism <small>el automorfismo <span class="math">a\mapsto a^p</span> y sus propiedades, en inglés</small></a><a class="vid" href="https://csrc.nist.gov/pubs/fips/197/final" target="_blank" rel="noopener">FIPS 197, el estándar AES <small>la especificación del NIST (<i>National Institute of Standards and Technology</i>), con el cuerpo <span class="math">\mathrm{GF}(2^8)</span> y el ejemplo del inverso, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction" target="_blank" rel="noopener">Reed–Solomon error correction <small>los códigos sobre cuerpos finitos, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/polys/basics.html" target="_blank" rel="noopener">Polinomios con módulo en SymPy <small><code>Poly</code>, <code>invert</code> y los dominios finitos, en inglés</small></a><a class="vid" href="https://mhostetter.github.io/galois/latest/" target="_blank" rel="noopener">El paquete <code>galois</code> <small>cuerpos finitos en Python con NumPy, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,hexRgb}=window.Lab;
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const divisores=n=>{const d=[];for(let i=1;i<=n;i++)if(n%i===0)d.push(i);return d;};
+  const phi=n=>{let c=0;for(let i=1;i<=n;i++)if(gcd(i,n)===1)c++;return c;};
+  /* Cuerpo GF(p^n) = F_p[x]/(f), f = x^n + fl[n-1] x^(n-1) + ... + fl[0]. Un elemento es un entero 0..q-1:
+     el dígito i en base p es el coeficiente de x^i. Todo con aritmética entera. */
+  function GF(p,n,fl,sym,asc){
+    const q=Math.pow(p,n),R={p:p,n:n,q:q,fl:fl,sym:sym||'α'};
+    const dig=c=>{const d=[];for(let i=0;i<n;i++){d.push(c%p);c=Math.floor(c/p);}return d;};
+    const enc=d=>{let c=0;for(let i=n-1;i>=0;i--)c=c*p+d[i];return c;};
+    R.dig=dig;R.enc=enc;
+    R.add=(a,b)=>{const x=dig(a),y=dig(b);return enc(x.map((v,i)=>(v+y[i])%p));};
+    R.neg=a=>enc(dig(a).map(v=>(p-v)%p));
+    /* producto como polinomios, sin reducir (para mostrar el paso) */
+    R.prodPol=(a,b)=>{const x=dig(a),y=dig(b),r=new Array(2*n-1).fill(0);
+      for(let i=0;i<n;i++)for(let j=0;j<n;j++)r[i+j]=(r[i+j]+x[i]*y[j])%p;return r;};
+    R.reducir=r=>{r=r.slice();for(let k=r.length-1;k>=n;k--){const c=r[k];if(c){r[k]=0;for(let i=0;i<n;i++)r[k-n+i]=(((r[k-n+i]-c*fl[i])%p)+p)%p;}}return enc(r.slice(0,n));};
+    R.mul=(a,b)=>R.reducir(R.prodPol(a,b));
+    R.ADD=[];R.MUL=[];
+    for(let a=0;a<q;a++){R.ADD.push([]);R.MUL.push([]);for(let b=0;b<q;b++){R.ADD[a].push(R.add(a,b));R.MUL[a].push(R.mul(a,b));}}
+    R.pot=(a,k)=>{let r=1,b=a;while(k>0){if(k&1)r=R.MUL[r][b];b=R.MUL[b][b];k>>=1;}return r;};
+    R.inv=a=>{for(let b=1;b<q;b++)if(R.MUL[a][b]===1)return b;return -1;};
+    R.orden=a=>{let k=1,c=a;while(c!==1){c=R.MUL[c][a];k++;if(k>q)return 0;}return k;};
+    R.polStr=(d,s)=>{s=s||R.sym;const t=[];
+      const ex=i=>i===0?'':(s+(i>1?sup(i):''));
+      const idx=[];for(let i=0;i<n;i++)idx.push(i);if(!asc)idx.reverse();
+      idx.forEach(i=>{const c=d[i];if(!c)return;t.push((c===1&&i>0?'':String(c))+ex(i));});
+      return t.length?t.join(asc?' + ':' + '):'0';};
+    R.name=c=>R.polStr(dig(c));
+    return R;
+  }
+  /* un elemento primitivo (el menor) */
+  const buscarPrim=K=>{for(let a=2;a<K.q;a++)if(K.orden(a)===K.q-1)return a;return K.q===2?1:-1;};
+
+  const CAT={4:[2,2,[1,1],'ω'],8:[2,3,[1,1,0],'α'],9:[3,2,[1,0],'i'],16:[2,4,[1,1,0,0],'α']};
+  const esPrimo=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;};
+  const potPrimo=q=>{for(let p=2;p<=q;p++){if(!esPrimo(p))continue;let n=0,x=q;while(x%p===0){x/=p;n++;}if(x===1&&n>0)return {p:p,n:n};}return null;};
+  const factores=q=>{const f=[];let x=q;for(let p=2;p<=x;p++){let e=0;while(x%p===0){x/=p;e++;}if(e)f.push(p+(e>1?sup(e):''));}return f;};
+  let q=6,a=2;
+  const selQ=$('#aa12c-q'),selA=$('#aa12c-a');
+  for(let i=2;i<=16;i++){const o=document.createElement('option');o.value=i;o.textContent=i;selQ.appendChild(o);}
+  selQ.value=6;
+  const tabla=(el,n,M,sel,nombre)=>{
+    let h='<tr><th>·</th>';for(let b=0;b<n;b++)h+='<th>'+nombre(b)+'</th>';h+='</tr>';
+    for(let r=0;r<n;r++){const tiene1=r>0&&M[r].some((v,c)=>c>0&&v===1);
+      h+='<tr><th class="'+(r>0&&!tiene1?'aa12c-x':(r===sel?'aa12c-h':''))+'">'+nombre(r)+(r>0&&!tiene1?'✗':'')+'</th>';
+      for(let c=0;c<n;c++){const v=M[r][c];const cl=r>0&&c>0&&v===0?'aa12c-z':(r>0&&c>0&&v===1?'aa12c-u':'');
+        h+='<td class="'+cl+'" data-r="'+r+'">'+nombre(v)+'</td>';}h+='</tr>';}
+    el.innerHTML=h;el.querySelectorAll('td').forEach(td=>td.addEventListener('click',()=>{const r=+td.dataset.r;if(r>0){a=r;selA.value=a;leer();}}));};
+  function leer(){
+    q=+selQ.value;selA.innerHTML='';for(let i=1;i<q;i++){const o=document.createElement('option');o.value=i;o.textContent=i;selA.appendChild(o);}
+    if(a>=q||a<1)a=Math.min(2,q-1);selA.value=a;
+    const Z=[];for(let r=0;r<q;r++){Z.push([]);for(let c=0;c<q;c++)Z[r].push((r*c)%q);}
+    tabla($('#aa12c-tab1'),q,Z,a,x=>String(x));
+    $('#aa12c-t1').textContent='Producto en Z/'+q+'Z';
+    const pp=potPrimo(q),L=[];
+    let K=null;
+    if(pp&&pp.n>1&&CAT[q]){const c=CAT[q];K=GF(c[0],c[1],c[2],c[3],c[0]===3);
+      $('#aa12c-t2').textContent='El cuerpo GF('+q+') = Z/'+pp.p+'Z[x]/(f), código por código';tabla($('#aa12c-tab2'),q,K.MUL,-1,x=>String(x));}
+    else if(pp&&pp.n===1){$('#aa12c-t2').textContent='Z/'+q+'Z ya es el cuerpo de '+q+' elementos';$('#aa12c-tab2').innerHTML='';}
+    else {$('#aa12c-t2').textContent='No existe ningún cuerpo de '+q+' elementos';$('#aa12c-tab2').innerHTML='';}
+    const sin=[],div=[];for(let r=1;r<q;r++){if(!Z[r].some((v,c)=>c>0&&v===1))sin.push(r);}
+    for(let r=1;r<q&&div.length<4;r++)for(let c=r;c<q;c++)if(Z[r][c]===0){div.push([r,c]);if(div.length>=4)break;}
+    if(sin.length===0)L.push('<span class="big ok">Z/'+q+'Z es un cuerpo: todo elemento no nulo tiene inverso (en cada fila no nula aparece un 1) y no hay productos 0 entre no nulos.</span>');
+    else{L.push('<span class="big warn">Z/'+q+'Z no es un cuerpo. Axioma que falla: el inverso multiplicativo. Sin inverso: '+sin.join(', ')+'.</span>');
+      L.push('<span class="warn">Productos 0 de dos elementos no nulos (divisores de cero): '+div.map(d=>d[0]+'·'+d[1]+' = 0').join(', ')+(div.length>=4?', …':'')+'. En un cuerpo, a·b = 0 obliga a a = 0 o b = 0.</span>');}
+    const ra=Z[a].some((v,c)=>c>0&&v===1)?Z[a].findIndex((v,c)=>c>0&&v===1):-1;
+    L.push('<span>Fila de a = '+a+': '+Z[a].join(' ')+'.  '+(ra>0?'Aparece un 1 en la columna '+ra+': el inverso de '+a+' es '+ra+'.':'Nunca vale 1: '+a+' no tiene inverso (mcd('+a+', '+q+') = '+gcd(a,q)+' ≠ 1).')+'</span>');
+    if(sin.length>0){
+      if(!pp)L.push('<span class="warn">¿Otra tabla de suma o de producto con '+q+' elementos? Tampoco: un cuerpo finito tiene p<sup>n</sup> elementos para un primo p, y '+q+' = '+factores(q).join('·')+' no es potencia de un primo. No existe ningún cuerpo de '+q+' elementos.</span>');
+      else L.push('<span>'+q+' = '+pp.p+sup(pp.n)+' sí es potencia de un primo: existe un cuerpo de '+q+' elementos, pero no es Z/'+q+'Z. Su suma es distinta: en él '+pp.p+'·a = 0 para todo a, mientras que en Z/'+q+'Z el 1 necesita '+q+' sumas para llegar a 0. Se construye con polinomios (sección siguiente).</span>');}
+    $('#aa12c-out').innerHTML=L.join('');}
+  selQ.addEventListener('change',()=>{a=2;leer();});selA.addEventListener('change',()=>{a=+selA.value;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,hexRgb}=window.Lab;
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const divisores=n=>{const d=[];for(let i=1;i<=n;i++)if(n%i===0)d.push(i);return d;};
+  const phi=n=>{let c=0;for(let i=1;i<=n;i++)if(gcd(i,n)===1)c++;return c;};
+  /* Cuerpo GF(p^n) = F_p[x]/(f), f = x^n + fl[n-1] x^(n-1) + ... + fl[0]. Un elemento es un entero 0..q-1:
+     el dígito i en base p es el coeficiente de x^i. Todo con aritmética entera. */
+  function GF(p,n,fl,sym,asc){
+    const q=Math.pow(p,n),R={p:p,n:n,q:q,fl:fl,sym:sym||'α'};
+    const dig=c=>{const d=[];for(let i=0;i<n;i++){d.push(c%p);c=Math.floor(c/p);}return d;};
+    const enc=d=>{let c=0;for(let i=n-1;i>=0;i--)c=c*p+d[i];return c;};
+    R.dig=dig;R.enc=enc;
+    R.add=(a,b)=>{const x=dig(a),y=dig(b);return enc(x.map((v,i)=>(v+y[i])%p));};
+    R.neg=a=>enc(dig(a).map(v=>(p-v)%p));
+    /* producto como polinomios, sin reducir (para mostrar el paso) */
+    R.prodPol=(a,b)=>{const x=dig(a),y=dig(b),r=new Array(2*n-1).fill(0);
+      for(let i=0;i<n;i++)for(let j=0;j<n;j++)r[i+j]=(r[i+j]+x[i]*y[j])%p;return r;};
+    R.reducir=r=>{r=r.slice();for(let k=r.length-1;k>=n;k--){const c=r[k];if(c){r[k]=0;for(let i=0;i<n;i++)r[k-n+i]=(((r[k-n+i]-c*fl[i])%p)+p)%p;}}return enc(r.slice(0,n));};
+    R.mul=(a,b)=>R.reducir(R.prodPol(a,b));
+    R.ADD=[];R.MUL=[];
+    for(let a=0;a<q;a++){R.ADD.push([]);R.MUL.push([]);for(let b=0;b<q;b++){R.ADD[a].push(R.add(a,b));R.MUL[a].push(R.mul(a,b));}}
+    R.pot=(a,k)=>{let r=1,b=a;while(k>0){if(k&1)r=R.MUL[r][b];b=R.MUL[b][b];k>>=1;}return r;};
+    R.inv=a=>{for(let b=1;b<q;b++)if(R.MUL[a][b]===1)return b;return -1;};
+    R.orden=a=>{let k=1,c=a;while(c!==1){c=R.MUL[c][a];k++;if(k>q)return 0;}return k;};
+    R.polStr=(d,s)=>{s=s||R.sym;const t=[];
+      const ex=i=>i===0?'':(s+(i>1?sup(i):''));
+      const idx=[];for(let i=0;i<n;i++)idx.push(i);if(!asc)idx.reverse();
+      idx.forEach(i=>{const c=d[i];if(!c)return;t.push((c===1&&i>0?'':String(c))+ex(i));});
+      return t.length?t.join(asc?' + ':' + '):'0';};
+    R.name=c=>R.polStr(dig(c));
+    return R;
+  }
+  /* un elemento primitivo (el menor) */
+  const buscarPrim=K=>{for(let a=2;a<K.q;a++)if(K.orden(a)===K.q-1)return a;return K.q===2?1:-1;};
+
+  const PAL=['--c-fis','--accent','--good','--c-apl','--c-tra','--c-enl','--c-red','--warm'];
+  const polis=[];for(let c=0;c<8;c++){const c0=c&1,c1=(c>>1)&1,c2=(c>>2)&1;polis.push({c0:c0,c1:c1,c2:c2,fl:[c0,c1,c2]});}
+  const fStr=P=>'x³'+(P.c2?' + x²':'')+(P.c1?' + x':'')+(P.c0?' + 1':'');
+  const tieneRaiz=P=>({r0:P.c0===0,r1:((1+P.c2+P.c1+P.c0)%2)===0});
+  const irr=P=>{const r=tieneRaiz(P);return !r.r0&&!r.r1;};
+  const arr2s=(r,s)=>{const t=[];for(let i=r.length-1;i>=0;i--){const c=r[i];if(!c)continue;t.push(i===0?'1':(i===1?s:s+sup(i)));}return t.length?t.join(' + '):'0';};
+  let K,idx=0,sel={a:5,b:3};
+  const selF=$('#aa12a-f'),selA=$('#aa12a-a'),selB=$('#aa12a-b'),selT=$('#aa12a-t');
+  polis.forEach((P,i)=>{const o=document.createElement('option');o.value=i;o.textContent=fStr(P)+(irr(P)?'  (irreducible)':'  (se factoriza)');selF.appendChild(o);});
+  selF.value=String(polis.findIndex(P=>P.c0===1&&P.c1===1&&P.c2===0));
+  function opcionesAB(){[selA,selB].forEach(s=>{const v=s.value;s.innerHTML='';for(let c=0;c<8;c++){const o=document.createElement('option');o.value=c;o.textContent=c+' = '+K.name(c);s.appendChild(o);}if(v!=='')s.value=v;});selA.value=sel.a;selB.value=sel.b;}
+  function construir(){
+    const P=polis[+selF.value];K=GF(2,3,P.fl,'α');idx=+selF.value;opcionesAB();dibujarLeyenda();pintar();}
+  function dibujarLeyenda(){
+    const L=$('#aa12a-leg');L.innerHTML='';const al=K.orden(2);
+    const lg=[];for(let c=0;c<8;c++){const sp=document.createElement('span');
+      const pw=al===7&&c>0?(()=>{for(let k=0;k<7;k++)if(K.pot(2,k)===c)return k;return -1;})():-1;
+      sp.innerHTML='<i style="background:'+rgba(PAL[c],.55)+'"></i>'+c+' = '+K.name(c)+(pw>=0?'  (α'+(pw===0?'⁰':sup(pw))+')':'');L.appendChild(sp);}}
+  function pintar(){
+    const tipo=selT.value,t=$('#aa12a-tab');const T=tipo==='mul'?K.MUL:K.ADD;
+    let h='<tr><th>'+(tipo==='mul'?'·':'+')+'</th>';for(let b=0;b<8;b++)h+='<th'+(b===sel.b?' class="aa12a-h"':'')+'>'+b+'</th>';h+='</tr>';
+    for(let a=0;a<8;a++){h+='<tr><th'+(a===sel.a?' class="aa12a-h"':'')+'>'+a+'</th>';
+      for(let b=0;b<8;b++){const v=T[a][b];const cls=[];if(tipo==='mul'&&v===0&&a&&b)cls.push('aa12a-z');if(a===sel.a&&b===sel.b)cls.push('aa12a-s');
+        h+='<td data-a="'+a+'" data-b="'+b+'" class="'+cls.join(' ')+'" style="background:'+rgba(PAL[v],.30)+'">'+v+'</td>';}
+      h+='</tr>';}
+    t.innerHTML=h;
+    t.querySelectorAll('td').forEach(td=>td.addEventListener('click',()=>{sel.a=+td.dataset.a;sel.b=+td.dataset.b;selA.value=sel.a;selB.value=sel.b;pintar();}));
+    leer();}
+  function leer(){
+    const P=polis[idx],a=sel.a,b=sel.b,L=[],tipo=selT.value;
+    const r=tieneRaiz(P),ok=irr(P);
+    const rel=K.name(K.enc(P.fl));// α³ = −(c2α²+c1α+c0) = mismo signo en F2
+    if(ok)L.push('<span class="big">f = '+fStr(P)+' no tiene raíces en Z/2Z (f(0) = '+P.c0+', f(1) = '+((1+P.c2+P.c1+P.c0)%2)+'): es irreducible, y Z/2Z[x]/(f) es un cuerpo de 8 elementos.</span>');
+    else L.push('<span class="warn">f = '+fStr(P)+' tiene la raíz '+(r.r0?'0':'1')+' en Z/2Z (f('+(r.r0?'0':'1')+') = 0): se factoriza, así que Z/2Z[x]/(f) no es un cuerpo.</span>');
+    if(tipo==='mul'){
+      const pp=K.prodPol(a,b),v=K.MUL[a][b];
+      L.push('<span>a = '+K.name(a)+' (código '+a+'), b = '+K.name(b)+' (código '+b+').</span>');
+      if(a&&b){
+        L.push('<span>Paso 1, como polinomios: ('+K.name(a)+')('+K.name(b)+') = '+arr2s(pp,'α')+' (los coeficientes se suman módulo 2).</span>');
+        L.push('<span>Paso 2, se reduce con α³ = '+rel+' (porque f(α) = 0): '+arr2s(pp,'α')+' queda '+K.name(v)+' (código '+v+').</span>');
+      }else L.push('<span>Si a o b es 0, el producto es 0.</span>');
+      if(ok&&a&&b){const la=(()=>{for(let k=0;k<7;k++)if(K.pot(2,k)===a)return k;})(),lb=(()=>{for(let k=0;k<7;k++)if(K.pot(2,k)===b)return k;})();
+        L.push('<span class="ok">Con potencias: a = α'+sup(la)+', b = α'+sup(lb)+', y α'+sup(la)+'·α'+sup(lb)+' = α'+sup(la+lb)+(la+lb>=7?' = α'+sup((la+lb)%7)+' (porque α⁷ = 1)':'')+' = '+K.name(v)+'.</span>');}
+      if(!ok){let ex=null;for(let x=1;x<8&&!ex;x++)for(let y=1;y<8;y++)if(K.MUL[x][y]===0){ex=[x,y];break;}
+        if(ex)L.push('<span class="warn">Un producto 0 con factores distintos de 0: ('+K.name(ex[0])+')('+K.name(ex[1])+') = 0. Un cuerpo no tiene divisores de cero, así que aquí falla.</span>');
+        const sin=[];for(let x=1;x<8;x++)if(K.inv(x)<0)sin.push(K.name(x));
+        L.push('<span class="warn">Sin inverso: '+sin.join(', ')+'.</span>');}
+      else{const sd=a?K.inv(a):-1;if(a)L.push('<span>El inverso de a es '+K.name(sd)+' (código '+sd+'): en su fila del producto aparece un 1. Las siete filas no nulas son permutaciones de 1, …, 7.</span>');}
+    }else{
+      const v=K.ADD[a][b];L.push('<span>a + b = ('+K.name(a)+') + ('+K.name(b)+') = '+K.name(v)+' (código '+v+'): se suman los coeficientes módulo 2, sin reducir nada. Es el XOR de los códigos: '+a+' ⊕ '+b+' = '+(a^b)+'.</span>');
+      L.push('<span>Todo elemento es su propio opuesto (a + a = 0): la suma de este cuerpo no depende de f.</span>');}
+    if(ok){const o=polis.findIndex((Q,i)=>i!==idx&&irr(Q));const G=GF(2,3,polis[o].fl,'β');
+      const raices=[];for(let c=1;c<8;c++){let s=0;const d=K.dig;/* f(c) en G */const x=c;const v=G.add(G.add(G.pot(x,3),P.c2?G.pot(x,2):0),G.add(P.c1?x:0,P.c0?1:0));if(v===0)raices.push(c);}
+      if(raices.length){const r0=raices[0];const k=(()=>{for(let k=0;k<7;k++)if(G.pot(2,k)===r0)return k;})();
+        L.push('<span>Con el otro polinomio irreducible, '+fStr(polis[o])+' (elemento β), se obtiene otra tabla pero el mismo cuerpo: α ↦ β'+sup(k)+' = '+G.name(r0)+' lleva una en la otra (es una raíz de f en el otro cuerpo).</span>');}}
+    $('#aa12a-out').innerHTML=L.join('');}
+  selF.addEventListener('change',construir);selT.addEventListener('change',pintar);
+  selA.addEventListener('change',()=>{sel.a=+selA.value;pintar();});selB.addEventListener('change',()=>{sel.b=+selB.value;pintar();});
+  construir();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+  let p=2,d=3,sel=null;
+  const mod=a=>((a%p)+p)%p;
+  const todos=(k)=>{const L=[],tot=Math.pow(p,k);for(let c=0;c<tot;c++){const f=[];let x=c;for(let i=0;i<k;i++){f.push(x%p);x=Math.floor(x/p);}f.push(1);L.push(f);}return L;};
+  function divmod(f,g){const r=f.slice(),dg=g.length-1,q=new Array(Math.max(f.length-dg,1)).fill(0);
+    for(let k=r.length-1;k>=dg;k--){const c=r[k];if(c){q[k-dg]=c;for(let i=0;i<=dg;i++)r[k-dg+i]=mod(r[k-dg+i]-c*g[i]);}}
+    return {q:q,r:r.slice(0,dg)};}
+  const cacheDiv={};
+  const monicos=k=>cacheDiv[p+'_'+k]||(cacheDiv[p+'_'+k]=todos(k));
+  function divisorMenor(f){const dd=f.length-1;for(let k=1;k<=Math.floor(dd/2);k++){for(const g of monicos(k)){if(divmod(f,g).r.every(v=>v===0))return g;}}return null;}
+  function factorizar(f){const g=divisorMenor(f);if(!g)return [f];return [g].concat(factorizar(divmod(f,g).q));}
+  const esIrr=f=>f.length===2||!divisorMenor(f);
+  const term=(c,i)=>{if(!c)return '';const x=i===0?'':(i===1?'x':'x'+sup(i));return (c===1&&i>0?'':String(c))+x;};
+  const pStr=f=>{const t=[];for(let i=f.length-1;i>=0;i--){const s=term(f[i],i);if(s)t.push(s);}return t.join('+')||'0';};
+  const pStrL=f=>pStr(f).replace(/\+/g,' + ');
+  const ev=(f,a)=>{let v=0;for(let i=f.length-1;i>=0;i--)v=mod(v*a+f[i]);return v;};
+  const mu=(f)=>{const fs=factorizar(f),m={};fs.forEach(g=>{const s=pStr(g);m[s]=(m[s]||0)+1;});return Object.keys(m).map(s=>'('+s.replace(/\+/g,' + ')+')'+(m[s]>1?sup(m[s]):'')).join('');};
+  function dibujar(){
+    p=+$('#aa12d-p').value;d=+$('#aa12d-d').value;
+    const L=monicos(d),C=$('#aa12d-chips');C.innerHTML='';
+    if(sel===null||!L[sel]||L[sel].length!==d+1)sel=L.findIndex(esIrr);
+    L.forEach((f,i)=>{const b=document.createElement('button');b.type='button';const ir=esIrr(f);b.className='aa12d-chip '+(ir?'aa12d-i':'aa12d-r')+(sel===i?' aa12d-s':'');b.textContent=pStr(f);b.setAttribute('aria-label',pStrL(f)+(ir?': irreducible':': reducible'));
+      b.addEventListener('click',()=>{sel=i;dibujar();});C.appendChild(b);});
+    leer(L);}
+  function leer(L){
+    const O=[];const nIr=L.filter(esIrr).length;
+    if(sel!==null&&L[sel]){const f=L[sel],vals=[];for(let a=0;a<p;a++)vals.push('f('+a+') = '+ev(f,a));
+      const raices=[];for(let a=0;a<p;a++)if(ev(f,a)===0)raices.push(a);
+      const ir=esIrr(f);
+      O.push('<span class="big">f = '+pStrL(f)+'  →  '+(ir?'irreducible':'reducible')+'</span>');
+      O.push('<span>Valores: '+vals.join(', ')+'.  '+(raices.length?'Raíz'+(raices.length>1?'ces':'')+' en Z/'+p+'Z: '+raices.join(', ')+', así que (x − '+raices[0]+') divide a f.':'Ninguna raíz en Z/'+p+'Z.')+'</span>');
+      if(!ir)O.push('<span class="warn">Factorización: f = '+mu(f)+(!raices.length?'. Sin raíces, pero el producto de dos factores de grado 2 la rompe: por eso para grado 4 no basta buscar raíces.':'.')+'</span>');
+      else O.push('<span class="ok">'+(d>=4?'Ni raíces ni factores de grado 2 (se probaron todos los mónicos de grado menor o igual a '+Math.floor(d/2)+').':'Sin raíces, y como el grado es '+d+' no hay otra manera de factorizar.')+' Entonces Z/'+p+'Z[x]/(f) es un cuerpo de '+Math.pow(p,d)+' elementos.</span>');}
+    else O.push('<span class="big">Toca un polinomio para ver por qué es o no irreducible.</span>');
+    const sinRaiz=L.filter(f=>[...Array(p).keys()].every(a=>ev(f,a)!==0)).length;
+    O.push('<span>Mónicos de grado '+d+' sobre Z/'+p+'Z: '+L.length+' ('+p+'<sup>'+d+'</sup>).  Irreducibles: '+nIr+'.  Sin raíces: '+sinRaiz+(sinRaiz!==nIr?(sinRaiz-nIr===1?' (el que sobra se factoriza como grado 2 por grado 2)':' (los '+(sinRaiz-nIr)+' que sobran se factorizan como grado 2 por grado 2)'):'')+'.</span>');
+    const ds=[];for(let k=1;k<=d;k++)if(d%k===0)ds.push(k);
+    const Ns=ds.map(k=>monicos(k).filter(esIrr).length);
+    O.push('<span>Cuenta de la sección 5: p<sup>'+d+'</sup> = suma de k·N<sub>k</sub> sobre los k que dividen a '+d+', con N<sub>k</sub> los irreducibles de grado k:  '+Math.pow(p,d)+' = '+ds.map((k,i)=>k+'·'+Ns[i]).join(' + ')+' = '+ds.reduce((s,k,i)=>s+k*Ns[i],0)+'.</span>');
+    $('#aa12d-out').innerHTML=O.join('');}
+  $('#aa12d-p').addEventListener('change',()=>{sel=null;dibujar();});$('#aa12d-d').addEventListener('change',()=>{sel=null;dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,arrow,hexRgb}=window.Lab;
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const divisores=n=>{const d=[];for(let i=1;i<=n;i++)if(n%i===0)d.push(i);return d;};
+  const phi=n=>{let c=0;for(let i=1;i<=n;i++)if(gcd(i,n)===1)c++;return c;};
+  /* Cuerpo GF(p^n) = F_p[x]/(f), f = x^n + fl[n-1] x^(n-1) + ... + fl[0]. Un elemento es un entero 0..q-1:
+     el dígito i en base p es el coeficiente de x^i. Todo con aritmética entera. */
+  function GF(p,n,fl,sym,asc){
+    const q=Math.pow(p,n),R={p:p,n:n,q:q,fl:fl,sym:sym||'α'};
+    const dig=c=>{const d=[];for(let i=0;i<n;i++){d.push(c%p);c=Math.floor(c/p);}return d;};
+    const enc=d=>{let c=0;for(let i=n-1;i>=0;i--)c=c*p+d[i];return c;};
+    R.dig=dig;R.enc=enc;
+    R.add=(a,b)=>{const x=dig(a),y=dig(b);return enc(x.map((v,i)=>(v+y[i])%p));};
+    R.neg=a=>enc(dig(a).map(v=>(p-v)%p));
+    /* producto como polinomios, sin reducir (para mostrar el paso) */
+    R.prodPol=(a,b)=>{const x=dig(a),y=dig(b),r=new Array(2*n-1).fill(0);
+      for(let i=0;i<n;i++)for(let j=0;j<n;j++)r[i+j]=(r[i+j]+x[i]*y[j])%p;return r;};
+    R.reducir=r=>{r=r.slice();for(let k=r.length-1;k>=n;k--){const c=r[k];if(c){r[k]=0;for(let i=0;i<n;i++)r[k-n+i]=(((r[k-n+i]-c*fl[i])%p)+p)%p;}}return enc(r.slice(0,n));};
+    R.mul=(a,b)=>R.reducir(R.prodPol(a,b));
+    R.ADD=[];R.MUL=[];
+    for(let a=0;a<q;a++){R.ADD.push([]);R.MUL.push([]);for(let b=0;b<q;b++){R.ADD[a].push(R.add(a,b));R.MUL[a].push(R.mul(a,b));}}
+    R.pot=(a,k)=>{let r=1,b=a;while(k>0){if(k&1)r=R.MUL[r][b];b=R.MUL[b][b];k>>=1;}return r;};
+    R.inv=a=>{for(let b=1;b<q;b++)if(R.MUL[a][b]===1)return b;return -1;};
+    R.orden=a=>{let k=1,c=a;while(c!==1){c=R.MUL[c][a];k++;if(k>q)return 0;}return k;};
+    R.polStr=(d,s)=>{s=s||R.sym;const t=[];
+      const ex=i=>i===0?'':(s+(i>1?sup(i):''));
+      const idx=[];for(let i=0;i<n;i++)idx.push(i);if(!asc)idx.reverse();
+      idx.forEach(i=>{const c=d[i];if(!c)return;t.push((c===1&&i>0?'':String(c))+ex(i));});
+      return t.length?t.join(asc?' + ':' + '):'0';};
+    R.name=c=>R.polStr(dig(c));
+    return R;
+  }
+  /* un elemento primitivo (el menor) */
+  const buscarPrim=K=>{for(let a=2;a<K.q;a++)if(K.orden(a)===K.q-1)return a;return K.q===2?1:-1;};
+
+  const CAMPOS=[
+    {t:'GF(8) = Z/2Z[x]/(x³ + x + 1)',p:2,n:3,fl:[1,1,0],s:'α'},
+    {t:'GF(9) = Z/3Z[x]/(x² + 1)',p:3,n:2,fl:[1,0],s:'i',asc:true},
+    {t:'GF(16) = Z/2Z[x]/(x⁴ + x + 1)',p:2,n:4,fl:[1,1,0,0],s:'α'},
+    {t:'GF(16) = Z/2Z[x]/(x⁴ + x³ + x² + x + 1)',p:2,n:4,fl:[1,1,1,1],s:'α'},
+    {t:'GF(25) = Z/5Z[x]/(x² + x + 2)',p:5,n:2,fl:[2,1],s:'α'},
+    {t:'GF(27) = Z/3Z[x]/(x³ + 2x + 1)',p:3,n:3,fl:[1,2,0],s:'α'}];
+  let K,g,logs,e,ord,m;
+  const selK=$('#aa12b-k'),selE=$('#aa12b-e'),sl=$('#aa12b-m');
+  CAMPOS.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.t;selK.appendChild(o);});
+  const potencias=(a)=>{const L=[1];let c=a;while(c!==1){L.push(c);c=K.MUL[c][a];}return L;};// a^0..a^(d-1)
+  function cargar(){
+    const c=CAMPOS[+selK.value];K=GF(c.p,c.n,c.fl,c.s,c.asc);g=buscarPrim(K);
+    logs=new Array(K.q).fill(-1);let x=1;for(let k=0;k<K.q-1;k++){logs[x]=k;x=K.MUL[x][g];}
+    selE.innerHTML='';for(let a=1;a<K.q;a++){const o=document.createElement('option');o.value=a;o.textContent=K.name(a)+(a===K.p?'  (la clase de x)':'');selE.appendChild(o);}
+    e=K.p;selE.value=e;elegir(e);}
+  function elegir(a){e=a;selE.value=a;ord=K.orden(a);sl.max=ord;sl.value=ord;m=ord;leer();}
+  const dib=canvasWidget($('#aa12b-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    if(!K)return;ctx.clearRect(0,0,w,h);
+    const N=K.q-1,cx=w/2,cy=h/2,R=Math.min(w,h)/2-22,rd=N>16?9:12;
+    const P=a=>{const t=(90-360*logs[a]/N)*Math.PI/180;return [cx+R*Math.cos(t),cy-R*Math.sin(t)];};
+    const pot=potencias(e);
+    // círculo guía
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
+    // flechas entre potencias sucesivas, hasta m
+    const cadena=[];for(let j=0;j<=m;j++)cadena.push(K.pot(e,j));
+    for(let j=0;j<m;j++){const A=P(cadena[j]),B=P(cadena[j+1]);if(cadena[j]===cadena[j+1])continue;
+      const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1;
+      arrow(ctx,A[0]+dx/L*rd,A[1]+dy/L*rd,B[0]-dx/L*(rd+2),B[1]-dy/L*(rd+2),tok('--accent'),1.8);}
+    const enc=new Map();pot.forEach((a,j)=>enc.set(a,j));
+    for(let a=1;a<K.q;a++){const [x,y]=P(a);const j=enc.get(a);
+      const col=a===e?tok('--warm'):(j!==undefined?tok('--accent'):tok('--muted'));
+      ctx.beginPath();ctx.arc(x,y,rd,0,Math.PI*2);
+      if(j!==undefined&&j<=m){ctx.fillStyle=a===e?tok('--warm'):(a===1?tok('--good'):tok('--accent'));ctx.fill();}
+      else{ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=col;ctx.stroke();}
+      if(a===1){ctx.lineWidth=2.5;ctx.strokeStyle=tok('--good');ctx.stroke();}
+      if(j!==undefined&&j<=m||a===1){ctx.fillStyle='#fff';ctx.font='700 '+(N>16?9:11)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(a===1?0:j),x,y+0.5);}}
+    ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('orden de a: '+ord,cx,cy-10);ctx.fillText(ord===N?'recorre los '+N+' no nulos':'solo '+ord+' de '+N,cx,cy+10);
+  });
+  // clic en un punto
+  const cv=$('#aa12b-cv');cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+    const w=r.width,h=r.height,N=K.q-1,cx=w/2,cy=h/2,R=Math.min(w,h)/2-22;let best=-1,bd=1e9;
+    for(let a=1;a<K.q;a++){const t=(90-360*logs[a]/N)*Math.PI/180,px=cx+R*Math.cos(t),py=cy-R*Math.sin(t),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=a;}}
+    if(bd<24)elegir(best);});
+  function leer(){
+    $('#aa12b-m-o').textContent=m;
+    const pot=potencias(e),N=K.q-1,L=[],d=ord;
+    const nm=a=>K.name(a);
+    L.push('<span class="big">a = '+nm(e)+':  orden '+d+(d===N?'. Es un elemento primitivo: sus potencias recorren los '+N+' elementos no nulos.':'. No es primitivo: sus potencias solo alcanzan '+d+' de los '+N+' elementos no nulos.')+'</span>');
+    L.push('<span>Potencias: '+pot.slice(1).concat([1]).map((a,j)=>'a'+sup(j+1)+' = '+nm(a)).join(';  ')+'.</span>');
+    if(d<N)L.push('<span>Esas '+d+' potencias son un subgrupo de orden '+d+', y '+d+' divide a '+N+' = q − 1, como pide Lagrange: en el círculo forman un polígono regular de '+d+' lados.</span>');
+    // órdenes
+    const cuenta={};for(let a=1;a<K.q;a++){const o=K.orden(a);cuenta[o]=(cuenta[o]||0)+1;}
+    const ds=divisores(N);
+    L.push('<span>Cuántos elementos hay de cada orden: '+ds.map(x=>'orden '+x+': '+(cuenta[x]||0)+' (φ('+x+') = '+phi(x)+')').join(';  ')+'.</span>');
+    const todos=ds.every(x=>(cuenta[x]||0)===phi(x));
+    L.push('<span class="'+(todos?'ok':'warn')+'">'+(todos?'Para cada divisor x de '+N+' hay exactamente φ(x) elementos de orden x, y en total '+phi(N)+' elementos primitivos: es la cuenta de la demostración.':'La cuenta no coincide con φ(x).')+'</span>');
+    const ar=K.orden(K.p);
+    if(K.n>1)L.push('<span>La clase de x, '+K.sym+', tiene orden '+ar+(ar===N?': el polinomio es primitivo.':': el polinomio es irreducible pero no primitivo; en cambio '+nm(g)+' sí es primitivo.')+'</span>');
+    $('#aa12b-out').innerHTML=L.join('');dib();}
+  selK.addEventListener('change',cargar);selE.addEventListener('change',()=>elegir(+selE.value));
+  sl.addEventListener('input',()=>{m=+sl.value;leer();});
+  selK.value='0';cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,arrow,hexRgb}=window.Lab;
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const divisores=n=>{const d=[];for(let i=1;i<=n;i++)if(n%i===0)d.push(i);return d;};
+  const phi=n=>{let c=0;for(let i=1;i<=n;i++)if(gcd(i,n)===1)c++;return c;};
+  /* Cuerpo GF(p^n) = F_p[x]/(f), f = x^n + fl[n-1] x^(n-1) + ... + fl[0]. Un elemento es un entero 0..q-1:
+     el dígito i en base p es el coeficiente de x^i. Todo con aritmética entera. */
+  function GF(p,n,fl,sym,asc){
+    const q=Math.pow(p,n),R={p:p,n:n,q:q,fl:fl,sym:sym||'α'};
+    const dig=c=>{const d=[];for(let i=0;i<n;i++){d.push(c%p);c=Math.floor(c/p);}return d;};
+    const enc=d=>{let c=0;for(let i=n-1;i>=0;i--)c=c*p+d[i];return c;};
+    R.dig=dig;R.enc=enc;
+    R.add=(a,b)=>{const x=dig(a),y=dig(b);return enc(x.map((v,i)=>(v+y[i])%p));};
+    R.neg=a=>enc(dig(a).map(v=>(p-v)%p));
+    /* producto como polinomios, sin reducir (para mostrar el paso) */
+    R.prodPol=(a,b)=>{const x=dig(a),y=dig(b),r=new Array(2*n-1).fill(0);
+      for(let i=0;i<n;i++)for(let j=0;j<n;j++)r[i+j]=(r[i+j]+x[i]*y[j])%p;return r;};
+    R.reducir=r=>{r=r.slice();for(let k=r.length-1;k>=n;k--){const c=r[k];if(c){r[k]=0;for(let i=0;i<n;i++)r[k-n+i]=(((r[k-n+i]-c*fl[i])%p)+p)%p;}}return enc(r.slice(0,n));};
+    R.mul=(a,b)=>R.reducir(R.prodPol(a,b));
+    R.ADD=[];R.MUL=[];
+    for(let a=0;a<q;a++){R.ADD.push([]);R.MUL.push([]);for(let b=0;b<q;b++){R.ADD[a].push(R.add(a,b));R.MUL[a].push(R.mul(a,b));}}
+    R.pot=(a,k)=>{let r=1,b=a;while(k>0){if(k&1)r=R.MUL[r][b];b=R.MUL[b][b];k>>=1;}return r;};
+    R.inv=a=>{for(let b=1;b<q;b++)if(R.MUL[a][b]===1)return b;return -1;};
+    R.orden=a=>{let k=1,c=a;while(c!==1){c=R.MUL[c][a];k++;if(k>q)return 0;}return k;};
+    R.polStr=(d,s)=>{s=s||R.sym;const t=[];
+      const ex=i=>i===0?'':(s+(i>1?sup(i):''));
+      const idx=[];for(let i=0;i<n;i++)idx.push(i);if(!asc)idx.reverse();
+      idx.forEach(i=>{const c=d[i];if(!c)return;t.push((c===1&&i>0?'':String(c))+ex(i));});
+      return t.length?t.join(asc?' + ':' + '):'0';};
+    R.name=c=>R.polStr(dig(c));
+    return R;
+  }
+  /* un elemento primitivo (el menor) */
+  const buscarPrim=K=>{for(let a=2;a<K.q;a++)if(K.orden(a)===K.q-1)return a;return K.q===2?1:-1;};
+
+  const CAMPOS=[
+    {t:'GF(4) = Z/2Z[x]/(x² + x + 1)',p:2,n:2,fl:[1,1],s:'ω'},
+    {t:'GF(8) = Z/2Z[x]/(x³ + x + 1)',p:2,n:3,fl:[1,1,0],s:'α'},
+    {t:'GF(9) = Z/3Z[x]/(x² + 1)',p:3,n:2,fl:[1,0],s:'i',asc:true},
+    {t:'GF(16) = Z/2Z[x]/(x⁴ + x + 1)',p:2,n:4,fl:[1,1,0,0],s:'α'},
+    {t:'GF(25) = Z/5Z[x]/(x² + x + 2)',p:5,n:2,fl:[2,1],s:'α'},
+    {t:'GF(27) = Z/3Z[x]/(x³ + 2x + 1)',p:3,n:3,fl:[1,2,0],s:'α'}];
+  let K,k=1,e,img,idxPos=[];
+  const selC=$('#aa12e-c'),selE=$('#aa12e-e'),sl=$('#aa12e-k');
+  CAMPOS.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.t;selC.appendChild(o);});
+  selC.value='2';
+  const corto=a=>K.name(a).replace(/ /g,'');
+  const rot=a=>K.q<=9?corto(a):String(a);
+  function cargar(){const c=CAMPOS[+selC.value];K=GF(c.p,c.n,c.fl,c.s,c.asc);sl.max=2*K.n;k=1;sl.value=1;
+    selE.innerHTML='';for(let a=0;a<K.q;a++){const o=document.createElement('option');o.value=a;o.textContent=(K.q<=9?'':a+' = ')+K.name(a);selE.appendChild(o);}
+    e=K.n>1?K.p:1;selE.value=e;leer();}
+  const potF=(a,kk)=>{let r=a;for(let i=0;i<kk;i++)r=K.pot(r,K.p);return r;};
+  const POS=(w,h,a)=>{const R=Math.min(w,h)/2-30,t=(90-360*(idxPos[a]||0)/K.q)*Math.PI/180;return [w/2+R*Math.cos(t),h/2-R*Math.sin(t)];};
+  const dib=canvasWidget($('#aa12e-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    if(!K)return;ctx.clearRect(0,0,w,h);
+    const rd=K.q>16?9:(K.q>9?11:17);
+    for(let a=0;a<K.q;a++){const b=img[a];if(b===a)continue;const A=POS(w,h,a),B=POS(w,h,b);
+      const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy);
+      const ox=-dy/L*(K.q>16?10:22),oy=dx/L*(K.q>16?10:22);
+      // curva cuadrática hacia un lado, que separa la ida de la vuelta
+      const cx=mx+ox,cy=my+oy;const t1=0.5;
+      const ua=Math.hypot(cx-A[0],cy-A[1])||1,ub=Math.hypot(cx-B[0],cy-B[1])||1;
+      const sx=A[0]+(cx-A[0])/ua*rd,sy=A[1]+(cy-A[1])/ua*rd;
+      const ex=B[0]+(cx-B[0])/ub*(rd+3),ey=B[1]+(cy-B[1])/ub*(rd+3);
+      ctx.strokeStyle=tok('--accent');ctx.fillStyle=tok('--accent');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(cx,cy,ex,ey);ctx.stroke();
+      const ang=Math.atan2(ey-cy,ex-cx),hd=8;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-hd*Math.cos(ang-.4),ey-hd*Math.sin(ang-.4));ctx.lineTo(ex-hd*Math.cos(ang+.4),ey-hd*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
+    for(let a=0;a<K.q;a++){const [x,y]=POS(w,h,a);const fijo=img[a]===a;
+      ctx.beginPath();ctx.arc(x,y,rd,0,Math.PI*2);ctx.fillStyle=a===e?tok('--warm'):(fijo?tok('--good'):tok('--card'));ctx.fill();
+      ctx.lineWidth=2;ctx.strokeStyle=a===e?tok('--warm'):(fijo?tok('--good'):tok('--accent'));ctx.stroke();
+      ctx.fillStyle=(a===e||fijo)?'#fff':tok('--ink');ctx.font='600 '+(K.q>16?9:(K.q>9?10:11))+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(rot(a),x,y+0.5);}
+    ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('Frob'+(k>1?sup(k):'')+': a ↦ a'+sup(Math.pow(K.p,k)),w/2,h/2);});
+  const cv=$('#aa12e-cv');cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect();let best=-1,bd=1e9;
+    for(let a=0;a<K.q;a++){const P=POS(r.width,r.height,a),dd=Math.hypot(P[0]-(ev.clientX-r.left),P[1]-(ev.clientY-r.top));if(dd<bd){bd=dd;best=a;}}
+    if(bd<26){e=best;selE.value=e;leer();}});
+  // polinomio mínimo a partir de la órbita: producto de (x − β)
+  const prodRaices=orb=>{let P=[1];orb.forEach(b=>{const nb=K.neg(b),R=new Array(P.length+1).fill(0);
+    P.forEach((c,i)=>{R[i+1]=K.ADD[R[i+1]][c];R[i]=K.ADD[R[i]][K.MUL[c][nb]];});P=R;});return P;};
+  const polF=P=>{const t=[];for(let i=P.length-1;i>=0;i--){const c=P[i];if(!c)continue;t.push((c===1&&i>0?'':String(c))+(i===0?'':(i===1?'x':'x'+sup(i))));}return t.join(' + ');};
+  function leer(){
+    k=+sl.value;$('#aa12e-k-o').textContent=k;
+    img=[];for(let a=0;a<K.q;a++)img.push(potF(a,k));
+    const fijos=[];for(let a=0;a<K.q;a++)if(img[a]===a)fijos.push(a);
+    const L=[],n=K.n,g=gcd(k,n);
+    // ciclos
+    const vis=new Array(K.q).fill(false),ciclos=[];
+    for(let a=0;a<K.q;a++){if(vis[a]||img[a]===a){vis[a]=true;continue;}const c=[];let x=a;while(!vis[x]){vis[x]=true;c.push(x);x=img[x];}ciclos.push(c);}
+    const ord=[];fijos.forEach(a=>ord.push(a));ciclos.forEach(c=>c.forEach(a=>ord.push(a)));idxPos=new Array(K.q);ord.forEach((a,i)=>idxPos[a]=i);
+    L.push('<span class="big">Frob'+(k>1?sup(k):'')+': a ↦ a'+sup(Math.pow(K.p,k))+' en GF('+K.q+') = GF('+K.p+(n>1?sup(n):'')+').  Deja fijos '+fijos.length+' de los '+K.q+' elementos.</span>');
+    L.push('<span class="ok">Fijos: '+(fijos.length<=10?fijos.map(corto).join(', '):fijos.length+' elementos')+'.  Son GF('+K.p+(g>1?sup(g):'')+') = '+Math.pow(K.p,g)+' elementos, con mcd(k, n) = mcd('+k+', '+n+') = '+g+' (los elementos con a'+sup(Math.pow(K.p,k))+' = a).</span>');
+    L.push('<span>Como permutación: '+(ciclos.length?ciclos.map(c=>'('+c.map(corto).join(' ')+')').join(''):'la identidad')+'.'+(ciclos.length?'  Todos los ciclos miden '+n/g+'.':'')+'</span>');
+    L.push('<span>Frob tiene orden n = '+n+' (Frob'+sup(n)+' = identidad y ninguna potencia menor lo es); Frob'+(k>1?sup(k):'')+' tiene orden '+(n/g)+'.</span>');
+    // órbita de e bajo Frob (k = 1)
+    const orb=[e];let x=K.pot(e,K.p);while(x!==e){orb.push(x);x=K.pot(x,K.p);}
+    const P=prodRaices(orb);
+    L.push('<span>Órbita de a = '+corto(e)+' bajo Frob: {'+orb.map(corto).join(', ')+'}. El polinomio (x − β) para esos β, con coeficientes en Z/'+K.p+'Z, es '+polF(P)+': el polinomio mínimo de a sobre Z/'+K.p+'Z, de grado '+orb.length+'; sus raíces son los conjugados de a.</span>');
+    $('#aa12e-out').innerHTML=L.join('');dib();}
+  selC.addEventListener('change',cargar);selE.addEventListener('change',()=>{e=+selE.value;leer();});sl.addEventListener('input',leer);
+  cargar();
+})();
+</script>
+</body>
+</html>

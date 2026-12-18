@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anillos e ideales · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="anillos-e-ideales">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 14</span><h1>Anillos, ideales y anillos cociente</h1><p class="lede">Un grupo tiene una sola operación; los números que usamos todos los días tienen dos, sumar y multiplicar, atadas por la propiedad distributiva. Este capítulo aísla esa estructura, los anillos, y encuentra su versión del subgrupo normal: el ideal, el subconjunto que absorbe los productos y permite cocientar. Con los ideales se explica de golpe por qué los relojes de 5 horas son cuerpos y los de 6 no, qué falla cuando dos matrices no nulas se multiplican a cero y cuándo un cociente conserva la propiedad de «si un producto es cero, uno de los factores lo era».</p><p class="descargas"><a href="06-anillos-e-ideales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Anillos: los enteros, los enteros módulo n, las matrices, los polinomios</h2><div class="prose"><p>En el <a href="01-grupos.html">capítulo 1</a> bastó una operación para definir los grupos. Pero casi nada de lo que se calcula en la vida cotidiana es tan austero. En un reloj de 12 horas se <b>suma</b> (las 9 más 5 horas son las 2) y también se <b>multiplica</b> (cinco vueltas de 5 horas hacen 25 horas, que son la 1). En una hoja de cálculo se suman y se multiplican números, y en gráficos por computadora se suman y se multiplican matrices. Las dos operaciones van juntas porque se llevan bien entre sí: es la propiedad distributiva.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una cocina con dos aparatos. La licuadora <b>mezcla</b> (suma): admite deshacer lo mezclado y no importa el orden. El horno <b>escala</b> (multiplica): duplica o reduce una receta. La regla que los une dice que escalar una mezcla es mezclar las partes ya escaladas, <span class="math">a(b+c)=ab+ac</span>. Un anillo es una cocina en la que esas dos máquinas están conectadas así, y nada más se exige.</p></div><div class="enunciado enunciado-definicion" id="c06-anillo"><p class="enunciado-t"><b>Definición 6.1</b> <span class="nombre">(anillo)</span></p><p>Un <b>anillo</b> (<i>ring</i>) es un conjunto <span class="math">R</span> con dos operaciones, suma <span class="math">+</span> y producto <span class="math">\cdot</span> (se escribe <span class="math">ab</span>), tales que:</p><p>(a) <span class="math">(R,+)</span> es un grupo abeliano, con neutro <span class="math">0</span> y opuesto <span class="math">-a</span> de cada <span class="math">a</span>;</p><p>(b) el producto es asociativo, <span class="math">a(bc)=(ab)c</span>, y tiene un neutro <span class="math">1</span>: <span class="math">1a=a1=a</span>;</p><p>(c) el producto distribuye sobre la suma: <span class="math">a(b+c)=ab+ac</span> y <span class="math">(a+b)c=ac+bc</span>.</p></div><div class="prose"><p>En este curso todo anillo tiene <span class="math">1</span> (los libros que no lo exigen llaman <i>rng</i> al que no lo tiene). El único anillo con <span class="math">1=0</span> es <span class="math">\{0\}</span>, y se deja aparte. Cuatro ejemplos recorren el capítulo.</p><ul><li><b>Los enteros</b> <span class="math">\mathbb Z</span>, con la suma y el producto de siempre.</li><li><b>Los enteros módulo <span class="math">n</span></b>, <span class="math">\mathbb Z/n\mathbb Z</span>, con la suma y el producto de restos, como en las <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">congruencias de Matemáticas discretas</a>: <span class="math">5\cdot5=25=1</span> en <span class="math">\mathbb Z/12\mathbb Z</span>.</li><li><b>Las matrices</b> <span class="math">M_n(\mathbb R)</span> de <span class="math">n\times n</span> con entradas reales. La suma es entrada por entrada y el producto es el de matrices, que <b>no es conmutativo</b>: <span class="math">AB\ne BA</span> en general. El neutro es la identidad <span class="math">I</span>.</li><li><b>Los polinomios</b> <span class="math">R[x]</span> con coeficientes en un anillo <span class="math">R</span> (los de <a href="https://aaramirez.github.io/mate-funciones/06-polinomios.html" target="_blank" rel="noopener">Funciones</a>, pero sin pensarlos como funciones): se suman por coeficientes y se multiplican distribuyendo, como en la escuela. <span class="math">\mathbb Z[x]</span> y <span class="math">\mathbb Q[x]</span> son los casos de uso.</li></ul><p>Contraejemplos: los naturales <span class="math">\mathbb N</span> no son un anillo, porque <span class="math">(\mathbb N,+)</span> no tiene opuestos; los pares <span class="math">2\mathbb Z</span> son cerrados bajo suma y producto, pero no tienen <span class="math">1</span>. Y <span class="math">\mathbb Z/n\mathbb Z</span> solo es un anillo porque la suma y el producto de clases no dependen del representante, lo que es el <a class="ref" href="02-lagrange-y-cocientes.html#c02-cociente">Teorema 2.11</a> de los grupos más la compatibilidad con el producto, que se prueba en la tercera sección.</p></div><div class="enunciado enunciado-proposicion" id="c06-reglas"><p class="enunciado-t"><b>Proposición 6.2</b> <span class="nombre">(reglas elementales)</span></p><p>En todo anillo, <span class="math">0\,a=a\,0=0</span> y <span class="math">(-a)b=a(-b)=-(ab)</span>. En particular <span class="math">(-1)a=-a</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-reglas">Proposición 6.2</a></summary><p><span class="math">0a=(0+0)a=0a+0a</span>, y restando <span class="math">0a</span> queda <span class="math">0a=0</span>; igual por el otro lado. Luego <span class="math">ab+(-a)b=(a+(-a))b=0b=0</span>, así que <span class="math">(-a)b</span> es el opuesto de <span class="math">ab</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con una sola operación los grupos de orden pequeño caben en una tabla de Cayley; con dos, cada anillo finito pide dos tablas. La de la suma de <span class="math">\mathbb Z/n\mathbb Z</span> es la del grupo cíclico, que ya se conoce. La del producto cuenta lo nuevo, y por eso se dibuja.</p></div><figure class="fig fig-comparacion" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 450" role="img" aria-label="Dos tablas de multiplicar lado a lado. A la izquierda, los enteros módulo 5, de 0 a 4: cada fila no nula es una permutación de 0, 1, 2, 3, 4 y el cero solo aparece al multiplicar por cero. A la derecha, los enteros módulo 6, de 0 a 5: aparecen ceros dentro de la tabla, en los productos 2 por 3, 3 por 2, 3 por 4 y 4 por 3, marcados en rojo, y las filas de 2, 3 y 4 repiten valores.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">MULTIPLICAR EN UN RELOJ DE 5 HORAS Y EN UNO DE 6</text>
+<text x="182.0" y="66" class="t t-b" text-anchor="middle">ℤ/5ℤ</text>
+<text x="72.0" y="107.0" class="t t-m" text-anchor="middle">·</text>
+<rect x="94" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="116.0" y="107.0" class="t t-b" text-anchor="middle">0</text>
+<rect x="138" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="160.0" y="107.0" class="t t-b" text-anchor="middle">1</text>
+<rect x="182" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="204.0" y="107.0" class="t t-b" text-anchor="middle">2</text>
+<rect x="226" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="248.0" y="107.0" class="t t-b" text-anchor="middle">3</text>
+<rect x="270" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="292.0" y="107.0" class="t t-b" text-anchor="middle">4</text>
+<rect x="50" y="124" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="72.0" y="151.0" class="t t-b" text-anchor="middle">0</text>
+<rect x="94" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="116.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="138" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="160.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="182" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="204.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="226" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="248.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="270" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="292.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="50" y="168" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="72.0" y="195.0" class="t t-b" text-anchor="middle">1</text>
+<rect x="94" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="116.0" y="195.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="138" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="160.0" y="195.0" class="t" text-anchor="middle">1</text>
+<rect x="182" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="204.0" y="195.0" class="t" text-anchor="middle">2</text>
+<rect x="226" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="248.0" y="195.0" class="t" text-anchor="middle">3</text>
+<rect x="270" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="292.0" y="195.0" class="t" text-anchor="middle">4</text>
+<rect x="50" y="212" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="72.0" y="239.0" class="t t-b" text-anchor="middle">2</text>
+<rect x="94" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="116.0" y="239.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="138" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="160.0" y="239.0" class="t" text-anchor="middle">2</text>
+<rect x="182" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="204.0" y="239.0" class="t" text-anchor="middle">4</text>
+<rect x="226" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="248.0" y="239.0" class="t" text-anchor="middle">1</text>
+<rect x="270" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="292.0" y="239.0" class="t" text-anchor="middle">3</text>
+<rect x="50" y="256" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="72.0" y="283.0" class="t t-b" text-anchor="middle">3</text>
+<rect x="94" y="256" width="44" height="44" rx="3" class="caja"/>
+<text x="116.0" y="283.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="138" y="256" width="44" height="44" rx="3" class="caja"/>
+<text x="160.0" y="283.0" class="t" text-anchor="middle">3</text>
+<rect x="182" y="256" width="44" height="44" rx="3" class="caja"/>
+<text x="204.0" y="283.0" class="t" text-anchor="middle">1</text>
+<rect x="226" y="256" width="44" height="44" rx="3" class="caja"/>
+<text x="248.0" y="283.0" class="t" text-anchor="middle">4</text>
+<rect x="270" y="256" width="44" height="44" rx="3" class="caja"/>
+<text x="292.0" y="283.0" class="t" text-anchor="middle">2</text>
+<rect x="50" y="300" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="72.0" y="327.0" class="t t-b" text-anchor="middle">4</text>
+<rect x="94" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="116.0" y="327.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="138" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="160.0" y="327.0" class="t" text-anchor="middle">4</text>
+<rect x="182" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="204.0" y="327.0" class="t" text-anchor="middle">3</text>
+<rect x="226" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="248.0" y="327.0" class="t" text-anchor="middle">2</text>
+<rect x="270" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="292.0" y="327.0" class="t" text-anchor="middle">1</text>
+<text x="182.0" y="368" class="t t-s" text-anchor="middle">cuerpo: el 0 solo sale de multiplicar por 0</text>
+<text x="182.0" y="386" class="t t-s t-m" text-anchor="middle">cada fila no nula reparte 0, 1, 2, 3, 4</text>
+<text x="554.0" y="66" class="t t-b" text-anchor="middle">ℤ/6ℤ</text>
+<text x="422.0" y="107.0" class="t t-m" text-anchor="middle">·</text>
+<rect x="444" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="466.0" y="107.0" class="t t-b" text-anchor="middle">0</text>
+<rect x="488" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="510.0" y="107.0" class="t t-b" text-anchor="middle">1</text>
+<rect x="532" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="554.0" y="107.0" class="t t-b" text-anchor="middle">2</text>
+<rect x="576" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="598.0" y="107.0" class="t t-b" text-anchor="middle">3</text>
+<rect x="620" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="642.0" y="107.0" class="t t-b" text-anchor="middle">4</text>
+<rect x="664" y="80" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="686.0" y="107.0" class="t t-b" text-anchor="middle">5</text>
+<rect x="400" y="124" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="422.0" y="151.0" class="t t-b" text-anchor="middle">0</text>
+<rect x="444" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="466.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="488" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="510.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="532" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="554.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="576" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="598.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="620" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="642.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="664" y="124" width="44" height="44" rx="3" class="caja"/>
+<text x="686.0" y="151.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="400" y="168" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="422.0" y="195.0" class="t t-b" text-anchor="middle">1</text>
+<rect x="444" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="466.0" y="195.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="488" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="510.0" y="195.0" class="t" text-anchor="middle">1</text>
+<rect x="532" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="554.0" y="195.0" class="t" text-anchor="middle">2</text>
+<rect x="576" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="598.0" y="195.0" class="t" text-anchor="middle">3</text>
+<rect x="620" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="642.0" y="195.0" class="t" text-anchor="middle">4</text>
+<rect x="664" y="168" width="44" height="44" rx="3" class="caja"/>
+<text x="686.0" y="195.0" class="t" text-anchor="middle">5</text>
+<rect x="400" y="212" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="422.0" y="239.0" class="t t-b" text-anchor="middle">2</text>
+<rect x="444" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="466.0" y="239.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="488" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="510.0" y="239.0" class="t" text-anchor="middle">2</text>
+<rect x="532" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="554.0" y="239.0" class="t" text-anchor="middle">4</text>
+<rect x="576" y="212" width="44" height="44" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="598.0" y="239.0" class="t t-b k-warm" text-anchor="middle">0</text>
+<rect x="620" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="642.0" y="239.0" class="t" text-anchor="middle">2</text>
+<rect x="664" y="212" width="44" height="44" rx="3" class="caja"/>
+<text x="686.0" y="239.0" class="t" text-anchor="middle">4</text>
+<rect x="400" y="256" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="422.0" y="283.0" class="t t-b" text-anchor="middle">3</text>
+<rect x="444" y="256" width="44" height="44" rx="3" class="caja"/>
+<text x="466.0" y="283.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="488" y="256" width="44" height="44" rx="3" class="caja"/>
+<text x="510.0" y="283.0" class="t" text-anchor="middle">3</text>
+<rect x="532" y="256" width="44" height="44" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="554.0" y="283.0" class="t t-b k-warm" text-anchor="middle">0</text>
+<rect x="576" y="256" width="44" height="44" rx="3" class="caja"/>
+<text x="598.0" y="283.0" class="t" text-anchor="middle">3</text>
+<rect x="620" y="256" width="44" height="44" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="642.0" y="283.0" class="t t-b k-warm" text-anchor="middle">0</text>
+<rect x="664" y="256" width="44" height="44" rx="3" class="caja"/>
+<text x="686.0" y="283.0" class="t" text-anchor="middle">3</text>
+<rect x="400" y="300" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="422.0" y="327.0" class="t t-b" text-anchor="middle">4</text>
+<rect x="444" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="466.0" y="327.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="488" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="510.0" y="327.0" class="t" text-anchor="middle">4</text>
+<rect x="532" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="554.0" y="327.0" class="t" text-anchor="middle">2</text>
+<rect x="576" y="300" width="44" height="44" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="598.0" y="327.0" class="t t-b k-warm" text-anchor="middle">0</text>
+<rect x="620" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="642.0" y="327.0" class="t" text-anchor="middle">4</text>
+<rect x="664" y="300" width="44" height="44" rx="3" class="caja"/>
+<text x="686.0" y="327.0" class="t" text-anchor="middle">2</text>
+<rect x="400" y="344" width="44" height="44" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="422.0" y="371.0" class="t t-b" text-anchor="middle">5</text>
+<rect x="444" y="344" width="44" height="44" rx="3" class="caja"/>
+<text x="466.0" y="371.0" class="t t-m" text-anchor="middle">0</text>
+<rect x="488" y="344" width="44" height="44" rx="3" class="caja"/>
+<text x="510.0" y="371.0" class="t" text-anchor="middle">5</text>
+<rect x="532" y="344" width="44" height="44" rx="3" class="caja"/>
+<text x="554.0" y="371.0" class="t" text-anchor="middle">4</text>
+<rect x="576" y="344" width="44" height="44" rx="3" class="caja"/>
+<text x="598.0" y="371.0" class="t" text-anchor="middle">3</text>
+<rect x="620" y="344" width="44" height="44" rx="3" class="caja"/>
+<text x="642.0" y="371.0" class="t" text-anchor="middle">2</text>
+<rect x="664" y="344" width="44" height="44" rx="3" class="caja"/>
+<text x="686.0" y="371.0" class="t" text-anchor="middle">1</text>
+<text x="554.0" y="412" class="t t-s" text-anchor="middle">2·3 = 0 y 3·4 = 0: divisores de cero</text>
+<text x="554.0" y="430" class="t t-s t-m" text-anchor="middle">las filas de 2, 3 y 4 repiten valores</text>
+</svg></div><figcaption><b>Multiplicar en un reloj de 5 horas y en uno de 6.</b> Dos tablas de multiplicar lado a lado. A la izquierda, <span class="math">\mathbb Z/5\mathbb Z</span>, de <span class="math">0</span> a <span class="math">4</span>: cada fila no nula es una permutación de <span class="math">0,1,2,3,4</span> y el <span class="math">0</span> solo aparece en la fila y la columna del <span class="math">0</span>. A la derecha, <span class="math">\mathbb Z/6\mathbb Z</span>, de <span class="math">0</span> a <span class="math">5</span>: aparecen ceros dentro, en las casillas <span class="math">2\cdot3</span>, <span class="math">3\cdot2</span>, <span class="math">3\cdot4</span> y <span class="math">4\cdot3</span>, marcados en rojo, y las filas de <span class="math">2</span>, <span class="math">3</span> y <span class="math">4</span> repiten valores.</figcaption></figure></section>
+<section><h2>Clases especiales: conmutativos, con unidad, dominios de integridad, de división y cuerpos</h2><div class="prose"><p>La tabla de <span class="math">\mathbb Z/6\mathbb Z</span> muestra algo que en <span class="math">\mathbb Z</span> no pasa: dos números distintos de cero cuyo producto es cero, <span class="math">2\cdot3=0</span>. Es como multiplicar dos cantidades que no se anulan por separado y obtener nada. Los matemáticos le dieron nombre y con él ordenan los anillos.</p></div><div class="enunciado enunciado-definicion" id="c06-clases"><p class="enunciado-t"><b>Definición 6.3</b> <span class="nombre">(clases de anillos)</span></p><p>Sea <span class="math">R</span> un anillo (con <span class="math">1\ne0</span>). Se dice que es:</p><ul><li><b>conmutativo</b> (<i>commutative</i>) si <span class="math">ab=ba</span> para todos <span class="math">a,b</span>;</li><li><b>dominio de integridad</b> (<i>integral domain</i>) si es conmutativo y <span class="math">ab=0</span> implica <span class="math">a=0</span> o <span class="math">b=0</span>;</li><li><b>anillo de división</b> (<i>division ring</i>) si todo <span class="math">a\ne0</span> tiene un inverso, un <span class="math">b</span> con <span class="math">ab=ba=1</span>;</li><li><b>cuerpo</b> (<i>field</i>) si es un anillo de división conmutativo.</li></ul></div><div class="prose"><p>Ejemplos: <span class="math">\mathbb Z</span> es un dominio que no es cuerpo (el 2 no tiene inverso); <span class="math">\mathbb Q</span>, <span class="math">\mathbb R</span> y <span class="math">\mathbb C</span> son cuerpos; <span class="math">\mathbb Z/p\mathbb Z</span> con <span class="math">p</span> primo también, como se verá. Contraejemplos: <span class="math">\mathbb Z/6\mathbb Z</span> es conmutativo y no es dominio, y <span class="math">M_2(\mathbb R)</span> no es conmutativo. Los <b>cuaterniones</b> (<i>quaternions</i>) <span class="math">\mathbb H</span> de Hamilton (1843) son un anillo de división que no es conmutativo: en ellos <span class="math">ij=-ji</span>.</p></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 450" role="img" aria-label="Los anillos ordenados por cajas. Una caja grande de anillos tiene dos zonas. A la izquierda los no conmutativos, como las matrices de 2 por 2, y dentro de ellos una caja pequeña de anillos de división con los cuaterniones. A la derecha los conmutativos, y dentro, cada vez más pequeñas, los dominios de integridad y los cuerpos. Los enteros módulo 6 están en los conmutativos pero fuera de los dominios; los enteros y Z de x, en los dominios pero fuera de los cuerpos; Q, R, C y Z módulo p, en los cuerpos. Una línea punteada une los cuerpos con la caja de división.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CÓMO SE ORDENAN LOS ANILLOS</text>
+<rect x="20" y="44" width="720" height="390" rx="14" class="caja"/>
+<text x="380" y="68" class="t t-b" text-anchor="middle">Anillos (con 1)</text>
+<rect x="36" y="82" width="250" height="340" rx="12" class="caja c-fis"/>
+<text x="161" y="106" class="t t-b" text-anchor="middle">No conmutativos</text>
+<text x="161" y="128" class="t t-s" text-anchor="middle">M₂(ℝ): matrices 2×2</text>
+<text x="161" y="146" class="t t-s t-m" text-anchor="middle">ab ≠ ba en general</text>
+<rect x="52" y="262" width="218" height="144" rx="10" class="caja c-apl"/>
+<text x="161" y="286" class="t t-b t-s" text-anchor="middle">Anillos de división</text>
+<text x="161" y="308" class="t t-s" text-anchor="middle">todo a ≠ 0 tiene inverso</text>
+<text x="161" y="330" class="t t-s t-b" text-anchor="middle">cuaterniones ℍ</text>
+<text x="161" y="350" class="t t-s t-m" text-anchor="middle">ij = −ji</text>
+<text x="161" y="384" class="t t-s t-m" text-anchor="middle">no es cuerpo: no conmuta</text>
+<rect x="300" y="82" width="424" height="340" rx="12" class="caja c-enl"/>
+<text x="512" y="106" class="t t-b" text-anchor="middle">Conmutativos</text>
+<text x="512" y="126" class="t t-s" text-anchor="middle">ℤ/6ℤ, ℤ/12ℤ: tienen divisores de cero</text>
+<rect x="316" y="142" width="392" height="266" rx="12" class="caja c-red"/>
+<text x="512" y="166" class="t t-b" text-anchor="middle">Dominios de integridad</text>
+<text x="512" y="186" class="t t-s" text-anchor="middle">ℤ, ℤ[x], ℤ[i]: sin divisores de cero</text>
+<rect x="336" y="204" width="352" height="188" rx="12" class="caja c-tra"/>
+<text x="512" y="228" class="t t-b" text-anchor="middle">Cuerpos</text>
+<text x="512" y="252" class="t t-s" text-anchor="middle">ℚ, ℝ, ℂ, ℤ/pℤ con p primo</text>
+<text x="512" y="276" class="t t-s t-m" text-anchor="middle">todo a ≠ 0 tiene inverso</text>
+<text x="512" y="330" class="t t-s t-b" text-anchor="middle">cuerpo = anillo de división conmutativo</text>
+<text x="512" y="352" class="t t-s t-m" text-anchor="middle">(ℤ no es cuerpo: el 2 no tiene inverso)</text>
+<path d="M270 340 L336 340" class="ln" style="stroke:var(--accent);stroke-width:1.8" stroke-dasharray="5 4"/>
+</svg></div><figcaption><b>Los anillos se ordenan por cajas.</b> Una caja grande, «anillos», con dos zonas. A la izquierda, los no conmutativos, como las matrices <span class="math">M_2(\mathbb R)</span>, y dentro de ellos una caja pequeña, «de división», con los cuaterniones. A la derecha, los conmutativos, y dentro de ellos, cada vez más pequeñas, los dominios de integridad y los cuerpos. <span class="math">\mathbb Z/6\mathbb Z</span> está en los conmutativos pero fuera de los dominios; <span class="math">\mathbb Z</span> y <span class="math">\mathbb Z[x]</span>, en los dominios pero fuera de los cuerpos; <span class="math">\mathbb Q</span>, <span class="math">\mathbb R</span>, <span class="math">\mathbb C</span> y <span class="math">\mathbb Z/p\mathbb Z</span>, en los cuerpos. Una línea punteada une los cuerpos con la caja de división: un cuerpo es un anillo de división conmutativo.</figcaption></figure><div class="prose"><p>Ahora, el vocabulario de los elementos.</p></div><div class="enunciado enunciado-definicion" id="c06-divisor-cero"><p class="enunciado-t"><b>Definición 6.4</b> <span class="nombre">(unidad y divisor de cero)</span></p><p>Sea <span class="math">R</span> un anillo. Una <b>unidad</b> (<i>unit</i>) es un elemento <span class="math">a</span> con inverso, es decir, con un <span class="math">b</span> tal que <span class="math">ab=ba=1</span>. El conjunto de las unidades se escribe <span class="math">R^\times</span>. Un <b>divisor de cero</b> (<i>zero divisor</i>) es un <span class="math">a\ne0</span> para el cual existe <span class="math">b\ne0</span> con <span class="math">ab=0</span> o <span class="math">ba=0</span>.</p></div><div class="prose"><p>Ejemplos: en <span class="math">\mathbb Z</span> las unidades son <span class="math">1</span> y <span class="math">-1</span> y no hay divisores de cero. En <span class="math">\mathbb Z/6\mathbb Z</span>, las unidades son <span class="math">1</span> y <span class="math">5</span> y los divisores de cero son <span class="math">2,3,4</span>. En <span class="math">M_2(\mathbb R)</span> hay divisores de cero porque</p><div class="math-display" id="eq:c06-matrices">E_{11}E_{22}=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}=\begin{pmatrix}0&amp;0\\0&amp;0\end{pmatrix},\tag{6.1}</div><p>y con <span class="math">A=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}</span> se tiene <span class="math">AE_{11}=O</span> pero <span class="math">E_{11}A=A\ne O</span>: aquí un lado sí y el otro no.</p></div><div class="enunciado enunciado-proposicion" id="c06-unidad-divisor"><p class="enunciado-t"><b>Proposición 6.5</b> <span class="nombre">(una unidad no es divisor de cero)</span></p><p>Si <span class="math">a</span> es una unidad de <span class="math">R</span> y <span class="math">ab=0</span>, entonces <span class="math">b=0</span>. Por tanto, en un cuerpo no hay divisores de cero, y todo cuerpo es un dominio de integridad. Además, en un dominio se puede <b>cancelar</b>: <span class="math">ab=ac</span> con <span class="math">a\ne0</span> implica <span class="math">b=c</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-unidad-divisor">Proposición 6.5</a></summary><p>Si <span class="math">ab=0</span> y <span class="math">a^{-1}</span> existe, <span class="math">b=a^{-1}ab=a^{-1}0=0</span>. En un cuerpo todo <span class="math">a\ne0</span> es unidad. Para cancelar, <span class="math">ab=ac</span> equivale a <span class="math">a(b-c)=0</span>, y como <span class="math">a\ne0</span> no es divisor de cero en un dominio, <span class="math">b-c=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbb Z/n\mathbb Z</span> se puede decir exactamente quién es quién, con el máximo común divisor y la identidad de Bézout de <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Teoría de números</a>.</p></div><div class="enunciado enunciado-proposicion" id="c06-unidades-zn"><p class="enunciado-t"><b>Proposición 6.6</b> <span class="nombre">(unidades y divisores de cero en Z/nZ)</span></p><p>Sea <span class="math">0&lt;a&lt;n</span>. Si <span class="math">\operatorname{mcd}(a,n)=1</span>, <span class="math">a</span> es una unidad de <span class="math">\mathbb Z/n\mathbb Z</span>. Si <span class="math">\operatorname{mcd}(a,n)=d&gt;1</span>, <span class="math">a</span> es un divisor de cero. Así, todo elemento no nulo de <span class="math">\mathbb Z/n\mathbb Z</span> es una cosa o la otra.</p></div><div class="prose"><p>La idea: Bézout da el inverso cuando el máximo común divisor es 1; cuando no, se multiplica <span class="math">a</span> por <span class="math">n/d</span> y el producto es un múltiplo de <span class="math">n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-unidades-zn">Proposición 6.6</a></summary><p>Si <span class="math">\operatorname{mcd}(a,n)=1</span>, existen enteros <span class="math">u,v</span> con <span class="math">ua+vn=1</span>, y módulo <span class="math">n</span> queda <span class="math">ua=1</span>. Si <span class="math">d=\operatorname{mcd}(a,n)&gt;1</span>, sea <span class="math">b=n/d</span>, que cumple <span class="math">0&lt;b&lt;n</span>, así que <span class="math">b\ne0</span> en <span class="math">\mathbb Z/n\mathbb Z</span>; pero <span class="math">ab=\frac ad\,n</span> es múltiplo de <span class="math">n</span>, es decir, <span class="math">ab=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbb Z/12\mathbb Z</span> las unidades son <span class="math">1,5,7,11</span> y los divisores de cero son <span class="math">2,3,4,6,8,9,10</span>: <span class="math">3\cdot4=0</span>, <span class="math">6\cdot2=0</span>, <span class="math">8\cdot3=0</span>. Y de ahí sale lo que se veía en las tablas.</p></div><div class="enunciado enunciado-corolario" id="c06-zn-cuerpo"><p class="enunciado-t"><b>Corolario 6.7</b> <span class="nombre">(cuándo Z/nZ es cuerpo)</span></p><p>Para <span class="math">n\ge2</span> son equivalentes: <span class="math">\mathbb Z/n\mathbb Z</span> es un cuerpo, es un dominio de integridad y <span class="math">n</span> es primo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-zn-cuerpo">Corolario 6.7</a></summary><p>Si <span class="math">n</span> es primo, todo <span class="math">0&lt;a&lt;n</span> cumple <span class="math">\operatorname{mcd}(a,n)=1</span> y es unidad. Si <span class="math">n=ab</span> con <span class="math">1&lt;a,b&lt;n</span>, entonces <span class="math">ab=0</span> con <span class="math">a,b\ne0</span> y no es dominio. Como todo cuerpo es dominio, las tres afirmaciones son equivalentes. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Diagrama de decisión para un elemento a de los enteros módulo n. Primera pregunta: a es igual a cero. Si sí, es el cero. Si no, segunda pregunta: el máximo común divisor de a y n es 1. Si sí, es una unidad, y su inverso sale de Bézout. Si no, es un divisor de cero, y n dividido entre el mcd lo anula. Abajo, el ejemplo con n igual a 12: cero, unidades 1, 5, 7 y 11, y divisores de cero 2, 3, 4, 6, 8, 9 y 10.">
+<defs><marker id="m06-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">QUÉ ES UN ELEMENTO DE ℤ/nℤ</text>
+<rect x="300" y="44" width="160" height="40" rx="10" class="caja c-red"/>
+<text x="380" y="69" class="t t-b" text-anchor="middle">un elemento a</text>
+<path d="M380 86 L380 114" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d3-accent)"/>
+<rect x="290" y="116" width="180" height="46" rx="10" class="caja"/>
+<text x="380" y="144" class="t t-b" text-anchor="middle">¿a = 0?</text>
+<path d="M472 139 L560 139" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d3-accent)"/>
+<text x="516" y="131" class="t t-s t-b" text-anchor="middle">sí</text>
+<rect x="562" y="116" width="170" height="46" rx="10" class="caja c-tra"/>
+<text x="647" y="144" class="t t-b" text-anchor="middle">es el cero</text>
+<path d="M380 164 L380 196" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d3-accent)"/>
+<text x="392" y="184" class="t t-s t-b" text-anchor="start">no</text>
+<rect x="270" y="198" width="220" height="50" rx="10" class="caja"/>
+<text x="380" y="228" class="t t-b" text-anchor="middle">¿mcd(a, n) = 1?</text>
+<path d="M268 223 L190 223" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d3-accent)"/>
+<text x="229" y="215" class="t t-s t-b" text-anchor="middle">sí</text>
+<rect x="30" y="190" width="160" height="66" rx="10" class="caja c-red"/>
+<text x="110" y="216" class="t t-b" text-anchor="middle">unidad</text>
+<text x="110" y="236" class="t t-s" text-anchor="middle">inverso por Bézout</text>
+<path d="M492 223 L560 223" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d3-accent)"/>
+<text x="526" y="215" class="t t-s t-b" text-anchor="middle">no</text>
+<rect x="562" y="190" width="170" height="66" rx="10" class="caja c-apl"/>
+<text x="647" y="216" class="t t-b" text-anchor="middle">divisor de cero</text>
+<text x="647" y="236" class="t t-s t-mono" text-anchor="middle">a · n/mcd(a, n) = 0</text>
+<path d="M110 258 L110 300" class="ln" style="stroke:var(--muted);stroke-width:1.4" stroke-dasharray="4 4"/>
+<path d="M647 258 L647 300" class="ln" style="stroke:var(--muted);stroke-width:1.4" stroke-dasharray="4 4"/>
+<text x="380" y="296" class="t t-xs t-b k-red" text-anchor="middle">Ejemplo: n = 12</text>
+<rect x="30" y="308" width="160" height="84" rx="10" class="caja c-red"/>
+<text x="110" y="336" class="t t-b" text-anchor="middle">unidades</text>
+<text x="110" y="360" class="t t-mono" text-anchor="middle">{1, 5, 7, 11}</text>
+<text x="110" y="380" class="t t-s t-m" text-anchor="middle">mcd(a, 12) = 1</text>
+<rect x="300" y="308" width="160" height="84" rx="10" class="caja c-tra"/>
+<text x="380" y="336" class="t t-b" text-anchor="middle">el cero</text>
+<text x="380" y="360" class="t t-mono" text-anchor="middle">{0}</text>
+<rect x="550" y="308" width="190" height="84" rx="10" class="caja c-apl"/>
+<text x="645" y="336" class="t t-b" text-anchor="middle">divisores de cero</text>
+<text x="645" y="360" class="t t-mono" text-anchor="middle">{2, 3, 4, 6, 8, 9, 10}</text>
+<text x="645" y="380" class="t t-s t-m" text-anchor="middle">3·4 = 0, 6·2 = 0, 8·3 = 0</text>
+<text x="380" y="424" class="t t-s" text-anchor="middle">1 + 7 + 4 = 12 elementos: 4 unidades, 1 cero, 7 divisores de cero</text>
+</svg></div><figcaption><b>Qué es un elemento de Z/nZ.</b> Un diagrama de decisión. Se parte de un elemento <span class="math">a</span> de <span class="math">\mathbb Z/n\mathbb Z</span>. Primera pregunta: ¿<span class="math">a=0</span>? Si sí, es el cero. Si no, segunda pregunta: ¿<span class="math">\operatorname{mcd}(a,n)=1</span>? Si sí, es una unidad, y su inverso sale de Bézout. Si no, es un divisor de cero, y <span class="math">n/\operatorname{mcd}(a,n)</span> lo anula. Abajo, el ejemplo <span class="math">n=12</span> con las tres cajas llenas: cero <span class="math">\{0\}</span>, unidades <span class="math">\{1,5,7,11\}</span> y divisores de cero <span class="math">\{2,3,4,6,8,9,10\}</span>.</figcaption></figure><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Z/nZ por dentro: elige n y mira la tabla de multiplicar; los divisores de cero se iluminan cuando n no es primo</h3></div><p class="hint">Elige <span class="math">n</span> de 2 a 30. La tabla muestra el producto <span class="math">a\cdot b</span> en <span class="math">\mathbb Z/n\mathbb Z</span>: las casillas con producto 0 entre elementos no nulos se pintan de rojo, las filas de unidades se pintan de azul y se pueden elegir un <span class="math">a</span> y un <span class="math">b</span> para ver su producto. La lectura cuenta las unidades, los divisores de cero y dice si <span class="math">\mathbb Z/n\mathbb Z</span> es dominio o cuerpo, con el producto que lo prueba.</p><style>
+[id="06-lab-1"] .aa6a-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+[id="06-lab-1"] .aa6a-f input[type=number]{width:4.4em;font:600 .95rem var(--f-mono);padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="06-lab-1"] canvas{max-width:100%;cursor:pointer}
+</style>
+<div class="opciones">
+  <label>n (tamaño del reloj) <input type="range" id="aa6a-n" min="2" max="30" step="1" value="6"> <output id="aa6a-n-o"></output></label>
+</div>
+<div class="aa6a-f">
+  <span>a = <input type="number" id="aa6a-a" value="2" min="0" step="1"></span>
+  <span>b = <input type="number" id="aa6a-b" value="3" min="0" step="1"></span>
+</div>
+<canvas id="aa6a-cv" role="img" aria-label="Tabla de multiplicar de los enteros módulo n. Las casillas con producto cero entre elementos no nulos van en rojo; las filas de las unidades, en azul claro."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>producto 0 entre no nulos (divisores de cero)</span><span><i style="background:var(--accent)"></i>fila de una unidad</span><span><i style="background:var(--good)"></i>casilla elegida a·b</span></div>
+<p class="hint">Toca una casilla de la tabla para elegir a (fila) y b (columna), o escribe los valores. Los números se muestran mientras las casillas sean lo bastante grandes.</p>
+<div class="readout texto" id="aa6a-out" aria-live="polite"></div></div><div class="prose"><p>Hay una consecuencia que parece magia y es un conteo. En un dominio <b>finito</b> nadie puede escaparse de ser unidad.</p></div><div class="enunciado enunciado-teorema" id="c06-dominio-finito"><p class="enunciado-t"><b>Teorema 6.8</b> <span class="nombre">(un dominio finito es un cuerpo)</span></p><p>Todo dominio de integridad finito es un cuerpo.</p></div><div class="prose"><p>La idea: multiplicar por <span class="math">a\ne0</span> no repite resultados, y en un conjunto finito una función que no repite alcanza todos los valores, entre ellos el <span class="math">1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-dominio-finito">Teorema 6.8</a></summary><p>Sea <span class="math">D</span> un dominio finito y <span class="math">a\ne0</span>. La función <span class="math">m_a\colon D\to D</span>, <span class="math">x\mapsto ax</span>, es inyectiva: <span class="math">ax=ay</span> da <span class="math">x=y</span> por cancelación (<a class="ref" href="#c06-unidad-divisor">Proposición 6.5</a>). Una función inyectiva de un conjunto finito en sí mismo es sobreyectiva, así que algún <span class="math">b</span> cumple <span class="math">ab=1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El hecho recíproco es falso para infinitos: <span class="math">\mathbb Z</span> es un dominio que no es cuerpo. Y el teorema de Wedderburn (1905), que se enuncia sin demostrar, dice que ni siquiera hay anillos de división finitos que no sean conmutativos: los finitos de división ya son cuerpos.</p><p>Un anillo no conmutativo esconde divisores de cero a plena vista. Para encontrar dos matrices no nulas que se multiplican a cero conviene mirar adónde manda cada una al plano: <span class="math">AB=O</span> significa que <span class="math">A</span> aplasta todo lo que sale de <span class="math">B</span>, es decir, que la imagen de <span class="math">B</span> cabe en el núcleo de <span class="math">A</span>.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Productos nulos: multiplica dos matrices 2×2 no nulas y busca un producto igual a cero; el anillo de matrices no es dominio</h3></div><p class="hint">Edita las ocho entradas de <span class="math">A</span> y <span class="math">B</span> (enteros de <span class="math">-3</span> a <span class="math">3</span>). La lectura calcula <span class="math">AB</span> y <span class="math">BA</span> y avisa cuando uno es la matriz nula con <span class="math">A</span> y <span class="math">B</span> no nulas. La figura dibuja, en el plano, el núcleo de <span class="math">A</span> y la imagen de <span class="math">B</span>: el producto es nulo exactamente cuando la imagen de <span class="math">B</span> queda dentro del núcleo de <span class="math">A</span>. Hay ejemplos precargados y un botón «Buscar uno al azar».</p><style>
+[id="06-lab-2"] .aa6b-m{display:inline-grid;grid-template-columns:repeat(2,3.6em);gap:5px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;vertical-align:middle}
+[id="06-lab-2"] .aa6b-m input{width:100%;box-sizing:border-box;font:600 .95rem var(--f-mono);padding:4px 2px;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="06-lab-2"] .aa6b-m span{text-align:center;padding:5px 2px;border-radius:5px;font:600 .95rem var(--f-mono);background:var(--accent-soft)}
+[id="06-lab-2"] .aa6b-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+[id="06-lab-2"] canvas{max-width:100%}
+</style>
+<div class="aa6b-row">
+  <b>A</b><span class="aa6b-m" id="aa6b-A"></span><b>B</b><span class="aa6b-m" id="aa6b-B"></span>
+</div>
+<div class="btns" id="aa6b-bs"></div>
+<div class="aa6b-row"><b>AB</b><span class="aa6b-m" id="aa6b-AB"></span><b>BA</b><span class="aa6b-m" id="aa6b-BA"></span></div>
+<canvas id="aa6b-cv" role="img" aria-label="Plano con el núcleo de A y la imagen de B: son rectas por el origen, o todo el plano, o solo el origen. El producto AB es nulo cuando la imagen de B queda dentro del núcleo de A."></canvas>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>núcleo de A</span><span><i style="background:var(--accent)"></i>imagen de B</span></div>
+<p class="hint">AB = O exactamente cuando la imagen de B cabe en el núcleo de A. Cambia las entradas, usa un ejemplo o busca uno al azar (semilla visible, botón «Otra»).</p>
+<div class="readout texto" id="aa6b-out" aria-live="polite"></div></div></section>
+<section><h2>Ideales y anillos cociente</h2><div class="prose"><p>Para fabricar el grupo cociente <span class="math">G/N</span> (<a href="02-lagrange-y-cocientes.html">capítulo 2</a>) no vale cualquier subgrupo: hay que pedir que sea normal, para que las clases se puedan multiplicar sin depender del representante. En un anillo pasa lo mismo, y la condición es más fuerte porque ahora hay que hacer compatibles la suma <b>y</b> el producto.</p></div><div class="analogia"><b>Imagínalo así</b><p>Los números pares son una esponja: sumas dos pares y sigue siendo par, y <b>multiplicas un par por cualquier entero</b> y también sale un par. Por eso se puede trabajar en «par o impar» sin mirar los números en sí. En cambio <span class="math">\mathbb Z</span> dentro de <span class="math">\mathbb Q</span> no absorbe: es cerrado bajo suma y producto, pero <span class="math">\tfrac12\cdot1=\tfrac12</span> se sale. Lo que absorbe a todo el anillo, y no solo a sí mismo, es un ideal.</p></div><div class="enunciado enunciado-definicion" id="c06-ideal"><p class="enunciado-t"><b>Definición 6.9</b> <span class="nombre">(ideal)</span></p><p>Un <b>ideal</b> (<i>ideal</i>) de un anillo <span class="math">R</span> es un subconjunto <span class="math">I\subseteq R</span> tal que <span class="math">(I,+)</span> es un subgrupo de <span class="math">(R,+)</span> y <span class="math">I</span> <b>absorbe productos</b>: <span class="math">ra\in I</span> y <span class="math">ar\in I</span> para todo <span class="math">r\in R</span> y todo <span class="math">a\in I</span>.</p></div><div class="prose"><p>(En un anillo conmutativo basta una de las dos condiciones. <b>Desde aquí, salvo aviso, los anillos son conmutativos</b>, como en el resto del curso.)</p><p>Ejemplos: <span class="math">\{0\}</span> y <span class="math">R</span> son ideales de cualquier anillo; <span class="math">n\mathbb Z</span> es un ideal de <span class="math">\mathbb Z</span>; los polinomios de <span class="math">\mathbb Z[x]</span> con término constante cero forman un ideal. Contraejemplos: <span class="math">\mathbb Z</span> no es un ideal de <span class="math">\mathbb Q</span> (es un <b>subanillo</b>, <i>subring</i>, que es otra cosa), y <span class="math">\{0,1,2\}</span> no es ni subgrupo de <span class="math">\mathbb Z</span>.</p><p>Un ideal es <b>propio</b> (<i>proper ideal</i>) si es distinto de <span class="math">R</span>. Y hay una prueba rápida de cuándo no lo es.</p></div><div class="enunciado enunciado-proposicion" id="c06-ideal-unidad"><p class="enunciado-t"><b>Proposición 6.10</b> <span class="nombre">(un ideal con una unidad es todo el anillo)</span></p><p>Un ideal <span class="math">I</span> de <span class="math">R</span> es igual a <span class="math">R</span> si y solo si contiene el <span class="math">1</span>, si y solo si contiene alguna unidad. En particular, un cuerpo solo tiene los ideales <span class="math">\{0\}</span> y <span class="math">R</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-ideal-unidad">Proposición 6.10</a></summary><p>Si <span class="math">u\in I</span> es unidad, <span class="math">1=u^{-1}u\in I</span>, y entonces <span class="math">r=r\cdot1\in I</span> para todo <span class="math">r\in R</span>. En un cuerpo, un ideal <span class="math">I\ne\{0\}</span> contiene un <span class="math">a\ne0</span>, que es unidad. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La manera de fabricar ideales es partir de unos elementos y hacerlos absorber todo. El <b>ideal generado</b> (<i>generated ideal</i>) por <span class="math">a</span> es <span class="math">(a)=\{ra:r\in R\}</span>, los múltiplos de <span class="math">a</span>, y el generado por <span class="math">a</span> y <span class="math">b</span> es <span class="math">(a,b)=\{ra+sb:r,s\in R\}</span>. Un ideal generado por un solo elemento se llama <b>principal</b> (<i>principal ideal</i>). Se comprueba que son ideales, y que <span class="math">a\mid b</span> equivale a <span class="math">(b)\subseteq(a)</span>: dividir es contener al revés.</p><p>En <span class="math">\mathbb Z</span> todo es principal, y esa es la forma moderna de la identidad de Bézout.</p></div><div class="enunciado enunciado-teorema" id="c06-ideales-z"><p class="enunciado-t"><b>Teorema 6.11</b> <span class="nombre">(los ideales de Z son principales)</span></p><p>Todo ideal de <span class="math">\mathbb Z</span> es de la forma <span class="math">n\mathbb Z=(n)</span> con <span class="math">n\ge0</span>. En particular, <span class="math">(a,b)=(\operatorname{mcd}(a,b))</span>.</p></div><div class="prose"><p>La idea: el menor entero positivo del ideal debe generarlo todo, porque si algo no fuera múltiplo suyo, la división con resto fabricaría un elemento positivo todavía menor.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-ideales-z">Teorema 6.11</a></summary><p>Sea <span class="math">I\ne\{0\}</span> un ideal y <span class="math">n</span> su menor elemento positivo. Todo múltiplo de <span class="math">n</span> está en <span class="math">I</span>. Recíprocamente, si <span class="math">a\in I</span>, la división con resto da <span class="math">a=qn+r</span> con <span class="math">0\le r&lt;n</span>, y <span class="math">r=a-qn\in I</span>; como <span class="math">n</span> es el menor positivo, <span class="math">r=0</span>. Entonces <span class="math">I=(n)</span>. Para <span class="math">(a,b)=(n)</span>: como <span class="math">a,b\in(n)</span>, <span class="math">n</span> divide a ambos, así que <span class="math">n\mid d</span> con <span class="math">d=\operatorname{mcd}(a,b)</span>; y <span class="math">n=ra+sb</span> es un múltiplo de <span class="math">d</span>, de modo que <span class="math">d\mid n</span>. Luego <span class="math">n=d</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplo: <span class="math">(12,18)=(6)</span>, porque <span class="math">6=18-12</span>, <span class="math">12=2\cdot6</span> y <span class="math">18=3\cdot6</span>. En cambio, en <span class="math">\mathbb Z[x]</span> el ideal <span class="math">(2,x)</span>, los polinomios con término constante par, <b>no</b> es principal: ningún polinomio lo genera. Eso se demuestra en el <a href="08-factorizacion-unica.html">capítulo 8</a>, y es la diferencia entre <span class="math">\mathbb Z</span> y <span class="math">\mathbb Z[x]</span>.</p></div><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres rectas de enteros, de menos 36 a 36, una encima de otra. La primera marca en azul los múltiplos de 12; la segunda, en rosa, los múltiplos de 18; la tercera, en verde, los múltiplos de 6. Líneas finas muestran que cada marca de las dos primeras cae sobre una de la tercera. Se cumple 6 igual a 18 menos 12, así que el ideal generado por 12 y 18 es el de 6.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL IDEAL GENERADO POR 12 Y 18 ES EL DE 6</text>
+<path d="M47.599999999999966 80 L752.4000000000001 80" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="26" y="60" class="t t-b t-s" text-anchor="start">12ℤ = (12)</text>
+<circle cx="61.599999999999966" cy="80" r="5" style="fill:var(--accent)"/>
+<circle cx="174.39999999999998" cy="80" r="5" style="fill:var(--accent)"/>
+<circle cx="287.2" cy="80" r="5" style="fill:var(--accent)"/>
+<circle cx="400.0" cy="80" r="5" style="fill:var(--accent)"/>
+<circle cx="512.8" cy="80" r="5" style="fill:var(--accent)"/>
+<circle cx="625.6" cy="80" r="5" style="fill:var(--accent)"/>
+<circle cx="738.4000000000001" cy="80" r="5" style="fill:var(--accent)"/>
+<text x="61.599999999999966" y="102" class="t t-s t-m" text-anchor="middle">-36</text>
+<text x="174.39999999999998" y="102" class="t t-s t-m" text-anchor="middle">-24</text>
+<text x="287.2" y="102" class="t t-s t-m" text-anchor="middle">-12</text>
+<text x="400.0" y="102" class="t t-s t-m" text-anchor="middle">0</text>
+<text x="512.8" y="102" class="t t-s t-m" text-anchor="middle">12</text>
+<text x="625.6" y="102" class="t t-s t-m" text-anchor="middle">24</text>
+<text x="738.4000000000001" y="102" class="t t-s t-m" text-anchor="middle">36</text>
+<path d="M47.599999999999966 160 L752.4000000000001 160" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="26" y="140" class="t t-b t-s" text-anchor="start">18ℤ = (18)</text>
+<circle cx="61.599999999999966" cy="160" r="5" style="fill:var(--c-apl)"/>
+<circle cx="230.79999999999998" cy="160" r="5" style="fill:var(--c-apl)"/>
+<circle cx="400.0" cy="160" r="5" style="fill:var(--c-apl)"/>
+<circle cx="569.2" cy="160" r="5" style="fill:var(--c-apl)"/>
+<circle cx="738.4000000000001" cy="160" r="5" style="fill:var(--c-apl)"/>
+<text x="61.599999999999966" y="182" class="t t-s t-m" text-anchor="middle">-36</text>
+<text x="230.79999999999998" y="182" class="t t-s t-m" text-anchor="middle">-18</text>
+<text x="400.0" y="182" class="t t-s t-m" text-anchor="middle">0</text>
+<text x="569.2" y="182" class="t t-s t-m" text-anchor="middle">18</text>
+<text x="738.4000000000001" y="182" class="t t-s t-m" text-anchor="middle">36</text>
+<path d="M47.599999999999966 250 L752.4000000000001 250" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="26" y="230" class="t t-b t-s" text-anchor="start">(12, 18) = (6)</text>
+<circle cx="61.599999999999966" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="118.0" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="174.39999999999998" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="230.79999999999998" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="287.2" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="343.6" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="400.0" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="456.4" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="512.8" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="569.2" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="625.6" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="682.0" cy="250" r="5" style="fill:var(--good)"/>
+<circle cx="738.4000000000001" cy="250" r="5" style="fill:var(--good)"/>
+<text x="61.599999999999966" y="272" class="t t-s t-m" text-anchor="middle">-36</text>
+<text x="118.0" y="272" class="t t-s t-m" text-anchor="middle">-30</text>
+<text x="174.39999999999998" y="272" class="t t-s t-m" text-anchor="middle">-24</text>
+<text x="230.79999999999998" y="272" class="t t-s t-m" text-anchor="middle">-18</text>
+<text x="287.2" y="272" class="t t-s t-m" text-anchor="middle">-12</text>
+<text x="343.6" y="272" class="t t-s t-m" text-anchor="middle">-6</text>
+<text x="400.0" y="272" class="t t-s t-m" text-anchor="middle">0</text>
+<text x="456.4" y="272" class="t t-s t-m" text-anchor="middle">6</text>
+<text x="512.8" y="272" class="t t-s t-m" text-anchor="middle">12</text>
+<text x="569.2" y="272" class="t t-s t-m" text-anchor="middle">18</text>
+<text x="625.6" y="272" class="t t-s t-m" text-anchor="middle">24</text>
+<text x="682.0" y="272" class="t t-s t-m" text-anchor="middle">30</text>
+<text x="738.4000000000001" y="272" class="t t-s t-m" text-anchor="middle">36</text>
+<path d="M61.599999999999966 87 L61.599999999999966 243" class="ln" style="stroke:var(--accent);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M174.39999999999998 87 L174.39999999999998 243" class="ln" style="stroke:var(--accent);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M287.2 87 L287.2 243" class="ln" style="stroke:var(--accent);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M400.0 87 L400.0 243" class="ln" style="stroke:var(--accent);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M512.8 87 L512.8 243" class="ln" style="stroke:var(--accent);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M625.6 87 L625.6 243" class="ln" style="stroke:var(--accent);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M738.4000000000001 87 L738.4000000000001 243" class="ln" style="stroke:var(--accent);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M61.599999999999966 167 L61.599999999999966 243" class="ln" style="stroke:var(--c-apl);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M230.79999999999998 167 L230.79999999999998 243" class="ln" style="stroke:var(--c-apl);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M400.0 167 L400.0 243" class="ln" style="stroke:var(--c-apl);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M569.2 167 L569.2 243" class="ln" style="stroke:var(--c-apl);stroke-width:0.8" stroke-dasharray="2 4"/>
+<path d="M738.4000000000001 167 L738.4000000000001 243" class="ln" style="stroke:var(--c-apl);stroke-width:0.8" stroke-dasharray="2 4"/>
+<text x="380" y="306" class="t t-s" text-anchor="middle">6 = 18 − 12 = 1·18 + (−1)·12: cada múltiplo de 6 se alcanza sumando múltiplos de 12 y de 18</text>
+</svg></div><figcaption><b>El ideal generado por 12 y 18 es el de 6.</b> Tres rectas de enteros, de <span class="math">-36</span> a <span class="math">36</span>, una encima de otra. La primera marca los múltiplos de 12 (<span class="math">12\mathbb Z</span>) en azul; la segunda, los múltiplos de 18 (<span class="math">18\mathbb Z</span>) en rosa; la tercera, los múltiplos de 6 en verde. Líneas finas muestran que cada marca de las dos primeras cae sobre una de la tercera, y que sumando una de cada una se llega a todas las marcas de la tercera: <span class="math">6=18-12</span>.</figcaption></figure><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ideales de Z: elige números y mira el ideal que generan como los múltiplos de su máximo común divisor</h3></div><p class="hint">Elige dos o tres enteros <span class="math">a</span>, <span class="math">b</span> y <span class="math">c</span> (el tercero puede ser 0). Sobre la recta de los enteros se marcan sus múltiplos y, en verde, el ideal que generan. La lectura da el generador, el mcd, una combinación <span class="math">ua+vb=d</span> obtenida con Euclides y comprueba que <span class="math">d</span> divide a cada elemento del ideal que se prueba.</p><style>
+[id="06-lab-3"] .aa6c-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+[id="06-lab-3"] .aa6c-f input[type=number]{width:4.6em;font:600 .95rem var(--f-mono);padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="06-lab-3"] canvas{max-width:100%}
+</style>
+<div class="aa6c-f">
+  <span>a = <input type="number" id="aa6c-a" value="12" step="1"></span>
+  <span>b = <input type="number" id="aa6c-b" value="18" step="1"></span>
+  <span>c = <input type="number" id="aa6c-c" value="0" step="1"></span>
+  <span>¿está t en el ideal? t = <input type="number" id="aa6c-t" value="30" step="1"></span>
+</div>
+<canvas id="aa6c-cv" role="img" aria-label="Rectas de enteros con los múltiplos de a, de b y de c, y debajo, en verde, el ideal que generan: los múltiplos de su máximo común divisor"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>múltiplos de a</span><span><i style="background:var(--c-apl)"></i>múltiplos de b</span><span><i style="background:var(--warm)"></i>múltiplos de c</span><span><i style="background:var(--good)"></i>el ideal (a, b, c)</span></div>
+<p class="hint">El ideal (a, b, c) es el conjunto de todas las combinaciones ra + sb + tc. La recta verde muestra que son exactamente los múltiplos de un solo número.</p>
+<div class="readout texto" id="aa6c-out" aria-live="polite"></div></div><div class="prose"><p>Y ahora, el cociente.</p></div><div class="enunciado enunciado-definicion" id="c06-cociente"><p class="enunciado-t"><b>Definición 6.12</b> <span class="nombre">(anillo cociente)</span></p><p>Sea <span class="math">I</span> un ideal de <span class="math">R</span>. El <b>anillo cociente</b> (<i>quotient ring</i>) <span class="math">R/I</span> es el conjunto de las clases <span class="math">a+I</span> con las operaciones</p><div class="math-display" id="eq:c06-operaciones">(a+I)+(b+I)=(a+b)+I,\qquad (a+I)(b+I)=ab+I.\tag{6.2}</div><p>Su cero es <span class="math">0+I=I</span> y su uno es <span class="math">1+I</span>. Se tiene <span class="math">a+I=b+I</span> si y solo si <span class="math">a-b\in I</span>.</p></div><div class="prose"><p>Dos clases coinciden cuando difieren en un elemento del ideal: es la congruencia módulo <span class="math">I</span> del <a href="02-lagrange-y-cocientes.html">capítulo 2</a>, aplicada al grupo <span class="math">(R,+)</span>.</p></div><div class="enunciado enunciado-teorema" id="c06-cociente-anillo"><p class="enunciado-t"><b>Teorema 6.13</b> <span class="nombre">(R/I es un anillo)</span></p><p>Las operaciones de <a class="ref" href="#eq:c06-operaciones">(6.2)</a> están bien definidas y hacen de <span class="math">R/I</span> un anillo. Si <span class="math">R</span> es conmutativo, <span class="math">R/I</span> lo es.</p></div><div class="prose"><p>La idea: la suma funciona porque <span class="math">I</span> es subgrupo de un grupo abeliano; el producto, porque <span class="math">I</span> absorbe.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-cociente-anillo">Teorema 6.13</a></summary><p>Para la suma ya está en <a class="ref" href="02-lagrange-y-cocientes.html#c02-cociente">Teorema 2.11</a>, porque en un grupo abeliano todo subgrupo es normal. Para el producto, supón <span class="math">a+I=a'+I</span> y <span class="math">b+I=b'+I</span>, es decir, <span class="math">a'=a+i</span> y <span class="math">b'=b+j</span> con <span class="math">i,j\in I</span>. Entonces</p><div class="math-display">a'b'=ab+aj+ib+ij,</div><p>y los tres últimos sumandos están en <span class="math">I</span> porque <span class="math">I</span> absorbe: <span class="math">aj\in I</span>, <span class="math">ib\in I</span>, <span class="math">ij\in I</span>. Así <span class="math">a'b'-ab\in I</span>. Los axiomas de anillo (asociativa, distributiva, <span class="math">1+I</span> neutro) se heredan de <span class="math">R</span> porque cada identidad en <span class="math">R/I</span> es la identidad de <span class="math">R</span> entre representantes. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplos. Con <span class="math">R=\mathbb Z</span> e <span class="math">I=(n)</span> sale <b><span class="math">\mathbb Z/n\mathbb Z</span></b>: el anillo de los relojes es un cociente. Con <span class="math">R=\mathbb Z[x]</span> e <span class="math">I=(2)</span> las clases son los polinomios con los coeficientes tomados módulo 2, es decir, polinomios con coeficientes en <span class="math">\mathbb Z/2\mathbb Z</span>. El cociente <span class="math">\mathbb R[x]/(x^2+1)</span> es el que, en el <a href="09-anillo-de-polinomios.html">capítulo 9</a>, resulta ser <span class="math">\mathbb C</span>: se obliga a <span class="math">x^2=-1</span>.</p></div><figure class="fig fig-esquema" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Los enteros de menos 6 a 11 escritos en seis columnas, una por cada resto 0, 1, 2, 3, 4, 5; cada columna es una clase módulo 6 y tiene su color. Debajo, un ejemplo de buena definición: 7 y 1 están en la misma columna, 9 y 3 también; 7 más 9 es 16 y 1 más 3 es 4, ambos en la columna del 4; 7 por 9 es 63 y 1 por 3 es 3, ambos en la columna del 3.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS CLASES DE ℤ/(6): CADA COLUMNA ES UNA CLASE</text>
+<rect x="40" y="100" width="112" height="40" rx="8" class="caja c-red"/>
+<text x="96.0" y="126" class="t" text-anchor="middle">-6</text>
+<rect x="156" y="100" width="112" height="40" rx="8" class="caja c-enl"/>
+<text x="212.0" y="126" class="t" text-anchor="middle">-5</text>
+<rect x="272" y="100" width="112" height="40" rx="8" class="caja c-fis"/>
+<text x="328.0" y="126" class="t" text-anchor="middle">-4</text>
+<rect x="388" y="100" width="112" height="40" rx="8" class="caja c-tra"/>
+<text x="444.0" y="126" class="t" text-anchor="middle">-3</text>
+<rect x="504" y="100" width="112" height="40" rx="8" class="caja c-apl"/>
+<text x="560.0" y="126" class="t" text-anchor="middle">-2</text>
+<rect x="620" y="100" width="112" height="40" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="676.0" y="126" class="t" text-anchor="middle">-1</text>
+<rect x="40" y="144" width="112" height="40" rx="8" class="caja c-red"/>
+<text x="96.0" y="170" class="t" text-anchor="middle">0</text>
+<rect x="156" y="144" width="112" height="40" rx="8" class="caja c-enl"/>
+<text x="212.0" y="170" class="t t-b" text-anchor="middle">1</text>
+<rect x="272" y="144" width="112" height="40" rx="8" class="caja c-fis"/>
+<text x="328.0" y="170" class="t" text-anchor="middle">2</text>
+<rect x="388" y="144" width="112" height="40" rx="8" class="caja c-tra"/>
+<text x="444.0" y="170" class="t t-b" text-anchor="middle">3</text>
+<rect x="504" y="144" width="112" height="40" rx="8" class="caja c-apl"/>
+<text x="560.0" y="170" class="t t-b" text-anchor="middle">4</text>
+<rect x="620" y="144" width="112" height="40" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="676.0" y="170" class="t" text-anchor="middle">5</text>
+<rect x="40" y="188" width="112" height="40" rx="8" class="caja c-red"/>
+<text x="96.0" y="214" class="t" text-anchor="middle">6</text>
+<rect x="156" y="188" width="112" height="40" rx="8" class="caja c-enl"/>
+<text x="212.0" y="214" class="t t-b" text-anchor="middle">7</text>
+<rect x="272" y="188" width="112" height="40" rx="8" class="caja c-fis"/>
+<text x="328.0" y="214" class="t" text-anchor="middle">8</text>
+<rect x="388" y="188" width="112" height="40" rx="8" class="caja c-tra"/>
+<text x="444.0" y="214" class="t t-b" text-anchor="middle">9</text>
+<rect x="504" y="188" width="112" height="40" rx="8" class="caja c-apl"/>
+<text x="560.0" y="214" class="t" text-anchor="middle">10</text>
+<rect x="620" y="188" width="112" height="40" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="676.0" y="214" class="t" text-anchor="middle">11</text>
+<text x="96.0" y="84" class="t t-b t-s" text-anchor="middle">0 + (6)</text>
+<text x="212.0" y="84" class="t t-b t-s" text-anchor="middle">1 + (6)</text>
+<text x="328.0" y="84" class="t t-b t-s" text-anchor="middle">2 + (6)</text>
+<text x="444.0" y="84" class="t t-b t-s" text-anchor="middle">3 + (6)</text>
+<text x="560.0" y="84" class="t t-b t-s" text-anchor="middle">4 + (6)</text>
+<text x="676.0" y="84" class="t t-b t-s" text-anchor="middle">5 + (6)</text>
+<rect x="154" y="142" width="116" height="44" rx="9" class="caja" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<rect x="154" y="186" width="116" height="44" rx="9" class="caja" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<rect x="386" y="142" width="116" height="44" rx="9" class="caja" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<rect x="386" y="186" width="116" height="44" rx="9" class="caja" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<rect x="502" y="142" width="116" height="44" rx="9" class="caja" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<text x="40" y="262" class="t t-b" text-anchor="start">Buena definición</text>
+<text x="40" y="288" class="t t-s" text-anchor="start">7 y 1 son la misma clase (7 − 1 = 6); 9 y 3 también.</text>
+<text x="40" y="310" class="t t-s" text-anchor="start">7 + 9 = 16 y 1 + 3 = 4: caen en la misma columna, la del 4.</text>
+<text x="40" y="332" class="t t-s" text-anchor="start">7 · 9 = 63 y 1 · 3 = 3: caen en la misma columna, la del 3.</text>
+</svg></div><figcaption><b>Las clases de <span class="math">\mathbb Z/(6)</span>.</b> Los enteros de <span class="math">-6</span> a <span class="math">11</span> escritos en seis columnas, una por cada resto <span class="math">0,1,2,3,4,5</span>; cada columna es una clase <span class="math">a+(6)</span> y tiene su color. Debajo, un ejemplo de buena definición: <span class="math">7</span> y <span class="math">1</span> están en la misma columna, <span class="math">9</span> y <span class="math">3</span> también; <span class="math">7+9=16</span> y <span class="math">1+3=4</span> caen en la misma columna (la del 4), y <span class="math">7\cdot9=63</span> y <span class="math">1\cdot3=3</span> caen ambos en la del 3.</figcaption></figure></section>
+<section><h2>Homomorfismos de anillos y el teorema de isomorfismo</h2><div class="prose"><p>Los homomorfismos de grupos (<a href="03-homomorfismos.html">capítulo 3</a>) son las funciones que respetan la operación. Los de anillos respetan las dos y el uno. Aquí aparece la razón profunda de los ideales: son exactamente los núcleos, y de ahí sale el <b>teorema de isomorfismo</b> (<i>isomorphism theorem</i>).</p></div><div class="enunciado enunciado-definicion" id="c06-homomorfismo"><p class="enunciado-t"><b>Definición 6.14</b> <span class="nombre">(homomorfismo de anillos)</span></p><p>Un <b>homomorfismo de anillos</b> (<i>ring homomorphism</i>) es una función <span class="math">f\colon R\to S</span> con <span class="math">f(a+b)=f(a)+f(b)</span>, <span class="math">f(ab)=f(a)f(b)</span> y <span class="math">f(1)=1</span>. Su <b>núcleo</b> es <span class="math">\ker f=\{a:f(a)=0\}</span> y su <b>imagen</b> <span class="math">\operatorname{Im}f=f(R)</span>. Un <b>isomorfismo</b> es un homomorfismo biyectivo, y se escribe <span class="math">R\cong S</span>.</p></div><div class="prose"><p>La condición <span class="math">f(1)=1</span> no es un capricho: la función <span class="math">\mathbb Z\to\mathbb Z\times\mathbb Z</span>, <span class="math">n\mapsto(n,0)</span> respeta suma y producto y no es un homomorfismo de anillos, porque <span class="math">1\mapsto(1,0)\ne(1,1)</span>.</p><p>Ejemplos: la reducción <span class="math">\mathbb Z\to\mathbb Z/n\mathbb Z</span>, con núcleo <span class="math">(n)</span>; la evaluación <span class="math">\mathbb Z[x]\to\mathbb Z</span>, <span class="math">f\mapsto f(0)</span>, con núcleo <span class="math">(x)</span>; y <span class="math">x\mapsto x\bmod4</span> de <span class="math">\mathbb Z/12\mathbb Z</span> a <span class="math">\mathbb Z/4\mathbb Z</span>, el mismo homomorfismo del <a href="03-homomorfismos.html">capítulo 3</a> ahora con su producto, con núcleo <span class="math">\{0,4,8\}</span>. Un contraejemplo: <span class="math">f(x)=x^2</span> de <span class="math">\mathbb Z</span> en sí mismo respeta el producto, pero <span class="math">(a+b)^2\ne a^2+b^2</span>.</p></div><div class="enunciado enunciado-proposicion" id="c06-nucleo-ideal"><p class="enunciado-t"><b>Proposición 6.15</b> <span class="nombre">(el núcleo es un ideal)</span></p><p>El núcleo de un homomorfismo de anillos <span class="math">f\colon R\to S</span> es un ideal de <span class="math">R</span>, y la imagen es un subanillo de <span class="math">S</span>. Además, <span class="math">f</span> es inyectivo si y solo si <span class="math">\ker f=\{0\}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-nucleo-ideal">Proposición 6.15</a></summary><p><span class="math">\ker f</span> es subgrupo de <span class="math">(R,+)</span> por <a class="ref" href="03-homomorfismos.html#c03-nucleo">Teorema 3.6</a>. Si <span class="math">a\in\ker f</span> y <span class="math">r\in R</span>, <span class="math">f(ra)=f(r)f(a)=f(r)\cdot0=0</span>, así que <span class="math">ra\in\ker f</span>. La imagen es cerrada bajo suma y producto y contiene a <span class="math">f(1)=1</span>. Y <span class="math">f(a)=f(b)\iff a-b\in\ker f</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Recíprocamente, <b>todo ideal es un núcleo</b>: el de la reducción <span class="math">R\to R/I</span>, <span class="math">a\mapsto a+I</span>. Los ideales son, ni más ni menos, los núcleos de los homomorfismos.</p></div><div class="enunciado enunciado-teorema" id="c06-iso-anillos"><p class="enunciado-t"><b>Teorema 6.16</b> <span class="nombre">(teorema de isomorfismo para anillos)</span></p><p>Si <span class="math">f\colon R\to S</span> es un homomorfismo de anillos, entonces</p><div class="math-display">R/\ker f\;\cong\;\operatorname{Im}f,\qquad a+\ker f\;\longmapsto\;f(a).</div></div><div class="prose"><p>La idea: <span class="math">f</span> no distingue elementos que difieren en el núcleo, y eso es exactamente lo que el cociente identifica.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-iso-anillos">Teorema 6.16</a></summary><p>Sea <span class="math">K=\ker f</span> y <span class="math">\bar f(a+K)=f(a)</span>. Está bien definida e inyectiva a la vez: <span class="math">a+K=b+K\iff a-b\in K\iff f(a)=f(b)</span>. Es sobreyectiva sobre <span class="math">\operatorname{Im}f</span> por definición. Respeta suma y producto porque <span class="math">f</span> lo hace: <span class="math">\bar f((a+K)(b+K))=f(ab)=f(a)f(b)</span>, y <span class="math">\bar f(1+K)=1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos consecuencias. La evaluación en cero, <span class="math">\mathbb Z[x]\to\mathbb Z</span>, es sobreyectiva con núcleo <span class="math">(x)</span>, así que <span class="math">\mathbb Z[x]/(x)\cong\mathbb Z</span>: apagar <span class="math">x</span> deja los enteros. Y la reducción <span class="math">\mathbb Z/12\mathbb Z\to\mathbb Z/4\mathbb Z</span> da <span class="math">(\mathbb Z/12\mathbb Z)/\{0,4,8\}\cong\mathbb Z/4\mathbb Z</span>, el primer y el tercer teoremas de isomorfismo (<a href="03-homomorfismos.html">capítulo 3</a>) en pequeño.</p></div><figure class="fig fig-esquema" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="El triángulo del teorema de isomorfismo. Arriba a la izquierda el anillo R; abajo a la izquierda el cociente R sobre el núcleo de f; a la derecha el anillo S. Una flecha larga f va de R a S, una flecha vertical pi baja de R al cociente y una flecha inclinada f barra va del cociente a S y es inyectiva. Abajo, el caso R igual a Z de x, f evaluar en cero, S igual a Z, núcleo igual al ideal generado por x, que da Z de x módulo x isomorfo a Z.">
+<defs><marker id="m06-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m06-d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">TEOREMA DE ISOMORFISMO PARA ANILLOS</text>
+<rect x="70" y="56" width="150" height="56" rx="12" class="caja c-red"/>
+<text x="145" y="90" class="t t-b" text-anchor="middle">R</text>
+<rect x="540" y="56" width="150" height="56" rx="12" class="caja c-enl"/>
+<text x="615" y="90" class="t t-b" text-anchor="middle">S</text>
+<rect x="55" y="220" width="180" height="56" rx="12" class="caja c-fis"/>
+<text x="145" y="254" class="t t-b" text-anchor="middle">R / ker f</text>
+<path d="M222 84 L538 84" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m06-d6-accent)"/>
+<text x="380" y="74" class="t t-b" text-anchor="middle">f (homomorfismo)</text>
+<path d="M145 114 L145 218" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m06-d6-accent)"/>
+<text x="158" y="170" class="t t-s" text-anchor="start">π: a ↦ a + ker f</text>
+<path d="M237 240 L560 116" class="ln" style="stroke:var(--good);stroke-width:2.4" stroke-dasharray="7 5" marker-end="url(#m06-d6-good)"/>
+<text x="430" y="196" class="t t-b" text-anchor="start">f̄: a + ker f ↦ f(a)</text>
+<text x="430" y="214" class="t t-s t-m" text-anchor="start">inyectiva, con imagen Im f</text>
+<rect x="30" y="308" width="700" height="76" rx="12" class="caja"/>
+<text x="380" y="334" class="t t-b" text-anchor="middle">Caso R = ℤ[x], f = «evaluar en 0», S = ℤ</text>
+<text x="380" y="358" class="t t-s" text-anchor="middle">ker f = (x), así que f̄: ℤ[x]/(x) → ℤ es un isomorfismo</text>
+<text x="380" y="376" class="t t-s t-m" text-anchor="middle">(apagar x deja los enteros)</text>
+</svg></div><figcaption><b>El triángulo del teorema de isomorfismo.</b> Un triángulo de tres anillos. Arriba a la izquierda, <span class="math">R</span>; abajo a la izquierda, <span class="math">R/\ker f</span>; a la derecha, <span class="math">S</span>. Una flecha horizontal larga, <span class="math">f</span>, va de <span class="math">R</span> a <span class="math">S</span>; una flecha vertical, <span class="math">\pi</span> («reducir»), baja de <span class="math">R</span> a <span class="math">R/\ker f</span>; una flecha inclinada, <span class="math">\bar f</span>, va de <span class="math">R/\ker f</span> a <span class="math">S</span> y es inyectiva. Abajo, el caso <span class="math">R=\mathbb Z[x]</span>, <span class="math">f=</span> evaluar en 0, <span class="math">S=\mathbb Z</span>, <span class="math">\ker f=(x)</span>, así que <span class="math">\bar f\colon\mathbb Z[x]/(x)\to\mathbb Z</span> es un isomorfismo.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c06-cuerpo-inyectivo"><p class="enunciado-t"><b>Proposición 6.17</b> <span class="nombre">(un homomorfismo desde un cuerpo es inyectivo)</span></p><p>Si <span class="math">f\colon K\to S</span> es un homomorfismo de anillos, <span class="math">K</span> es un cuerpo y <span class="math">S\ne\{0\}</span>, entonces <span class="math">f</span> es inyectivo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-cuerpo-inyectivo">Proposición 6.17</a></summary><p><span class="math">\ker f</span> es un ideal de <span class="math">K</span> (<a class="ref" href="#c06-nucleo-ideal">Proposición 6.15</a>), así que es <span class="math">\{0\}</span> o <span class="math">K</span> (<a class="ref" href="#c06-ideal-unidad">Proposición 6.10</a>). No es <span class="math">K</span>, porque <span class="math">f(1)=1\ne0</span> en <span class="math">S\ne\{0\}</span>. Luego <span class="math">\ker f=\{0\}</span> y <span class="math">f</span> es inyectivo, de nuevo por <a class="ref" href="#c06-nucleo-ideal">Proposición 6.15</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="06-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un homomorfismo de anillos: manda cada matriz triangular a su diagonal y mira que el núcleo, las estrictamente triangulares, absorbe los productos</h3></div><p class="hint">Las matrices triangulares superiores <span class="math">\begin{pmatrix}a&amp;b\\0&amp;d\end{pmatrix}</span> forman un anillo <span class="math">T</span>. Elige dos y la función <span class="math">f(M)=(a,d)</span>, que las manda a su diagonal. La lectura comprueba que <span class="math">f(MM')=f(M)f(M')</span> y que <span class="math">f(M+M')=f(M)+f(M')</span>. Después elige una matriz del núcleo, con diagonal 0, y mira que al multiplicarla por cualquier otra, por la izquierda o por la derecha, el resultado sigue en el núcleo.</p><style>
+[id="06-lab-4"] .aa6d-m{display:inline-grid;grid-template-columns:repeat(2,3.2em);gap:4px;padding:5px 9px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;vertical-align:middle}
+[id="06-lab-4"] .aa6d-m input{width:100%;box-sizing:border-box;font:600 .92rem var(--f-mono);padding:3px 1px;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="06-lab-4"] .aa6d-m span{text-align:center;padding:4px 1px;border-radius:5px;font:600 .92rem var(--f-mono)}
+[id="06-lab-4"] .aa6d-m .d{background:var(--accent-soft)}
+[id="06-lab-4"] .aa6d-m .k{background:var(--warm-soft);color:var(--warm)}
+[id="06-lab-4"] .aa6d-m .z{color:var(--muted)}
+[id="06-lab-4"] .aa6d-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0}
+[id="06-lab-4"] canvas{max-width:100%}
+</style>
+<div class="aa6d-row"><b>M</b><span class="aa6d-m" id="aa6d-M"></span><b>M′</b><span class="aa6d-m" id="aa6d-N"></span>
+  <b>M·M′</b><span class="aa6d-m" id="aa6d-P"></span></div>
+<div class="aa6d-row"><b>Núcleo: K = (0 k; 0 0), k =</b><input type="number" id="aa6d-k" min="-3" max="3" step="1" value="2" style="width:4em;font:600 .95rem var(--f-mono);padding:3px">
+  <b>K·M</b><span class="aa6d-m" id="aa6d-KM"></span><b>M·K</b><span class="aa6d-m" id="aa6d-MK"></span></div>
+<canvas id="aa6d-cv" role="img" aria-label="Plano de las diagonales (a, d): los puntos f(M), f(M') y el producto, que coincide con el producto de las diagonales; el origen es la diagonal del núcleo"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>f(M)</span><span><i style="background:var(--c-apl)"></i>f(M′)</span><span><i style="background:var(--good)"></i>f(M·M′) = f(M)·f(M′)</span><span><i style="background:var(--warm)"></i>f(K) = (0, 0)</span></div>
+<p class="hint">Cambia las entradas de M y M′ (enteros de −3 a 3). La función f toma la diagonal (a, d) de una matriz triangular superior.</p>
+<div class="readout texto" id="aa6d-out" aria-live="polite"></div></div></section>
+<section><h2>Ideales primos e ideales maximales</h2><div class="prose"><p>En <span class="math">\mathbb Z</span>, <span class="math">(6)</span> y <span class="math">(5)</span> se comportan distinto. El 6 se puede partir: <span class="math">2\cdot3\in(6)</span> sin que 2 ni 3 estén en <span class="math">(6)</span>. El 5 no: si 5 divide a un producto, divide a un factor, el lema de Euclides. Eso se vuelve una definición. Hay una segunda propiedad, de otra clase: el <span class="math">(6)</span> está dentro de <span class="math">(2)</span> y de <span class="math">(3)</span>, así que todavía quedan ideales más grandes por encima; el <span class="math">(5)</span> solo tiene encima al total, <span class="math">(1)=\mathbb Z</span>.</p></div><div class="enunciado enunciado-definicion" id="c06-primo-maximal"><p class="enunciado-t"><b>Definición 6.18</b> <span class="nombre">(ideal primo e ideal maximal)</span></p><p>Sea <span class="math">R</span> conmutativo. Un ideal <span class="math">P</span> es <b>primo</b> (<i>prime ideal</i>) si <span class="math">P\ne R</span> y, siempre que <span class="math">ab\in P</span>, se tiene <span class="math">a\in P</span> o <span class="math">b\in P</span>. Un ideal <span class="math">M</span> es <b>maximal</b> (<i>maximal ideal</i>) si <span class="math">M\ne R</span> y no hay ningún ideal <span class="math">J</span> con <span class="math">M\subsetneq J\subsetneq R</span>.</p></div><div class="prose"><p>Ejemplos en <span class="math">\mathbb Z</span>. <span class="math">(p)</span> con <span class="math">p</span> primo es primo (lema de Euclides) y maximal: los ideales que lo contienen son <span class="math">(d)</span> con <span class="math">d\mid p</span>, o sea <span class="math">(1)</span> y <span class="math">(p)</span>. <span class="math">(6)</span> no es primo (<span class="math">2\cdot3\in(6)</span>) ni maximal (<span class="math">(6)\subsetneq(2)\subsetneq\mathbb Z</span>). <span class="math">(0)</span> sí es primo, porque <span class="math">\mathbb Z</span> no tiene divisores de cero, y no es maximal, porque <span class="math">(0)\subsetneq(2)</span>. En general, en <span class="math">\mathbb Z</span>, <span class="math">(n)</span> es maximal si y solo si <span class="math">n</span> es primo.</p></div><figure class="fig fig-mapa" id="06-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Diagrama de Hasse de los ideales de Z que contienen al ideal generado por 30, ordenados por inclusión con el más grande arriba. Arriba, el ideal 1, que es todo Z. En el segundo nivel, los maximales, generados por 2, 3 y 5. En el tercero, los generados por 6, 10 y 15. Abajo, el generado por 30. Cada línea es una inclusión: el ideal de 6 está dentro del de 2 porque 2 divide a 6.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS IDEALES DE ℤ QUE CONTIENEN A (30)</text>
+<path d="M380 80 L140 142" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M380 80 L380 142" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M380 80 L620 142" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M140 178 L140 244" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M380 178 L140 244" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M140 178 L380 244" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M620 178 L380 244" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M380 178 L620 244" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M620 178 L620 244" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M140 280 L380 342" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M380 280 L380 342" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M620 280 L380 342" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<rect x="344" y="44" width="72" height="36" rx="18" class="caja c-tra"/>
+<text x="380" y="67" class="t t-b" text-anchor="middle">(1)</text>
+<rect x="104" y="142" width="72" height="36" rx="18" class="caja c-red"/>
+<text x="140" y="165" class="t t-b" text-anchor="middle">(2)</text>
+<rect x="344" y="142" width="72" height="36" rx="18" class="caja c-red"/>
+<text x="380" y="165" class="t t-b" text-anchor="middle">(3)</text>
+<rect x="584" y="142" width="72" height="36" rx="18" class="caja c-red"/>
+<text x="620" y="165" class="t t-b" text-anchor="middle">(5)</text>
+<rect x="104" y="244" width="72" height="36" rx="18" class="caja"/>
+<text x="140" y="267" class="t t-b" text-anchor="middle">(6)</text>
+<rect x="344" y="244" width="72" height="36" rx="18" class="caja"/>
+<text x="380" y="267" class="t t-b" text-anchor="middle">(10)</text>
+<rect x="584" y="244" width="72" height="36" rx="18" class="caja"/>
+<text x="620" y="267" class="t t-b" text-anchor="middle">(15)</text>
+<rect x="344" y="342" width="72" height="36" rx="18" class="caja c-fis"/>
+<text x="380" y="365" class="t t-b" text-anchor="middle">(30)</text>
+<text x="740" y="166" class="t t-s t-b k-red" text-anchor="end">maximales</text>
+<text x="740" y="184" class="t t-s t-m" text-anchor="end">(cociente: cuerpo)</text>
+<text x="30" y="62" class="t t-s t-m" text-anchor="start">todo ℤ</text>
+</svg></div><figcaption><b>Los ideales de Z que contienen a <span class="math">(30)</span>.</b> Un diagrama de Hasse de ideales ordenados por inclusión, con el más grande arriba. Arriba, <span class="math">(1)=\mathbb Z</span>. En el segundo nivel, los maximales <span class="math">(2)</span>, <span class="math">(3)</span> y <span class="math">(5)</span>. En el tercero, <span class="math">(6)</span>, <span class="math">(10)</span> y <span class="math">(15)</span>. Abajo, <span class="math">(30)</span>. Cada línea es una inclusión, y se lee como la divisibilidad al revés: <span class="math">(6)\subset(2)</span> porque <span class="math">2\mid6</span>. Los tres ideales de la fila de los maximales van resaltados.</figcaption></figure><div class="prose"><p>En <span class="math">\mathbb Z[x]</span> los dos conceptos se separan. <span class="math">(x)</span> es <b>primo</b>: si <span class="math">fg</span> tiene término constante cero, alguno de los dos factores lo tiene. Pero <b>no es maximal</b>:</p><div class="math-display">(x)\subsetneq(2,x)\subsetneq\mathbb Z[x],</div><p>porque <span class="math">2\in(2,x)\setminus(x)</span> y <span class="math">1\notin(2,x)</span> (todos sus polinomios tienen término constante par). En cambio, <span class="math">(2,x)</span> sí es maximal, como se verá en un momento.</p></div></section>
+<section><h2>R/I es dominio si I es primo, y cuerpo si I es maximal</h2><div class="prose"><p>Las dos propiedades del ideal se leen en el cociente, y es la respuesta a la pregunta con que empezó el capítulo.</p></div><div class="enunciado enunciado-teorema" id="c06-cociente-primo-maximal"><p class="enunciado-t"><b>Teorema 6.19</b> <span class="nombre">(el cociente de un ideal primo o maximal)</span></p><p>Sea <span class="math">R</span> un anillo conmutativo e <span class="math">I\ne R</span> un ideal. Entonces:</p><p>(a) <span class="math">R/I</span> es un dominio de integridad si y solo si <span class="math">I</span> es primo;</p><p>(b) <span class="math">R/I</span> es un cuerpo si y solo si <span class="math">I</span> es maximal.</p></div><div class="prose"><p>La idea: en <span class="math">R/I</span>, «<span class="math">ab=0</span>» quiere decir «<span class="math">ab\in I</span>»; si esto fuerza «<span class="math">a\in I</span> o <span class="math">b\in I</span>», el cociente no tiene divisores de cero. Y para el inverso, si <span class="math">a\notin I</span>, el ideal <span class="math">I+(a)</span> es mayor que <span class="math">I</span> y, por maximalidad, contiene al <span class="math">1</span>: eso es un inverso.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-cociente-primo-maximal">Teorema 6.19</a></summary><p>(a) <span class="math">R/I</span> es conmutativo con <span class="math">1+I\ne0+I</span> porque <span class="math">1\notin I</span>. Además <span class="math">(a+I)(b+I)=0+I</span> significa <span class="math">ab\in I</span>. Entonces «<span class="math">ab\in I\Rightarrow a\in I</span> o <span class="math">b\in I</span>» dice exactamente «<span class="math">(a+I)(b+I)=0\Rightarrow a+I=0</span> o <span class="math">b+I=0</span>».</p><p>(b) Si <span class="math">I</span> es maximal y <span class="math">a+I\ne0</span>, es decir <span class="math">a\notin I</span>, el conjunto <span class="math">J=\{i+ra:i\in I,\ r\in R\}</span> es un ideal que contiene a <span class="math">I</span> y a <span class="math">a</span>, así que <span class="math">I\subsetneq J</span> y, por maximalidad, <span class="math">J=R</span>. Luego <span class="math">1=i+ra</span> y <span class="math">(r+I)(a+I)=ra+I=1+I</span>: <span class="math">a+I</span> tiene inverso. Recíprocamente, supón que <span class="math">R/I</span> es un cuerpo y que <span class="math">I\subsetneq J</span> con <span class="math">J</span> un ideal. Sea <span class="math">a\in J\setminus I</span>. Como <span class="math">a+I\ne0</span> tiene inverso, hay un <span class="math">b</span> con <span class="math">ab-1\in I\subseteq J</span>; y <span class="math">ab\in J</span>. Entonces <span class="math">1=ab-(ab-1)\in J</span>, y <span class="math">J=R</span> por <a class="ref" href="#c06-ideal-unidad">Proposición 6.10</a>. Así <span class="math">I</span> es maximal. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c06-maximal-primo"><p class="enunciado-t"><b>Corolario 6.20</b> <span class="nombre">(maximal implica primo)</span></p><p>Todo ideal maximal de un anillo conmutativo es primo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-maximal-primo">Corolario 6.20</a></summary><p>Si <span class="math">I</span> es maximal, <span class="math">R/I</span> es un cuerpo por (b), y todo cuerpo es un dominio (<a class="ref" href="#c06-unidad-divisor">Proposición 6.5</a>), así que <span class="math">I</span> es primo por (a). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el teorema, los ejemplos del capítulo quedan en una sola línea.</p><ul><li><span class="math">\mathbb Z/n\mathbb Z</span> es dominio <span class="math">\iff</span> <span class="math">(n)</span> es primo <span class="math">\iff</span> <span class="math">n</span> es primo (o <span class="math">n=0</span>); es cuerpo <span class="math">\iff</span> <span class="math">(n)</span> es maximal <span class="math">\iff</span> <span class="math">n</span> es primo. Es el <a class="ref" href="#c06-zn-cuerpo">Corolario 6.7</a>, con otra demostración.</li><li><span class="math">\mathbb Z[x]/(x)\cong\mathbb Z</span> es un dominio que no es cuerpo: <span class="math">(x)</span> es primo y no maximal.</li><li><span class="math">\mathbb Z[x]/(2,x)\cong\mathbb Z/2\mathbb Z</span>, porque <span class="math">f\mapsto f(0)\bmod2</span> es sobreyectiva con núcleo <span class="math">(2,x)</span>: un cuerpo, así que <span class="math">(2,x)</span> es maximal.</li><li><span class="math">\mathbb Z[x]/(6)\cong(\mathbb Z/6\mathbb Z)[x]</span> tiene divisores de cero: <span class="math">(6)</span> no es primo.</li></ul></div><figure class="fig fig-mapa" id="06-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Esquema de implicaciones con cuatro cajas. Arriba, I maximal a la izquierda e I primo a la derecha; abajo, el cociente R sobre I es un cuerpo y el cociente R sobre I es un dominio. Flechas dobles verticales de equivalencia unen cada ideal con su cociente. Una flecha horizontal de implicación va de maximal a primo y otra de cuerpo a dominio. Un recuadro dice que la recíproca falla: el ideal generado por x en Z de x es primo y no maximal. Abajo, el caso de Z: el ideal 0 es primo, el generado por un primo p es maximal, el generado por 6 no es ninguno.">
+<defs><marker id="m06-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">IDEAL Y COCIENTE: QUÉ IMPLICA QUÉ</text>
+<rect x="50" y="56" width="230" height="56" rx="12" class="caja c-red"/>
+<text x="165" y="90" class="t t-b" text-anchor="middle">I maximal</text>
+<rect x="470" y="56" width="230" height="56" rx="12" class="caja c-enl"/>
+<text x="585" y="90" class="t t-b" text-anchor="middle">I primo</text>
+<rect x="50" y="200" width="230" height="56" rx="12" class="caja c-red"/>
+<text x="165" y="234" class="t t-b" text-anchor="middle">R/I es un cuerpo</text>
+<rect x="470" y="200" width="230" height="56" rx="12" class="caja c-enl"/>
+<text x="585" y="234" class="t t-b" text-anchor="middle">R/I es un dominio</text>
+<path d="M282 84 L468 84" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m06-d8-accent)"/>
+<text x="375" y="74" class="t t-b" text-anchor="middle">⇒</text>
+<path d="M282 228 L468 228" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m06-d8-accent)"/>
+<text x="375" y="218" class="t t-b" text-anchor="middle">⇒</text>
+<path d="M165 114 L165 198" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m06-d8-accent)" marker-start="url(#m06-d8-accent)"/>
+<text x="180" y="160" class="t t-b" text-anchor="start">⇔</text>
+<path d="M585 114 L585 198" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m06-d8-accent)" marker-start="url(#m06-d8-accent)"/>
+<text x="600" y="160" class="t t-b" text-anchor="start">⇔</text>
+<rect x="250" y="130" width="260" height="56" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="380" y="154" class="t t-b t-s k-warm" text-anchor="middle">la recíproca falla</text>
+<text x="380" y="174" class="t t-s" text-anchor="middle">(x) en ℤ[x]: primo, no maximal</text>
+<rect x="30" y="290" width="700" height="112" rx="12" class="caja"/>
+<text x="380" y="314" class="t t-b" text-anchor="middle">En ℤ</text>
+<text x="120" y="348" class="t t-b" text-anchor="middle">(0)</text>
+<text x="120" y="368" class="t t-s t-m" text-anchor="middle">primo, no maximal</text>
+<text x="120" y="386" class="t t-s t-m" text-anchor="middle">ℤ/(0) = ℤ: dominio</text>
+<text x="380" y="348" class="t t-b" text-anchor="middle">(p), p primo</text>
+<text x="380" y="368" class="t t-s t-m" text-anchor="middle">maximal (y primo)</text>
+<text x="380" y="386" class="t t-s t-m" text-anchor="middle">ℤ/(p): cuerpo</text>
+<text x="640" y="348" class="t t-b" text-anchor="middle">(6)</text>
+<text x="640" y="368" class="t t-s t-m" text-anchor="middle">ni primo ni maximal</text>
+<text x="640" y="386" class="t t-s t-m" text-anchor="middle">ℤ/(6) tiene 2·3 = 0</text>
+</svg></div><figcaption><b>Qué implica qué.</b> Un esquema de cuatro cajas con flechas. En la fila de arriba, «<span class="math">I</span> maximal» a la izquierda y «<span class="math">I</span> primo» a la derecha; en la de abajo, «<span class="math">R/I</span> cuerpo» y «<span class="math">R/I</span> dominio». Flechas dobles verticales <span class="math">\Leftrightarrow</span> unen cada ideal con su cociente. Una flecha horizontal <span class="math">\Rightarrow</span> une «maximal» con «primo», y otra, «cuerpo» con «dominio». Un recuadro dice que la recíproca falla, con el ejemplo <span class="math">(x)\subset\mathbb Z[x]</span>. Debajo, el caso de <span class="math">\mathbb Z</span>: <span class="math">(0)</span> es primo, <span class="math">(p)</span> es maximal, <span class="math">(6)</span> no es ninguno.</figcaption></figure><div class="lab" id="06-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Primo o maximal? Elige un ideal y mira el cociente; el laboratorio dice si es dominio, cuerpo o ninguno</h3></div><p class="hint">Elige un anillo (<span class="math">\mathbb Z</span>, <span class="math">\mathbb Z[x]</span> o <span class="math">\mathbb R[x]</span>) y un ideal. Para <span class="math">\mathbb Z</span> se elige <span class="math">n</span> y se dibujan los ideales que contienen a <span class="math">(n)</span>. La lectura identifica el cociente, dice si es dominio y si es cuerpo, y da el producto <span class="math">ab\in I</span> con <span class="math">a,b\notin I</span> cuando el ideal no es primo, o el ideal intermedio cuando no es maximal.</p><style>
+[id="06-lab-5"] .aa6e-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+[id="06-lab-5"] .aa6e-f input[type=number]{width:4.6em;font:600 .95rem var(--f-mono);padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="06-lab-5"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Anillo <select id="aa6e-r"><option value="Z" selected>ℤ</option><option value="Zx">ℤ[x]</option><option value="Rx">ℝ[x]</option></select></label>
+  <label id="aa6e-nl">Ideal (n), con n = <input type="number" id="aa6e-n" value="12" min="0" max="60" step="1" style="width:4.6em;font:600 .95rem var(--f-mono);padding:4px"></label>
+  <label id="aa6e-sl" hidden>Ideal <select id="aa6e-s"></select></label>
+</div>
+<canvas id="aa6e-cv" role="img" aria-label="Diagrama de inclusión de los ideales que contienen al ideal elegido; el elegido va resaltado y los maximales en verde"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>el ideal elegido</span><span><i style="background:var(--good)"></i>ideales maximales</span><span><i style="background:var(--muted)"></i>otros ideales</span></div>
+<p class="hint">Cada línea es una inclusión (el de abajo cabe en el de arriba). Un ideal es maximal si está justo debajo de todo el anillo; es primo si el cociente es un dominio.</p>
+<div class="readout texto" id="aa6e-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>La aritmética de la máquina es aritmética de un anillo.</b> Un entero sin signo de 64 bits suma y multiplica módulo <span class="math">2^{64}</span>: sus valores son <span class="math">\mathbb Z/2^{64}\mathbb Z</span>. El «desbordamiento» (<i>overflow</i>) no es un error de cálculo, sino el anillo funcionando. Como <span class="math">2^{64}</span> solo tiene el factor primo 2, por <a class="ref" href="#c06-unidades-zn">Proposición 6.6</a> las unidades son exactamente los <b>impares</b>, y los pares distintos de cero son divisores de cero: <span class="math">2\cdot2^{63}=0</span>. Que los impares tengan inverso se aprovecha: los compiladores sustituyen una división exacta entre una constante impar por una multiplicación por su inverso módulo <span class="math">2^{64}</span>, mucho más barata (la idea está en un artículo de Granlund y Montgomery de 1994). Y como <span class="math">\mathbb Z/2^{64}\mathbb Z</span> no es dominio, de <span class="math">ab=0</span> no se concluye <span class="math">a=0</span> o <span class="math">b=0</span>, y hay que tenerlo presente al razonar sobre sumas de comprobación (<i>checksums</i>) y funciones de dispersión (<i>hash functions</i>).</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Qué relojes son cuerpos, y los enteros de 64 bits</h3></div><p>Vas a recorrer <span class="math">\mathbb Z/n\mathbb Z</span> para <span class="math">n</span> de 2 a 30 y marcar cuándo todo elemento no nulo tiene inverso, y después a mirar el anillo <span class="math">\mathbb Z/2^{64}\mathbb Z</span>. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>anillos.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Z/nZ: unidades, divisores de cero y cuándo es cuerpo. Uso: python anillos.py"""</span>
+<span class="ln">from math import gcd</span>
+<span class="ln">from sympy import isprime</span>
+<span class="ln"></span>
+<span class="ln">print(" n  unidades  divisores_de_cero  cuerpo  n_primo")</span>
+<span class="ln">for n in range(2, 31):</span>
+<span class="ln">    unidades = [a for a in range(1, n) if any(a * b % n == 1 for b in range(1, n))]</span>
+<span class="ln">    divisores = [a for a in range(1, n) if any(a * b % n == 0 for b in range(1, n))]</span>
+<span class="ln">    cuerpo = len(unidades) == n - 1</span>
+<span class="ln">    print(f"{n:2d}  {len(unidades):8d}  {len(divisores):17d}  {str(cuerpo):6}  {isprime(n)}")</span>
+<span class="ln">    assert cuerpo == isprime(n)</span>
+<span class="ln">    assert set(unidades) == {a for a in range(1, n) if gcd(a, n) == 1}</span>
+<span class="ln">    assert len(unidades) + len(divisores) == n - 1</span>
+<span class="ln"></span>
+<span class="ln">m = 2 ** 64</span>
+<span class="ln">inv3 = pow(3, -1, m)</span>
+<span class="ln">print("inverso de 3 módulo 2^64:", inv3, " 3 * inverso =", 3 * inv3 % m)</span>
+<span class="ln">print("21 / 3 con una multiplicación:", 21 * inv3 % m)</span>
+<span class="ln">print("divisor de cero: 2 * 2^63 =", 2 * 2 ** 63 % m)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python anillos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 anillos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> en la columna «cuerpo» sale <code>True</code> exactamente cuando <code>n_primo</code> es <code>True</code> (y los <code>assert</code> no fallan): <span class="math">\mathbb Z/n\mathbb Z</span> es cuerpo si y solo si <span class="math">n</span> es primo, es decir, si y solo si <span class="math">n\mathbb Z</span> es maximal. Cuando <span class="math">n</span> no es primo, las unidades son las que cumplen <span class="math">\operatorname{mcd}(a,n)=1</span> y todo lo demás es un divisor de cero (por eso unidades y divisores de cero suman siempre <span class="math">n-1</span>). En <span class="math">\mathbb Z/2^{64}\mathbb Z</span> el 3 tiene inverso y dividir <span class="math">21</span> entre 3 es multiplicar por él, mientras que <span class="math">2\cdot2^{63}</span> da 0: un par distinto de cero que anula a otro.</p></div><div class="prose"><p>El nombre «ideal» es una herencia de la historia: la factorización única se pierde en algunos anillos de enteros, y Kummer la recuperó inventando números «ideales» que no estaban en el anillo. Dedekind vio que lo que importaba era el conjunto de múltiplos de un número ideal, y ese conjunto es un ideal.</p></div><figure class="fig fig-esquema" id="06-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Línea de tiempo con cuatro hitos. En 1846-47, Kummer introduce los números ideales para rescatar la factorización única en los enteros ciclotómicos. En 1871, Dedekind los reemplaza por conjuntos de números que hoy se llaman ideales. En 1897, Hilbert usa la palabra anillo, Zahlring, en su informe sobre los números algebraicos. En 1921, Emmy Noether publica su teoría de ideales en dominios de anillos y pone los ideales en el centro del álgebra abstracta.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE LOS NÚMEROS IDEALES A LOS ANILLOS</text>
+<path d="M40 170 L720 170" class="ln" style="stroke:var(--muted);stroke-width:2"/>
+<circle cx="90.0" cy="170" r="7" style="fill:var(--accent)"/>
+<path d="M90.0 170 L90.0 150" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="20" y="50" width="180" height="100" rx="10" class="caja c-red"/>
+<text x="110" y="78" class="t t-b" text-anchor="middle">1846-47</text>
+<text x="110" y="98" class="t t-b t-s" text-anchor="middle">Kummer</text>
+<text x="110" y="118" class="t t-s" text-anchor="middle">números «ideales» para</text>
+<text x="110" y="132" class="t t-s" text-anchor="middle">rescatar la factorización</text>
+<text x="110" y="146" class="t t-s" text-anchor="middle">única</text>
+<circle cx="278.1081081081081" cy="170" r="7" style="fill:var(--accent)"/>
+<path d="M278.1081081081081 170 L278.1081081081081 214" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="188.10810810810813" y="214" width="180" height="100" rx="10" class="caja c-enl"/>
+<text x="278.1081081081081" y="242" class="t t-b" text-anchor="middle">1871</text>
+<text x="278.1081081081081" y="262" class="t t-b t-s" text-anchor="middle">Dedekind</text>
+<text x="278.1081081081081" y="282" class="t t-s" text-anchor="middle">los conjuntos de</text>
+<text x="278.1081081081081" y="296" class="t t-s" text-anchor="middle">múltiplos: los ideales</text>
+<circle cx="481.8918918918919" cy="170" r="7" style="fill:var(--accent)"/>
+<path d="M481.8918918918919 170 L481.8918918918919 150" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="391.8918918918919" y="50" width="180" height="100" rx="10" class="caja c-fis"/>
+<text x="481.8918918918919" y="78" class="t t-b" text-anchor="middle">1897</text>
+<text x="481.8918918918919" y="98" class="t t-b t-s" text-anchor="middle">Hilbert</text>
+<text x="481.8918918918919" y="118" class="t t-s" text-anchor="middle">la palabra «anillo»</text>
+<text x="481.8918918918919" y="132" class="t t-s" text-anchor="middle">(Zahlring)</text>
+<circle cx="670.0" cy="170" r="7" style="fill:var(--accent)"/>
+<path d="M670.0 170 L670.0 214" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="570" y="214" width="180" height="100" rx="10" class="caja c-apl"/>
+<text x="660" y="242" class="t t-b" text-anchor="middle">1921</text>
+<text x="660" y="262" class="t t-b t-s" text-anchor="middle">Noether</text>
+<text x="660" y="282" class="t t-s" text-anchor="middle">teoría de ideales en</text>
+<text x="660" y="296" class="t t-s" text-anchor="middle">dominios de anillos</text>
+</svg></div><figcaption><b>De los números ideales a los anillos.</b> Una línea de tiempo con cuatro hitos: en 1846-47, Kummer introduce los «números ideales» para rescatar la factorización única en los enteros ciclotómicos; en 1871, Dedekind los reemplaza por los conjuntos de números que hoy se llaman ideales; en 1897, Hilbert usa la palabra «anillo» (<i>Zahlring</i>) en su informe sobre los números algebraicos; en 1921, Emmy Noether publica «Teoría de ideales en dominios de anillos» y pone los ideales en el centro del álgebra abstracta.</figcaption></figure></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c06-ejr-1"><p class="enunciado-t"><b>Ejercicio 6.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla las unidades y los divisores de cero de <span class="math">\mathbb Z/15\mathbb Z</span>, y un producto <span class="math">ab=0</span> con <span class="math">a,b\ne0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Una clase <span class="math">a</span> es unidad si <span class="math">\operatorname{mcd}(a,15)=1</span>; para el divisor, multiplica por <span class="math">15/\operatorname{mcd}(a,15)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Las unidades son los <span class="math">a</span> con <span class="math">\operatorname{mcd}(a,15)=1</span>: <span class="math">1,2,4,7,8,11,13,14</span> (ocho). Los divisores de cero son los demás distintos de 0: <span class="math">3,5,6,9,10,12</span>. Por ejemplo <span class="math">3\cdot5=15=0</span> y <span class="math">6\cdot10=60=0</span>.</p></details><div class="ejercicio" id="c06-ejr-2"><p class="enunciado-t"><b>Ejercicio 6.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">A=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}</span> y <span class="math">B=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}</span>, calcula <span class="math">AB</span> y <span class="math">BA</span>. ¿Qué dice esto del anillo <span class="math">M_2(\mathbb R)</span>?</p></div><details class="solucion"><summary>Solución</summary><p><span class="math">AB=O</span> y <span class="math">BA=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}=A\ne O</span>. <span class="math">M_2(\mathbb R)</span> tiene divisores de cero y no es conmutativo: no es dominio ni cuerpo.</p></details><div class="ejercicio" id="c06-ejr-3"><p class="enunciado-t"><b>Ejercicio 6.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En un anillo conmutativo, <span class="math">(a+b)^2=a^2+2ab+b^2</span>. Da un contraejemplo en <span class="math">M_2(\mathbb R)</span> con <span class="math">A=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}</span> y <span class="math">B=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">A^2</span>, <span class="math">B^2</span>, <span class="math">AB</span> y <span class="math">BA</span> por separado; el desarrollo correcto es <span class="math">A^2+AB+BA+B^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A^2=B^2=O</span>, <span class="math">AB=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}</span>, <span class="math">BA=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}</span>. Luego <span class="math">(A+B)^2=AB+BA=I</span>, mientras que <span class="math">A^2+2AB+B^2=2AB=\begin{pmatrix}2&amp;0\\0&amp;0\end{pmatrix}\ne I</span>. Falla porque <span class="math">AB\ne BA</span>.</p></details><div class="ejercicio" id="c06-ejr-4"><p class="enunciado-t"><b>Ejercicio 6.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla todos los ideales de <span class="math">\mathbb Z/12\mathbb Z</span> y señala cuáles son primos y cuáles maximales.</p></div><details class="pista"><summary>Pista</summary><p>En <span class="math">\mathbb Z/12\mathbb Z</span> multiplicar por <span class="math">r</span> es sumar <span class="math">r</span> veces, así que todo subgrupo aditivo es ideal. Los subgrupos del cíclico son uno por cada divisor de 12 (<a class="ref" href="01-grupos.html#c01-subgrupos-ciclico">Teorema 1.16</a>).</p></details><details class="solucion"><summary>Solución</summary><p>Hay seis: <span class="math">(0)</span>, <span class="math">(6)=\{0,6\}</span>, <span class="math">(4)=\{0,4,8\}</span>, <span class="math">(3)=\{0,3,6,9\}</span>, <span class="math">(2)=\{0,2,4,6,8,10\}</span> y <span class="math">(1)</span>, todo el anillo. Los cocientes son <span class="math">\mathbb Z/12</span>, <span class="math">\mathbb Z/6</span>, <span class="math">\mathbb Z/4</span>, <span class="math">\mathbb Z/3</span>, <span class="math">\mathbb Z/2</span> y <span class="math">0</span>. Son primos <span class="math">(2)</span> y <span class="math">(3)</span> (los cocientes <span class="math">\mathbb Z/2</span> y <span class="math">\mathbb Z/3</span> son cuerpos), y también son los maximales. <span class="math">(0)</span>, <span class="math">(4)</span> y <span class="math">(6)</span> no son primos: <span class="math">3\cdot4=0\in(0)</span>, <span class="math">2\cdot2=4\in(4)</span> sin que <span class="math">2\in(4)</span>, y <span class="math">2\cdot3=6\in(6)</span>.</p></details><div class="ejercicio" id="c06-ejr-5"><p class="enunciado-t"><b>Ejercicio 6.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que la suma <span class="math">I+J=\{a+b:a\in I,b\in J\}</span> y la intersección <span class="math">I\cap J</span> de dos ideales son ideales. Halla <span class="math">(2)\cap(3)</span> y <span class="math">(2)+(3)</span> en <span class="math">\mathbb Z</span>.</p></div><details class="solucion"><summary>Solución</summary><p>Ambos contienen a 0 y son cerrados bajo diferencia. Si <span class="math">r\in R</span>: <span class="math">r(a+b)=ra+rb\in I+J</span>, y si <span class="math">x\in I\cap J</span>, <span class="math">rx</span> está en <span class="math">I</span> y en <span class="math">J</span>. Un entero está en <span class="math">(2)\cap(3)</span> si es múltiplo de 2 y de 3, es decir, de 6: <span class="math">(2)\cap(3)=(6)</span>. Y <span class="math">(2)+(3)=(\operatorname{mcd}(2,3))=(1)=\mathbb Z</span>, porque <span class="math">1=3-2</span>.</p></details><div class="ejercicio" id="c06-ejr-6"><p class="enunciado-t"><b>Ejercicio 6.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa <a class="ref" href="#c06-cuerpo-inyectivo">Proposición 6.17</a> para demostrar que no existe ningún homomorfismo de anillos <span class="math">\mathbb Q\to\mathbb Z/7\mathbb Z</span> ni <span class="math">\mathbb R\to\mathbb Q</span>.</p></div><details class="pista"><summary>Pista</summary><p>Un homomorfismo que sale de un cuerpo es inyectivo: compara los tamaños de los dos conjuntos.</p></details><details class="solucion"><summary>Solución</summary><p>Un homomorfismo <span class="math">\mathbb Q\to\mathbb Z/7\mathbb Z</span> sería inyectivo, pero <span class="math">\mathbb Q</span> es infinito y <span class="math">\mathbb Z/7\mathbb Z</span> tiene <span class="math">7</span> elementos. Uno <span class="math">\mathbb R\to\mathbb Q</span> también sería inyectivo, pero <span class="math">\mathbb R</span> no es numerable y <span class="math">\mathbb Q</span> sí.</p></details><div class="ejercicio" id="c06-ejr-7"><p class="enunciado-t"><b>Ejercicio 6.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en <span class="math">\mathbb Z/n\mathbb Z</span> todo ideal primo es maximal.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">P</span> es primo en <span class="math">R=\mathbb Z/n\mathbb Z</span>, ¿cómo es <span class="math">R/P</span>? ¿Es finito? Usa <a class="ref" href="#c06-dominio-finito">Teorema 6.8</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">P</span> es primo, <span class="math">R/P</span> es un dominio de integridad (<a class="ref" href="#c06-cociente-primo-maximal">Teorema 6.19</a>(a)). Como <span class="math">R</span> es finito, <span class="math">R/P</span> es finito, y un dominio finito es un cuerpo (<a class="ref" href="#c06-dominio-finito">Teorema 6.8</a>). Por (b), <span class="math">P</span> es maximal.</p></details><div class="ejercicio" id="c06-ejr-8"><p class="enunciado-t"><b>Ejercicio 6.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\mathbb Z/6\mathbb Z\cong\mathbb Z/2\mathbb Z\times\mathbb Z/3\mathbb Z</span> como anillos, con las operaciones por coordenadas, y que el producto tiene divisores de cero aunque ambos factores son cuerpos.</p></div><details class="pista"><summary>Pista</summary><p>Define <span class="math">f(a)=(a\bmod2,\ a\bmod3)</span>. ¿Está bien definida? ¿Cuál es su núcleo? Cuenta elementos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f(a)=(a\bmod2,a\bmod3)</span> está bien definida en <span class="math">\mathbb Z/6\mathbb Z</span> porque <span class="math">2\mid6</span> y <span class="math">3\mid6</span>, y es un homomorfismo de anillos con <span class="math">f(1)=(1,1)</span>. Su núcleo son los <span class="math">a</span> con <span class="math">2\mid a</span> y <span class="math">3\mid a</span>, es decir, múltiplos de 6: solo el <span class="math">0</span>. Es inyectiva, y como los dos conjuntos tienen 6 elementos, es biyectiva. En el producto, <span class="math">(1,0)\cdot(0,1)=(0,0)</span> con los dos factores distintos de cero.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ideales con contraejemplos</h3></div><div class="code-copia"><pre><code>Dame cinco subconjuntos de $\mathbb Z[x]$ y pregúntame, sin justificar, si son ideales. Yo respondo y justifico; tú revisas mis razones. Incluye uno que sea subanillo y no ideal, uno que sea ideal primo y no maximal, y uno que sea maximal. Si me equivoco, no me des la respuesta: pídeme un elemento concreto que rompa la condición.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Cocientes que no conozco</h3></div><div class="code-copia"><pre><code>Explícame con una analogía de la vida diaria por qué $\mathbb Z/n\mathbb Z$ es cuerpo solo si $n$ es primo, y luego propón tres anillos cociente de $\mathbb Z[x]$ para que yo diga, sin cálculos largos, si son dominio, cuerpo o ninguno. Después revísame con el teorema del capítulo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los ideales son a los anillos lo que los subgrupos normales a los grupos: permiten cocientar.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hace que un subconjunto de un anillo sea un ideal y no solo un subanillo?</summary><p>Que absorba productos: <span class="math">ra\in I</span> para todo <span class="math">r\in R</span> y <span class="math">a\in I</span>.</p></details><details><summary>¿Cuándo es <span class="math">a</span> una unidad de <span class="math">\mathbb Z/n\mathbb Z</span>?</summary><p>Cuando <span class="math">\operatorname{mcd}(a,n)=1</span>; si no, es un divisor de cero.</p></details><details><summary>¿Qué ideal genera <span class="math">(12,18)</span> en <span class="math">\mathbb Z</span>?</summary><p><span class="math">(6)</span>, el generado por el máximo común divisor.</p></details><details><summary>¿Qué dice el teorema de isomorfismo para anillos?</summary><p><span class="math">R/\ker f\cong\operatorname{Im}f</span>.</p></details><details><summary>¿Cuál es la diferencia entre ideal primo e ideal maximal?</summary><p>Primo: <span class="math">ab\in P</span> implica <span class="math">a\in P</span> o <span class="math">b\in P</span>. Maximal: no cabe un ideal propio más grande. Maximal implica primo y no al revés.</p></details><details><summary>¿Cuándo es <span class="math">R/I</span> un dominio y cuándo un cuerpo?</summary><p>Dominio si <span class="math">I</span> es primo, cuerpo si <span class="math">I</span> es maximal.</p></details><details><summary>¿Por qué un dominio finito es un cuerpo?</summary><p>Multiplicar por <span class="math">a\ne0</span> es inyectivo, luego sobreyectivo en un conjunto finito, y alcanza el 1.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los cuaterniones y por qué forman un anillo de división sin ser un cuerpo?<small>Pista: busca «quaternions division ring Hamilton».</small></li><li>¿Qué dice el teorema chino del resto en lenguaje de ideales (ideales comaximales)?<small>Pista: busca «Chinese remainder theorem ring ideals coprime».</small></li><li>¿Qué es el espectro primo <span class="math">\operatorname{Spec}R</span> de un anillo y por qué los ideales primos se tratan como «puntos»?<small>Pista: busca «spectrum of a ring prime ideals Zariski topology».</small></li><li>¿Cómo calcula un compilador el inverso de un impar módulo <span class="math">2^{64}</span> sin dividir?<small>Pista: busca «modular multiplicative inverse Newton iteration power of two».</small></li><li>¿Qué dice el teorema de Wedderburn–Artin sobre los anillos semisimples y por qué en él aparecen anillos de matrices?<small>Pista: busca «Artin–Wedderburn theorem semisimple ring matrix».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://es.wikipedia.org/wiki/Anillo_(matem%C3%A1tica)" target="_blank" rel="noopener">Anillo (matemática) <small>definición, ejemplos y clases de anillos, en español</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Ideal_(ring_theory)" target="_blank" rel="noopener">Ideal (ring theory) <small>ideales, ideales generados y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Quotient_ring" target="_blank" rel="noopener">Quotient ring <small>anillos cociente y los teoremas de isomorfismo, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Prime_ideal" target="_blank" rel="noopener">Prime ideal <small>ideales primos y maximales y su relación con los cocientes, en inglés</small></a><a class="vid" href="https://gmplib.org/~tege/divcnst-pldi94.pdf" target="_blank" rel="noopener">Division by invariant integers using multiplication <small>Granlund y Montgomery, 1994, sobre dividir con multiplicaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Ring_(mathematics)" target="_blank" rel="noopener">Ring (mathematics) <small>definición, ejemplos e historia de los anillos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const mg=(a,b)=>{while(b){const t=a%b;a=b;b=t;}return a;};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  let n=6,a=2,b=3;
+  const unidad=(x,n)=>x>0&&mg(x,n)===1;
+  const inversa=(x,n)=>{for(let y=1;y<n;y++)if(x*y%n===1)return y;return null;};
+  const dib=canvasWidget($('#aa6a-cv'),w=>1,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const N=n+1,c=w/N;
+    const fs=Math.max(8,Math.min(14,c*0.5));ctx.font='600 '+fs+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=0;i<=n-1;i++){
+      // encabezados
+      const un=unidad(i,n),z=i>0&&!un;
+      ctx.fillStyle=un?rgba('--accent',0.18):(z?rgba('--warm',0.18):rgba('--muted',0.12));
+      ctx.fillRect(0,(i+1)*c,c,c);ctx.fillRect((i+1)*c,0,c,c);
+      if(c>=15){ctx.fillStyle=un?tok('--accent'):(z?tok('--warm'):tok('--muted'));ctx.fillText(String(i),c/2,(i+1)*c+c/2);ctx.fillText(String(i),(i+1)*c+c/2,c/2);}
+    }
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      const v=i*j%n,x=(j+1)*c,y=(i+1)*c;
+      if(v===0&&i>0&&j>0){ctx.fillStyle=rgba('--warm',0.45);ctx.fillRect(x,y,c,c);}
+      else if(unidad(i,n)){ctx.fillStyle=rgba('--accent',0.1);ctx.fillRect(x,y,c,c);}
+      if(c>=15){ctx.fillStyle=(v===0&&i>0&&j>0)?tok('--warm'):(v===0?tok('--muted'):tok('--ink'));ctx.fillText(String(v),x+c/2,y+c/2);}
+    }
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;
+    for(let k=0;k<=N;k++){ctx.beginPath();ctx.moveTo(k*c,0);ctx.lineTo(k*c,N*c);ctx.stroke();ctx.beginPath();ctx.moveTo(0,k*c);ctx.lineTo(N*c,k*c);ctx.stroke();}
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.strokeRect(0,(a+1)*c,N*c,c);ctx.strokeRect((b+1)*c,0,c,N*c);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=3;ctx.strokeRect((b+1)*c+1,(a+1)*c+1,c-2,c-2);
+  });
+  function leer(){
+    n=+$('#aa6a-n').value;$('#aa6a-n-o').textContent=n;
+    a=Math.min(n-1,Math.max(0,Math.round(+$('#aa6a-a').value)||0));b=Math.min(n-1,Math.max(0,Math.round(+$('#aa6a-b').value)||0));
+    $('#aa6a-a').max=n-1;$('#aa6a-b').max=n-1;
+    const U=[],Z=[];for(let x=1;x<n;x++)(unidad(x,n)?U:Z).push(x);
+    let par=null;for(const x of Z){const y=n/mg(x,n);par=[x,y];break;}
+    const L=[];
+    L.push('<span class="big">ℤ/'+n+'ℤ: '+U.length+' unidades y '+Z.length+' divisores de cero (más el 0): '+(U.length+Z.length+1)+' elementos.</span>');
+    L.push('<span>Unidades: '+(U.join(', ')||'ninguna')+'.  Divisores de cero: '+(Z.join(', ')||'ninguno')+'.</span>');
+    const v=a*b%n;
+    L.push('<span>Elegido: '+a+' · '+b+' = '+(a*b)+' = <b>'+v+'</b> (mod '+n+').'+(v===0&&a>0&&b>0?' <b class="warn">Dos no nulos con producto 0: '+a+' y '+b+' son divisores de cero.</b>':'')+(a>0&&unidad(a,n)?' '+a+' es unidad: '+a+'·'+inversa(a,n)+' = 1.':'')+'</span>');
+    if(Z.length===0)L.push('<span class="ok">Todo elemento no nulo tiene inverso: ℤ/'+n+'ℤ es un cuerpo, y también un dominio ('+n+' es primo).</span>');
+    else L.push('<span class="warn">No es dominio ni cuerpo: '+par[0]+' · '+par[1]+' = '+(par[0]*par[1])+' = 0 (mod '+n+') con '+par[0]+' y '+par[1]+' distintos de cero. ('+n+' no es primo.)</span>');
+    $('#aa6a-out').innerHTML=L.join('');dib();}
+  const cv=$('#aa6a-cv');
+  cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect(),c=r.width/(n+1);const j=Math.floor((ev.clientX-r.left)/c)-1,i=Math.floor((ev.clientY-r.top)/c)-1;
+    if(i>=0&&j>=0&&i<n&&j<n){$('#aa6a-a').value=i;$('#aa6a-b').value=j;leer();}});
+  ['n','a','b'].forEach(k=>$('#aa6a-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,label,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mm=v=>String(v).replace('-','−');
+  const mkIn=(host,pref)=>{const el=$(host);el.innerHTML='';['a','b','c','d'].forEach(k=>{const i=document.createElement('input');i.type='number';i.min=-3;i.max=3;i.step=1;i.id=pref+k;i.value=0;i.setAttribute('aria-label','entrada '+k+' de '+pref.slice(-1).toUpperCase());el.appendChild(i);i.addEventListener('input',leer);});};
+  mkIn('#aa6b-A','aa6b-A');mkIn('#aa6b-B','aa6b-B');
+  const get=P=>['a','b','c','d'].map(k=>Math.max(-3,Math.min(3,Math.round(+$('#'+P+k).value)||0)));
+  const set=(P,v)=>['a','b','c','d'].forEach((k,i)=>{$('#'+P+k).value=v[i];});
+  const mul=(X,Y)=>[X[0]*Y[0]+X[1]*Y[2],X[0]*Y[1]+X[1]*Y[3],X[2]*Y[0]+X[3]*Y[2],X[2]*Y[1]+X[3]*Y[3]];
+  const zero=X=>X.every(v=>v===0);
+  const showM=(host,X)=>{$(host).innerHTML=X.map(v=>'<span>'+mm(v)+'</span>').join('');};
+  const kernel=X=>{ // devuelve {t:'plano'|'recta'|'punto',d:[x,y]}
+    if(zero(X))return {t:'plano'};
+    const det=X[0]*X[3]-X[1]*X[2];if(det!==0)return {t:'punto'};
+    const row=(X[0]||X[1])?[X[0],X[1]]:[X[2],X[3]];return {t:'recta',d:[-row[1],row[0]]};};
+  const image=X=>{if(zero(X))return {t:'punto'};const det=X[0]*X[3]-X[1]*X[2];if(det!==0)return {t:'plano'};
+    const col=(X[0]||X[2])?[X[0],X[2]]:[X[1],X[3]];return {t:'recta',d:col};};
+  let S=null,sem=7;
+  function leer(){
+    const A=get('aa6b-A'),B=get('aa6b-B'),AB=mul(A,B),BA=mul(B,A);
+    showM('#aa6b-AB',AB);showM('#aa6b-BA',BA);
+    const L=[];
+    const nulo=zero(AB);
+    L.push('<span>det A = '+mm(A[0]*A[3]-A[1]*A[2])+',  det B = '+mm(B[0]*B[3]-B[1]*B[2])+'.</span>');
+    if(nulo&&!zero(A)&&!zero(B))L.push('<span class="big">AB = O con A ≠ O y B ≠ O: ¡divisores de cero en M₂(ℝ)!</span><span>Los dos tienen determinante 0 (si uno fuera invertible, multiplicar por su inversa daría que el otro es O). '+(zero(BA)?'Aquí también BA = O.':'Pero BA ≠ O: el producto no es simétrico.')+'</span>');
+    else if(nulo)L.push('<span>AB = O, pero '+(zero(A)?'A':'B')+' es la matriz nula: no cuenta como divisor de cero.</span>');
+    else L.push('<span class="ok">AB ≠ O: la imagen de B no cabe en el núcleo de A.</span>');
+    L.push('<span>'+(zero(BA)&&!nulo?'BA = O pero AB ≠ O.':(zero(BA)?'':'BA '+(zero(BA)?'= O':'≠ O')+'.'))+'</span>');
+    S={A,B,nulo};$('#aa6b-out').innerHTML=L.join('');dib();}
+  function recta(ctx,F,K,color,lw,lbl,dy){
+    if(K.t==='plano'){ctx.fillStyle=rgba(color==='--accent'?'--accent':'--c-apl',0.1);ctx.fillRect(F.p.l,F.p.t,F.pw,F.ph);return;}
+    if(K.t==='punto'){ctx.beginPath();ctx.arc(F.X(0),F.Y(0),color==='--accent'?9:6,0,7);ctx.fillStyle=tok(color);ctx.fill();return;}
+    const L=10,d=K.d,nrm=Math.hypot(d[0],d[1]);ctx.strokeStyle=tok(color);ctx.lineWidth=lw;ctx.beginPath();
+    F.clip();ctx.moveTo(F.X(-L*d[0]/nrm),F.Y(-L*d[1]/nrm));ctx.lineTo(F.X(L*d[0]/nrm),F.Y(L*d[1]/nrm));ctx.stroke();ctx.restore();}
+  const dib=canvasWidget($('#aa6b-cv'),w=>w<520?0.9:0.55,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!S)return;
+    const F=frame(ctx,w,h,{x0:-4,x1:4,y0:-4,y1:4,sx:1,sy:1,equal:true,etiqueta:n=>Lab.short(n).replace('.',',').replace('-','−')});
+    const kA=kernel(S.A),iB=image(S.B);
+    recta(ctx,F,iB,'--accent',4.5);recta(ctx,F,kA,'--c-apl',2.5);
+    ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='top';
+    const nm=K=>K.t==='plano'?'todo el plano':K.t==='punto'?'solo el origen':'una recta';
+    ctx.fillText('núcleo de A: '+nm(kA)+'  ·  imagen de B: '+nm(iB),F.p.l+6,F.p.t+4);
+    if(S.nulo)ctx.fillStyle=tok('--good'),ctx.fillText('imagen de B ⊆ núcleo de A',F.p.l+6,F.p.t+22);
+  });
+  const B1=document.createElement('button');B1.type='button';
+  [['E₁₁ · E₂₂',[1,0,0,0],[0,0,0,1]],['E₁₂ · E₁₁ (un lado sí, otro no)',[0,1,0,0],[1,0,0,0]],['(1 1; 1 1) · (1 −1; −1 1)',[1,1,1,1],[1,-1,-1,1]],['un caso con AB ≠ O',[1,2,0,1],[1,0,1,1]]].forEach(([t,A,B])=>{
+    const bt=document.createElement('button');bt.type='button';bt.textContent=t;bt.addEventListener('click',()=>{set('aa6b-A',A);set('aa6b-B',B);leer();});$('#aa6b-bs').appendChild(bt);});
+  const az=document.createElement('button');az.type='button';az.className='primary';
+  const sd=document.createElement('span');sd.style.cssText='font:600 .82rem var(--f-mono);color:var(--muted)';
+  function buscar(){const rnd=mulberry32(sem);let A,B,k=0;
+    do{A=[0,0,0,0].map(()=>Math.floor(rnd()*7)-3);B=[0,0,0,0].map(()=>Math.floor(rnd()*7)-3);k++;}while((zero(A)||zero(B)||!zero(mul(A,B)))&&k<200000);
+    set('aa6b-A',A);set('aa6b-B',B);sd.textContent='semilla '+sem;leer();}
+  az.textContent='Buscar uno al azar';az.addEventListener('click',()=>{buscar();});
+  const ot=document.createElement('button');ot.type='button';ot.textContent='Otra';ot.addEventListener('click',()=>{sem++;buscar();});
+  [az,ot,sd].forEach(e=>$('#aa6b-bs').appendChild(e));
+  set('aa6b-A',[1,0,0,0]);set('aa6b-B',[0,0,0,1]);leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const num=id=>Math.max(-999,Math.min(999,Math.round(+$('#aa6c-'+id).value)||0));
+  const ext=(a,b)=>{let [r0,r1,s0,s1,t0,t1]=[a,b,1,0,0,1];while(r1!==0){const q=Math.trunc(r0/r1);[r0,r1]=[r1,r0-q*r1];[s0,s1]=[s1,s0-q*s1];[t0,t1]=[t1,t0-q*t1];}
+    return r0<0?[-r0,-s0,-t0]:[r0,s0,t0];};
+  const m=v=>String(v).replace('-','−');
+  const term=(c,v,first)=>c===0?'':((c<0?'−':(first?'':' + '))+(Math.abs(c)===1?'':Math.abs(c)+'·')+v);
+  let S=null;
+  function leer(){
+    const a=num('a'),b=num('b'),c=num('c'),t=num('t');
+    const [g1,u,v]=ext(a,b),[g,s,w]=ext(g1,c);
+    const cu=s*u,cv=s*v,cw=w;
+    const L=[];
+    if(g===0){L.push('<span class="big">(0, 0, 0) = (0): el ideal cero.</span>');}
+    else{
+      L.push('<span class="big">('+[a,b].concat(c?[c]:[]).map(m).join(', ')+') = ('+g+'): el generador es mcd = '+g+'.</span>');
+      const comb=(term(cu,'a',true)+term(cv,'b',cu===0)+(c?term(cw,'c',cu===0&&cv===0):'')).trim();
+      L.push('<span>Combinación (Euclides): '+g+' = '+comb+' = '+(cu*a+cv*b+cw*c)+'.</span>');
+      L.push('<span>Cada uno de a, b, c es múltiplo de '+g+': '+[a,b,c].map(x=>m(x)+' = '+m(x/g)+'·'+g).join(';  ')+'.</span>');}
+    const dentro=g===0?t===0:t%g===0;
+    L.push('<span>t = '+m(t)+': '+(dentro?'<b class="ok">sí está</b>'+(g?' ('+m(t/g)+' · '+g+' = '+m(t/g)+'·('+(term(cu,'a',true)+term(cv,'b',cu===0)+(c?term(cw,'c',false):'')).trim()+'))':''):'<b class="warn">no está</b>: '+g+' no divide a '+m(t))+'.</span>');
+    S={a,b,c,g,t};$('#aa6c-out').innerHTML=L.join('');dib();}
+  const dib=canvasWidget($('#aa6c-cv'),w=>w<520?0.55:0.3,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!S)return;
+    const R=40,X=n=>20+(n+R)/(2*R)*(w-40);const rows=[[S.a,'--accent'],[S.b,'--c-apl'],[S.c,'--warm'],[S.g,'--good']];
+    const dy=(h-24)/4;ctx.font='11px '+tok('--f-mono');ctx.textBaseline='top';ctx.textAlign='center';
+    rows.forEach(([k,c],i)=>{const y=14+i*dy+dy/2;ctx.strokeStyle=tok('--grid');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(14,y);ctx.lineTo(w-14,y);ctx.stroke();
+      if(k===0){ctx.fillStyle=tok(c);ctx.beginPath();ctx.arc(X(0),y,5,0,7);ctx.fill();return;}
+      const kk=Math.abs(k);for(let n=-Math.floor(R/kk)*kk;n<=R;n+=kk){ctx.fillStyle=tok(c);ctx.beginPath();ctx.arc(X(n),y,kk<3?2.4:4.5,0,7);ctx.fill();}});
+    ctx.fillStyle=tok('--muted');for(let n=-40;n<=40;n+=10){ctx.fillText(String(n).replace('-','−'),X(n),h-16);}
+    if(S.g){const y=14+3*dy+dy/2;const tt=S.t;if(Math.abs(tt)<=R){ctx.strokeStyle=tok(tt%S.g===0?'--good':'--warm');ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(X(tt),y,9,0,7);ctx.stroke();}}
+  });
+  ['a','b','c','t'].forEach(k=>$('#aa6c-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,label,hexRgb}=window.Lab;
+  const mm=v=>String(v).replace('-','−');
+  const mk=(host,pref)=>{const el=$(host);el.innerHTML='';['a','b','d'].forEach(k=>{const i=document.createElement('input');i.type='number';i.min=-3;i.max=3;i.step=1;i.id=pref+k;i.value=k==='b'?1:2;i.setAttribute('aria-label','entrada '+k);el.appendChild(i);i.addEventListener('input',leer);
+    if(k==='b'){const z=document.createElement('span');z.className='z';z.textContent='0';z.style.order=3;el.appendChild(z);}});};
+  // orden en la rejilla: a b / 0 d
+  const build=(host,pref,vals)=>{const el=$(host);el.innerHTML='';
+    const a=document.createElement('input'),b=document.createElement('input'),d=document.createElement('input');
+    [[a,'a',vals[0]],[b,'b',vals[1]],[d,'d',vals[2]]].forEach(([i,k,v])=>{i.type='number';i.min=-3;i.max=3;i.step=1;i.id=pref+k;i.value=v;i.setAttribute('aria-label','entrada '+k+' de '+(pref==='aa6d-M'?'M':'M′'));i.addEventListener('input',leer);});
+    const z=document.createElement('span');z.className='z';z.textContent='0';
+    el.append(a,b,z,d);};
+  build('#aa6d-M','aa6d-M',[1,2,3]);build('#aa6d-N','aa6d-N',[2,-1,1]);
+  const g=(p)=>['a','b','d'].map(k=>Math.max(-3,Math.min(3,Math.round(+$('#'+p+k).value)||0)));
+  const tmul=(X,Y)=>[X[0]*Y[0],X[0]*Y[1]+X[1]*Y[2],X[2]*Y[2]];
+  const show=(host,X,cls)=>{$(host).innerHTML='<span class="'+(cls&&cls[0]||'d')+'">'+mm(X[0])+'</span><span>'+mm(X[1])+'</span><span class="z">0</span><span class="'+(cls&&cls[1]||'d')+'">'+mm(X[2])+'</span>';};
+  let S=null;
+  function leer(){
+    const M=g('aa6d-M'),N=g('aa6d-N'),k=Math.max(-3,Math.min(3,Math.round(+$('#aa6d-k').value)||0));
+    const P=tmul(M,N),K=[0,k,0],KM=tmul(K,M),MK=tmul(M,K);
+    show('#aa6d-P',P);show('#aa6d-KM',KM,['k','k']);show('#aa6d-MK',MK,['k','k']);
+    const fM=[M[0],M[2]],fN=[N[0],N[2]],fP=[P[0],P[2]],prod=[M[0]*N[0],M[2]*N[2]];
+    const L=[];
+    L.push('<span class="big">f(M) = ('+mm(fM[0])+', '+mm(fM[1])+'),  f(M′) = ('+mm(fN[0])+', '+mm(fN[1])+')</span>');
+    L.push('<span class="ok">f(M·M′) = ('+mm(fP[0])+', '+mm(fP[1])+') = f(M)·f(M′) = ('+mm(prod[0])+', '+mm(prod[1])+'): el producto se respeta.</span>');
+    const sM=[M[0]+N[0],M[2]+N[2]];
+    L.push('<span>f(M + M′) = ('+mm(M[0]+N[0])+', '+mm(M[2]+N[2])+') = f(M) + f(M′): la suma también.</span>');
+    L.push('<span>f(1) = f(I) = (1, 1): la unidad va a la unidad.</span>');
+    L.push('<span>Núcleo: K = (0 '+mm(k)+'; 0 0) tiene f(K) = (0, 0). K·M = (0 '+mm(KM[1])+'; 0 0) y M·K = (0 '+mm(MK[1])+'; 0 0): las dos tienen diagonal (0, 0), así que siguen en el núcleo. El núcleo absorbe productos por ambos lados: es un ideal.</span>');
+    L.push('<span>'+(P[1]===M[0]*N[1]+M[1]*N[2]?'':'')+'Las matrices M y M′ '+((M[0]*N[1]+M[1]*N[2])===(N[0]*M[1]+N[1]*M[2])?'conmutan aquí':'no conmutan (M·M′ ≠ M′·M)')+', pero sus diagonales sí: ℝ×ℝ es conmutativo.</span>');
+    S={fM,fN,fP};$('#aa6d-out').innerHTML=L.join('');dib();}
+  const dib=canvasWidget($('#aa6d-cv'),w=>w<520?0.9:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!S)return;
+    const F=frame(ctx,w,h,{x0:-10,x1:10,y0:-10,y1:10,sx:2,sy:2,equal:true,etiqueta:n=>Lab.short(n).replace('.',',').replace('-','−')});
+    ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('eje horizontal: a  ·  eje vertical: d',F.p.l+6,F.p.t+4);
+    ctx.setLineDash([5,4]);ctx.lineWidth=1.5;ctx.strokeStyle=tok('--muted');
+    [[S.fM,S.fN]].forEach(([p,q])=>{ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));ctx.lineTo(F.X(p[0]),F.Y(p[1]));ctx.stroke();ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));ctx.lineTo(F.X(q[0]),F.Y(q[1]));ctx.stroke();});
+    ctx.setLineDash([]);
+    dot(ctx,F.X(S.fP[0]),F.Y(S.fP[1]),tok('--good'),10);
+    dot(ctx,F.X(S.fM[0]),F.Y(S.fM[1]),tok('--accent'),6);dot(ctx,F.X(S.fN[0]),F.Y(S.fN[1]),tok('--c-apl'),6);
+    ctx.beginPath();ctx.arc(F.X(0),F.Y(0),9,0,7);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.5;ctx.stroke();
+  });
+  $('#aa6d-k').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const primo=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;};
+  const menorP=n=>{for(let i=2;i<=n;i++)if(n%i===0)return i;};
+  const omega=n=>{let c=0;for(let p=2;n>1;p++)while(n%p===0){n/=p;c++;}return c;};
+  // Anillos de polinomios: cada ideal con su cociente y su veredicto
+  const TAB={
+    Zx:[['(x)','ℤ[x]/(x) ≅ ℤ (evaluar en 0)',1,0,'En ℤ no hay divisores de cero, pero el 2 no tiene inverso.','(x) ⊂ (2, x) ⊊ ℤ[x]',['ℤ[x]','(2, x)','(x)']],
+        ['(2)','ℤ[x]/(2) ≅ 𝔽₂[x] (coeficientes módulo 2)',1,0,'x no tiene inverso en 𝔽₂[x] (los grados se suman).','(2) ⊂ (2, x) ⊊ ℤ[x]',['ℤ[x]','(2, x)','(2)']],
+        ['(2, x)','ℤ[x]/(2, x) ≅ 𝔽₂ (f ↦ f(0) mod 2)',1,1,'Es un cuerpo con dos elementos.','',['ℤ[x]','(2, x)']],
+        ['(x²)','ℤ[x]/(x²)',0,0,'x·x = x² ∈ (x²) pero x ∉ (x²): en el cociente x ≠ 0 y x·x = 0.','(x²) ⊂ (x) ⊂ ℤ[x]',['ℤ[x]','(x)','(x²)']],
+        ['(x²+1)','ℤ[x]/(x²+1) ≅ ℤ[i] (x ↦ i)',1,0,'Es un dominio (los enteros de Gauss), pero 2 no tiene inverso en ℤ[i].','(x²+1) ⊂ (3, x²+1) ⊊ ℤ[x]',['ℤ[x]','(3, x²+1)','(x²+1)']],
+        ['(6)','ℤ[x]/(6) ≅ (ℤ/6ℤ)[x]',0,0,'2·3 = 6 ∈ (6) con 2 ∉ (6) y 3 ∉ (6).','(6) ⊂ (2) ⊂ ℤ[x]',['ℤ[x]','(2)','(6)']]],
+    Rx:[['(x − 2)','ℝ[x]/(x − 2) ≅ ℝ (evaluar en 2)',1,1,'Es ℝ: un cuerpo.','',['ℝ[x]','(x − 2)']],
+        ['(x² + 1)','ℝ[x]/(x² + 1) ≅ ℂ',1,1,'x² + 1 no tiene raíces reales: el cociente es ℂ, un cuerpo.','',['ℝ[x]','(x² + 1)']],
+        ['(x² − 1)','ℝ[x]/(x² − 1) ≅ ℝ × ℝ',0,0,'(x − 1)(x + 1) = x² − 1 ∈ I con x − 1 ∉ I y x + 1 ∉ I.','(x² − 1) ⊂ (x − 1) ⊂ ℝ[x]',['ℝ[x]','(x − 1)','(x² − 1)']],
+        ['(x²)','ℝ[x]/(x²)',0,0,'x·x ∈ (x²) pero x ∉ (x²).','(x²) ⊂ (x) ⊂ ℝ[x]',['ℝ[x]','(x)','(x²)']],
+        ['(0)','ℝ[x] mismo',1,0,'ℝ[x] es dominio, pero x no tiene inverso.','(0) ⊂ (x) ⊂ ℝ[x]',['ℝ[x]','(x)','(0)']]]};
+  let S=null;
+  function selector(){const r=$('#aa6e-r').value;$('#aa6e-nl').hidden=r!=='Z';$('#aa6e-sl').hidden=r==='Z';
+    if(r!=='Z'){const s=$('#aa6e-s');s.innerHTML='';TAB[r].forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t[0];s.appendChild(o);});}
+    leer();}
+  function leer(){
+    const r=$('#aa6e-r').value,out=$('#aa6e-out');const L=[];
+    if(r==='Z'){
+      const n=Math.max(0,Math.min(60,Math.round(+$('#aa6e-n').value)||0));
+      if(n===1){L.push('<span class="big">(1) = ℤ: no es un ideal propio.</span><span>Ni primo ni maximal por definición (se exige I ≠ R); el cociente ℤ/(1) tiene un solo elemento, 1 = 0.</span>');S={t:'Z',n};}
+      else if(n===0){L.push('<span class="big">ℤ/(0) ≅ ℤ</span><span class="ok">Es un dominio: (0) es primo (ab = 0 obliga a a = 0 o b = 0).</span><span class="warn">No es cuerpo: el 2 no tiene inverso. (0) ⊂ (2) ⊊ ℤ: no es maximal.</span>');S={t:'Z',n};}
+      else{const p=primo(n),q=menorP(n);
+        L.push('<span class="big">ℤ/('+n+') = ℤ/'+n+'ℤ</span>');
+        if(p)L.push('<span class="ok">'+n+' es primo: ℤ/'+n+'ℤ es un cuerpo ('+n+' no tiene divisores de cero ni números sin inverso), luego ('+n+') es maximal y también primo.</span>');
+        else L.push('<span class="warn">'+n+' = '+q+' · '+(n/q)+' ∈ ('+n+'), pero '+q+' ∉ ('+n+') y '+(n/q)+' ∉ ('+n+'): ('+n+') no es primo, ℤ/'+n+'ℤ tiene divisores de cero ('+q+'·'+(n/q)+' = 0) y no es dominio ni cuerpo. Tampoco es maximal: ('+n+') ⊂ ('+q+') ⊊ ℤ.</span>');
+        S={t:'Z',n};}
+    }else{
+      const t=TAB[r][+$('#aa6e-s').value||0];
+      L.push('<span class="big">Cociente: '+t[1]+'</span>');
+      L.push('<span>'+(t[2]?'<b class="ok">Dominio:</b> sí, el ideal es primo.':'<b class="warn">Dominio:</b> no, el ideal no es primo.')+' '+(t[3]?'':(t[2]?'':t[4]))+'</span>');
+      L.push('<span>'+(t[3]?'<b class="ok">Cuerpo:</b> sí, el ideal es maximal. '+t[4]:'<b class="warn">Cuerpo:</b> no, el ideal no es maximal. '+(t[2]?t[4]+' Un ideal intermedio: '+t[5]+'.':'Un ideal intermedio: '+t[5]+'.'))+'</span>');
+      L.push('<span>'+(t[3]?'Veredicto: primo y maximal.':(t[2]?'Veredicto: primo y no maximal.':'Veredicto: ni primo ni maximal.'))+'</span>');
+      S={t:'P',cad:t[6],r:r};}
+    out.innerHTML=L.join('');dib();}
+  const dib=canvasWidget($('#aa6e-cv'),w=>w<520?0.9:0.55,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!S)return;
+    ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    const caja=(x,y,txt,c)=>{const tw=Math.max(40,ctx.measureText(txt).width+16);ctx.fillStyle=tok('--card');ctx.strokeStyle=tok(c);ctx.lineWidth=c==='--line'?1.2:2.5;
+      ctx.beginPath();ctx.roundRect(x-tw/2,y-13,tw,26,13);ctx.fill();ctx.stroke();ctx.fillStyle=tok('--ink');ctx.fillText(txt,x,y);};
+    if(S.t==='P'){
+      const n=S.cad.length,dy=(h-50)/Math.max(n-1,1);
+      S.cad.forEach((_,i)=>{if(i>0){ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(w/2,28+(i-1)*dy+13);ctx.lineTo(w/2,28+i*dy-13);ctx.stroke();}});
+      const MAX=['Zx(2, x)','Zx(3, x²+1)','Rx(x)','Rx(x − 1)','Rx(x − 2)','Rx(x² + 1)'];
+      S.cad.forEach((nm,i)=>{caja(w/2,28+i*dy,nm,i===n-1?'--accent':(MAX.includes(S.r+nm)?'--good':'--line'));});
+      ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.textAlign='left';ctx.fillText('arriba: todo el anillo',10,h-10);
+      return;}
+    const N=S.n;
+    if(N===0){caja(w/2,30,'ℤ','--line');caja(w/2,h/2,'(2), (3), (5), …','--good');caja(w/2,h-30,'(0)','--accent');
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(w/2,43);ctx.lineTo(w/2,h/2-13);ctx.moveTo(w/2,h/2+13);ctx.lineTo(w/2,h-43);ctx.stroke();return;}
+    if(N===1){caja(w/2,h/2,'(1) = ℤ','--accent');return;}
+    const divs=[];for(let d=1;d<=N;d++)if(N%d===0)divs.push(d);
+    const niv={};divs.forEach(d=>{const o=omega(d);(niv[o]=niv[o]||[]).push(d);});
+    const O=omega(N),dy=(h-40)/Math.max(O,1),pos={};
+    Object.keys(niv).forEach(o=>{const f=niv[o];f.forEach((d,i)=>{pos[d]=[(i+1)*w/(f.length+1),24+(+o)*dy+ (O?0:h/2)];});});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;
+    divs.forEach(d=>divs.forEach(e=>{if(e>d&&e%d===0&&primo(e/d)){ctx.beginPath();ctx.moveTo(pos[d][0],pos[d][1]+13);ctx.lineTo(pos[e][0],pos[e][1]-13);ctx.stroke();}}));
+    divs.forEach(d=>caja(pos[d][0],pos[d][1],d===1?'ℤ':'('+d+')',d===N?'--accent':(primo(d)?'--good':'--line')));
+  });
+  ['r','n'].forEach(k=>$('#aa6e-'+k).addEventListener('input',k==='r'?selector:leer));
+  $('#aa6e-s').addEventListener('input',leer);
+  selector();
+})();
+</script>
+</body>
+</html>

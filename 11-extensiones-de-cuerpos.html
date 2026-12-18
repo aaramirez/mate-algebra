@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Extensiones · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="extensiones-de-cuerpos">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 14</span><h1>Extensiones de cuerpos</h1><p class="lede">Los números complejos son los reales con una dirección más: todo $a+bi$ se arma con dos reales y un símbolo $i$ que cumple $i^2=-1$. Lo mismo se puede hacer con cualquier cuerpo y cualquier número que sea raíz de un polinomio: agregarlo y ver qué cuerpo nuevo sale. Este capítulo mide ese crecimiento con una dimensión, el grado, que se multiplica en las torres de cuerpos, y construye el polinomio minimal, que resume a cada número algebraico, y el cuerpo más chico donde un polinomio se parte en factores lineales.</p><p class="descargas"><a href="11-extensiones-de-cuerpos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Extensiones de cuerpos como espacios vectoriales</h2><div class="prose"><p>Para llegar de <span class="math">\mathbb R</span> a <span class="math">\mathbb C</span> se agrega un símbolo <span class="math">i</span> con <span class="math">i^2=-1</span>, y todo lo demás sale por sumas y productos: <span class="math">a+bi</span> con <span class="math">a,b\in\mathbb R</span>. Un complejo son <b>dos</b> números reales, así que <span class="math">\mathbb C</span> se comporta como un plano sobre <span class="math">\mathbb R</span>. Eso es una afirmación de álgebra lineal, y es la idea de todo el capítulo: si un cuerpo vive dentro de otro, el grande es un espacio vectorial sobre el chico, y su dimensión mide cuánto más grande es.</p></div><div class="enunciado enunciado-definicion" id="c11-extension"><p class="enunciado-t"><b>Definición 11.1</b> <span class="nombre">(extensión de cuerpos y grado)</span></p><p>Una <b>extensión de cuerpos</b> (<i>field extension</i>) es un par de cuerpos <span class="math">K\subseteq L</span> en el que <span class="math">K</span> es un subcuerpo de <span class="math">L</span>; se dice que <span class="math">L</span> es una extensión de <span class="math">K</span>. Los elementos de <span class="math">L</span> se pueden sumar entre sí y multiplicar por elementos de <span class="math">K</span>, así que <span class="math">L</span> es un espacio vectorial sobre <span class="math">K</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/05-espacios-y-subespacios.html" target="_blank" rel="noopener">capítulo 5 de Álgebra lineal</a>). El <b>grado</b> (<i>degree</i>) de la extensión es su dimensión, <span class="math">[L:K]=\dim_KL</span>. La extensión es <b>finita</b> si <span class="math">[L:K]&lt;\infty</span>.</p></div><div class="prose"><p>Para un elemento <span class="math">\alpha\in L</span> se escribe <span class="math">K(\alpha)</span> para el subcuerpo más chico de <span class="math">L</span> que contiene a <span class="math">K</span> y a <span class="math">\alpha</span>; para dos, <span class="math">K(\alpha,\beta)=K(\alpha)(\beta)</span>. Se dice que se <b>agrega</b> <span class="math">\alpha</span> a <span class="math">K</span>.</p><p>Los ejemplos fijos del capítulo son pocos, y se retoman a lo largo de las secciones.</p></div><div class="enunciado enunciado-ejemplo" id="c11-ej-grados"><p class="enunciado-t"><b>Ejemplo 11.2</b> <span class="nombre">(tres grados)</span></p><p><span class="math">[\mathbb C:\mathbb R]=2</span>, con base <span class="math">1,i</span>. <span class="math">[\mathbb Q(i):\mathbb Q]=2</span>, con <span class="math">\mathbb Q(i)=\{a+bi:a,b\in\mathbb Q\}</span> y base <span class="math">1,i</span>. <span class="math">[K:K]=1</span> (la base es <span class="math">\{1\}</span>). En cambio <span class="math">[\mathbb R:\mathbb Q]=\infty</span>: un espacio vectorial de dimensión finita <span class="math">n</span> sobre <span class="math">\mathbb Q</span> es <span class="math">\mathbb Q^n</span>, que es numerable (<i>countable</i>), y <span class="math">\mathbb R</span> no lo es.</p></div><figure class="fig fig-comparacion" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Una extensión es un espacio vectorial. A la izquierda, los complejos sobre los reales: el número a más b i es un punto del plano con base uno e i, de dimensión dos. En el centro, el cuerpo Q de raíz de dos sobre los racionales: los números a más b raíz de dos forman una red de puntos con base uno y raíz de dos, de dimensión dos. A la derecha, los reales sobre los racionales: la base es infinita, uno, raíz de dos, raíz de tres, pi, y así sin fin.">
+<defs><marker id="m11-d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m11-d1-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m11-d1-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="10" width="200" height="310" rx="8" class="caja"/>
+<text x="110" y="34" class="t t-b" text-anchor="middle">ℂ sobre ℝ:  [ℂ:ℝ] = 2</text>
+<path d="M30 230 L190 230" class="ln" style="stroke:var(--muted);stroke-width:1.2;"/>
+<path d="M60 260 L60 60" class="ln" style="stroke:var(--muted);stroke-width:1.2;"/>
+<path d="M60 230 L160 230" class="ln" style="stroke:var(--accent);stroke-width:2.6;" marker-end="url(#m11-d1-a)"/>
+<path d="M60 230 L60 130" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;" marker-end="url(#m11-d1-b)"/>
+<text x="160" y="250" class="t t-b" text-anchor="middle" style="fill:var(--accent);">1</text>
+<text x="48" y="134" class="t t-b" text-anchor="end" style="fill:var(--c-apl);">i</text>
+<path d="M60 230 L126 106" class="ln" style="stroke:var(--warm);stroke-width:2.4;" marker-end="url(#m11-d1-c)"/>
+<path d="M126 106 L126 230" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;"/>
+<path d="M126 106 L60 106" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;"/>
+<circle cx="126" cy="106" r="5" style="fill:var(--warm);"/>
+<text x="134" y="98" class="t t-b" text-anchor="start" style="fill:var(--warm);">a + bi</text>
+<text x="110" y="280" class="t t-s t-m" text-anchor="middle">base 1, i: dos coordenadas reales</text>
+<text x="110" y="300" class="t t-s t-m" text-anchor="middle">(a, b) ∈ ℝ²</text>
+<rect x="215" y="10" width="210" height="310" rx="8" class="caja"/>
+<text x="320" y="34" class="t t-b t-s" text-anchor="middle">ℚ(√2) sobre ℚ:  [ℚ(√2):ℚ] = 2</text>
+<circle cx="258" cy="200" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="258" cy="164" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="258" cy="128" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="258" cy="92" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="294" cy="200" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="294" cy="164" r="7" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4;"/>
+<circle cx="294" cy="128" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="294" cy="92" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="330" cy="200" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="330" cy="164" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="330" cy="128" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="330" cy="92" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="366" cy="200" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="366" cy="164" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="366" cy="128" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="366" cy="92" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="402" cy="200" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="402" cy="164" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="402" cy="128" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="402" cy="92" r="5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="306" y="152" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">1 + √2</text>
+<path d="M244 220 L408 220" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m11-d1-a)"/>
+<text x="333" y="240" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">a · 1</text>
+<path d="M236 204 L236 88" class="ln" style="stroke:var(--c-apl);stroke-width:1.6;" marker-end="url(#m11-d1-b)"/>
+<text x="228" y="150" class="t t-s t-b" text-anchor="end" style="fill:var(--c-apl);">b·√2</text>
+<text x="320" y="262" class="t t-s t-m" text-anchor="middle">a + b√2 con a, b racionales:</text>
+<text x="320" y="282" class="t t-s t-m" text-anchor="middle">cada punto es un número distinto</text>
+<rect x="430" y="10" width="200" height="310" rx="8" class="caja"/>
+<text x="530" y="34" class="t t-b" text-anchor="middle">ℝ sobre ℚ:  [ℝ:ℚ] = ∞</text>
+<rect x="470" y="70" width="120" height="26" rx="6" class="caja c-enl"/>
+<text x="530" y="89" class="t t-b" text-anchor="middle" style="fill:var(--accent);">1</text>
+<rect x="470" y="104" width="120" height="26" rx="6" class="caja c-enl"/>
+<text x="530" y="123" class="t t-b" text-anchor="middle" style="fill:var(--c-apl);">√2</text>
+<rect x="470" y="138" width="120" height="26" rx="6" class="caja c-enl"/>
+<text x="530" y="157" class="t t-b" text-anchor="middle" style="fill:var(--good);">√3</text>
+<rect x="470" y="172" width="120" height="26" rx="6" class="caja c-enl"/>
+<text x="530" y="191" class="t t-b" text-anchor="middle" style="fill:var(--warm);">π</text>
+<rect x="470" y="206" width="120" height="26" rx="6" class="caja c-enl"/>
+<text x="530" y="225" class="t t-b" text-anchor="middle" style="fill:var(--accent);">e</text>
+<rect x="470" y="240" width="120" height="26" rx="6" class="caja c-enl"/>
+<text x="530" y="259" class="t t-b" text-anchor="middle">…</text>
+<text x="530" y="290" class="t t-s t-m" text-anchor="middle">base infinita: no hay lista</text>
+<text x="530" y="308" class="t t-s t-m" text-anchor="middle">finita que genere a ℝ</text>
+</svg></div><figcaption><b>Una extensión es un espacio vectorial.</b> A la izquierda, <span class="math">\mathbb C</span> sobre <span class="math">\mathbb R</span>: cada número <span class="math">a+bi</span> es un punto del plano de base <span class="math">1,i</span>. En el centro, <span class="math">\mathbb Q(\sqrt2)</span> sobre <span class="math">\mathbb Q</span>: cada <span class="math">a+b\sqrt2</span> es un punto de una red de base <span class="math">1,\sqrt2</span>, y dos puntos distintos de la red son números distintos. A la derecha, <span class="math">\mathbb R</span> sobre <span class="math">\mathbb Q</span> no tiene base finita.</figcaption></figure><div class="prose"><p>Una extensión finita sobre <span class="math">K</span> es, en el fondo, una <b>tabla de coordenadas</b>: un elemento de <span class="math">L</span> es una lista de <span class="math">n=[L:K]</span> elementos de <span class="math">K</span>, y la pregunta es qué hace el producto de <span class="math">L</span> con esas listas. Para <span class="math">\mathbb C</span> la respuesta es la fórmula de <span class="math">(a+bi)(c+di)</span>; para el resto de las extensiones, la tabla de multiplicación sale del polinomio que anula al número que se agregó.</p></div></section>
+<section><h2>El grado y la ley de la torre, con demostración</h2><div class="prose"><p>Una extensión se puede dar en pasos: de <span class="math">\mathbb Q</span> a <span class="math">\mathbb Q(\sqrt2)</span> y de ahí a <span class="math">\mathbb Q(\sqrt2,\sqrt3)</span>. Una cadena <span class="math">K\subseteq L\subseteq M</span> es una <b>torre</b> (<i>tower</i>). Cada piso tiene su propio grado, y se multiplican como las dimensiones de un espacio y de un subespacio: es la <b>ley de la torre</b> (<i>tower law</i>).</p></div><div class="enunciado enunciado-teorema" id="c11-torre"><p class="enunciado-t"><b>Teorema 11.3</b> <span class="nombre">(ley de la torre)</span></p><p>Sean <span class="math">K\subseteq L\subseteq M</span> cuerpos. Si <span class="math">[M:L]</span> y <span class="math">[L:K]</span> son finitos, <span class="math">[M:K]</span> es finito y</p><div class="math-display">[M:K]=[M:L]\,[L:K].</div><p>Más precisamente, si <span class="math">u_1,\dots,u_m</span> es una base de <span class="math">L</span> sobre <span class="math">K</span> y <span class="math">v_1,\dots,v_n</span> una de <span class="math">M</span> sobre <span class="math">L</span>, los <span class="math">mn</span> productos <span class="math">u_iv_j</span> forman una base de <span class="math">M</span> sobre <span class="math">K</span>.</p></div><div class="prose"><p><i>La idea.</i> Un elemento <span class="math">z</span> de <span class="math">M</span> se escribe con coordenadas <span class="math">c_j\in L</span> respecto de los <span class="math">v_j</span>, y cada <span class="math">c_j</span> se escribe con coordenadas en <span class="math">K</span> respecto de los <span class="math">u_i</span>. Las coordenadas de <span class="math">z</span> respecto de los productos son el conjunto de todas esas, ordenado en una tabla de <span class="math">m</span> filas y <span class="math">n</span> columnas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-torre">Teorema 11.3</a></summary><p><i>Generan.</i> Dado <span class="math">z\in M</span>, existen <span class="math">c_j\in L</span> con <span class="math">z=\sum_jc_jv_j</span>, y para cada <span class="math">j</span> existen <span class="math">a_{ij}\in K</span> con <span class="math">c_j=\sum_ia_{ij}u_i</span>. Entonces <span class="math">z=\sum_{i,j}a_{ij}\,u_iv_j</span>. <i>Son independientes.</i> Si <span class="math">\sum_{i,j}a_{ij}u_iv_j=0</span> con <span class="math">a_{ij}\in K</span>, se agrupa por <span class="math">j</span>: <span class="math">\sum_j\big(\sum_ia_{ij}u_i\big)v_j=0</span>, y los coeficientes <span class="math">c_j=\sum_ia_{ij}u_i</span> están en <span class="math">L</span>; como los <span class="math">v_j</span> son independientes sobre <span class="math">L</span>, cada <span class="math">c_j=0</span>; y como los <span class="math">u_i</span> son independientes sobre <span class="math">K</span>, cada <span class="math">a_{ij}=0</span>. Luego los <span class="math">mn</span> productos son una base. Y si <span class="math">[M:L]</span> o <span class="math">[L:K]</span> fuera infinito, también lo sería <span class="math">[M:K]</span>: una base finita de <span class="math">M</span> sobre <span class="math">K</span> generaría <span class="math">M</span> sobre <span class="math">L</span>, y <span class="math">L</span>, como subespacio de <span class="math">M</span> sobre <span class="math">K</span>, tendría dimensión finita. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="La torre de cuerpos Q contenido en Q de raíz de dos contenido en Q de raíz de dos y raíz de tres. Cada piso tiene grado dos y el grado total es cuatro, con base uno, raíz de dos, raíz de tres y raíz de seis. A la derecha, los tres cuerpos intermedios de grado dos entre Q y Q de raíz de dos y raíz de tres: Q de raíz de dos, Q de raíz de tres y Q de raíz de seis.">
+<defs></defs>
+<text x="170" y="24" class="t t-b" text-anchor="middle">Una torre</text>
+<text x="480" y="24" class="t t-b" text-anchor="middle">Todos los pisos intermedios</text>
+<rect x="90" y="50" width="210" height="56" rx="8" class="caja c-fis"/>
+<text x="195" y="76" class="t t-b" text-anchor="middle">ℚ(√2, √3)</text>
+<text x="195" y="95" class="t t-s t-m" text-anchor="middle">base 1, √2, √3, √6</text>
+<rect x="90" y="150" width="210" height="56" rx="8" class="caja c-enl"/>
+<text x="195" y="176" class="t t-b" text-anchor="middle">ℚ(√2)</text>
+<text x="195" y="195" class="t t-s t-m" text-anchor="middle">base 1, √2</text>
+<rect x="90" y="250" width="210" height="56" rx="8" class="caja c-red"/>
+<text x="195" y="276" class="t t-b" text-anchor="middle">ℚ</text>
+<text x="195" y="295" class="t t-s t-m" text-anchor="middle">base 1</text>
+<path d="M195 106 L195 150" class="ln" style="stroke:var(--accent);stroke-width:2;"/>
+<text x="210" y="132" class="t t-s t-b" text-anchor="start" style="fill:var(--accent);">2  (con √3)</text>
+<path d="M195 206 L195 250" class="ln" style="stroke:var(--accent);stroke-width:2;"/>
+<text x="210" y="232" class="t t-s t-b" text-anchor="start" style="fill:var(--accent);">2  (con √2)</text>
+<path d="M82 78 L70 78 L70 278 L82 278" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:5 4;"/>
+<text x="64" y="182" class="t t-s t-b" text-anchor="end" style="fill:var(--warm);">4 =</text>
+<text x="64" y="198" class="t t-s t-b" text-anchor="end" style="fill:var(--warm);">2 · 2</text>
+<rect x="400" y="44" width="160" height="40" rx="8" class="caja c-fis"/>
+<text x="480" y="69" class="t t-b" text-anchor="middle">ℚ(√2, √3)</text>
+<rect x="330" y="150" width="90" height="38" rx="8" class="caja c-enl"/>
+<text x="375" y="174" class="t t-b" text-anchor="middle">ℚ(√2)</text>
+<path d="M375 150 L448.5 86" class="ln" style="stroke:var(--accent);stroke-width:1.6;"/>
+<path d="M375 188 L448.5 254" class="ln" style="stroke:var(--accent);stroke-width:1.6;"/>
+<rect x="435" y="150" width="90" height="38" rx="8" class="caja c-enl"/>
+<text x="480" y="174" class="t t-b" text-anchor="middle">ℚ(√3)</text>
+<path d="M480 150 L480.0 86" class="ln" style="stroke:var(--accent);stroke-width:1.6;"/>
+<path d="M480 188 L480.0 254" class="ln" style="stroke:var(--accent);stroke-width:1.6;"/>
+<rect x="540" y="150" width="90" height="38" rx="8" class="caja c-enl"/>
+<text x="585" y="174" class="t t-b" text-anchor="middle">ℚ(√6)</text>
+<path d="M585 150 L511.5 86" class="ln" style="stroke:var(--accent);stroke-width:1.6;"/>
+<path d="M585 188 L511.5 254" class="ln" style="stroke:var(--accent);stroke-width:1.6;"/>
+<text x="400" y="110" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">2</text>
+<text x="545" y="110" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">2</text>
+<text x="400" y="230" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">2</text>
+<text x="545" y="230" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">2</text>
+<rect x="430" y="254" width="100" height="38" rx="8" class="caja c-red"/>
+<text x="480" y="278" class="t t-b" text-anchor="middle">ℚ</text>
+<text x="480" y="322" class="t t-s t-m" text-anchor="middle">cada línea es un salto de grado 2; en total hay 4 = 2·2</text>
+</svg></div><figcaption><b>La torre <span class="math">\mathbb Q\subset\mathbb Q(\sqrt2)\subset\mathbb Q(\sqrt2,\sqrt3)</span>.</b> Cada piso tiene grado 2 y la base del conjunto es la tabla de <span class="math">2\times2</span> productos: <span class="math">1,\sqrt2,\sqrt3,\sqrt6</span>. A la derecha, los tres cuerpos intermedios de grado 2: <span class="math">\mathbb Q(\sqrt2)</span>, <span class="math">\mathbb Q(\sqrt3)</span> y <span class="math">\mathbb Q(\sqrt6)</span>.</figcaption></figure><figure class="fig fig-esquema" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 352" role="img" aria-label="La demostración de la ley de la torre en una tabla. Las filas son los elementos u uno a u m de la base de L sobre K y las columnas los elementos v uno a v n de la base de M sobre L. Un elemento z de M tiene coordenadas a i j en K, una por casilla, de modo que z es la suma de a i j u i v j. La columna j agrupa los a i j que forman el coeficiente c j de v j, y la tabla tiene m por n casillas.">
+<defs><marker id="m11-d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="320" y="26" class="t t-b t-mono" text-anchor="middle">z = Σⱼ cⱼ vⱼ ,    cⱼ = Σᵢ aᵢⱼ uᵢ   ⇒   z = Σᵢⱼ aᵢⱼ · uᵢvⱼ</text>
+<text x="300" y="86" class="t t-b" text-anchor="middle" style="fill:var(--c-apl);">v₁</text>
+<text x="410" y="86" class="t t-b" text-anchor="middle" style="fill:var(--c-apl);">v₂</text>
+<text x="520" y="86" class="t t-b" text-anchor="middle" style="fill:var(--c-apl);">vₙ</text>
+<text x="425" y="70" class="t t-s t-m" text-anchor="middle">base de M sobre L</text>
+<text x="236" y="140" class="t t-b" text-anchor="end" style="fill:var(--accent);">u₁</text>
+<text x="236" y="190" class="t t-b" text-anchor="end" style="fill:var(--accent);">u₂</text>
+<text x="236" y="240" class="t t-b" text-anchor="end" style="fill:var(--accent);">uₘ</text>
+<text x="150" y="152" class="t t-s t-m" text-anchor="middle">base de L</text>
+<text x="150" y="170" class="t t-s t-m" text-anchor="middle">sobre K</text>
+<rect x="260" y="110" width="80" height="40" rx="6" class="caja"/>
+<text x="300" y="135" class="t t-mono" text-anchor="middle">a₁₁</text>
+<rect x="370" y="110" width="80" height="40" rx="6" class="caja c-fis"/>
+<text x="410" y="135" class="t t-mono" text-anchor="middle">a₁₂</text>
+<rect x="480" y="110" width="80" height="40" rx="6" class="caja"/>
+<text x="520" y="135" class="t t-mono" text-anchor="middle">a₁ₙ</text>
+<path d="M410 252 L410 272" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m11-d3-a)"/>
+<rect x="260" y="160" width="80" height="40" rx="6" class="caja"/>
+<text x="300" y="185" class="t t-mono" text-anchor="middle">a₂₁</text>
+<rect x="370" y="160" width="80" height="40" rx="6" class="caja c-fis"/>
+<text x="410" y="185" class="t t-mono" text-anchor="middle">a₂₂</text>
+<rect x="480" y="160" width="80" height="40" rx="6" class="caja"/>
+<text x="520" y="185" class="t t-mono" text-anchor="middle">a₂ₙ</text>
+<path d="M410 252 L410 272" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m11-d3-a)"/>
+<rect x="260" y="210" width="80" height="40" rx="6" class="caja"/>
+<text x="300" y="235" class="t t-mono" text-anchor="middle">aₘ₁</text>
+<rect x="370" y="210" width="80" height="40" rx="6" class="caja c-fis"/>
+<text x="410" y="235" class="t t-mono" text-anchor="middle">aₘ₂</text>
+<rect x="480" y="210" width="80" height="40" rx="6" class="caja"/>
+<text x="520" y="235" class="t t-mono" text-anchor="middle">aₘₙ</text>
+<path d="M410 252 L410 272" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m11-d3-a)"/>
+<rect x="365" y="272" width="90" height="26" rx="8" class="caja c-fis"/>
+<text x="410" y="290" class="t t-b t-mono" text-anchor="middle">cⱼ</text>
+<text x="320" y="318" class="t t-s t-m" text-anchor="middle">la columna j reúne los aᵢⱼ que forman cⱼ ∈ L</text>
+<text x="320" y="340" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">m · n casillas = m · n elementos de la base de M sobre K</text>
+</svg></div><figcaption><b>La demostración en una tabla.</b> Las coordenadas de <span class="math">z\in M</span> forman una matriz de <span class="math">m\times n</span> de elementos de <span class="math">K</span>: la columna <span class="math">j</span> guarda las coordenadas del coeficiente <span class="math">c_j</span>, que vive en <span class="math">L</span>, respecto de los <span class="math">u_i</span>. El número de casillas es el grado total.</figcaption></figure><div class="prose"><p>Dos consecuencias se usan todo el tiempo. Si <span class="math">[M:K]</span> es finito, el grado de cualquier piso intermedio <b>divide</b> al total: <span class="math">[L:K]\mid[M:K]</span> (y también <span class="math">[M:L]</span>). Y si el grado total es primo, no puede haber piso intermedio: <span class="math">[\mathbb Q(\sqrt[3]2):\mathbb Q]=3</span> es primo, así que entre <span class="math">\mathbb Q</span> y <span class="math">\mathbb Q(\sqrt[3]2)</span> no hay ningún cuerpo, y en particular <span class="math">\sqrt2\notin\mathbb Q(\sqrt[3]2)</span> (si estuviera, <span class="math">\mathbb Q(\sqrt2)</span> de grado 2 dividiría a 3).</p></div><div class="enunciado enunciado-ejemplo" id="c11-ej-torre"><p class="enunciado-t"><b>Ejemplo 11.4</b> <span class="nombre">(el grado de Q(√2, √3))</span></p><p>Primero <span class="math">[\mathbb Q(\sqrt2):\mathbb Q]=2</span>, con base <span class="math">1,\sqrt2</span>. Ahora <span class="math">\sqrt3\notin\mathbb Q(\sqrt2)</span>: si <span class="math">\sqrt3=a+b\sqrt2</span> con <span class="math">a,b</span> racionales, al elevar al cuadrado <span class="math">3=a^2+2b^2+2ab\sqrt2</span>, y como <span class="math">\sqrt2</span> es irracional, <span class="math">ab=0</span>; <span class="math">b=0</span> daría <span class="math">\sqrt3\in\mathbb Q</span> (falso) y <span class="math">a=0</span> daría <span class="math">3=2b^2</span>, imposible: con <span class="math">b=p/q</span> queda <span class="math">3q^2=2p^2</span>, y el exponente de 2 es par en un lado e impar en el otro. Entonces <span class="math">x^2-3</span> no tiene raíz en <span class="math">\mathbb Q(\sqrt2)</span> y, siendo de grado 2, es irreducible ahí: <span class="math">[\mathbb Q(\sqrt2,\sqrt3):\mathbb Q(\sqrt2)]=2</span>, con base <span class="math">1,\sqrt3</span>. Por la ley de la torre, <span class="math">[\mathbb Q(\sqrt2,\sqrt3):\mathbb Q]=4</span>, con base <span class="math">1,\sqrt2,\sqrt3,\sqrt6</span> (los cuatro productos).</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La torre: elige Q ⊂ Q(√2) ⊂ Q(√2, √3) y mira las bases y cómo se multiplican los grados</h3></div><p class="hint">Elige una torre de dos pisos y los coeficientes de un elemento del cuerpo de arriba respecto de la base de productos. El laboratorio dibuja la tabla de coordenadas (filas: base del piso de abajo; columnas: base del piso de arriba), da el valor numérico y dice si el elemento ya está en el piso del medio.</p><style>
+[id="11-lab-1"] .aa11a-mat{display:inline-grid;gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;max-width:100%;align-items:center}
+[id="11-lab-1"] .aa11a-mat input{width:3.4em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="11-lab-1"] .aa11a-mat b{font:700 .85rem var(--f-mono);color:var(--muted);text-align:center}
+[id="11-lab-1"] .aa11a-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0}
+[id="11-lab-1"] .readout .big{display:block}
+[id="11-lab-1"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Torre
+    <select id="aa11a-pre"></select></label>
+</div>
+<div class="aa11a-fila"><div id="aa11a-m" role="group" aria-label="Coeficientes del elemento respecto de la base de productos"></div></div>
+<div class="btns">
+  <button type="button" id="aa11a-b1">Solo el piso de abajo (columna 1)</button>
+  <button type="button" id="aa11a-b2">Un elemento al azar</button>
+  <button type="button" id="aa11a-b3">Poner todo en cero</button>
+</div>
+<canvas id="aa11a-cv" role="img" aria-label="A la izquierda, la torre de tres cuerpos con el grado de cada piso. A la derecha, la tabla de productos: las filas son la base del piso intermedio sobre el cuerpo de abajo y las columnas la base del piso de arriba sobre el intermedio; cada casilla muestra el producto de los dos elementos de base y el coeficiente elegido."></canvas>
+<p class="hint">Cada casilla es un elemento de la base del cuerpo de arriba sobre el de abajo: el producto de una base de cada piso. Cambia los coeficientes y mira el elemento; si toda la segunda columna vale 0, el elemento ya estaba en el piso del medio.</p>
+<div class="readout texto" id="aa11a-out" aria-live="polite"></div></div></section>
+<section><h2>Elementos algebraicos y trascendentes</h2><div class="prose"><p>Los números <span class="math">\sqrt2</span>, <span class="math">i</span>, <span class="math">\sqrt[3]2</span> o <span class="math">\frac{1+\sqrt5}2</span> se parecen en algo: cada uno es raíz de un polinomio con coeficientes racionales. Otros, como <span class="math">\pi</span> y <span class="math">e</span>, no son raíz de ninguno.</p></div><div class="enunciado enunciado-definicion" id="c11-algebraico"><p class="enunciado-t"><b>Definición 11.5</b> <span class="nombre">(algebraico y trascendente)</span></p><p>Sea <span class="math">K\subseteq L</span> y <span class="math">\alpha\in L</span>. Se dice que <span class="math">\alpha</span> es <b>algebraico</b> sobre <span class="math">K</span> (<i>algebraic</i>) si existe un polinomio no nulo <span class="math">f\in K[x]</span> con <span class="math">f(\alpha)=0</span>. Si no existe, <span class="math">\alpha</span> es <b>trascendente</b> sobre <span class="math">K</span> (<i>transcendental</i>). Una extensión es <b>algebraica</b> si todos sus elementos lo son.</p></div><div class="prose"><p>El mismo número puede ser algebraico sobre un cuerpo y trascendente sobre otro: <span class="math">\pi</span> es trascendente sobre <span class="math">\mathbb Q</span> y algebraico sobre <span class="math">\mathbb R</span> (raíz de <span class="math">x-\pi</span>). Y <span class="math">x\in K(x)</span> es trascendente sobre <span class="math">K</span> por definición: ningún polinomio no nulo en <span class="math">x</span> vale <span class="math">0</span> como función racional.</p></div><div class="enunciado enunciado-proposicion" id="c11-finita-algebraica"><p class="enunciado-t"><b>Proposición 11.6</b> <span class="nombre">(finita implica algebraica)</span></p><p>Si <span class="math">[L:K]=n&lt;\infty</span>, todo <span class="math">\alpha\in L</span> es algebraico sobre <span class="math">K</span>, de grado a lo sumo <span class="math">n</span>: existe un polinomio no nulo de grado <span class="math">\le n</span> que lo anula.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-finita-algebraica">Proposición 11.6</a></summary><p>Los <span class="math">n+1</span> elementos <span class="math">1,\alpha,\alpha^2,\dots,\alpha^n</span> viven en un espacio de dimensión <span class="math">n</span> sobre <span class="math">K</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html" target="_blank" rel="noopener">capítulo 7 de Álgebra lineal</a>), así que son linealmente dependientes: existen <span class="math">c_0,\dots,c_n\in K</span> no todos nulos con <span class="math">c_0+c_1\alpha+\cdots+c_n\alpha^n=0</span>. El polinomio <span class="math">c_0+c_1x+\cdots+c_nx^n</span> es no nulo y anula a <span class="math">\alpha</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con esto <span class="math">\mathbb C</span> sobre <span class="math">\mathbb R</span> es algebraica (<span class="math">i</span> anula <span class="math">x^2+1</span>), pero <span class="math">\mathbb R</span> sobre <span class="math">\mathbb Q</span> no, porque contiene a <span class="math">\pi</span>. La historia de los trascendentes es corta y es una de las buenas de la matemática del siglo XIX: Liouville dio en 1844 los primeros ejemplos de números que no son algebraicos (con fracciones continuas) y en 1851 la constante <span class="math">\sum_{k\ge1}10^{-k!}</span>; Hermite demostró en 1873 que <span class="math">e</span> es trascendente, y Lindemann en 1882 que <span class="math">\pi</span> lo es, lo que cerró la cuadratura del círculo (capítulo 13). Cantor probó en 1874 que los algebraicos son numerables y los reales no, de modo que casi todos los reales son trascendentes aunque casi ninguno se haya demostrado serlo.</p></div><figure class="fig fig-mapa" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="Mapa de los números complejos según su relación con los racionales. Los algebraicos son raíces de un polinomio con coeficientes racionales: forman un cuerpo, son numerables y tienen un grado, como raíz de dos, i, raíz cúbica de dos y la razón áurea. Los trascendentes no son raíz de ninguno: pi, e y los números de Liouville; son casi todos los complejos. A la derecha, una línea de tiempo: Liouville 1844, Hermite 1873, Cantor 1874 y Lindemann 1882.">
+<defs><marker id="m11-d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="150" y="10" width="130" height="40" rx="8" class="caja"/>
+<text x="215" y="36" class="t t-b" text-anchor="middle">ℂ</text>
+<path d="M190 50 L112 92" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m11-d4-a)"/>
+<path d="M240 50 L315 92" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m11-d4-a)"/>
+<rect x="10" y="92" width="205" height="220" rx="8" class="caja c-fis"/>
+<text x="112" y="116" class="t t-b" text-anchor="middle">Algebraicos sobre ℚ</text>
+<text x="112" y="140" class="t t-s" text-anchor="middle">raíz de un polinomio en ℚ[x]</text>
+<text x="112" y="168" class="t t-mono t-s t-b" text-anchor="middle">√2   i   ∛2   (1+√5)/2</text>
+<text x="112" y="196" class="t t-s" text-anchor="middle">forman un cuerpo</text>
+<text x="112" y="216" class="t t-s" text-anchor="middle">son numerables (Cantor, 1874)</text>
+<text x="112" y="236" class="t t-s" text-anchor="middle">cada uno tiene un grado: 1, 2, 3, …</text>
+<text x="112" y="276" class="t t-s t-b" text-anchor="middle" style="fill:var(--good);">ℚ(α) tiene grado finito</text>
+<rect x="230" y="92" width="170" height="220" rx="8" class="caja c-red"/>
+<text x="315" y="116" class="t t-b" text-anchor="middle">Trascendentes</text>
+<text x="315" y="140" class="t t-s" text-anchor="middle">ningún polinomio de ℚ[x]</text>
+<text x="315" y="158" class="t t-s" text-anchor="middle">los anula</text>
+<text x="315" y="192" class="t t-mono t-b" text-anchor="middle">π      e</text>
+<text x="315" y="216" class="t t-mono t-s" text-anchor="middle">Σ 10⁻ᵏ!  (Liouville)</text>
+<text x="315" y="246" class="t t-s" text-anchor="middle">casi todos los reales</text>
+<text x="315" y="276" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">ℚ(α) ≅ ℚ(x): grado ∞</text>
+<text x="530" y="28" class="t t-b" text-anchor="middle">Cuatro fechas</text>
+<path d="M430 50 L430 300" class="ln" style="stroke:var(--muted);stroke-width:2;"/>
+<circle cx="430" cy="70" r="6" style="fill:var(--accent);"/>
+<text x="442" y="74" class="t t-b" text-anchor="start" style="fill:var(--accent);">1844</text>
+<text x="442" y="92" class="t t-xs" text-anchor="start">Liouville: primeros trascendentes</text>
+<circle cx="430" cy="135" r="6" style="fill:var(--accent);"/>
+<text x="442" y="139" class="t t-b" text-anchor="start" style="fill:var(--accent);">1873</text>
+<text x="442" y="157" class="t t-xs" text-anchor="start">Hermite: e es trascendente</text>
+<circle cx="430" cy="200" r="6" style="fill:var(--accent);"/>
+<text x="442" y="204" class="t t-b" text-anchor="start" style="fill:var(--accent);">1874</text>
+<text x="442" y="222" class="t t-xs" text-anchor="start">Cantor: algebraicos numerables</text>
+<circle cx="430" cy="265" r="6" style="fill:var(--accent);"/>
+<text x="442" y="269" class="t t-b" text-anchor="start" style="fill:var(--accent);">1882</text>
+<text x="442" y="287" class="t t-xs" text-anchor="start">Lindemann: π es trascendente</text>
+</svg></div><figcaption><b>Qué clase de número es.</b> Los complejos se separan en algebraicos sobre <span class="math">\mathbb Q</span> (numerables, forman un cuerpo, con grado <span class="math">1,2,3,\dots</span>) y trascendentes (casi todos). A la derecha, cuatro fechas del siglo XIX.</figcaption></figure><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Algebraico? Elige un número y busca un polinomio con coeficientes racionales que lo anule, subiendo el grado</h3></div><p class="hint">Elige un número y hasta qué grado y qué tamaño de coeficientes enteros buscar. El laboratorio prueba todos los polinomios del tamaño elegido y dice cuál anula al número, o cuál lo deja más cerca de cero. Con <span class="math">\sqrt2</span>, <span class="math">\sqrt[3]2</span> o <span class="math">\sqrt2+\sqrt3</span> aparece un polinomio exacto en el grado justo; con <span class="math">\pi</span> y <span class="math">e</span> nunca.</p><style>
+[id="11-lab-2"] .aa11b-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:6px 0}
+[id="11-lab-2"] .aa11b-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="11-lab-2"] .readout .big{display:block}
+[id="11-lab-2"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Número
+    <select id="aa11b-pre"></select></label>
+</div>
+<div class="aa11b-fila">
+  <label>Grado máximo d <input type="range" id="aa11b-d" min="1" max="4" step="1" value="1" aria-label="Grado máximo"> <output id="aa11b-d-o"></output></label>
+  <label>Tamaño máximo de los coeficientes H <input type="range" id="aa11b-h" min="1" max="10" step="1" value="3" aria-label="Tamaño máximo de los coeficientes"> <output id="aa11b-h-o"></output></label>
+</div>
+<div class="btns">
+  <button type="button" id="aa11b-sube">Subir el grado en uno</button>
+  <button type="button" id="aa11b-maxi">Grado 4 y coeficientes hasta 10</button>
+</div>
+<canvas id="aa11b-cv" role="img" aria-label="Gráfica de barras: para cada grado de 1 al máximo elegido, el menor valor absoluto que toma un polinomio con coeficientes enteros acotados al evaluarlo en el número, en escala logarítmica. Si el número es algebraico, a partir de su grado la barra llega al piso de la gráfica, que es cero a la precisión de la máquina; si es trascendente, nunca baja de ahí."></canvas>
+<p class="hint">Cada barra es el menor |p(α)| entre todos los polinomios de ese grado cuyos coeficientes enteros están entre −H y H. Una barra que toca el piso (10⁻¹⁵) es un polinomio que anula al número, a la precisión de la máquina. Empieza con grado 1 y súbelo.</p>
+<div class="readout texto" id="aa11b-out" aria-live="polite"></div></div></section>
+<section><h2>El polinomio minimal de un elemento algebraico</h2><div class="prose"><p>Un número algebraico <span class="math">\alpha</span> tiene muchos polinomios que lo anulan, como <span class="math">x^2-2</span>, <span class="math">x^3-2x</span> o <span class="math">(x^2-2)(x+7)</span> para <span class="math">\sqrt2</span>. Entre todos hay uno que manda: el de menor grado.</p></div><div class="enunciado enunciado-teorema" id="c11-minimal"><p class="enunciado-t"><b>Teorema 11.7</b> <span class="nombre">(polinomio minimal)</span></p><p>Sea <span class="math">\alpha</span> algebraico sobre <span class="math">K</span>. Existe un único polinomio <b>mónico</b> <span class="math">m_\alpha\in K[x]</span> de grado mínimo con <span class="math">m_\alpha(\alpha)=0</span>, llamado el <b>polinomio minimal</b> (<i>minimal polynomial</i>) de <span class="math">\alpha</span> sobre <span class="math">K</span> (si hace falta, <span class="math">m_{\alpha,K}</span>). Además: (i) <span class="math">m_\alpha</span> es irreducible en <span class="math">K[x]</span>; (ii) para todo <span class="math">f\in K[x]</span>, <span class="math">f(\alpha)=0</span> si y solo si <span class="math">m_\alpha\mid f</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-minimal">Teorema 11.7</a></summary><p>El conjunto <span class="math">I=\{f\in K[x]:f(\alpha)=0\}</span> es un ideal de <span class="math">K[x]</span> (núcleo de evaluar en <span class="math">\alpha</span>, que es un homomorfismo de anillos: <a class="ref" href="06-anillos-e-ideales.html#c06-homomorfismo">Definición 6.14</a>) y no es cero por hipótesis. Como <span class="math">K[x]</span> es euclídeo (<a class="ref" href="09-anillo-de-polinomios.html#c09-euclideo">Teorema 9.1</a>), <span class="math">I=(m)</span> con <span class="math">m</span> de grado mínimo en <span class="math">I</span>; dividiendo entre su coeficiente principal, se toma <span class="math">m</span> mónico, y es único porque dos mónicos de ese grado que generan el mismo ideal son asociados y mónicos, es decir, iguales. Eso es (ii). Para (i): si <span class="math">m=gh</span> con <span class="math">g,h</span> de grado menor, <span class="math">0=m(\alpha)=g(\alpha)h(\alpha)</span> en el cuerpo <span class="math">L</span>, así que <span class="math">g(\alpha)=0</span> o <span class="math">h(\alpha)=0</span>, lo que contradice la minimalidad del grado de <span class="math">m</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c11-ej-minimal"><p class="enunciado-t"><b>Ejemplo 11.8</b> <span class="nombre">(el minimal de √2 + √3)</span></p><p>Sea <span class="math">\alpha=\sqrt2+\sqrt3</span>. Se eliminan las raíces elevando al cuadrado: <span class="math">\alpha^2=5+2\sqrt6</span>, luego <span class="math">(\alpha^2-5)^2=24</span>, es decir <span class="math">\alpha^4-10\alpha^2+1=0</span>. Ese polinomio es irreducible sobre <span class="math">\mathbb Q</span>: no tiene raíces racionales (las posibles son <span class="math">\pm1</span> y <span class="math">1-10+1\ne0</span>), y una factorización <span class="math">(x^2+ax+b)(x^2+cx+d)</span> con enteros (por el lema de Gauss, <a class="ref" href="09-anillo-de-polinomios.html#c09-gauss">Teorema 9.8</a>) exige <span class="math">bd=1</span>, <span class="math">a+c=0</span> y <span class="math">a(d-b)=0</span>; con <span class="math">a=0</span> sale <span class="math">b+d=-10</span>, imposible con <span class="math">b=d=\pm1</span>, y con <span class="math">d=b</span> sale <span class="math">2b-a^2=-10</span>, es decir <span class="math">a^2=12</span> o <span class="math">a^2=8</span>, tampoco. Entonces</p><div class="math-display">m_{\sqrt2+\sqrt3}=x^4-10x^2+1.</div><p>Es el grado de <span class="math">\mathbb Q(\sqrt2,\sqrt3)</span>, y no es casualidad: como <span class="math">\sqrt2=\frac{\alpha^3-9\alpha}2</span> y <span class="math">\sqrt3=\frac{11\alpha-\alpha^3}2</span>, se tiene <span class="math">\mathbb Q(\alpha)=\mathbb Q(\sqrt2,\sqrt3)</span>, y la sección siguiente prueba que el grado de <span class="math">\mathbb Q(\alpha)</span> es el del minimal. Sobre <span class="math">\mathbb Q(\sqrt2)</span> el mismo número tiene un minimal de grado 2, <span class="math">x^2-2\sqrt2\,x-1</span>, porque <span class="math">x^4-10x^2+1=(x^2-2\sqrt2\,x-1)(x^2+2\sqrt2\,x-1)</span> allí.</p></div><div class="prose"><p>El minimal <b>depende del cuerpo base</b>, y el grado también. Algunos minimales sobre <span class="math">\mathbb Q</span>: <span class="math">\sqrt2</span>, <span class="math">x^2-2</span>; <span class="math">\sqrt[3]2</span>, <span class="math">x^3-2</span> (irreducible por Eisenstein con <span class="math">p=2</span>, <a class="ref" href="09-anillo-de-polinomios.html#c09-eisenstein">Teorema 9.10</a>); <span class="math">i</span>, <span class="math">x^2+1</span>; <span class="math">\frac{1+\sqrt5}2</span>, <span class="math">x^2-x-1</span>; <span class="math">1+\sqrt[3]2</span>, <span class="math">x^3-3x^2+3x-3</span> (Eisenstein con <span class="math">p=3</span>, y sale de <span class="math">(\alpha-1)^3=2</span>).</p></div><figure class="fig fig-flujo" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 470" role="img" aria-label="Cómo se encuentra el polinomio minimal. Se calculan las potencias de alfa como vectores en una base del cuerpo, y se detiene en la primera potencia que es combinación de las anteriores. Ejemplo con alfa igual a raíz de dos más raíz de tres y base uno, raíz de dos, raíz de tres, raíz de seis: alfa a la cero es uno cero cero cero; alfa es cero uno uno cero; alfa al cuadrado es cinco cero cero dos; alfa al cubo es cero once nueve cero; alfa a la cuarta es cuarenta y nueve cero cero veinte, que es diez veces alfa al cuadrado menos uno. El rango sube uno, dos, tres, cuatro y se queda en cuatro.">
+<defs><marker id="m11-d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m11-d5-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="10" width="290" height="60" rx="8" class="caja c-enl"/>
+<text x="155" y="36" class="t t-mono" text-anchor="middle">k := 0</text>
+<text x="155" y="56" class="t t-s" text-anchor="middle">escribir αᵏ como vector</text>
+<path d="M155 70 L155 92" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m11-d5-a)"/>
+<path d="M155 92 L270 135 L155 178 L40 135 Z" class="caja c-tra"/>
+<text x="155" y="131" class="t t-s" text-anchor="middle">¿αᵏ es combinación</text>
+<text x="155" y="148" class="t t-s t-b" text-anchor="middle">de 1, α, …, αᵏ⁻¹?</text>
+<path d="M155 178 L155 214" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m11-d5-a)"/>
+<text x="168" y="200" class="t t-s t-b" text-anchor="start">sí</text>
+<rect x="10" y="214" width="290" height="70" rx="8" class="caja c-fis"/>
+<text x="155" y="240" class="t t-mono t-b" text-anchor="middle">αᵏ = Σ cⱼ αʲ</text>
+<text x="155" y="262" class="t t-mono t-b" text-anchor="middle">⇒ mα = xᵏ − Σ cⱼ xʲ</text>
+<text x="155" y="278" class="t t-s t-m" text-anchor="middle">(el primero que ocurre)</text>
+<path d="M270 135 L310 135 L310 30 L300 30" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:6 4;" marker-end="url(#m11-d5-b)"/>
+<text x="322" y="86" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">no:</text>
+<text x="322" y="104" class="t t-s" text-anchor="start" style="fill:var(--warm);">k := k + 1</text>
+<text x="155" y="318" class="t t-s t-m" text-anchor="middle">mα(α) = 0 y ningún polinomio</text>
+<text x="155" y="336" class="t t-s t-m" text-anchor="middle">de grado menor lo anula</text>
+<rect x="320" y="10" width="310" height="450" rx="8" class="caja"/>
+<text x="475" y="34" class="t t-b t-s" text-anchor="middle">α = √2 + √3, base (1, √2, √3, √6)</text>
+<text x="345" y="62" class="t t-xs t-m" text-anchor="start">potencia</text>
+<text x="440" y="62" class="t t-xs t-m" text-anchor="start">vector</text>
+<text x="595" y="62" class="t t-xs t-m" text-anchor="middle">rango</text>
+<rect x="332" y="72" width="286" height="42" rx="6" class="caja"/>
+<text x="345" y="98" class="t t-b" text-anchor="start">α⁰</text>
+<text x="400" y="98" class="t t-mono" text-anchor="start">( 1,  0,  0,  0)</text>
+<text x="595" y="98" class="t t-b" text-anchor="middle" style="fill:var(--accent);">1</text>
+<rect x="332" y="122" width="286" height="42" rx="6" class="caja"/>
+<text x="345" y="148" class="t t-b" text-anchor="start">α¹</text>
+<text x="400" y="148" class="t t-mono" text-anchor="start">( 0,  1,  1,  0)</text>
+<text x="595" y="148" class="t t-b" text-anchor="middle" style="fill:var(--accent);">2</text>
+<rect x="332" y="172" width="286" height="42" rx="6" class="caja"/>
+<text x="345" y="198" class="t t-b" text-anchor="start">α²</text>
+<text x="400" y="198" class="t t-mono" text-anchor="start">( 5,  0,  0,  2)</text>
+<text x="595" y="198" class="t t-b" text-anchor="middle" style="fill:var(--accent);">3</text>
+<rect x="332" y="222" width="286" height="42" rx="6" class="caja"/>
+<text x="345" y="248" class="t t-b" text-anchor="start">α³</text>
+<text x="400" y="248" class="t t-mono" text-anchor="start">( 0, 11,  9,  0)</text>
+<text x="595" y="248" class="t t-b" text-anchor="middle" style="fill:var(--accent);">4</text>
+<rect x="332" y="272" width="286" height="42" rx="6" class="caja c-red"/>
+<text x="345" y="298" class="t t-b" text-anchor="start">α⁴</text>
+<text x="400" y="298" class="t t-mono" text-anchor="start">(49,  0,  0, 20)</text>
+<text x="595" y="298" class="t t-b" text-anchor="middle" style="fill:var(--warm);">4</text>
+<text x="475" y="340" class="t t-b t-mono" text-anchor="middle">α⁴ = 10·α² − 1·α⁰:</text>
+<text x="475" y="362" class="t t-s t-mono" text-anchor="middle">(49, 0, 0, 20) = 10·(5, 0, 0, 2) − (1, 0, 0, 0)</text>
+<text x="475" y="396" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good);">mα = x⁴ − 10x² + 1</text>
+<text x="475" y="424" class="t t-s" text-anchor="middle" style="font-family:var(--f-display);">el rango se detiene en 4 = [ℚ(√2, √3):ℚ]</text>
+<text x="475" y="444" class="t t-s t-m" text-anchor="middle">α⁴ ya no aporta una dirección nueva</text>
+</svg></div><figcaption><b>Cómo se encuentra el minimal.</b> Se calculan las potencias <span class="math">1,\alpha,\alpha^2,\dots</span> como vectores en una base del cuerpo; en cuanto una potencia es combinación de las anteriores, esa relación es el polinomio minimal. Con <span class="math">\alpha=\sqrt2+\sqrt3</span> y base <span class="math">1,\sqrt2,\sqrt3,\sqrt6</span> se detiene en <span class="math">\alpha^4=10\alpha^2-1</span>.</figcaption></figure><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El polinomio minimal: elige α (√2 + √3, ∛2) y mira sus potencias volverse dependientes sobre Q justo en el grado del minimal</h3></div><p class="hint">Elige un número y sube la cantidad de potencias. El laboratorio escribe <span class="math">1,\alpha,\alpha^2,\dots</span> como vectores en la base del cuerpo y calcula, con fracciones exactas, el rango de las potencias hasta ahí: sube de uno en uno y se detiene al llegar al grado del minimal, y la relación que aparece es el minimal.</p><style>
+[id="11-lab-3"] .aa11c-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:6px 0}
+[id="11-lab-3"] .aa11c-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="11-lab-3"] .aa11c-sc{overflow-x:auto;max-width:100%}
+[id="11-lab-3"] .aa11c-t{border-collapse:collapse;font-family:var(--f-mono);font-size:.84rem;margin:2px 0}
+[id="11-lab-3"] .aa11c-t th,[id="11-lab-3"] .aa11c-t td{padding:2px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+[id="11-lab-3"] .aa11c-t th{color:var(--muted);font-weight:600}
+[id="11-lab-3"] .aa11c-t td:first-child,[id="11-lab-3"] .aa11c-t th:first-child{text-align:left}
+[id="11-lab-3"] .aa11c-t tr.aa11c-dep td{background:var(--warm-soft)}
+[id="11-lab-3"] .aa11c-t tr.aa11c-ind td:first-child{color:var(--good)}
+[id="11-lab-3"] .readout .big{display:block}
+[id="11-lab-3"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Número α
+    <select id="aa11c-pre"></select></label>
+</div>
+<div class="aa11c-fila">
+  <label>Potencias 1, α, …, αᵏ con k = <input type="range" id="aa11c-k" min="1" max="8" step="1" value="2" aria-label="k, la mayor potencia"> <output id="aa11c-k-o"></output></label>
+</div>
+<canvas id="aa11c-cv" role="img" aria-label="Gráfica del rango de las primeras potencias de alfa contra k. El rango sube de uno en uno mientras las potencias son independientes y se queda plano en el grado del polinomio minimal, que es el primer k donde la nueva potencia depende de las anteriores. Una línea de guiones marca la dimensión del cuerpo."></canvas>
+<div class="aa11c-sc" id="aa11c-tb"></div>
+<p class="hint">Cada fila es αʲ escrita en la base del cuerpo, con fracciones exactas. En verde, filas que aportan una dirección nueva; en naranja, la primera que ya es combinación de las anteriores: esa dependencia es el polinomio minimal.</p>
+<div class="readout texto" id="aa11c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El polinomio minimal con SymPy</h3></div><p>Vas a calcular con <code>sympy.minimal_polynomial</code> los minimales de varios números algebraicos sobre <span class="math">\mathbb Q</span> y sobre <span class="math">\mathbb Q(\sqrt2)</span>, y a comparar el cálculo exacto con la coma flotante. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>minimal.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Polinomios minimales con SymPy: el grado de la extensión sale del minimal.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python minimal.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import symbols, sqrt, root, minimal_polynomial, degree, factor, QQ</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln">numeros = [</span>
+<span class="ln">    ("sqrt(2)", sqrt(2)),</span>
+<span class="ln">    ("cbrt(2)", root(2, 3)),</span>
+<span class="ln">    ("sqrt(2) + sqrt(3)", sqrt(2) + sqrt(3)),</span>
+<span class="ln">    ("1 + cbrt(2)", 1 + root(2, 3)),</span>
+<span class="ln">    ("cbrt(2) + cbrt(4)", root(2, 3) + root(4, 3)),</span>
+<span class="ln">    ("sqrt(2) + cbrt(2)", sqrt(2) + root(2, 3)),</span>
+<span class="ln">]</span>
+<span class="ln">for nombre, a in numeros:</span>
+<span class="ln">    m = minimal_polynomial(a, x)</span>
+<span class="ln">    print(f"{nombre:20s} minimal: {m}   grado {degree(m, x)}")</span>
+<span class="ln"></span>
+<span class="ln"># La torre: sobre Q(sqrt(2)) el minimal de sqrt(2) + sqrt(3) baja a grado 2</span>
+<span class="ln">K1 = QQ.algebraic_field(sqrt(2))</span>
+<span class="ln">a = sqrt(2) + sqrt(3)</span>
+<span class="ln">print("sobre Q(sqrt(2)):", minimal_polynomial(a, x, domain=K1))</span>
+<span class="ln">print("factor sobre Q(sqrt(2)):", factor(x**4 - 10*x**2 + 1, extension=sqrt(2)))</span>
+<span class="ln"></span>
+<span class="ln"># Exacto contra coma flotante</span>
+<span class="ln">f = lambda t: t**4 - 10*t**2 + 1</span>
+<span class="ln">print("en coma flotante:", f(float(a)))</span>
+<span class="ln">print("exacto:", (f(a)).expand())</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 29 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python minimal.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 minimal.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">sqrt(2)              minimal: x**2 - 2   grado 2</span>
+<span class="ln">cbrt(2)              minimal: x**3 - 2   grado 3</span>
+<span class="ln">sqrt(2) + sqrt(3)    minimal: x**4 - 10*x**2 + 1   grado 4</span>
+<span class="ln">1 + cbrt(2)          minimal: x**3 - 3*x**2 + 3*x - 3   grado 3</span>
+<span class="ln">cbrt(2) + cbrt(4)    minimal: x**3 - 6*x - 6   grado 3</span>
+<span class="ln">sqrt(2) + cbrt(2)    minimal: x**6 - 6*x**4 - 4*x**3 + 12*x**2 - 24*x - 4   grado 6</span>
+<span class="ln">sobre Q(sqrt(2)): x**2 - 2*sqrt(2)*x - 1</span>
+<span class="ln">factor sobre Q(sqrt(2)): (x**2 - 2*sqrt(2)*x - 1)*(x**2 + 2*sqrt(2)*x - 1)</span>
+<span class="ln">en coma flotante: 1.4210854715202004e-14</span>
+<span class="ln">exacto: 0</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el minimal de <span class="math">\sqrt2+\sqrt3</span> tiene grado 4, igual al grado de <span class="math">\mathbb Q(\sqrt2,\sqrt3)</span> (la base <span class="math">1,\sqrt2,\sqrt3,\sqrt6</span> tiene cuatro elementos). Sobre <span class="math">\mathbb Q(\sqrt2)</span> el mismo número baja a grado 2, porque ese cuerpo ya tiene a <span class="math">\sqrt2</span> y falta solo <span class="math">\sqrt3</span>. <span class="math">\sqrt2+\sqrt[3]2</span> tiene grado 6, el producto de <span class="math">2</span> y <span class="math">3</span>, y <span class="math">\sqrt[3]2+\sqrt[3]4</span> queda en grado 3 porque no sale de <span class="math">\mathbb Q(\sqrt[3]2)</span>. Y al evaluar el polinomio en la aproximación decimal de <span class="math">\sqrt2+\sqrt3</span> da <span class="math">1{,}4\times10^{-14}</span>, no <span class="math">0</span>; exacto da <span class="math">0</span>. Ese contraste entre lo exacto y lo aproximado es lo que se gana al representar <span class="math">\mathbb Q(\alpha)</span> con su minimal.</p></div></section>
+<section><h2>Extensiones simples: Q(√2), Q(∛2), Q(i)</h2><div class="prose"><p>Agregar un solo número algebraico a <span class="math">K</span> da una <b>extensión simple</b> (<i>simple extension</i>) <span class="math">K(\alpha)</span>. Su aspecto es totalmente determinado por el minimal.</p></div><div class="enunciado enunciado-teorema" id="c11-simple"><p class="enunciado-t"><b>Teorema 11.9</b> <span class="nombre">(K(α) ≅ K[x]/(m))</span></p><p>Sea <span class="math">\alpha</span> algebraico sobre <span class="math">K</span> con minimal <span class="math">m_\alpha</span> de grado <span class="math">n</span>. Entonces</p><div class="math-display">K(\alpha)=K[\alpha]=\{c_0+c_1\alpha+\cdots+c_{n-1}\alpha^{n-1}:c_i\in K\},</div><p>la evaluación <span class="math">x\mapsto\alpha</span> induce un isomorfismo <span class="math">K[x]/(m_\alpha)\cong K(\alpha)</span>, y <span class="math">1,\alpha,\dots,\alpha^{n-1}</span> es una base de <span class="math">K(\alpha)</span> sobre <span class="math">K</span>: <span class="math">[K(\alpha):K]=\deg m_\alpha</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-simple">Teorema 11.9</a></summary><p>Sea <span class="math">\operatorname{ev}\colon K[x]\to L</span>, <span class="math">f\mapsto f(\alpha)</span>. Su imagen es <span class="math">K[\alpha]</span> y su núcleo es <span class="math">(m_\alpha)</span> por <a class="ref" href="#c11-minimal">Teorema 11.7</a>; por el teorema de isomorfismo (<a class="ref" href="06-anillos-e-ideales.html#c06-homomorfismo">Definición 6.14</a>), <span class="math">K[x]/(m_\alpha)\cong K[\alpha]</span>. Como <span class="math">m_\alpha</span> es irreducible, <span class="math">K[x]/(m_\alpha)</span> es un cuerpo (<a class="ref" href="09-anillo-de-polinomios.html#c09-cociente-cuerpo">Teorema 9.15</a>), de modo que <span class="math">K[\alpha]</span> es un cuerpo que contiene a <span class="math">K</span> y a <span class="math">\alpha</span>; contiene entonces a <span class="math">K(\alpha)</span>, y la otra inclusión es obvia: <span class="math">K[\alpha]\subseteq K(\alpha)</span>. Finalmente, por la división con resto, cada clase de <span class="math">K[x]/(m_\alpha)</span> tiene un único representante de grado menor que <span class="math">n</span>, que son las combinaciones de <span class="math">1,x,\dots,x^{n-1}</span>; es decir, <span class="math">1,\alpha,\dots,\alpha^{n-1}</span> generan <span class="math">K[\alpha]</span> y son independientes. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Un triángulo de homomorfismos. La evaluación lleva el anillo de polinomios K de x en K de alfa y tiene núcleo generado por el minimal. El cociente K de x módulo el minimal es isomorfo al cuerpo K de alfa. Ejemplos: Q de x módulo x cuadrado menos dos es isomorfo a Q de raíz de dos, y R de x módulo x cuadrado más uno es isomorfo a los complejos.">
+<defs><marker id="m11-d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m11-d6-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m11-d6-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="30" y="40" width="170" height="60" rx="8" class="caja c-enl"/>
+<text x="115" y="76" class="t t-b" text-anchor="middle">K[x]</text>
+<rect x="440" y="40" width="170" height="60" rx="8" class="caja c-fis"/>
+<text x="525" y="68" class="t t-b" text-anchor="middle">K[α] = K(α)</text>
+<text x="525" y="88" class="t t-s t-m" text-anchor="middle">f(α) para f ∈ K[x]</text>
+<rect x="235" y="200" width="170" height="60" rx="8" class="caja c-apl"/>
+<text x="320" y="226" class="t t-b" text-anchor="middle">K[x] / (mα)</text>
+<text x="320" y="246" class="t t-s t-m" text-anchor="middle">es un cuerpo</text>
+<path d="M200 70 L440 70" class="ln" style="stroke:var(--accent);stroke-width:2.2;" marker-end="url(#m11-d6-a)"/>
+<text x="320" y="60" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent);">evaluar: f ↦ f(α)</text>
+<path d="M140 100 L260 200" class="ln" style="stroke:var(--c-apl);stroke-width:2.2;" marker-end="url(#m11-d6-b)"/>
+<text x="150" y="160" class="t t-s t-b" text-anchor="end" style="fill:var(--c-apl);">cociente</text>
+<path d="M380 200 L500 100" class="ln" style="stroke:var(--good);stroke-width:2.2;" marker-end="url(#m11-d6-c)"/>
+<text x="490" y="160" class="t t-b" text-anchor="start" style="fill:var(--good);">≅</text>
+<text x="490" y="178" class="t t-s" text-anchor="start">(isomorfismo)</text>
+<text x="320" y="120" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">núcleo = (mα)</text>
+<text x="160" y="296" class="t t-s t-mono" text-anchor="middle">ℚ[x]/(x² − 2) ≅ ℚ(√2),   x ↦ √2</text>
+<text x="480" y="296" class="t t-s t-mono" text-anchor="middle">ℝ[x]/(x² + 1) ≅ ℂ,   x ↦ i</text>
+</svg></div><figcaption><b>Dos maneras de ver el mismo cuerpo.</b> La evaluación <span class="math">f\mapsto f(\alpha)</span> lleva <span class="math">K[x]</span> sobre <span class="math">K[\alpha]</span> y tiene núcleo <span class="math">(m_\alpha)</span>: el cociente por ese ideal, que es un cuerpo porque <span class="math">m_\alpha</span> es irreducible, es <span class="math">K(\alpha)</span>. Desde el cociente se llega a <span class="math">K(\alpha)</span> con un isomorfismo.</figcaption></figure><div class="enunciado enunciado-corolario" id="c11-algebraico-finito"><p class="enunciado-t"><b>Corolario 11.10</b> <span class="nombre">(algebraico equivale a finito)</span></p><p><span class="math">\alpha</span> es algebraico sobre <span class="math">K</span> si y solo si <span class="math">[K(\alpha):K]&lt;\infty</span>, y entonces <span class="math">[K(\alpha):K]=\deg m_\alpha</span>. Si <span class="math">\alpha</span> es trascendente, <span class="math">K(\alpha)\cong K(x)</span> y el grado es infinito.</p></div><div class="enunciado enunciado-corolario" id="c11-algebraicos-cuerpo"><p class="enunciado-t"><b>Corolario 11.11</b> <span class="nombre">(los algebraicos forman un cuerpo)</span></p><p>Si <span class="math">\alpha,\beta\in L</span> son algebraicos sobre <span class="math">K</span>, también lo son <span class="math">\alpha\pm\beta</span>, <span class="math">\alpha\beta</span> y, si <span class="math">\beta\ne0</span>, <span class="math">\alpha/\beta</span>. En particular los números algebraicos (sobre <span class="math">\mathbb Q</span>) forman un subcuerpo de <span class="math">\mathbb C</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-algebraicos-cuerpo">Corolario 11.11</a></summary><p><span class="math">\beta</span> es algebraico sobre <span class="math">K</span> y por tanto sobre <span class="math">K(\alpha)</span> (el minimal de <span class="math">\beta</span> sobre <span class="math">K</span> sigue anulándolo). Por <a class="ref" href="#c11-simple">Teorema 11.9</a> y la ley de la torre (<a class="ref" href="#c11-torre">Teorema 11.3</a>), <span class="math">[K(\alpha,\beta):K]=[K(\alpha)(\beta):K(\alpha)]\,[K(\alpha):K]</span> es finito. Entonces <span class="math">K(\alpha,\beta)</span> es una extensión finita de <span class="math">K</span> y por <a class="ref" href="#c11-finita-algebraica">Proposición 11.6</a> todos sus elementos, incluidos <span class="math">\alpha\pm\beta</span>, <span class="math">\alpha\beta</span> y <span class="math">\alpha/\beta</span>, son algebraicos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Tres cuerpos muy concretos:</p><ul><li><span class="math">\mathbb Q(\sqrt2)=\{a+b\sqrt2\}</span>, de base <span class="math">1,\sqrt2</span>. Para dividir se racionaliza: <span class="math">(a+b\sqrt2)^{-1}=\dfrac{a-b\sqrt2}{a^2-2b^2}</span>, y el denominador es <span class="math">\ne0</span> porque <span class="math">\sqrt2</span> es irracional.</li><li><span class="math">\mathbb Q(i)=\{a+bi\}\cong\mathbb Q[x]/(x^2+1)</span>, de base <span class="math">1,i</span>: es la misma construcción que <span class="math">\mathbb C\cong\mathbb R[x]/(x^2+1)</span> de <a class="ref" href="09-anillo-de-polinomios.html#c09-complejos">Teorema 9.17</a>, con <span class="math">\mathbb Q</span> en lugar de <span class="math">\mathbb R</span>.</li><li><span class="math">\mathbb Q(\sqrt[3]2)</span>, de base <span class="math">1,t,t^2</span> con <span class="math">t=\sqrt[3]2</span>, es decir, <span class="math">\{a+bt+ct^2\}</span>. Se multiplica con la regla <span class="math">t^3=2</span>: <span class="math">(1+t)(1-t+t^2)=1+t^3=3</span>, y entonces <span class="math">(1+t)^{-1}=\tfrac13(1-t+t^2)</span>. Es un cuerpo de grado 3 que <b>no</b> contiene a <span class="math">\sqrt2</span> ni a las otras raíces de <span class="math">x^3-2</span>.</li></ul><p>Las tres raíces de <span class="math">x^3-2</span> en <span class="math">\mathbb C</span> (<span class="math">\sqrt[3]2</span>, <span class="math">\omega\sqrt[3]2</span> y <span class="math">\omega^2\sqrt[3]2</span>, con <span class="math">\omega=\tfrac{-1+i\sqrt3}2</span>, raíz de <span class="math">x^2+x+1</span>, el mismo polinomio que da <span class="math">\mathrm{GF}(4)</span> en el <a href="12-cuerpos-finitos.html">capítulo 12</a>) tienen el <b>mismo</b> minimal, así que los tres cuerpos que generan son isomorfos a <span class="math">\mathbb Q[x]/(x^3-2)</span> aunque son tres subcuerpos distintos de <span class="math">\mathbb C</span>: solo uno es real. Un isomorfismo entre ellos no es la identidad; eso será la clave del capítulo 14.</p></div><div class="lab" id="11-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Q(∛2) por dentro: multiplica elementos a + b∛2 + c∛4 y mira cómo el resultado vuelve siempre a esa forma</h3></div><p class="hint">Escribe dos elementos <span class="math">a+bt+ct^2</span> con <span class="math">t=\sqrt[3]2</span>. El laboratorio dibuja la tabla de los nueve productos <span class="math">t^i\cdot t^j</span>, marca los que pasan de <span class="math">t^3</span> y se reducen con <span class="math">t^3=2</span>, y da el resultado en la misma forma; comprueba con valores decimales y calcula el inverso.</p><style>
+[id="11-lab-4"] .aa11d-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="11-lab-4"] .aa11d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="11-lab-4"] .aa11d-fila input{width:4.2em;font:600 .95rem var(--f-mono);padding:5px 3px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="11-lab-4"] .aa11d-fila span.aa11d-e{display:inline-flex;align-items:center;gap:4px;font:600 .9rem var(--f-mono)}
+[id="11-lab-4"] .readout .big{display:block}
+[id="11-lab-4"] canvas{max-width:100%}
+</style>
+<div class="aa11d-fila"><b>u =</b>
+  <span class="aa11d-e"><input type="number" id="aa11d-a1" value="1" step="1" aria-label="a de u"> + <input type="number" id="aa11d-b1" value="1" step="1" aria-label="b de u">·t + <input type="number" id="aa11d-c1" value="0" step="1" aria-label="c de u">·t²</span>
+</div>
+<div class="aa11d-fila"><b>v =</b>
+  <span class="aa11d-e"><input type="number" id="aa11d-a2" value="0" step="1" aria-label="a de v"> + <input type="number" id="aa11d-b2" value="1" step="1" aria-label="b de v">·t + <input type="number" id="aa11d-c2" value="1" step="1" aria-label="c de v">·t²</span>
+</div>
+<div class="btns">
+  <button type="button" id="aa11d-ej1">(1 + t)(1 − t + t²)</button>
+  <button type="button" id="aa11d-ej2">t · t²</button>
+  <button type="button" id="aa11d-az">Dos al azar</button>
+  <button type="button" id="aa11d-inv">Poner en v el inverso de u</button>
+</div>
+<canvas id="aa11d-cv" role="img" aria-label="Tabla de los nueve productos entre los tres términos de u y los tres de v. Cada casilla muestra el coeficiente por la potencia de t que le toca; las casillas cuya potencia llega a t al cubo o más se reducen con t al cubo igual a dos y se marcan con borde punteado. Abajo, los tres coeficientes del resultado, uno por cada potencia de t."></canvas>
+<p class="hint">t = ∛2, con t³ = 2. Cada casilla es (coeficiente de u)·(coeficiente de v)·tⁱ⁺ʲ. Si i + j ≥ 3, el producto se pliega con t³ = 2 (casillas punteadas) y vuelve a caer en 1, t o t²: por eso el resultado siempre tiene la forma a + b·t + c·t².</p>
+<div class="readout texto" id="aa11d-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Números algebraicos en el software.</b> SymPy y PARI/GP representan un número algebraico <span class="math">\alpha</span> con su polinomio minimal, y calculan en <span class="math">\mathbb Q(\alpha)</span> con los vectores de coordenadas respecto de <span class="math">1,\alpha,\dots,\alpha^{n-1}</span>: la misma tabla de la ley de la torre. <code>minimal_polynomial</code> y <code>QQ.algebraic_field</code> en SymPy, y <code>nfinit</code> y <code>polredabs</code> en PARI/GP, trabajan así. La ventaja es la exactitud: el cálculo da <span class="math">0</span> donde la coma flotante da <span class="math">10^{-14}</span>. Es la base de los sistemas de álgebra computacional y de la aritmética que usan la geometría algebraica y la teoría de números algorítmica.</p></div></section>
+<section><h2>El cuerpo de descomposición de un polinomio: existencia y unicidad</h2><div class="prose"><p>Un polinomio puede no tener raíces en <span class="math">K</span> (como <span class="math">x^2+1</span> sobre <span class="math">\mathbb R</span>). La pregunta natural es: ¿cuál es el cuerpo más chico en el que sí se parte por completo?</p></div><div class="enunciado enunciado-definicion" id="c11-descomposicion"><p class="enunciado-t"><b>Definición 11.12</b> <span class="nombre">(cuerpo de descomposición)</span></p><p>Sea <span class="math">f\in K[x]</span> no constante. Una extensión <span class="math">L</span> de <span class="math">K</span> es un <b>cuerpo de descomposición</b> (<i>splitting field</i>) de <span class="math">f</span> sobre <span class="math">K</span> si (i) <span class="math">f</span> se factoriza en factores lineales en <span class="math">L[x]</span>, <span class="math">f=c(x-\alpha_1)\cdots(x-\alpha_n)</span>, y (ii) <span class="math">L=K(\alpha_1,\dots,\alpha_n)</span>: <span class="math">L</span> se genera con las raíces, y no tiene nada de más.</p></div><div class="prose"><p>Ejemplos: el de <span class="math">x^2+1</span> sobre <span class="math">\mathbb R</span> es <span class="math">\mathbb C=\mathbb R(i)</span>; el de <span class="math">x^2-2</span> sobre <span class="math">\mathbb Q</span> es <span class="math">\mathbb Q(\sqrt2)</span>, porque la otra raíz es <span class="math">-\sqrt2</span>; el de <span class="math">x^4+1</span> sobre <span class="math">\mathbb Q</span> es <span class="math">\mathbb Q(\zeta_8)=\mathbb Q(i,\sqrt2)</span>, con <span class="math">\zeta_8=\frac{1+i}{\sqrt2}</span>, de grado 4. El interesante es <span class="math">x^3-2</span>: sus raíces son <span class="math">\sqrt[3]2</span>, <span class="math">\omega\sqrt[3]2</span> y <span class="math">\omega^2\sqrt[3]2</span>, y el cuerpo de descomposición es <span class="math">\mathbb Q(\sqrt[3]2,\omega)</span>. El grado es <span class="math">[\mathbb Q(\sqrt[3]2):\mathbb Q]=3</span> por <a class="ref" href="#c11-simple">Teorema 11.9</a>, y <span class="math">\omega\notin\mathbb Q(\sqrt[3]2)\subset\mathbb R</span> con <span class="math">\omega</span> raíz de <span class="math">x^2+x+1</span> de grado 2, así que <span class="math">[\mathbb Q(\sqrt[3]2,\omega):\mathbb Q(\sqrt[3]2)]=2</span>. Por la torre, el grado total es <span class="math">3\cdot2=6</span>.</p></div><figure class="fig fig-mapa" id="11-diagrama-7"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="El cuerpo de descomposición de x al cubo menos dos. A la izquierda, el plano complejo con las tres raíces: raíz cúbica de dos sobre el eje real, y las dos que se obtienen multiplicando por omega y por omega al cuadrado, giradas ciento veinte y doscientos cuarenta grados, vértices de un triángulo equilátero. A la derecha, la torre Q contenido en Q de raíz cúbica de dos contenido en Q de raíz cúbica de dos y omega, con grados tres y dos, de grado total seis.">
+<defs></defs>
+<rect x="10" y="10" width="290" height="320" rx="8" class="caja"/>
+<text x="155" y="34" class="t t-b" text-anchor="middle">Las raíces de x³ − 2 en ℂ</text>
+<path d="M30 175 L280 175" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<path d="M150 50 L150 300" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<path d="M50 175 A100 100 0 1 0 250 175 A100 100 0 1 0 50 175" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5 4;"/>
+<circle cx="250.0" cy="175.0" r="7" style="fill:var(--accent);"/>
+<circle cx="100.00000000000003" cy="88.39745962155612" r="7" style="fill:var(--c-apl);"/>
+<circle cx="99.99999999999996" cy="261.60254037844385" r="7" style="fill:var(--warm);"/>
+<path d="M250.0 175.0 L100.0 88.4 L100.0 261.6 Z" style="stroke:var(--good);stroke-width:1.6;fill:none;stroke-dasharray:4 4;"/>
+<text x="260.0" y="165.0" class="t t-b" text-anchor="start" style="fill:var(--accent);">∛2</text>
+<text x="90.00000000000003" y="78.39745962155612" class="t t-b" text-anchor="end" style="fill:var(--c-apl);">ω∛2</text>
+<text x="89.99999999999996" y="281.60254037844385" class="t t-b" text-anchor="end" style="fill:var(--warm);">ω²∛2</text>
+<text x="155" y="318" class="t t-s t-m" text-anchor="middle">radio ∛2 ≈ 1,26;  ω = (−1 + √−3)/2</text>
+<rect x="320" y="10" width="310" height="320" rx="8" class="caja"/>
+<text x="475" y="34" class="t t-b" text-anchor="middle">La torre</text>
+<rect x="375" y="56" width="200" height="52" rx="8" class="caja c-fis"/>
+<text x="475" y="80" class="t t-b" text-anchor="middle">ℚ(∛2, ω)</text>
+<text x="475" y="98" class="t t-s t-m" text-anchor="middle">grado 6 sobre ℚ</text>
+<rect x="375" y="150" width="200" height="52" rx="8" class="caja c-enl"/>
+<text x="475" y="174" class="t t-b" text-anchor="middle">ℚ(∛2)</text>
+<text x="475" y="192" class="t t-s t-m" text-anchor="middle">grado 3 sobre ℚ</text>
+<rect x="375" y="244" width="200" height="52" rx="8" class="caja c-red"/>
+<text x="475" y="268" class="t t-b" text-anchor="middle">ℚ</text>
+<path d="M475 108 L475 150" class="ln" style="stroke:var(--accent);stroke-width:2;"/>
+<text x="490" y="134" class="t t-s t-b" text-anchor="start" style="fill:var(--accent);">2  (x² + x + 1)</text>
+<path d="M475 202 L475 244" class="ln" style="stroke:var(--accent);stroke-width:2;"/>
+<text x="490" y="228" class="t t-s t-b" text-anchor="start" style="fill:var(--accent);">3  (x³ − 2)</text>
+<text x="475" y="314" class="t t-b" text-anchor="middle" style="fill:var(--warm);">6 = 3 · 2</text>
+</svg></div><figcaption><b>El cuerpo de descomposición de <span class="math">x^3-2</span>.</b> A la izquierda, las tres raíces en el plano complejo, vértices de un triángulo equilátero de radio <span class="math">\sqrt[3]2</span>. A la derecha, la torre <span class="math">\mathbb Q\subset\mathbb Q(\sqrt[3]2)\subset\mathbb Q(\sqrt[3]2,\omega)</span> de grados 3 y 2, con grado total 6.</figcaption></figure><div class="enunciado enunciado-teorema" id="c11-existe-descomposicion"><p class="enunciado-t"><b>Teorema 11.13</b> <span class="nombre">(existencia)</span></p><p>Todo polinomio no constante <span class="math">f\in K[x]</span> tiene un cuerpo de descomposición sobre <span class="math">K</span>, de grado a lo sumo <span class="math">(\deg f)!</span> sobre <span class="math">K</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-existe-descomposicion">Teorema 11.13</a></summary><p>Por inducción sobre <span class="math">n=\deg f</span>. Si <span class="math">n=1</span>, <span class="math">K</span> mismo lo es. Si <span class="math">n\ge2</span>, se toma un factor irreducible <span class="math">p</span> de <span class="math">f</span> en <span class="math">K[x]</span> (existe, <a class="ref" href="09-anillo-de-polinomios.html#c09-dip-dfu">Corolario 9.3</a>) y se forma <span class="math">K_1=K[x]/(p)</span>, que es un cuerpo por <a class="ref" href="09-anillo-de-polinomios.html#c09-cociente-cuerpo">Teorema 9.15</a> y contiene a <span class="math">K</span>; la clase <span class="math">\bar x=\alpha_1</span> cumple <span class="math">p(\alpha_1)=0</span>, así que <span class="math">f</span> tiene la raíz <span class="math">\alpha_1</span> en <span class="math">K_1</span> y <span class="math">f=(x-\alpha_1)g</span> con <span class="math">g\in K_1[x]</span> de grado <span class="math">n-1</span>. Por hipótesis de inducción, <span class="math">g</span> tiene un cuerpo de descomposición <span class="math">L</span> sobre <span class="math">K_1</span>, generado sobre <span class="math">K_1</span> por las raíces de <span class="math">g</span>; entonces <span class="math">f</span> se parte en <span class="math">L</span> y <span class="math">L=K_1(\alpha_2,\dots,\alpha_n)=K(\alpha_1,\dots,\alpha_n)</span>. El grado: <span class="math">[K_1:K]=\deg p\le n</span> y <span class="math">[L:K_1]\le(n-1)!</span>, y se aplica la ley de la torre. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La unicidad usa un lema que dice que cada raíz de un irreducible es «igual» a las demás desde el punto de vista del álgebra.</p></div><div class="enunciado enunciado-lema" id="c11-extension-iso"><p class="enunciado-t"><b>Lema 11.14</b> <span class="nombre">(extender un isomorfismo a una raíz)</span></p><p>Sea <span class="math">\sigma\colon K\to K'</span> un isomorfismo de cuerpos, <span class="math">p\in K[x]</span> irreducible y <span class="math">\sigma(p)\in K'[x]</span> el polinomio con los coeficientes transformados. Si <span class="math">\alpha</span> es una raíz de <span class="math">p</span> (en alguna extensión de <span class="math">K</span>) y <span class="math">\beta</span> es una raíz de <span class="math">\sigma(p)</span> (en alguna extensión de <span class="math">K'</span>), existe un isomorfismo <span class="math">\tilde\sigma\colon K(\alpha)\to K'(\beta)</span> con <span class="math">\tilde\sigma|_K=\sigma</span> y <span class="math">\tilde\sigma(\alpha)=\beta</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-extension-iso">Lema 11.14</a></summary><p><span class="math">\sigma</span> induce un isomorfismo de anillos <span class="math">K[x]\to K'[x]</span> que lleva <span class="math">p</span> a <span class="math">\sigma(p)</span> y por tanto el ideal <span class="math">(p)</span> en <span class="math">(\sigma(p))</span>, y da <span class="math">K[x]/(p)\cong K'[x]/(\sigma(p))</span>. Como <span class="math">p</span> es irreducible, es el minimal de <span class="math">\alpha</span> salvo un escalar, y lo mismo <span class="math">\sigma(p)</span> con <span class="math">\beta</span>; por <a class="ref" href="#c11-simple">Teorema 11.9</a>, <span class="math">K(\alpha)\cong K[x]/(p)</span> y <span class="math">K'(\beta)\cong K'[x]/(\sigma(p))</span>. Componiendo los tres isomorfismos, que mandan <span class="math">\alpha\mapsto\bar x\mapsto\bar x\mapsto\beta</span>, se obtiene <span class="math">\tilde\sigma</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c11-unicidad"><p class="enunciado-t"><b>Teorema 11.15</b> <span class="nombre">(unicidad del cuerpo de descomposición)</span></p><p>Sean <span class="math">\sigma\colon K\to K'</span> un isomorfismo, <span class="math">f\in K[x]</span> no constante, <span class="math">L</span> un cuerpo de descomposición de <span class="math">f</span> sobre <span class="math">K</span> y <span class="math">L'</span> uno de <span class="math">\sigma(f)</span> sobre <span class="math">K'</span>. Entonces <span class="math">\sigma</span> se extiende a un isomorfismo <span class="math">L\to L'</span>. En particular, dos cuerpos de descomposición de <span class="math">f</span> sobre <span class="math">K</span> son isomorfos mediante un isomorfismo que fija <span class="math">K</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-unicidad">Teorema 11.15</a></summary><p>Por inducción sobre <span class="math">[L:K]</span> (finito por la existencia). Si <span class="math">[L:K]=1</span>, <span class="math">f</span> ya se parte en <span class="math">K</span>, <span class="math">L=K</span>, y <span class="math">\sigma(f)</span> se parte en <span class="math">K'</span>, que es <span class="math">L'</span>. Si <span class="math">[L:K]&gt;1</span>, alguna raíz de <span class="math">f</span> no está en <span class="math">K</span>; sea <span class="math">p</span> un factor irreducible de <span class="math">f</span> en <span class="math">K[x]</span> con una raíz <span class="math">\alpha\in L</span>, <span class="math">\alpha\notin K</span> (así <span class="math">\deg p&gt;1</span>). Como <span class="math">\sigma(p)</span> divide a <span class="math">\sigma(f)</span>, que se parte en <span class="math">L'</span>, existe una raíz <span class="math">\beta\in L'</span> de <span class="math">\sigma(p)</span>. Por <a class="ref" href="#c11-extension-iso">Lema 11.14</a> hay un isomorfismo <span class="math">\tilde\sigma\colon K(\alpha)\to K'(\beta)</span> que extiende a <span class="math">\sigma</span>. Ahora <span class="math">L</span> es un cuerpo de descomposición de <span class="math">f</span> sobre <span class="math">K(\alpha)</span> y <span class="math">L'</span> lo es de <span class="math">\sigma(f)</span> sobre <span class="math">K'(\beta)</span>, y <span class="math">[L:K(\alpha)]&lt;[L:K]</span> porque <span class="math">\alpha\notin K</span>; la hipótesis de inducción extiende <span class="math">\tilde\sigma</span> a <span class="math">L\to L'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-8"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Cómo se extiende un isomorfismo. Se parte de sigma de K en K prima. Si alfa es raíz de un irreducible p sobre K y beta raíz de sigma de p sobre K prima, sigma se extiende a un isomorfismo de K de alfa en K prima de beta que lleva alfa a beta. Repitiendo con las demás raíces se llega a un isomorfismo entre los cuerpos de descomposición L y L prima. Las flechas verticales son inclusiones.">
+<defs><marker id="m11-d8-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m11-d8-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="55" y="60" width="90" height="46" rx="8" class="caja c-enl"/>
+<text x="100" y="89" class="t t-b" text-anchor="middle">K</text>
+<rect x="455" y="60" width="90" height="46" rx="8" class="caja c-fis"/>
+<text x="500" y="89" class="t t-b" text-anchor="middle">K′</text>
+<path d="M145 83 L455 83" class="ln" style="stroke:var(--accent);stroke-width:2.2;" marker-end="url(#m11-d8-a)"/>
+<text x="300" y="76" class="t t-b" text-anchor="middle" style="fill:var(--accent);">σ</text>
+<rect x="55" y="150" width="90" height="46" rx="8" class="caja c-enl"/>
+<text x="100" y="179" class="t t-b" text-anchor="middle">K(α)</text>
+<rect x="455" y="150" width="90" height="46" rx="8" class="caja c-fis"/>
+<text x="500" y="179" class="t t-b" text-anchor="middle">K′(β)</text>
+<path d="M145 173 L455 173" class="ln" style="stroke:var(--accent);stroke-width:2.2;" marker-end="url(#m11-d8-a)"/>
+<text x="300" y="166" class="t t-b" text-anchor="middle" style="fill:var(--accent);">σ̃   (α ↦ β)</text>
+<rect x="55" y="260" width="90" height="46" rx="8" class="caja c-enl"/>
+<text x="100" y="289" class="t t-b" text-anchor="middle">L</text>
+<rect x="455" y="260" width="90" height="46" rx="8" class="caja c-fis"/>
+<text x="500" y="289" class="t t-b" text-anchor="middle">L′</text>
+<path d="M145 283 L455 283" class="ln" style="stroke:var(--accent);stroke-width:2.2;" marker-end="url(#m11-d8-a)"/>
+<text x="300" y="276" class="t t-b" text-anchor="middle" style="fill:var(--accent);">σ̂  (extiende a σ̃)</text>
+<path d="M100 106 L100 150" class="ln" style="stroke:var(--muted);stroke-width:1.6;" marker-end="url(#m11-d8-b)"/>
+<text x="112" y="132" class="t t-b t-m" text-anchor="start">⊆</text>
+<path d="M100 196 L100 260" class="ln" style="stroke:var(--muted);stroke-width:1.6;" marker-end="url(#m11-d8-b)"/>
+<text x="112" y="232" class="t t-b t-m" text-anchor="start">⊆ … ⊆</text>
+<path d="M500 106 L500 150" class="ln" style="stroke:var(--muted);stroke-width:1.6;" marker-end="url(#m11-d8-b)"/>
+<text x="512" y="132" class="t t-b t-m" text-anchor="start">⊆</text>
+<path d="M500 196 L500 260" class="ln" style="stroke:var(--muted);stroke-width:1.6;" marker-end="url(#m11-d8-b)"/>
+<text x="512" y="232" class="t t-b t-m" text-anchor="start">⊆ … ⊆</text>
+<text x="100" y="30" class="t t-s t-mono" text-anchor="middle" style="fill:var(--c-apl);">p(α) = 0</text>
+<text x="500" y="30" class="t t-s t-mono" text-anchor="middle" style="fill:var(--c-apl);">σ(p)(β) = 0</text>
+<text x="320" y="318" class="t t-s t-m" text-anchor="middle">L es de descomposición de f; L′ lo es de σ(f)</text>
+</svg></div><figcaption><b>La unicidad por pasos.</b> Se parte de <span class="math">\sigma\colon K\to K'</span>. Cada vez se agrega una raíz <span class="math">\alpha</span> a un lado y la raíz correspondiente <span class="math">\beta</span> al otro, y el isomorfismo se extiende a <span class="math">K(\alpha)\to K'(\beta)</span>, y así hasta los cuerpos de descomposición <span class="math">L\to L'</span>.</figcaption></figure><div class="prose"><p>Una advertencia: el isomorfismo <span class="math">L\to L'</span> <b>no es único</b>. Para <span class="math">x^3-2</span> sobre <span class="math">\mathbb Q</span> hay seis isomorfismos del cuerpo de descomposición en sí mismo, tantos como el grado: tres elecciones para la imagen de <span class="math">\sqrt[3]2</span> y dos para la de <span class="math">\omega</span>. Contarlos y ordenarlos es el grupo de Galois del capítulo 14.</p></div></section>
+<section><h2>Característica de un cuerpo</h2><div class="prose"><p>Un cuerpo se puede tocar desde el 1: se suma <span class="math">1+1+1+\cdots</span> y se ve qué pasa. En <span class="math">\mathbb Q</span> nunca se vuelve a <span class="math">0</span>. Pero en <span class="math">\mathbb Z/5\mathbb Z</span>, tras cinco unos, sí.</p></div><div class="enunciado enunciado-definicion" id="c11-caracteristica"><p class="enunciado-t"><b>Definición 11.16</b> <span class="nombre">(característica)</span></p><p>La <b>característica</b> (<i>characteristic</i>) <span class="math">\operatorname{car}(K)</span> de un cuerpo <span class="math">K</span> es el menor entero <span class="math">n\ge1</span> con <span class="math">\underbrace{1+\cdots+1}_{n}=n\cdot1=0</span>, y es <span class="math">0</span> si ningún <span class="math">n\ge1</span> lo cumple.</p></div><div class="enunciado enunciado-teorema" id="c11-car-primo"><p class="enunciado-t"><b>Teorema 11.17</b> <span class="nombre">(la característica es 0 o prima)</span></p><p>La característica de un cuerpo es <span class="math">0</span> o un número primo <span class="math">p</span>. En el primer caso <span class="math">K</span> contiene una copia de <span class="math">\mathbb Q</span>; en el segundo, una de <span class="math">\mathbb F_p=\mathbb Z/p\mathbb Z</span>, y en ese caso <span class="math">p\cdot a=0</span> para todo <span class="math">a\in K</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-car-primo">Teorema 11.17</a></summary><p>Si <span class="math">n=ab</span> con <span class="math">1&lt;a,b&lt;n</span> y <span class="math">n\cdot1=0</span>, entonces <span class="math">(a\cdot1)(b\cdot1)=n\cdot1=0</span> y, como <span class="math">K</span> no tiene divisores de cero (<a class="ref" href="06-anillos-e-ideales.html#c06-divisor-cero">Definición 6.4</a>), <span class="math">a\cdot1=0</span> o <span class="math">b\cdot1=0</span>, contra la minimalidad de <span class="math">n</span>. Luego <span class="math">n</span> es primo (o <span class="math">0</span>). El homomorfismo <span class="math">\mathbb Z\to K</span>, <span class="math">m\mapsto m\cdot1</span>, tiene núcleo <span class="math">(n)</span>, y su imagen es <span class="math">\cong\mathbb Z/n\mathbb Z</span>: es <span class="math">\mathbb F_p</span> si <span class="math">n=p</span>. Si <span class="math">n=0</span> la imagen es una copia de <span class="math">\mathbb Z</span> dentro del cuerpo, y como <span class="math">K</span> contiene los inversos de sus elementos no nulos, por la propiedad universal (<a class="ref" href="07-cuerpo-de-fracciones.html#c07-universal">Teorema 7.5</a>) también contiene una copia de <span class="math">\mathbb Q=\operatorname{Frac}(\mathbb Z)</span>. Por último, <span class="math">p\cdot a=(p\cdot1)a=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con esto cada cuerpo tiene un <b>subcuerpo primo</b> (<i>prime subfield</i>), el más chico: <span class="math">\mathbb Q</span> si <span class="math">\operatorname{car}=0</span> y <span class="math">\mathbb F_p</span> si <span class="math">\operatorname{car}=p</span>. <span class="math">\mathbb Q</span>, <span class="math">\mathbb R</span> y <span class="math">\mathbb C</span> tienen característica <span class="math">0</span>, igual que <span class="math">\mathbb Q(\sqrt2)</span>; <span class="math">\mathbb Z/p\mathbb Z</span> tiene característica <span class="math">p</span>. Pero «característica <span class="math">p</span>» no quiere decir «finito»: <span class="math">\mathbb F_p(x)</span>, las funciones racionales sobre <span class="math">\mathbb F_p</span> (<a class="ref" href="07-cuerpo-de-fracciones.html#c07-racionales">Definición 7.7</a>), es infinito y de característica <span class="math">p</span>. Y el cuerpo de <span class="math">4</span> elementos del capítulo 12, <span class="math">\mathrm{GF}(4)</span>, tiene característica <span class="math">2</span> aunque tenga cuatro elementos: hay <span class="math">1+1=0</span>, no <span class="math">1+1+1+1=0</span> como primer cero. Un anillo no es cuerpo si su «característica» es distinta de <span class="math">0</span> y compuesta: en <span class="math">\mathbb Z/12\mathbb Z</span> el primer cero es <span class="math">12\cdot1</span>, y <span class="math">2\cdot6=0</span> con <span class="math">2,6\ne0</span> muestra los divisores de cero.</p></div><figure class="fig fig-comparacion" id="11-diagrama-9"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Cuatro cuerpos comparados: los racionales, con infinitos elementos y característica cero, subcuerpo primo Q; los enteros módulo p, con p elementos, característica p y subcuerpo primo él mismo; las funciones racionales F p de x, con infinitos elementos, característica p y subcuerpo primo F p; y GF de cuatro, con cuatro elementos, característica dos y subcuerpo primo F dos.">
+<defs></defs>
+<text x="52" y="60" class="t t-s" text-anchor="middle"></text>
+<rect x="20" y="10" width="146" height="310" rx="8" class="caja c-enl"/>
+<text x="93" y="40" class="t t-b" text-anchor="middle">ℚ</text>
+<text x="93" y="70" class="t t-xs t-m" text-anchor="middle">elementos</text>
+<text x="93" y="94" class="t t-b" text-anchor="middle">infinitos</text>
+<text x="93" y="132" class="t t-xs t-m" text-anchor="middle">característica</text>
+<text x="93" y="156" class="t t-b" text-anchor="middle" style="fill:var(--good);">0</text>
+<text x="93" y="194" class="t t-xs t-m" text-anchor="middle">subcuerpo primo</text>
+<text x="93" y="218" class="t t-b t-mono" text-anchor="middle">ℚ</text>
+<text x="93" y="256" class="t t-xs t-m" text-anchor="middle">una suma</text>
+<text x="93" y="280" class="t t-b t-mono" text-anchor="middle">1+1 = 2 ≠ 0</text>
+<rect x="174" y="10" width="146" height="310" rx="8" class="caja c-apl"/>
+<text x="247" y="40" class="t t-b" text-anchor="middle">𝔽ₚ = ℤ/pℤ</text>
+<text x="247" y="70" class="t t-xs t-m" text-anchor="middle">elementos</text>
+<text x="247" y="94" class="t t-b" text-anchor="middle">p</text>
+<text x="247" y="132" class="t t-xs t-m" text-anchor="middle">característica</text>
+<text x="247" y="156" class="t t-b" text-anchor="middle" style="fill:var(--warm);">p</text>
+<text x="247" y="194" class="t t-xs t-m" text-anchor="middle">subcuerpo primo</text>
+<text x="247" y="218" class="t t-b t-mono" text-anchor="middle">𝔽ₚ</text>
+<text x="247" y="256" class="t t-xs t-m" text-anchor="middle">una suma</text>
+<text x="247" y="280" class="t t-b t-mono" text-anchor="middle">p · 1 = 0</text>
+<rect x="328" y="10" width="146" height="310" rx="8" class="caja c-enl"/>
+<text x="401" y="40" class="t t-b" text-anchor="middle">𝔽ₚ(x)</text>
+<text x="401" y="70" class="t t-xs t-m" text-anchor="middle">elementos</text>
+<text x="401" y="94" class="t t-b" text-anchor="middle">infinitos</text>
+<text x="401" y="132" class="t t-xs t-m" text-anchor="middle">característica</text>
+<text x="401" y="156" class="t t-b" text-anchor="middle" style="fill:var(--warm);">p</text>
+<text x="401" y="194" class="t t-xs t-m" text-anchor="middle">subcuerpo primo</text>
+<text x="401" y="218" class="t t-b t-mono" text-anchor="middle">𝔽ₚ</text>
+<text x="401" y="256" class="t t-xs t-m" text-anchor="middle">una suma</text>
+<text x="401" y="280" class="t t-b t-mono" text-anchor="middle">p · 1 = 0</text>
+<rect x="482" y="10" width="146" height="310" rx="8" class="caja c-apl"/>
+<text x="555" y="40" class="t t-b" text-anchor="middle">GF(4)</text>
+<text x="555" y="70" class="t t-xs t-m" text-anchor="middle">elementos</text>
+<text x="555" y="94" class="t t-b" text-anchor="middle">4</text>
+<text x="555" y="132" class="t t-xs t-m" text-anchor="middle">característica</text>
+<text x="555" y="156" class="t t-b" text-anchor="middle" style="fill:var(--warm);">2</text>
+<text x="555" y="194" class="t t-xs t-m" text-anchor="middle">subcuerpo primo</text>
+<text x="555" y="218" class="t t-b t-mono" text-anchor="middle">𝔽₂</text>
+<text x="555" y="256" class="t t-xs t-m" text-anchor="middle">una suma</text>
+<text x="555" y="280" class="t t-b t-mono" text-anchor="middle">1 + 1 = 0</text>
+</svg></div><figcaption><b>Cuatro cuerpos de un vistazo.</b> <span class="math">\mathbb Q</span>, <span class="math">\mathbb F_p</span>, <span class="math">\mathbb F_p(x)</span> y <span class="math">\mathrm{GF}(4)</span>: cuántos elementos tienen, su característica y su subcuerpo primo.</figcaption></figure><div class="lab" id="11-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La característica: suma 1 + 1 + … en Z/pZ, en Q y en GF(4) y mira si alguna vez da 0</h3></div><p class="hint">Elige un cuerpo (o un anillo que no lo es, como <span class="math">\mathbb Z/12\mathbb Z</span>) y suma <span class="math">1</span> repetidas veces. Los valores que va tomando <span class="math">n\cdot1</span> se dibujan en un anillo; el primer <span class="math">n</span> que da <span class="math">0</span> es la característica. En <span class="math">\mathbb Q</span> nunca ocurre, y en <span class="math">\mathbb Z/12\mathbb Z</span> ocurre en un número que no es primo, y la lectura enseña los divisores de cero.</p><style>
+[id="11-lab-5"] .aa11e-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:6px 0}
+[id="11-lab-5"] .aa11e-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="11-lab-5"] .readout .big{display:block}
+[id="11-lab-5"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Cuerpo o anillo
+    <select id="aa11e-pre"></select></label>
+  <label>Elemento que se suma
+    <select id="aa11e-el"></select></label>
+</div>
+<div class="aa11e-fila">
+  <label>Número de sumandos n <input type="range" id="aa11e-n" min="0" max="30" step="1" value="3" aria-label="Número de sumandos"> <output id="aa11e-n-o"></output></label>
+</div>
+<div class="btns">
+  <button type="button" id="aa11e-mas">Sumar uno más</button>
+  <button type="button" id="aa11e-auto">Hasta el primer 0</button>
+  <button type="button" id="aa11e-ini">Reiniciar</button>
+</div>
+<canvas id="aa11e-cv" role="img" aria-label="Los valores que va tomando la suma del elemento elegido consigo mismo n veces. En un cuerpo finito se dibujan en un anillo con todos los valores alcanzados y el valor actual resaltado; al llegar a cero se vuelve a empezar. En los racionales se dibujan en una recta, y nunca se vuelve a cero."></canvas>
+<p class="hint">Se suma el elemento n veces: 1 + 1 + … + 1. Con la rueda se ve cómo se vuelve a 0 después de p sumandos en ℤ/pℤ; en ℚ la suma se aleja y nunca vuelve. El primer n ≥ 1 con n·1 = 0 es la característica.</p>
+<div class="readout texto" id="aa11e-out" aria-live="polite"></div></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c11-ejr-1"><p class="enunciado-t"><b>Ejercicio 11.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Da una base de <span class="math">\mathbb Q(\sqrt5)</span> sobre <span class="math">\mathbb Q</span> y calcula <span class="math">(2+\sqrt5)^{-1}</span> en la forma <span class="math">a+b\sqrt5</span>.</p></div><details class="pista"><summary>Pista</summary><p>Multiplica numerador y denominador por el conjugado, <span class="math">2-\sqrt5</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Base <span class="math">1,\sqrt5</span> (grado 2). <span class="math">(2+\sqrt5)(2-\sqrt5)=4-5=-1</span>, así que <span class="math">(2+\sqrt5)^{-1}=\dfrac{2-\sqrt5}{-1}=-2+\sqrt5</span>. Se comprueba: <span class="math">(2+\sqrt5)(-2+\sqrt5)=-4+5=1</span>.</p></details><div class="ejercicio" id="c11-ejr-2"><p class="enunciado-t"><b>Ejercicio 11.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla el polinomio minimal de <span class="math">1+\sqrt2</span> sobre <span class="math">\mathbb Q</span> y el grado de <span class="math">\mathbb Q(1+\sqrt2)</span>. ¿Qué cuerpo es?</p></div><details class="pista"><summary>Pista</summary><p>Despeja <span class="math">\sqrt2=\alpha-1</span> y eleva al cuadrado.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(\alpha-1)^2=2</span> da <span class="math">\alpha^2-2\alpha-1=0</span>. No tiene raíces racionales (sería <span class="math">\sqrt2\in\mathbb Q</span>), así que es irreducible y <span class="math">m_\alpha=x^2-2x-1</span>, de grado 2. Como <span class="math">\sqrt2=\alpha-1\in\mathbb Q(\alpha)</span> y <span class="math">\alpha=1+\sqrt2\in\mathbb Q(\sqrt2)</span>, <span class="math">\mathbb Q(1+\sqrt2)=\mathbb Q(\sqrt2)</span>.</p></details><div class="ejercicio" id="c11-ejr-3"><p class="enunciado-t"><b>Ejercicio 11.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\sqrt2\notin\mathbb Q(\sqrt[3]2)</span> y que <span class="math">\sqrt[3]2\notin\mathbb Q(\sqrt2)</span> usando la ley de la torre.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">\sqrt2\in\mathbb Q(\sqrt[3]2)</span>, entonces <span class="math">\mathbb Q\subseteq\mathbb Q(\sqrt2)\subseteq\mathbb Q(\sqrt[3]2)</span>. Mira los grados.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">[\mathbb Q(\sqrt[3]2):\mathbb Q]=3</span> por <a class="ref" href="#c11-simple">Teorema 11.9</a> (<span class="math">x^3-2</span> es irreducible, Eisenstein con <span class="math">p=2</span>). Si <span class="math">\sqrt2\in\mathbb Q(\sqrt[3]2)</span>, entonces <span class="math">[\mathbb Q(\sqrt2):\mathbb Q]=2</span> dividiría a <span class="math">3</span> (<a class="ref" href="#c11-torre">Teorema 11.3</a>): imposible. Igualmente, si <span class="math">\sqrt[3]2\in\mathbb Q(\sqrt2)</span>, <span class="math">3</span> dividiría a <span class="math">[\mathbb Q(\sqrt2):\mathbb Q]=2</span>. Falso.</p></details><div class="ejercicio" id="c11-ejr-4"><p class="enunciado-t"><b>Ejercicio 11.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">s=\sqrt[4]2</span> (la raíz real positiva). Demuestra que <span class="math">[\mathbb Q(s):\mathbb Q]=4</span> y que <span class="math">\mathbb Q\subset\mathbb Q(\sqrt2)\subset\mathbb Q(s)</span> es una torre con grados <span class="math">2</span> y <span class="math">2</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x^4-2</span> es de Eisenstein. Y <span class="math">\sqrt2=s^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x^4-2</span> es irreducible por Eisenstein con <span class="math">p=2</span>, así que <span class="math">m_s=x^4-2</span> y <span class="math">[\mathbb Q(s):\mathbb Q]=4</span>. Como <span class="math">s^2=\sqrt2</span>, <span class="math">\mathbb Q(\sqrt2)\subseteq\mathbb Q(s)</span>, y <span class="math">[\mathbb Q(\sqrt2):\mathbb Q]=2</span>. Por la torre, <span class="math">[\mathbb Q(s):\mathbb Q(\sqrt2)]=4/2=2</span> (es el polinomio <span class="math">x^2-\sqrt2</span>). Una base de <span class="math">\mathbb Q(s)</span> sobre <span class="math">\mathbb Q</span> es <span class="math">1,s,s^2,s^3</span>.</p></details><div class="ejercicio" id="c11-ejr-5"><p class="enunciado-t"><b>Ejercicio 11.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">\alpha=1+\sqrt[3]2</span>. Halla su minimal sobre <span class="math">\mathbb Q</span> y calcula <span class="math">\alpha^{-1}</span> como combinación de <span class="math">1,t,t^2</span> con <span class="math">t=\sqrt[3]2</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">(\alpha-1)^3=2</span>. Para el inverso, <span class="math">1+t</span> y <span class="math">1-t+t^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(\alpha-1)^3=2</span> se expande a <span class="math">\alpha^3-3\alpha^2+3\alpha-3=0</span>, irreducible por Eisenstein con <span class="math">p=3</span>: <span class="math">m_\alpha=x^3-3x^2+3x-3</span>. Como <span class="math">(1+t)(1-t+t^2)=1+t^3=3</span>, el inverso es <span class="math">\alpha^{-1}=\tfrac13-\tfrac13t+\tfrac13t^2</span>.</p></details><div class="ejercicio" id="c11-ejr-6"><p class="enunciado-t"><b>Ejercicio 11.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla el cuerpo de descomposición de <span class="math">x^4-4</span> sobre <span class="math">\mathbb Q</span> y su grado.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x^4-4=(x^2-2)(x^2+2)</span>. Las raíces son <span class="math">\pm\sqrt2</span> y <span class="math">\pm i\sqrt2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Las raíces son <span class="math">\pm\sqrt2,\ \pm i\sqrt2</span>. El cuerpo generado es <span class="math">\mathbb Q(\sqrt2,i\sqrt2)=\mathbb Q(\sqrt2,i)</span> (de <span class="math">i\sqrt2</span> y <span class="math">\sqrt2</span> sale <span class="math">i</span>). <span class="math">[\mathbb Q(\sqrt2):\mathbb Q]=2</span> y <span class="math">i\notin\mathbb Q(\sqrt2)\subset\mathbb R</span>, con <span class="math">i</span> raíz de <span class="math">x^2+1</span>: <span class="math">[\mathbb Q(\sqrt2,i):\mathbb Q(\sqrt2)]=2</span>. Grado total <span class="math">4</span>, con base <span class="math">1,\sqrt2,i,i\sqrt2</span>.</p></details><div class="ejercicio" id="c11-ejr-7"><p class="enunciado-t"><b>Ejercicio 11.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">[L:K]</span> es primo, entonces <span class="math">L=K(\alpha)</span> para todo <span class="math">\alpha\in L\setminus K</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">K\subseteq K(\alpha)\subseteq L</span>. ¿Qué grados puede tener <span class="math">K(\alpha)</span> sobre <span class="math">K</span>?</p></details><details class="solucion"><summary>Solución</summary><p>Por la ley de la torre (<a class="ref" href="#c11-torre">Teorema 11.3</a>), <span class="math">[K(\alpha):K]</span> divide a <span class="math">[L:K]=p</span>, primo, así que es <span class="math">1</span> o <span class="math">p</span>. No puede ser <span class="math">1</span> porque <span class="math">\alpha\notin K</span>. Luego <span class="math">[K(\alpha):K]=p=[L:K]</span> y <span class="math">[L:K(\alpha)]=1</span>, o sea <span class="math">L=K(\alpha)</span>.</p></details><div class="ejercicio" id="c11-ejr-8"><p class="enunciado-t"><b>Ejercicio 11.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">\alpha</span> algebraico sobre <span class="math">K</span> de <b>grado impar</b>. Demuestra que <span class="math">K(\alpha^2)=K(\alpha)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\alpha</span> es raíz de <span class="math">x^2-\alpha^2\in K(\alpha^2)[x]</span>. ¿Qué grados puede tener <span class="math">K(\alpha)</span> sobre <span class="math">K(\alpha^2)</span>, y cómo se relaciona con <span class="math">[K(\alpha):K]</span>?</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">K\subseteq K(\alpha^2)\subseteq K(\alpha)</span> y <span class="math">[K(\alpha):K]=n</span> es impar. Como <span class="math">\alpha</span> anula <span class="math">x^2-\alpha^2\in K(\alpha^2)[x]</span>, su grado sobre <span class="math">K(\alpha^2)</span> es <span class="math">\le2</span>, y por <a class="ref" href="#c11-simple">Teorema 11.9</a> <span class="math">[K(\alpha):K(\alpha^2)]\in\{1,2\}</span>. Por la ley de la torre, <span class="math">n=[K(\alpha):K(\alpha^2)]\cdot[K(\alpha^2):K]</span>; como <span class="math">n</span> es impar, el primer factor no puede ser <span class="math">2</span>. Entonces es <span class="math">1</span> y <span class="math">K(\alpha)=K(\alpha^2)</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi cálculo de un grado</h3></div><div class="code-copia"><pre><code>Te pego el cálculo de $[\mathbb Q(\sqrt2,\sqrt[3]2):\mathbb Q]$ que hice con la ley de la torre. No me des la respuesta: dime en qué paso uso que un polinomio es irreducible sobre el cuerpo intermedio y no solo sobre $\mathbb Q$, y si ahí justifico bien por qué no baja el grado.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ejercicios de minimales</h3></div><div class="code-copia"><pre><code>Dame cinco números algebraicos expresados con raíces (como $\sqrt3+\sqrt5$ o $\sqrt[3]{2}+1$). Yo te propongo su polinomio minimal y su grado, tú me dices si es correcto y, si no, me preguntas cómo comprobé que mi polinomio es irreducible, sin darme el correcto de entrada.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los grados de las extensiones se multiplican en una torre, porque son dimensiones.</p><p>Un número algebraico <span class="math">\alpha</span> da un cuerpo <span class="math">K(\alpha)\cong K[x]/(m_\alpha)</span> cuyo grado es el grado del polinomio minimal, y un polinomio siempre tiene un cuerpo, único salvo isomorfismo, donde se parte en factores lineales.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es el grado <span class="math">[L:K]</span> de una extensión?</summary><p>La dimensión de <span class="math">L</span> como espacio vectorial sobre <span class="math">K</span>.</p></details><details><summary>¿Qué dice la ley de la torre y cuándo se aplica?</summary><p><span class="math">[M:K]=[M:L][L:K]</span> para <span class="math">K\subseteq L\subseteq M</span>, y las bases se multiplican; sirve para calcular grados y para descartar cuerpos intermedios, porque el grado intermedio divide al total.</p></details><details><summary>¿Cuál es el polinomio minimal de <span class="math">\sqrt2+\sqrt3</span> sobre <span class="math">\mathbb Q</span> y qué grado tiene <span class="math">\mathbb Q(\sqrt2,\sqrt3)</span>?</summary><p><span class="math">x^4-10x^2+1</span>, de grado 4; es <span class="math">[\mathbb Q(\sqrt2,\sqrt3):\mathbb Q]=4</span> con base <span class="math">1,\sqrt2,\sqrt3,\sqrt6</span>.</p></details><details><summary>¿Qué significa que <span class="math">\alpha</span> sea trascendente sobre <span class="math">K</span>?</summary><p>Que no es raíz de ningún polinomio no nulo de <span class="math">K[x]</span>; entonces <span class="math">K(\alpha)\cong K(x)</span> y la extensión es infinita. Por ejemplo <span class="math">\pi</span> y <span class="math">e</span> sobre <span class="math">\mathbb Q</span>.</p></details><details><summary>¿Cuántos elementos tiene una base de <span class="math">\mathbb Q(\sqrt[3]2)</span> y cuál es?</summary><p>Tres: <span class="math">1,\sqrt[3]2,\sqrt[3]4</span>, porque el minimal <span class="math">x^3-2</span> tiene grado 3.</p></details><details><summary>¿Cuál es el cuerpo de descomposición de <span class="math">x^3-2</span> sobre <span class="math">\mathbb Q</span> y de qué grado?</summary><p><span class="math">\mathbb Q(\sqrt[3]2,\omega)</span>, de grado <span class="math">3\cdot2=6</span>.</p></details><details><summary>¿Por qué la característica de un cuerpo es <span class="math">0</span> o prima?</summary><p>Si <span class="math">n=ab</span> fuera el primer <span class="math">n</span> con <span class="math">n\cdot1=0</span>, <span class="math">(a\cdot1)(b\cdot1)=0</span> daría un divisor de cero, y un cuerpo no los tiene.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se demuestra que <span class="math">e</span> es trascendente?<small>Pista: busca «Hermite proof e transcendental» y «Hurwitz proof of the transcendence of e».</small></li><li>¿Qué dice el teorema del elemento primitivo y por qué toda extensión finita separable es simple?<small>Pista: busca «primitive element theorem separable extension».</small></li><li>¿Qué es una clausura algebraica y por qué <span class="math">\mathbb C</span> lo es de <span class="math">\mathbb R</span>?<small>Pista: busca «algebraic closure existence Zorn» y «fundamental theorem of algebra».</small></li><li>¿Por qué los cuerpos de característica <span class="math">p</span> tienen el homomorfismo de Frobenius <span class="math">a\mapsto a^p</span>?<small>Pista: busca «Frobenius endomorphism characteristic p binomial coefficients divisible by p».</small></li><li>¿Qué es un número algebraico entero y cómo se relaciona con el minimal?<small>Pista: busca «algebraic integer minimal polynomial monic integer coefficients».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Field_extension" target="_blank" rel="noopener">Field extension <small>definiciones, grado y ley de la torre, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Minimal_polynomial_(field_theory)" target="_blank" rel="noopener">Minimal polynomial (field theory) <small>el minimal y sus propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Splitting_field" target="_blank" rel="noopener">Splitting field <small>existencia y unicidad, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Transcendental_number" target="_blank" rel="noopener">Transcendental number <small>Liouville, Hermite, Lindemann y Cantor, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/polys/reference.html#sympy.polys.numberfields.minpoly.minimal_polynomial" target="_blank" rel="noopener"><code>minimal_polynomial</code> de SymPy <small>la función de la práctica, en inglés</small></a><a class="vid" href="https://pari.math.u-bordeaux.fr/" target="_blank" rel="noopener">PARI/GP <small>sistema de teoría de números con cuerpos numéricos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  const R2=Math.SQRT2,R3=Math.sqrt(3),T=Math.cbrt(2),S4=Math.pow(2,.25);
+  const TW=[
+    {n:'ℚ ⊂ ℚ(√2) ⊂ ℚ(√2, √3)',K1:'ℚ(√2)',K2:'ℚ(√2, √3)',base:['1','√2','√3','√6'],rows:['1','√2'],cols:['1','√3'],lab:[['1','√3'],['√2','√6']],rv:[[1,0],[R2,0]],cv:[[1,0],[R3,0]],mid:'x² − 2',top:'x² − 3'},
+    {n:'ℚ ⊂ ℚ(i) ⊂ ℚ(i, √2)',K1:'ℚ(i)',K2:'ℚ(i, √2)',rows:['1','i'],cols:['1','√2'],lab:[['1','√2'],['i','i√2']],rv:[[1,0],[0,1]],cv:[[1,0],[R2,0]],mid:'x² + 1',top:'x² − 2'},
+    {n:'ℚ ⊂ ℚ(√2) ⊂ ℚ(⁴√2)',K1:'ℚ(√2)',K2:'ℚ(⁴√2)',rows:['1','√2'],cols:['1','⁴√2'],lab:[['1','⁴√2'],['√2','⁴√8']],rv:[[1,0],[R2,0]],cv:[[1,0],[S4,0]],mid:'x² − 2',top:'x² − √2'},
+    {n:'ℚ ⊂ ℚ(∛2) ⊂ ℚ(∛2, ω)',K1:'ℚ(∛2)',K2:'ℚ(∛2, ω)',rows:['1','∛2','∛4'],cols:['1','ω'],lab:[['1','ω'],['∛2','ω∛2'],['∛4','ω∛4']],rv:[[1,0],[T,0],[T*T,0]],cv:[[1,0],[-.5,R3/2]],mid:'x³ − 2',top:'x² + x + 1'}
+  ];
+  const sel=$('#aa11a-pre');TW.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t.n;sel.appendChild(o);});
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  let st={t:0,c:[]};
+  const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+  const rnd=mulberry32(11);
+  function montar(){
+    const T0=TW[st.t],r=T0.rows.length,c=T0.cols.length;
+    st.c=Array.from({length:r},(_,i)=>Array.from({length:c},(_,j)=>(i===0&&j===0)?1:(i===1&&j===0?1:(i===0&&j===1?1:0))));
+    if(r===3){st.c[1][0]=0;}
+    const box=$('#aa11a-m');box.innerHTML='';
+    const g=document.createElement('div');g.className='aa11a-mat';g.style.gridTemplateColumns='repeat('+(c+1)+',auto)';
+    g.appendChild(document.createElement('b'));
+    T0.cols.forEach(n=>{const b=document.createElement('b');b.textContent='·'+n;g.appendChild(b);});
+    for(let i=0;i<r;i++){const b=document.createElement('b');b.textContent=T0.rows[i]+' ·';g.appendChild(b);
+      for(let j=0;j<c;j++){const inp=document.createElement('input');inp.type='number';inp.min=-9;inp.max=9;inp.step=1;inp.value=st.c[i][j];inp.setAttribute('aria-label','coeficiente de '+T0.lab[i][j]);
+        inp.addEventListener('input',()=>{const v=parseInt(inp.value,10);st.c[i][j]=Number.isFinite(v)?Math.max(-9,Math.min(9,v)):0;leer();});g.appendChild(inp);}}
+    box.appendChild(g);
+  }
+  function sync(){const ins=$('#aa11a-m').querySelectorAll('input');let k=0;st.c.forEach(r=>r.forEach(v=>{if(document.activeElement!==ins[k])ins[k].value=v;k++;}));}
+  const dib=canvasWidget($('#aa11a-cv'),w=>w<520?1.1:0.55,(ctx,w,h)=>{
+    if(!st.c.length)return;
+    const T0=TW[st.t],r=T0.rows.length,c=T0.cols.length;
+    const lw=Math.min(150,w*.38);
+    // torre a la izquierda
+    const bh=Math.min(40,h/6),ys=[h*.12,h*.46,h*.8];const nm=[T0.K2,T0.K1,'ℚ'];const dg=[c,r];
+    const col=['--c-fis','--c-enl','--c-red'];
+    ctx.font='700 13px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='middle';
+    nm.forEach((t,i)=>{const y=ys[i];ctx.fillStyle=tok(col[i]+'-s');ctx.strokeStyle=tok(col[i]);ctx.lineWidth=1.6;
+      const bw=lw-8;ctx.beginPath();ctx.roundRect?ctx.roundRect(4,y,bw,bh,8):ctx.rect(4,y,bw,bh);ctx.fill();ctx.stroke();ctx.fillStyle=tok('--ink');ctx.fillText(t,4+bw/2,y+bh/2);});
+    ctx.strokeStyle=tok('--accent');ctx.fillStyle=tok('--accent');ctx.lineWidth=2;ctx.font='700 12px '+tok('--f-mono');ctx.textAlign='left';
+    [0,1].forEach(i=>{const x=4+(lw-8)/2;ctx.beginPath();ctx.moveTo(x,ys[i]+bh);ctx.lineTo(x,ys[i+1]);ctx.stroke();ctx.fillText('grado '+dg[i],x+6,(ys[i]+bh+ys[i+1])/2);});
+    // tabla a la derecha
+    const x0=lw+30,cw=Math.min(110,(w-x0-8)/c),rh=Math.min(70,(h-60)/r),y0=40;
+    ctx.textAlign='center';ctx.font='700 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');
+    ctx.fillText('base del piso de arriba sobre el del medio →',x0+cw*c/2,14);
+    T0.cols.forEach((n,j)=>{ctx.fillStyle=tok('--c-apl');ctx.fillText(n,x0+j*cw+cw/2,30);});
+    T0.rows.forEach((n,i)=>{ctx.fillStyle=tok('--accent');ctx.textAlign='right';ctx.fillText(n,x0-6,y0+i*rh+rh/2);});
+    for(let i=0;i<r;i++)for(let j=0;j<c;j++){
+      const v=st.c[i][j],X=x0+j*cw,Y=y0+i*rh;
+      ctx.fillStyle=v?rgba(j?'--c-apl':'--accent',.22):tok('--card');ctx.strokeStyle=v?tok(j?'--c-apl':'--accent'):tok('--line');ctx.lineWidth=v?2:1.2;
+      ctx.beginPath();ctx.rect(X+2,Y+2,cw-4,rh-4);ctx.fill();ctx.stroke();
+      ctx.textAlign='center';ctx.fillStyle=tok('--ink');ctx.font='700 '+Math.min(18,cw/4.5)+'px '+tok('--f-mono');ctx.fillText(String(v).replace('-','−'),X+cw/2,Y+rh/2-8);
+      ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.fillText('× '+T0.lab[i][j],X+cw/2,Y+rh/2+13);}
+    ctx.textAlign='center';ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');
+    ctx.fillText(r+' filas × '+c+' columnas = '+(r*c)+' casillas',x0+cw*c/2,y0+r*rh+16);
+  });
+  function leer(){
+    const T0=TW[st.t],r=T0.rows.length,c=T0.cols.length,L=[];
+    const term=(v,l,first)=>{const a=Math.abs(v);return (v<0?(first?'−':' − '):(first?'':' + '))+(l==='1'?String(a):((a===1?'':String(a))+l));};
+    let s='',val=[0,0],any=false;
+    for(let i=0;i<r;i++)for(let j=0;j<c;j++){const v=st.c[i][j];if(!v)continue;s+=term(v,T0.lab[i][j],!any);any=true;const p=cm(T0.rv[i],T0.cv[j]);val=[val[0]+v*p[0],val[1]+v*p[1]];}
+    if(!any)s='0';
+    L.push('<span class="big">w = '+s+'</span>');
+    L.push('<span>Grados: ['+T0.K1+' : ℚ] = '+r+' (minimal '+T0.mid+'), ['+T0.K2+' : '+T0.K1+'] = '+c+' (minimal '+T0.top+'), y por la ley de la torre ['+T0.K2+' : ℚ] = '+r+' · '+c+' = '+(r*c)+'.</span>');
+    L.push('<span>Base de '+T0.K2+' sobre ℚ: '+(T0.base||T0.lab.flat()).join(', ')+' ('+(r*c)+' elementos, los productos de las bases de los dos pisos).</span>');
+    const grp=[];for(let j=0;j<c;j++){let g='',a=false;for(let i=0;i<r;i++){const v=st.c[i][j];if(v){g+=term(v,T0.rows[i],!a);a=true;}}grp.push(a?(g.indexOf(' ')>=0&&c>1?'('+g+')':g):'0');}
+    L.push('<span>Agrupado por columnas, w = '+grp.map((g,j)=>j===0?g:(g==='0'?'0':g==='1'?T0.cols[j]:/^−?\d+$/.test(g)?g+'·'+T0.cols[j]:'('+g+')·'+T0.cols[j])).join(' + ')+' : los coeficientes de cada columna viven en '+T0.K1+'.</span>');
+    L.push('<span>Valor numérico: '+num(val[0])+(Math.abs(val[1])>1e-12?(val[1]<0?' − ':' + ')+num(Math.abs(val[1]))+' i':'')+'.</span>');
+    let enK1=true,enQ=true;for(let i=0;i<r;i++)for(let j=0;j<c;j++){if(j>0&&st.c[i][j])enK1=false;if((i>0||j>0)&&st.c[i][j])enQ=false;}
+    L.push('<span class="'+(enQ?'ok':enK1?'ok':'warn')+'">'+(enQ?'w está en ℚ: solo la casilla (1, 1) es distinta de 0.':enK1?'w está en '+T0.K1+': la segunda columna vale 0, así que no hace falta el piso de arriba.':'w usa el piso de arriba: necesita la columna de '+T0.cols[1]+' y por eso no está en '+T0.K1+'.')+'</span>');
+    $('#aa11a-out').innerHTML=L.join('');sync();dib();
+  }
+  sel.addEventListener('change',()=>{st.t=+sel.value;montar();leer();});
+  $('#aa11a-b1').addEventListener('click',()=>{st.c.forEach(r=>{for(let j=1;j<r.length;j++)r[j]=0;});leer();});
+  $('#aa11a-b2').addEventListener('click',()=>{st.c=st.c.map(r=>r.map(()=>Math.floor(rnd()*7)-3));leer();});
+  $('#aa11a-b3').addEventListener('click',()=>{st.c=st.c.map(r=>r.map(()=>0));leer();});
+  montar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  const R2=Math.SQRT2,R3=Math.sqrt(3);
+  const NUM=[
+    ['√2',[R2,0],'raíz de x² − 2'],
+    ['∛2',[Math.cbrt(2),0],'raíz de x³ − 2'],
+    ['(1 + √5)/2',[(1+Math.sqrt(5))/2,0],'raíz de x² − x − 1'],
+    ['i',[0,1],'raíz de x² + 1'],
+    ['√2 + √3',[R2+R3,0],'raíz de x⁴ − 10x² + 1'],
+    ['2·cos(2π/7)',[2*Math.cos(2*Math.PI/7),0],'raíz de x³ + x² − 2x − 1'],
+    ['cos 20°',[Math.cos(Math.PI/9),0],'raíz de 8x³ − 6x − 1 (capítulo 13)'],
+    ['π',[Math.PI,0],'trascendente (Lindemann, 1882)'],
+    ['e',[Math.E,0],'trascendente (Hermite, 1873)']
+  ];
+  const sel=$('#aa11b-pre');NUM.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];sel.appendChild(o);});
+  const S={i:0,d:1,h:3,res:null};
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const supe=n=>(n<0?'⁻':'')+String(Math.abs(n)).split('').map(c=>SUPD[+c]).join('');
+  const sci=x=>{if(x===0)return '0';const e=Math.floor(Math.log10(x)),m=x/Math.pow(10,e);return num(Math.round(m*100)/100)+'×10'+supe(e);};
+  const abs=(p,z)=>{let re=0,im=0;for(let k=p.length-1;k>=0;k--){const r2=re*z[0]-im*z[1]+p[k],i2=re*z[1]+im*z[0];re=r2;im=i2;}return Math.hypot(re,im);};
+  const polyTxt=p=>{let s='';for(let k=p.length-1;k>=0;k--){const c=p[k];if(!c)continue;const a=Math.abs(c);s+=(c<0?(s?' − ':'−'):(s?' + ':''))+((a===1&&k>0)?'':a)+(k===0?'':'x'+supn(k));}return s||'0';};
+  /* búsqueda exhaustiva: para cada grado d' ≤ d, todos los polinomios con coeficiente principal 1..H y los demás de −H a H */
+  function buscar(z,D,H){
+    const res=[];
+    for(let d=1;d<=D;d++){
+      let best=Infinity,bp=null,exa=null,exh=Infinity;
+      const p=new Array(d+1).fill(-H);
+      const total=Math.pow(2*H+1,d)*H;
+      for(let a=1;a<=H;a++){p[d]=a;
+        for(let n=0;n<Math.pow(2*H+1,d);n++){let m=n;for(let k=0;k<d;k++){p[k]=m%(2*H+1)-H;m=Math.floor(m/(2*H+1));}
+          const v=abs(p,z);
+          if(v<best){best=v;bp=p.slice();}
+          if(v<1e-9){const hh=p.reduce((s,c)=>Math.max(s,Math.abs(c)),0);if(hh<exh||(hh===exh&&exa&&p.join()<exa.join())){exh=hh;exa=p.slice();}}
+        }}
+      res.push({d,best,bp,exa});
+    }
+    return res;
+  }
+  const dib=canvasWidget($('#aa11b-cv'),w=>w<520?0.9:0.5,(ctx,w,h)=>{
+    if(!S.res)return;
+    const m=40,x0=m+8,x1=w-12,y0=h-m,y1=16,lo=-15,hi=2;
+    const Y=l=>y0-(y0-y1)*(l-lo)/(hi-lo);
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;
+    for(let l=lo;l<=hi;l+=3){ctx.beginPath();ctx.moveTo(x0,Y(l));ctx.lineTo(x1,Y(l));ctx.stroke();ctx.fillText('10'+supe(l),x0-5,Y(l));}
+    const n=4,bw=(x1-x0)/n;
+    for(let d=1;d<=4;d++){
+      const r=S.res.find(q=>q.d===d),X=x0+(d-1)*bw+bw*.18;
+      ctx.textAlign='center';ctx.fillStyle=tok('--muted');ctx.fillText('grado '+d,X+bw*.32,y0+16);
+      if(!r){ctx.fillStyle=tok('--line');ctx.fillRect(X,Y(hi)+2,bw*.64,2);continue;}
+      const l=Math.max(lo,Math.log10(Math.max(r.best,1e-16)));
+      const ok=r.best<1e-9;
+      ctx.fillStyle=ok?tok('--good'):tok('--accent');ctx.fillRect(X,Y(l),bw*.64,y0-Y(l));
+      ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.font='700 11px '+tok('--f-mono');ctx.fillText(ok?'≈ 0':sci(r.best),X+bw*.32,Math.min(Y(l)-9,y0-8));ctx.font='11px '+tok('--f-mono');
+    }
+  });
+  function leer(){
+    const [nm,z,desc]=NUM[S.i],R=S.res,L=[];
+    const hit=R.find(q=>q.exa);
+    L.push('<span class="big">α = '+nm+' ('+desc+')</span>');
+    if(hit){L.push('<span class="ok">Hay un polinomio de grado '+hit.d+' con coeficientes entre −'+S.h+' y '+S.h+' que lo anula: '+polyTxt(hit.exa)+'. Su valor en α es ≈ '+sci(abs(hit.exa,z))+', cero a la precisión de la máquina.</span>');
+      L.push('<span>'+(hit.d===1?'No hay grados menores: ':hit.d===2?'En grado 1 la mejor aproximación no llega a cero: ':'En los grados 1 a '+(hit.d-1)+' la mejor aproximación no llega a cero: ')+'el grado del número es '+hit.d+', el del polinomio minimal. Si se sube el grado, los múltiplos (como x·p(x)) también lo anulan.</span>');}
+    else{const last=R[R.length-1];L.push('<span class="warn">Ningún polinomio de grado ≤ '+S.d+' con coeficientes entre −'+S.h+' y '+S.h+' anula a '+nm+'. El más cercano de grado '+S.d+' es '+polyTxt(last.bp)+', que da '+sci(last.best)+'.</span>');
+      if(NUM[S.i][2].indexOf('trascendente')===0)L.push('<span>Con más grado y coeficientes más grandes el valor baja, pero no llega a cero: aunque ningún tope lo demuestre, '+nm+' es trascendente (se demostró con otras herramientas).</span>');
+      else L.push('<span>Este número sí es algebraico ('+desc+'): hay que subir el grado o el tamaño de los coeficientes para encontrar el polinomio. No encontrarlo todavía no prueba nada.</span>');}
+    $('#aa11b-d-o').textContent=S.d;$('#aa11b-h-o').textContent=S.h;
+    $('#aa11b-out').innerHTML=L.join('');dib();
+  }
+  function calc(){S.res=buscar(NUM[S.i][1],S.d,S.h);leer();}
+  sel.addEventListener('change',()=>{S.i=+sel.value;calc();});
+  $('#aa11b-d').addEventListener('input',e=>{S.d=+e.target.value;calc();});
+  $('#aa11b-h').addEventListener('input',e=>{S.h=+e.target.value;calc();});
+  $('#aa11b-sube').addEventListener('click',()=>{S.d=Math.min(4,S.d+1);$('#aa11b-d').value=S.d;calc();});
+  $('#aa11b-maxi').addEventListener('click',()=>{S.d=4;S.h=10;$('#aa11b-d').value=4;$('#aa11b-h').value=10;calc();});
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  /* un cuerpo ℚ(g₁, …, gₘ) con gᵢ^nᵢ = cᵢ: la base son los monomios con exponentes 0 ≤ eᵢ < nᵢ */
+  const CASOS=[
+    {n:'√2 + √3',g:[[2,2,'√2'],[2,3,'√3']],a:[[[1,0],1],[[0,1],1]],mi:'x⁴ − 10x² + 1'},
+    {n:'∛2',g:[[3,2,'∛2']],a:[[[1],1]],mi:'x³ − 2'},
+    {n:'√2 + ∛2',g:[[2,2,'√2'],[3,2,'∛2']],a:[[[1,0],1],[[0,1],1]],mi:'x⁶ − 6x⁴ − 4x³ + 12x² − 24x − 4'},
+    {n:'i + √2',g:[[2,-1,'i'],[2,2,'√2']],a:[[[1,0],1],[[0,1],1]],mi:'x⁴ − 2x² + 9'},
+    {n:'∛2 + ∛4',g:[[3,2,'∛2']],a:[[[1],1],[[2],1]],mi:'x³ − 6x − 6'},
+    {n:'√6 = √2·√3',g:[[2,2,'√2'],[2,3,'√3']],a:[[[1,1],1]],mi:'x² − 6'},
+    {n:'1 + √2 (dentro de ℚ(√2, √3))',g:[[2,2,'√2'],[2,3,'√3']],a:[[[0,0],1],[[1,0],1]],mi:'x² − 2x − 1'}
+  ];
+  const sel=$('#aa11c-pre');CASOS.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.n;sel.appendChild(o);});
+  const S={c:0,k:2,N:0,idx:[],P:[],rk:[],dep:null};
+  const F0=()=>new Fr(0n),F1=()=>new Fr(1n);
+  function preparar(){
+    const C=CASOS[S.c],m=C.g.length,ns=C.g.map(g=>g[0]);
+    S.N=ns.reduce((a,b)=>a*b,1);
+    S.idx=[];for(let t=0;t<S.N;t++){let r=t;const e=[];for(let i=0;i<m;i++){e.push(r%ns[i]);r=Math.floor(r/ns[i]);}S.idx.push(e);}
+    const key=e=>{let t=0,mul=1;for(let i=0;i<m;i++){t+=e[i]*mul;mul*=ns[i];}return t;};
+    const prod=(u,v)=>{const w=Array.from({length:S.N},F0);
+      for(let a=0;a<S.N;a++){if(u[a].z())continue;for(let b=0;b<S.N;b++){if(v[b].z())continue;
+        const e=[];let f=new Fr(1n);for(let i=0;i<m;i++){let s=S.idx[a][i]+S.idx[b][i];if(s>=ns[i]){s-=ns[i];f=f.mul(new Fr(BigInt(C.g[i][1])));}e.push(s);}
+        const t=key(e);w[t]=w[t].add(u[a].mul(v[b]).mul(f));}}
+      return w;};
+    const al=Array.from({length:S.N},F0);
+    C.a.forEach(([e,c])=>{const ee=Array.from({length:m},(_,i)=>e[i]||0);al[key(ee)]=al[key(ee)].add(new Fr(BigInt(c)));});
+    S.P=[];const un=Array.from({length:S.N},F0);un[0]=F1();S.P.push(un);
+    for(let k=1;k<=8;k++)S.P.push(prod(S.P[k-1],al));
+    // rango de las primeras k+1 potencias y primera dependencia
+    const rank=M=>{const A=M.map(r=>r.slice());let r=0;const rows=A.length,cols=S.N;for(let c=0;c<cols&&r<rows;c++){let p=-1;for(let i=r;i<rows;i++)if(!A[i][c].z()){p=i;break;}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];const d=A[r][c];A[r]=A[r].map(x=>x.div(d));for(let i=0;i<rows;i++)if(i!==r&&!A[i][c].z()){const f=A[i][c];A[i]=A[i].map((x,j)=>x.sub(f.mul(A[r][j])));}r++;}return r;};
+    S.rk=[];for(let k=0;k<=8;k++)S.rk.push(rank(S.P.slice(0,k+1)));
+    S.dep=null;
+    for(let k=1;k<=8;k++){if(S.rk[k]<k+1){/* resolver α^k = Σ c_j α^j */
+      const n=k;const A=Array.from({length:S.N},(_,i)=>{const r=[];for(let j=0;j<n;j++)r.push(S.P[j][i]);r.push(S.P[k][i]);return r;});
+      let r=0;const piv=[];for(let c=0;c<n&&r<S.N;c++){let p=-1;for(let i=r;i<S.N;i++)if(!A[i][c].z()){p=i;break;}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];const d=A[r][c];A[r]=A[r].map(x=>x.div(d));for(let i=0;i<S.N;i++)if(i!==r&&!A[i][c].z()){const f=A[i][c];A[i]=A[i].map((x,j)=>x.sub(f.mul(A[r][j])));}piv.push(c);r++;}
+      const cs=Array.from({length:n},F0);piv.forEach((c,i)=>{cs[c]=A[i][n];});
+      S.dep={k,cs};break;}}
+  }
+  const lab=e=>{const C=CASOS[S.c];let s='';const rad={};
+    e.forEach((p,i)=>{if(p<=0)return;const [n,c,nm]=C.g[i];if(c<0){s+=nm+(p>1?supn(p):'');}else rad[n]=(rad[n]||1)*Math.pow(c,p);});
+    Object.keys(rad).forEach(n=>{s+=(n==2?'√':'∛')+rad[n];});return s||'1';};
+  const polyTxt=(k,cs)=>{let s='x'+supn(k);for(let j=k-1;j>=0;j--){const c=cs[j].neg();if(c.z())continue;const neg=c.sg()<0,a=neg?c.neg():c;s+=(neg?' − ':' + ')+((a.one()&&j>0)?'':a.s())+(j===0?'':'x'+(j===1?'':supn(j)));}return s.replace(/x¹/,'x');};
+  const dib=canvasWidget($('#aa11c-cv'),w=>w<520?0.7:0.36,(ctx,w,h)=>{
+    const m=34,x0=m+6,x1=w-14,y0=h-26,y1=14,K=8,ymax=Math.max(S.N,S.dep?S.dep.k:1)+1;
+    const X=k=>x0+(x1-x0)*k/K,Y=v=>y0-(y0-y1)*v/ymax;
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.textBaseline='middle';
+    for(let v=0;v<=ymax;v+=Math.max(1,Math.round(ymax/5))){ctx.beginPath();ctx.moveTo(x0,Y(v));ctx.lineTo(x1,Y(v));ctx.stroke();ctx.textAlign='right';ctx.fillText(String(v),x0-5,Y(v));}
+    for(let k=1;k<=K;k++){ctx.textAlign='center';ctx.fillText(String(k),X(k),y0+14);}
+    ctx.textAlign='left';ctx.fillText('rango de 1, α, …, αᵏ',x0+4,y1+2);ctx.textAlign='left';ctx.fillText('k',x0-12,y0+14);
+    ctx.setLineDash([6,5]);ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(x0,Y(S.N));ctx.lineTo(x1,Y(S.N));ctx.stroke();ctx.setLineDash([]);
+    ctx.textAlign='right';ctx.fillText('dimensión del cuerpo = '+S.N,x1,Y(S.N)-8);
+    ctx.beginPath();for(let k=1;k<=S.k;k++){const px=X(k),py=Y(S.rk[k]);k===1?ctx.moveTo(px,py):ctx.lineTo(px,py);}ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.6;ctx.stroke();
+    for(let k=1;k<=S.k;k++){const dep=S.dep&&k===S.dep.k;ctx.beginPath();ctx.arc(X(k),Y(S.rk[k]),dep?7:5,0,7);ctx.fillStyle=dep?tok('--warm'):tok('--accent');ctx.fill();}
+  });
+  function leer(){
+    const C=CASOS[S.c],L=[];
+    $('#aa11c-k-o').textContent=S.k;
+    let h='<table class="aa11c-t"><tr><th></th>'+S.idx.map(e=>'<th>'+lab(e)+'</th>').join('')+'</tr>';
+    for(let j=0;j<=S.k;j++){const dep=S.dep&&j===S.dep.k;const nuevo=!dep&&S.rk[j]>(j?S.rk[j-1]:0);
+      h+='<tr class="'+(dep?'aa11c-dep':nuevo?'aa11c-ind':'')+'"><td>α'+(j===0?'⁰':j===1?'':supn(j))+(j===1?'¹'.slice(0,0):'')+'</td>'+S.P[j].map(x=>'<td>'+x.s()+'</td>').join('')+'</tr>';}
+    h+='</table>';$('#aa11c-tb').innerHTML=h;
+    L.push('<span class="big">α = '+C.n+' en un cuerpo de dimensión '+S.N+' sobre ℚ (base: '+S.idx.map(lab).join(', ')+')</span>');
+    L.push('<span>Rango de 1, α, …, α'+supn(S.k)+': '+S.rk[S.k]+' (de '+(S.k+1)+' vectores).</span>');
+    if(S.dep&&S.k>=S.dep.k){const d=S.dep;
+      L.push('<span class="ok">La potencia α'+supn(d.k)+' ya es combinación de las anteriores, y de ahí sale el polinomio minimal: '+polyTxt(d.k,d.cs)+' = 0. Es mónico, de grado '+d.k+', y ningún polinomio de grado menor anula a α porque las potencias hasta α'+supn(d.k-1)+' son independientes.</span>');
+      L.push('<span>Grado de ℚ(α) = '+d.k+'. Divide a la dimensión '+S.N+' del cuerpo (ley de la torre): '+S.N+' = '+d.k+' · '+(S.N/d.k)+'. '+(d.k===S.N?'Así que α genera todo el cuerpo.':'Así que α genera un cuerpo más chico, de grado '+d.k+', dentro de él.')+'</span>');}
+    else if(S.dep)L.push('<span class="warn">Todavía las potencias hasta α'+supn(S.k)+' son independientes. Sigue subiendo k: la primera dependencia aparece en α'+supn(S.dep.k)+'.</span>');
+    $('#aa11c-out').innerHTML=L.join('');dib();
+  }
+  sel.addEventListener('change',()=>{S.c=+sel.value;preparar();S.k=Math.min(S.k,8);leer();});
+  $('#aa11c-k').addEventListener('input',e=>{S.k=+e.target.value;leer();});
+  preparar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  const T=Math.cbrt(2);
+  const g=id=>{const v=parseInt($('#aa11d-'+id).value,10);return Number.isFinite(v)?Math.max(-30,Math.min(30,v)):0;};
+  const rd=mulberry32(5);
+  const num=x=>{const r=Math.round(x*100000)/100000;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const mn=t=>t.replace(/-/g,'−');
+  const fr=n=>new Fr(BigInt(n));
+  const el=(c)=>{let s='',a=false;const t=['','t','t²'];c.forEach((v,i)=>{if(v.z())return;const neg=v.sg()<0,ab=neg?v.neg():v;s+=(neg?(a?' − ':'−'):(a?' + ':''))+((ab.one()&&i>0)?'':(i>0&&ab.d!==1n?'('+ab.s()+')':ab.s()))+t[i];a=true;});return s||'0';};
+  const val=c=>c.reduce((s,v,i)=>s+v.v()*Math.pow(T,i),0);
+  const mulv=(u,v)=>{const r=[fr(0),fr(0),fr(0)];for(let i=0;i<3;i++)for(let j=0;j<3;j++){const p=u[i].mul(v[j]),k=i+j;if(k>=3)r[k-3]=r[k-3].add(p.mul(fr(2)));else r[k]=r[k].add(p);}return r;};
+  /* inverso: resolver la matriz de multiplicación por u */
+  function inverso(u){
+    const cols=[[fr(1),fr(0),fr(0)],[fr(0),fr(1),fr(0)],[fr(0),fr(0),fr(1)]].map(e=>mulv(u,e));
+    const A=[0,1,2].map(i=>[cols[0][i],cols[1][i],cols[2][i],fr(i===0?1:0)]);
+    for(let c=0;c<3;c++){let p=-1;for(let r=c;r<3;r++)if(!A[r][c].z()){p=r;break;}if(p<0)return null;[A[c],A[p]]=[A[p],A[c]];const d=A[c][c];A[c]=A[c].map(x=>x.div(d));for(let r=0;r<3;r++)if(r!==c&&!A[r][c].z()){const f=A[r][c];A[r]=A[r].map((x,j)=>x.sub(f.mul(A[c][j])));}}
+    return [A[0][3],A[1][3],A[2][3]];
+  }
+  const dib=canvasWidget($('#aa11d-cv'),w=>w<520?1.0:0.46,(ctx,w,h)=>{
+    const u=[fr(g('a1')),fr(g('b1')),fr(g('c1'))],v=[fr(g('a2')),fr(g('b2')),fr(g('c2'))];
+    const m=46,cw=Math.min(100,(w-m-10)/3),rh=Math.min(66,(h-m-70)/3),x0=m,y0=40;
+    ctx.font='700 12px '+tok('--f-display');ctx.textBaseline='middle';
+    const nm=['1','t','t²'],col=['--accent','--c-apl','--good'];
+    ctx.textAlign='center';ctx.fillStyle=tok('--muted');ctx.fillText('términos de v →',x0+cw*1.5,14);
+    for(let j=0;j<3;j++){ctx.fillStyle=tok('--ink');ctx.fillText(mn(v[j].s()+(j?'·'+nm[j]:'')),x0+j*cw+cw/2,30);}
+    for(let i=0;i<3;i++){ctx.textAlign='right';ctx.fillStyle=tok('--ink');ctx.fillText(mn(u[i].s()+(i?'·'+nm[i]:'')),x0-6,y0+i*rh+rh/2);}
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+      const k=i+j,pl=k>=3,dest=pl?k-3:k,p=u[i].mul(v[j]);
+      const X=x0+j*cw,Y=y0+i*rh;
+      ctx.fillStyle=rgba(col[dest],p.z()?.06:.25);ctx.strokeStyle=tok(col[dest]);ctx.lineWidth=pl?2:1.4;ctx.setLineDash(pl?[5,4]:[]);
+      ctx.beginPath();ctx.rect(X+2,Y+2,cw-4,rh-4);ctx.fill();ctx.stroke();ctx.setLineDash([]);
+      ctx.textAlign='center';ctx.fillStyle=tok('--ink');ctx.font='700 '+Math.min(14,cw/6.5)+'px '+tok('--f-mono');
+      ctx.fillText(mn(p.s()+(k===0?'':'·t'+(k>1?supn(k):''))),X+cw/2,Y+rh/2-8);
+      ctx.font='11px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.fillText(pl?'= '+mn(p.mul(fr(2)).s())+'·'+(dest===0?'1':'t'+(dest>1?supn(dest):'')):'',X+cw/2,Y+rh/2+12);
+      ctx.font='700 12px '+tok('--f-display');
+    }
+    const r=mulv(u,v),yy=y0+3*rh+28;
+    ctx.textAlign='left';ctx.fillStyle=tok('--muted');ctx.fillText('resultado u·v:',4,yy-16);
+    for(let k=0;k<3;k++){const X=x0+k*cw;ctx.fillStyle=rgba(col[k],.3);ctx.strokeStyle=tok(col[k]);ctx.lineWidth=2;ctx.beginPath();ctx.rect(X+2,yy-8,cw-4,34);ctx.fill();ctx.stroke();
+      ctx.textAlign='center';ctx.fillStyle=tok('--ink');ctx.font='700 13px '+tok('--f-mono');ctx.fillText(mn(r[k].s()+(k?'·'+nm[k]:'')),X+cw/2,yy+9);ctx.font='700 12px '+tok('--f-display');}
+  });
+  function leer(){
+    const u=[fr(g('a1')),fr(g('b1')),fr(g('c1'))],v=[fr(g('a2')),fr(g('b2')),fr(g('c2'))],r=mulv(u,v),L=[];
+    L.push('<span class="big">u = '+el(u)+',   v = '+el(v)+'</span>');
+    L.push('<span>u · v = '+el(r)+'. Todo sale de la forma a + b·t + c·t² porque t³ = 2 pliega las potencias de t que sobran.</span>');
+    const vu=val(u),vv=val(v),vr=val(r);
+    L.push('<span>Control con decimales (t ≈ 1,259921): u ≈ '+num(vu)+',  v ≈ '+num(vv)+',  u·v ≈ '+num(vu*vv)+',  resultado ≈ '+num(vr)+'. '+(Math.abs(vu*vv-vr)<1e-9*(1+Math.abs(vr))?'Coinciden.':'No coinciden.')+'</span>');
+    const iv=inverso(u);
+    if(iv){const chk=mulv(u,iv);L.push('<span class="ok">Inverso de u: '+el(iv)+'. Se comprueba: u · u⁻¹ = '+el(chk)+'.</span>');}
+    else L.push('<span class="warn">u = 0 no tiene inverso. Todo elemento no nulo sí lo tiene, porque ℚ(∛2) es un cuerpo (x³ − 2 es irreducible).</span>');
+    $('#aa11d-out').innerHTML=L.join('');dib();
+  }
+  const set=(a,b)=>{['a1','b1','c1'].forEach((k,i)=>$('#aa11d-'+k).value=a[i]);['a2','b2','c2'].forEach((k,i)=>$('#aa11d-'+k).value=b[i]);leer();};
+  ['a1','b1','c1','a2','b2','c2'].forEach(k=>$('#aa11d-'+k).addEventListener('input',leer));
+  $('#aa11d-ej1').addEventListener('click',()=>set([1,1,0],[1,-1,1]));
+  $('#aa11d-ej2').addEventListener('click',()=>set([0,1,0],[0,0,1]));
+  $('#aa11d-az').addEventListener('click',()=>set([0,0,0].map(()=>Math.floor(rd()*7)-3),[0,0,0].map(()=>Math.floor(rd()*7)-3)));
+  $('#aa11d-inv').addEventListener('click',()=>{const u=[fr(g('a1')),fr(g('b1')),fr(g('c1'))],iv=inverso(u);if(!iv)return;
+    // el inverso puede tener fracciones: se muestra con denominador común en el texto y se pone en v solo si es entero
+    if(iv.every(x=>x.d===1n)){set([g('a1'),g('b1'),g('c1')],iv.map(x=>Number(x.n)));}
+    else{const den=iv.reduce((d,x)=>d*x.d/mg(d,x.d),1n);$('#aa11d-out').innerHTML+='<span>El inverso es ('+iv.map(x=>x.mul(new Fr(den)).s()).join(', ')+')/'+den+': no es entero. Escribe v = '+iv.map(x=>x.mul(new Fr(den)).s()).join(', ')+' y compara u·v con '+den+'.</span>';set([g('a1'),g('b1'),g('c1')],iv.map(x=>Number(x.mul(new Fr(den)).n)));}
+  });
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  /* cada cuerpo: elementos como cadenas, suma, cero, uno y otros elementos especiales */
+  const modn=n=>({nombre:'ℤ/'+n+'ℤ',finito:true,orden:n,cero:'0',uno:'1',els:Array.from({length:n},(_,i)=>String(i)),suma:(a,b)=>String((+a+ +b)%n),otros:[['1','1']],cuerpo:n!==12,nota:n===12?'ℤ/12ℤ no es un cuerpo':''});
+  const gf=(nombre,p,gen,irr)=>{ /* a + b·gen sobre F_p, con gen² = irr·gen + 1... se usa una tabla de suma componente a componente */
+    const els=[];for(let a=0;a<p;a++)for(let b=0;b<p;b++)els.push([a,b]);
+    const nm=([a,b])=>(a===0&&b===0)?'0':[a?String(a):'',b?(b===1?gen:b+gen):''].filter(Boolean).join(' + ');
+    return {nombre,finito:true,orden:p*p,cero:'0',uno:'1',els:els.map(nm),suma:(x,y)=>{const f=s=>els.find(e=>nm(e)===s);const A=f(x),B=f(y);return nm([(A[0]+B[0])%p,(A[1]+B[1])%p]);},otros:[['1','1'],[gen,gen]],cuerpo:true,nota:''};};
+  const CAMPOS=[
+    modn(2),modn(3),modn(5),modn(7),modn(12),
+    {nombre:'ℚ',finito:false,cuerpo:true,cero:'0',uno:'1',otros:[['1','1'],['1/2','1/2']],nota:''},
+    gf('GF(4) = 𝔽₂[x]/(x² + x + 1)',2,'ω'),
+    gf('GF(9) = 𝔽₃[x]/(x² + 1)',3,'i')
+  ];
+  CAMPOS[4].nota='ℤ/12ℤ no es un cuerpo';
+  const sel=$('#aa11e-pre'),el=$('#aa11e-el');CAMPOS.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.nombre;sel.appendChild(o);});
+  const S={c:2,e:0,n:3};
+  const campo=()=>CAMPOS[S.c];
+  function llenarEl(){el.innerHTML='';campo().otros.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];el.appendChild(o);});el.value=S.e=0;}
+  /* sumas parciales: devuelve la lista de valores de k·a para k = 0..n */
+  function sumas(n){const C=campo(),a=C.otros[S.e][1],L=[C.cero];
+    if(!C.finito){const q=a.split('/'),num=BigInt(q[0]),den=BigInt(q[1]||'1');for(let k=1;k<=n;k++){L.push(new Fr(num*BigInt(k),den).s());}return L;}
+    for(let k=1;k<=n;k++)L.push(C.suma(L[k-1],a));return L;}
+  const dib=canvasWidget($('#aa11e-cv'),w=>w<520?1.0:0.55,(ctx,w,h)=>{
+    const C=campo(),L=sumas(S.n);
+    if(!C.finito){
+      const y=h*.55,x0=30,x1=w-20,esc=(x1-x0)/(Math.max(S.n,4)*1.0+1);
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x0-10,y);ctx.lineTo(x1,y);ctx.stroke();
+      const a=C.otros[S.e][1].split('/'),paso=(+a[0])/(+(a[1]||1));
+      ctx.textBaseline='middle';ctx.textAlign='center';
+      for(let k=0;k<=S.n;k++){const X=x0+k*paso*esc*(S.e?2:1);ctx.beginPath();ctx.arc(X,y,k===S.n?8:5,0,7);ctx.fillStyle=k===0?tok('--good'):(k===S.n?tok('--warm'):tok('--accent'));ctx.fill();
+        if(S.n<=14||k===S.n||k===0){ctx.fillStyle=tok('--ink');ctx.font='600 11px '+tok('--f-mono');ctx.fillText(L[k].replace('-','−'),X,y-(k%2?20:14));}}
+      ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.textAlign='left';ctx.fillText('cada sumando aleja el resultado: nunca vuelve a 0',10,22);
+      return;}
+    const els=C.els,N=els.length,cx=w/2,cy=h/2+4,R=Math.min(w,h)/2-34;
+    const pos=i=>{const t=-Math.PI/2+2*Math.PI*i/N;return [cx+R*Math.cos(t),cy+R*Math.sin(t)];};
+    const alc=new Set(L);const idx=s=>els.indexOf(s);
+    ctx.font='600 '+(N>10?11:13)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    // flechas entre valores consecutivos
+    for(let k=1;k<=S.n;k++){const A=pos(idx(L[k-1])),B=pos(idx(L[k]));ctx.strokeStyle=rgba('--accent',.5);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();}
+    els.forEach((s,i)=>{const [X,Y]=pos(i),act=s===L[S.n],ceroN=s===C.cero;
+      ctx.beginPath();ctx.arc(X,Y,N>10?15:19,0,7);ctx.fillStyle=act?tok('--warm'):alc.has(s)?rgba('--accent',.25):tok('--card');ctx.fill();ctx.strokeStyle=ceroN?tok('--good'):alc.has(s)?tok('--accent'):tok('--line');ctx.lineWidth=ceroN?3:1.6;ctx.stroke();
+      ctx.fillStyle=act?tok('--card'):tok('--ink');ctx.fillText(s.length>6?s.replace(' + ','+'):s,X,Y);});
+    ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.fillText('n = '+S.n+':  n·a = '+L[S.n].replace(' + ','+'),cx,cy);
+  });
+  function leer(){
+    const C=campo(),a=C.otros[S.e][1],L=[],n=S.n,vals=sumas(Math.max(n,40));
+    $('#aa11e-n-o').textContent=n;
+    let primero=-1;for(let k=1;k<vals.length;k++)if(vals[k]===C.cero){primero=k;break;}
+    const sv=sumas(n);
+    L.push('<span class="big">'+n+' · '+a+' = '+sv[n].replace('-','−')+'  en  '+C.nombre+'</span>');
+    if(C.finito&&primero>0){
+      L.push('<span>Con '+(S.e===0?'1':a)+' sumado n veces el primer cero aparece en n = '+primero+'. '+(n>primero?'Ya lo pasaste: la suma vuelve a empezar y recorre otra vez los mismos '+primero+' valores.':n===primero?'Estás justo ahí: la suma volvió a 0.':'Faltan '+(primero-n)+' sumandos.')+'</span>');
+      const prim=primero>1&&Array.from({length:primero-1},(_,i)=>i+2).every(d=>primero%d!==0);
+      if(S.e===0||a==='1'){
+        if(C.cuerpo)L.push('<span class="ok">Característica de '+C.nombre+': '+primero+', que es primo'+(C.orden!==primero?' (y el cuerpo tiene '+C.orden+' elementos: el número de elementos y la característica no son lo mismo)':'')+'.</span>');
+        else{let d=2;while(primero%d)d++;L.push('<span class="warn">El primer n con n·1 = 0 es '+primero+', que no es primo: '+d+' · '+(primero/d)+' = 0 con '+d+' ≠ 0 y '+(primero/d)+' ≠ 0. ℤ/'+primero+'ℤ tiene divisores de cero, así que no es un cuerpo.</span>');}}
+      else L.push('<span>En un cuerpo todo elemento no nulo tiene el mismo período que 1, la característica: '+primero+'.</span>');
+    }else if(!C.finito)L.push('<span class="ok">En ℚ la suma 1 + 1 + … + 1 vale n y nunca es 0 para n ≥ 1: la característica es 0.</span>');
+    $('#aa11e-out').innerHTML=L.join('');dib();
+  }
+  sel.addEventListener('change',()=>{S.c=+sel.value;llenarEl();S.n=3;$('#aa11e-n').value=3;leer();});
+  el.addEventListener('change',()=>{S.e=+el.value;leer();});
+  $('#aa11e-n').addEventListener('input',e=>{S.n=+e.target.value;leer();});
+  $('#aa11e-mas').addEventListener('click',()=>{S.n=Math.min(30,S.n+1);$('#aa11e-n').value=S.n;leer();});
+  $('#aa11e-auto').addEventListener('click',()=>{const C=campo();if(!C.finito){S.n=10;}else{const v=sumas(40);let p=1;while(p<v.length&&v[p]!==C.cero)p++;S.n=Math.min(30,p);}$('#aa11e-n').value=S.n;leer();});
+  $('#aa11e-ini').addEventListener('click',()=>{S.n=0;$('#aa11e-n').value=0;leer();});
+  sel.value=S.c;llenarEl();leer();
+})();
+</script>
+</body>
+</html>

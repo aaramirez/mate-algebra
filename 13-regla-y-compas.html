@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regla y compás · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="regla-y-compas">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 14</span><h1>Construcciones con regla y compás</h1><p class="lede">Los geómetras griegos solo permitían dos herramientas: una regla sin marcas y un compás. Con ellas dibujaron triángulos, pentágonos y bisectrices, pero tres problemas se les resistieron durante dos mil años: duplicar un cubo, dividir un ángulo en tres partes iguales y construir un cuadrado con el área de un círculo. La respuesta llegó en el siglo XIX, y no vino de la geometría sino del álgebra: cada paso de una construcción agrega a lo sumo una raíz cuadrada, así que solo se alcanzan números cuyo grado es una potencia de 2. Con esa idea se demuestra que los tres problemas son imposibles y se sabe exactamente qué polígonos regulares se pueden dibujar.</p><p class="descargas"><a href="13-regla-y-compas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Las reglas del juego griego</h2><div class="prose"><p>Imagina un juego con dos herramientas y una hoja con dos puntos marcados. La <b>regla</b> (<i>straightedge</i>) no tiene números: solo dibuja la recta que pasa por dos puntos que ya existen. El <b>compás</b> (<i>compass</i>) dibuja la circunferencia con centro en un punto que ya existe y que pasa por otro. Nada de medir, nada de transportar ángulos con transportador. Lo único que se puede hacer con lo dibujado es fijarse en dónde se cortan las líneas, y esos cortes son los puntos nuevos.</p></div><div class="enunciado enunciado-definicion" id="c13-construible"><p class="enunciado-t"><b>Definición 13.1</b> <span class="nombre">(punto y número construible)</span></p><p>Se parte de los dos puntos <span class="math">O=(0,0)</span> y <span class="math">U=(1,0)</span>, que son <b>construibles</b> (<i>constructible</i>). Una <b>recta construible</b> es la que pasa por dos puntos construibles distintos. Una <b>circunferencia construible</b> es la que tiene por centro un punto construible y pasa por otro punto construible. Un punto es construible si es <span class="math">O</span>, <span class="math">U</span> o una intersección de dos rectas o circunferencias construibles distintas. Un número real <span class="math">a</span> es <b>construible</b> si el punto <span class="math">(a,0)</span> lo es.</p></div><div class="prose"><p>Las tres jugadas posibles son las de la figura: cortar dos rectas (un punto), una recta con una circunferencia (hasta dos puntos) y dos circunferencias (hasta dos puntos). El compás de Euclides «se cierra» al levantarlo y no sirve para transportar una distancia, pero eso no limita nada: con él se puede copiar cualquier longitud, como se verá en la sección siguiente.</p></div><figure class="fig fig-esquema" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 720 370" role="img" aria-label="Las reglas del juego griego. Se parte de dos puntos, 0 y 1. La regla traza la recta por dos puntos ya construidos; el compás traza el círculo con centro en un punto construido que pasa por otro. Los puntos nuevos son las intersecciones: de dos rectas, que da un punto; de una recta y un círculo, que da hasta dos puntos; y de dos círculos, que da hasta dos puntos.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">TRES JUGADAS: SOLO SE AGREGAN INTERSECCIONES</text>
+<rect x="20" y="40" width="680" height="52" rx="10" class="caja c-enl"/>
+<text x="360" y="62" class="t t-s" text-anchor="middle">Se parte de O = (0, 0) y U = (1, 0).   Regla: la recta por dos puntos.   Compás: el círculo con centro en un punto, por otro.</text>
+<text x="360" y="80" class="t t-s t-m" text-anchor="middle">Los puntos nuevos son las intersecciones de lo trazado.</text>
+<rect x="20" y="110" width="220" height="250" rx="10" class="caja"/>
+<text x="130" y="134" class="t t-b t-s" text-anchor="middle">Recta con recta</text>
+<text x="130" y="346" class="t t-xs" text-anchor="middle" style="letter-spacing:0">1 punto: ecuación lineal</text>
+<rect x="250" y="110" width="220" height="250" rx="10" class="caja"/>
+<text x="360" y="134" class="t t-b t-s" text-anchor="middle">Recta con círculo</text>
+<text x="360" y="346" class="t t-xs" text-anchor="middle" style="letter-spacing:0">hasta 2 puntos: ecuación cuadrática</text>
+<rect x="480" y="110" width="220" height="250" rx="10" class="caja"/>
+<text x="590" y="134" class="t t-b t-s" text-anchor="middle">Círculo con círculo</text>
+<text x="590" y="346" class="t t-xs" text-anchor="middle" style="letter-spacing:0">hasta 2 puntos: se resta y queda una recta</text>
+<path d="M45 290 L215 190" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<path d="M50 180 L210 300" class="ln" style="stroke:var(--c-apl);stroke-width:2"/>
+<circle cx="45" cy="290" r="4" style="fill:var(--muted);stroke:none"/>
+<circle cx="215" cy="190" r="4" style="fill:var(--muted);stroke:none"/>
+<circle cx="50" cy="180" r="4" style="fill:var(--muted);stroke:none"/>
+<circle cx="210" cy="300" r="4" style="fill:var(--muted);stroke:none"/>
+<circle cx="130" cy="240" r="6" style="fill:var(--warm);stroke:none"/>
+<circle cx="350" cy="235" r="60" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<circle cx="350" cy="235" r="4" style="fill:var(--muted);stroke:none"/>
+<circle cx="410" cy="235" r="4" style="fill:var(--muted);stroke:none"/>
+<path d="M280 295 L450 170" class="ln" style="stroke:var(--c-apl);stroke-width:2"/>
+<circle cx="306" cy="275.8" r="6" style="fill:var(--warm);stroke:none"/>
+<circle cx="402.1" cy="205.2" r="6" style="fill:var(--warm);stroke:none"/>
+<circle cx="280" cy="295" r="4" style="fill:var(--muted);stroke:none"/>
+<circle cx="450" cy="170" r="4" style="fill:var(--muted);stroke:none"/>
+<circle cx="560" cy="235" r="60" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<circle cx="620" cy="235" r="60" style="fill:none;stroke:var(--c-apl);stroke-width:2"/>
+<circle cx="560" cy="235" r="4" style="fill:var(--muted);stroke:none"/>
+<circle cx="620" cy="235" r="4" style="fill:var(--muted);stroke:none"/>
+<circle cx="590" cy="183" r="6" style="fill:var(--warm);stroke:none"/>
+<circle cx="590" cy="287" r="6" style="fill:var(--warm);stroke:none"/>
+<text x="590" y="334" class="t" text-anchor="middle"></text>
+</svg></div><figcaption><b>Tres jugadas.</b> Los puntos nuevos siempre son intersecciones: recta con recta, recta con circunferencia y circunferencia con circunferencia.</figcaption></figure><div class="prose"><p>Un primer ejemplo: las circunferencias con centro en <span class="math">O</span> por <span class="math">U</span> y con centro en <span class="math">U</span> por <span class="math">O</span> se cortan en <span class="math">\left(\tfrac12,\pm\tfrac{\sqrt3}{2}\right)</span>. La recta que une esos dos puntos es la vertical <span class="math">x=\tfrac12</span> y corta al eje en <span class="math">\left(\tfrac12,0\right)</span>. Salió el punto medio de <span class="math">OU</span> y, de paso, el número <span class="math">\sqrt3/2</span>.</p></div><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Construye con regla y compás: traza rectas y círculos y mira qué longitudes alcanzas a partir de 0 y 1</h3></div><p class="hint">Elige dos puntos y una herramienta, o usa una construcción lista (el punto medio, <span class="math">\sqrt3</span>, <span class="math">\sqrt2</span> o la razón áurea, <i>golden ratio</i>). Cada intersección nueva se agrega sola, con sus coordenadas exactas, y la lectura enumera las longitudes que ya tienes.</p><style>
+[id="13-lab-1"] canvas{max-width:100%;touch-action:none}
+[id="13-lab-1"] .readout .big{display:block}
+[id="13-lab-1"] .aa13a-fila{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0}
+</style>
+<div class="opciones">
+  <label>Primer punto (A) <select id="aa13a-pa"></select></label>
+  <label>Segundo punto (B) <select id="aa13a-pb"></select></label>
+</div>
+<div class="btns" role="group" aria-label="Herramientas">
+  <button type="button" class="primary" id="aa13a-rec">Regla: recta por A y B</button>
+  <button type="button" class="primary" id="aa13a-cir">Compás: círculo de centro A que pasa por B</button>
+  <button type="button" id="aa13a-und">Deshacer</button>
+  <button type="button" id="aa13a-rst">Empezar de nuevo</button>
+</div>
+<div class="btns" role="group" aria-label="Construcciones hechas" id="aa13a-pre"></div>
+<canvas id="aa13a-cv" role="img" aria-label="El plano con los puntos O en cero y U en uno, las rectas y los círculos trazados con regla y compás y los puntos nuevos que aparecen donde se cortan. Se pueden elegir dos puntos tocándolos."></canvas>
+<div class="legend"><span><i style="background:var(--ink)"></i>los dos puntos de partida O y U</span><span><i style="background:var(--good)"></i>puntos construidos</span><span><i style="background:var(--warm)"></i>A y B elegidos</span><span><i style="background:var(--accent)"></i>rectas</span><span><i style="background:var(--c-apl)"></i>círculos</span></div>
+<p class="hint">Toca dos puntos del dibujo (o usa las listas) y elige la herramienta. Los puntos nuevos aparecen solos donde se cortan las rectas y los círculos. Los botones de abajo hacen una construcción completa que luego puedes seguir.</p>
+<div class="readout texto" id="aa13a-out" aria-live="polite"></div></div><div class="prose"><p>Falta una pieza: pasar de puntos a números. Un punto es construible justo cuando sus dos coordenadas lo son.</p></div><div class="enunciado enunciado-lema" id="c13-coordenadas"><p class="enunciado-t"><b>Lema 13.2</b> <span class="nombre">(coordenadas de un punto construible)</span></p><p>Un punto <span class="math">(x,y)</span> es construible si y solo si <span class="math">x</span> y <span class="math">y</span> son números construibles.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c13-coordenadas">Lema 13.2</a></summary><p>Dados un punto <span class="math">P</span> y una recta construible <span class="math">\ell</span>, la perpendicular a <span class="math">\ell</span> por <span class="math">P</span> es construible: se corta <span class="math">\ell</span> con una circunferencia de centro <span class="math">P</span> en dos puntos <span class="math">A</span> y <span class="math">B</span>, y las circunferencias de centro <span class="math">A</span> por <span class="math">B</span> y de centro <span class="math">B</span> por <span class="math">A</span> se cortan en dos puntos cuya recta es la mediatriz de <span class="math">AB</span>, que pasa por <span class="math">P</span> (si <span class="math">P</span> está en <span class="math">\ell</span>, se usa cualquier otro punto <span class="math">A</span> de <span class="math">\ell</span> y su simétrico <span class="math">B</span>). Con esto, la perpendicular desde <span class="math">(x,y)</span> al eje <span class="math">x</span> da <span class="math">(x,0)</span>, y la perpendicular a <span class="math">OU</span> por <span class="math">O</span> da el eje <span class="math">y</span> y, de la misma manera, <span class="math">(0,y)</span>. La circunferencia de centro <span class="math">O</span> por <span class="math">(0,y)</span> corta al eje <span class="math">x</span> en <span class="math">(y,0)</span>. Al revés, si <span class="math">(x,0)</span> y <span class="math">(y,0)</span> son construibles, las perpendiculares a los ejes por <span class="math">(x,0)</span> y por <span class="math">(0,y)</span> se cortan en <span class="math">(x,y)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>Números construibles: un cuerpo cerrado bajo raíces cuadradas</h2><div class="prose"><p>Con suma y resta basta copiar longitudes con el compás. Lo bonito es que también se multiplica, se divide y se sacan raíces cuadradas, todo con triángulos semejantes. Eso hace de los construibles un <b>cuerpo</b> (<i>field</i>): un conjunto donde se suma, se resta, se multiplica y se divide entre lo no nulo como en <span class="math">\mathbb Q</span> o <span class="math">\mathbb R</span> (<a href="06-anillos-e-ideales.html">capítulo 6</a>).</p></div><div class="enunciado enunciado-teorema" id="c13-cuerpo"><p class="enunciado-t"><b>Teorema 13.3</b> <span class="nombre">(los construibles son un cuerpo cerrado bajo raíces cuadradas)</span></p><p>El conjunto <span class="math">\mathcal K</span> de los números construibles es un subcuerpo de <span class="math">\mathbb R</span> que contiene a <span class="math">\mathbb Q</span> y, si <span class="math">a\in\mathcal K</span> y <span class="math">a&gt;0</span>, entonces <span class="math">\sqrt a\in\mathcal K</span>.</p></div><div class="prose"><p>La idea: cada operación es una proporción entre lados de triángulos semejantes, y la raíz sale de la altura de un triángulo rectángulo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c13-cuerpo">Teorema 13.3</a></summary><p><i>Suma y resta.</i> Si <span class="math">(a,0)</span> y <span class="math">(b,0)</span> son construibles, la circunferencia de centro <span class="math">(a,0)</span> y radio <span class="math">b</span> corta al eje <span class="math">x</span> en <span class="math">a+b</span> y en <span class="math">a-b</span>. (Para copiar el radio <span class="math">b</span> sin mover el compás, se traza por <span class="math">(a,0)</span> la paralela a la recta de <span class="math">O</span> a <span class="math">(b,0)</span>, y se completa un paralelogramo con dos circunferencias.) <i>Producto.</i> Sobre dos rayos desde <span class="math">O</span> se marcan <span class="math">1</span> y <span class="math">a</span> en uno, y <span class="math">b</span> en el otro. La paralela a la recta que une la marca <span class="math">1</span> (el punto <span class="math">E</span> de la figura) con <span class="math">b</span>, trazada por el punto <span class="math">a</span>, corta al segundo rayo en un punto <span class="math">P</span> con <span class="math">OP/Ob=Oa/OE</span>, es decir, <span class="math">OP=ab</span>. <i>Cociente.</i> Se marcan <span class="math">b</span> y <span class="math">a</span> en un rayo y <span class="math">1</span> en el otro; la paralela a la recta de <span class="math">b</span> a <span class="math">1</span> por <span class="math">a</span> corta al segundo rayo en <span class="math">a/b</span>. <i>Raíz.</i> Se marca <span class="math">1</span> y luego <span class="math">1+a</span> en el eje, y se traza la semicircunferencia de diámetro <span class="math">1+a</span>. La perpendicular en <span class="math">1</span> la corta a altura <span class="math">h</span>. El triángulo con ese diámetro es rectángulo, y la altura sobre la hipotenusa cumple <span class="math">h^2=1\cdot a</span>. Como <span class="math">1\in\mathcal K</span>, sale que <span class="math">\mathcal K</span> contiene a <span class="math">\mathbb Z</span> y, por cociente, a <span class="math">\mathbb Q</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 720 380" role="img" aria-label="Operaciones con regla y compás, por semejanza de triángulos. Producto: sobre un rayo se marcan 1 y a, sobre otro b; se une 1 con b y se traza la paralela por a, que corta al segundo rayo en a por b. Cociente: sobre un rayo se marcan b y a, sobre otro 1; se une b con 1 y la paralela por a corta al segundo rayo en a entre b. Raíz: sobre una recta se marcan 1 y luego a, se traza el semicírculo sobre el segmento de longitud 1 más a, y la altura en el punto de unión mide la raíz cuadrada de a.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">A·B, A/B Y √A SE CONSTRUYEN</text>
+<rect x="15" y="40" width="220" height="320" rx="10" class="caja"/>
+<text x="125" y="64" class="t t-b" text-anchor="middle">Producto  a · b</text>
+<rect x="250" y="40" width="220" height="320" rx="10" class="caja"/>
+<text x="360" y="64" class="t t-b" text-anchor="middle">Cociente  a / b</text>
+<rect x="485" y="40" width="220" height="320" rx="10" class="caja"/>
+<text x="595" y="64" class="t t-b" text-anchor="middle">Raíz  √a</text>
+<path d="M40 260 L225 260" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M40 260 L181.2 132.9" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M92 260 L117.3 190.4" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<path d="M118 260 L155.9 155.6" class="ln" style="stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4"/>
+<circle cx="40" cy="260" r="4" style="fill:var(--ink);stroke:none"/>
+<text x="36" y="278" class="t t-s" text-anchor="end">O</text>
+<circle cx="92" cy="260" r="4" style="fill:var(--muted);stroke:none"/>
+<text x="92" y="278" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="118" cy="260" r="4" style="fill:var(--muted);stroke:none"/>
+<text x="118" y="278" class="t t-s t-b" text-anchor="middle">a</text>
+<circle cx="117.3" cy="190.4" r="4" style="fill:var(--muted);stroke:none"/>
+<text x="107.3" y="194.4" class="t t-s t-b" text-anchor="end">b</text>
+<circle cx="155.9" cy="155.6" r="6" style="fill:var(--good);stroke:none"/>
+<text x="163.9" y="155.6" class="t t-s t-b" text-anchor="start">ab</text>
+<text x="125" y="310" class="t t-s t-mono" text-anchor="middle">OP / OB = OA / OE</text>
+<text x="125" y="330" class="t t-s t-m" text-anchor="middle">la paralela a E–B por A da P</text>
+<path d="M275 260 L460 260" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M275 260 L416.2 132.9" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M379 260 L313.6 225.2" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<path d="M431 260 L333 207.8" class="ln" style="stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4"/>
+<circle cx="275" cy="260" r="4" style="fill:var(--ink);stroke:none"/>
+<text x="271" y="278" class="t t-s" text-anchor="end">O</text>
+<circle cx="379" cy="260" r="4" style="fill:var(--muted);stroke:none"/>
+<text x="379" y="278" class="t t-s t-b" text-anchor="middle">b</text>
+<circle cx="431" cy="260" r="4" style="fill:var(--muted);stroke:none"/>
+<text x="431" y="278" class="t t-s t-b" text-anchor="middle">a</text>
+<circle cx="313.6" cy="225.2" r="4" style="fill:var(--muted);stroke:none"/>
+<text x="303.6" y="229.2" class="t t-s t-b" text-anchor="end">1</text>
+<circle cx="333" cy="207.8" r="6" style="fill:var(--good);stroke:none"/>
+<text x="341" y="207.8" class="t t-s t-b" text-anchor="start">a/b</text>
+<text x="360" y="310" class="t t-s t-mono" text-anchor="middle">OP / OE = OA / OB</text>
+<text x="360" y="330" class="t t-s t-m" text-anchor="middle">la paralela a B–E por A da P</text>
+<path d="M510 260 L686 260" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M686 260 A88 88 0 0 0 510 260" style="fill:none;stroke:var(--c-apl);stroke-width:2"/>
+<path d="M554 260 L554 183.8" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<circle cx="510" cy="260" r="4" style="fill:var(--ink);stroke:none"/>
+<text x="510" y="278" class="t t-s" text-anchor="middle">0</text>
+<circle cx="554" cy="260" r="4" style="fill:var(--muted);stroke:none"/>
+<text x="554" y="278" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="686" cy="260" r="4" style="fill:var(--muted);stroke:none"/>
+<text x="686" y="278" class="t t-s t-b" text-anchor="middle">1 + a</text>
+<circle cx="554" cy="183.8" r="6" style="fill:var(--good);stroke:none"/>
+<text x="562" y="187.8" class="t t-s t-b" text-anchor="start">√a</text>
+<text x="595" y="310" class="t t-s t-mono" text-anchor="middle">altura² = 1 · a</text>
+<text x="595" y="330" class="t t-s t-m" text-anchor="middle">triángulo recto en el semicírculo</text>
+</svg></div><figcaption><b>Producto, cociente y raíz.</b> Dos rayos y una paralela dan <span class="math">ab</span> y <span class="math">a/b</span>; un semicírculo de diámetro <span class="math">1+a</span> da <span class="math">\sqrt a</span> como altura.</figcaption></figure><div class="lab" id="13-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Operaciones construibles: dados segmentos de largo a y b, mira la construcción de a·b, a/b y √a con triángulos semejantes</h3></div><p class="hint">Elige la operación y mueve <span class="math">a</span> y <span class="math">b</span>. El dibujo marca las longitudes que se usan y la lectura compara lo medido sobre el dibujo con el cálculo exacto, con la proporción de triángulos que lo justifica.</p><style>
+[id="13-lab-3"] canvas{max-width:100%}
+[id="13-lab-3"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Qué se construye
+    <select id="aa13c-m"><option value="p" selected>el producto a · b</option><option value="c">el cociente a / b</option><option value="r">la raíz √a</option></select></label>
+  <label>a: <output id="aa13c-a-o"></output> <input type="range" id="aa13c-a" min="5" max="40" step="1" value="15"></label>
+  <label>b: <output id="aa13c-b-o"></output> <input type="range" id="aa13c-b" min="5" max="40" step="1" value="20"></label>
+</div>
+<canvas id="aa13c-cv" role="img" aria-label="Construcción con regla y compás de un producto, un cociente o una raíz cuadrada. Para el producto y el cociente, dos rayos desde un punto con las longitudes 1, a y b marcadas, y una paralela que da el resultado por semejanza de triángulos. Para la raíz, un semicírculo sobre un segmento de longitud uno más a y la altura en el punto de unión."></canvas>
+<div class="legend"><span><i style="background:var(--muted)"></i>los dos rayos o la recta de las longitudes dadas</span><span><i style="background:var(--accent)"></i>la recta que une dos marcas</span><span><i style="background:var(--c-apl)"></i>la paralela (o el semicírculo)</span><span><i style="background:var(--good)"></i>el resultado</span></div>
+<p class="hint">Mueve a y b (de 0,5 a 4 en pasos de 0,1). El resultado sale solo de trazar rectas, paralelas y un semicírculo, no de multiplicar: la lectura compara la longitud medida en el dibujo con el cálculo.</p>
+<div class="readout texto" id="aa13c-out" aria-live="polite"></div></div><div class="prose"><p>Así, cualquier número que salga de <span class="math">0</span> y <span class="math">1</span> con sumas, restas, productos, cocientes y raíces cuadradas de positivos es construible: por ejemplo <span class="math">\sqrt{2+\sqrt3}</span>, o <span class="math">\frac{1+\sqrt5}{2}</span>, la razón áurea. En el laboratorio de la sección 1, la razón áurea sale con unos pocos trazos.</p></div></section>
+<section><h2>Construible implica grado potencia de 2</h2><div class="prose"><p>El recíproco del teorema anterior es la mitad difícil: ¿se puede llegar a algo más que a esas raíces apiladas? No. Todo lo que hace una construcción con regla y compás es resolver ecuaciones de grado 1 o 2, de modo que cada paso agrega a lo sumo una raíz cuadrada y se obtiene una <b>torre de extensiones</b> (<i>tower of extensions</i>): una cadena de cuerpos, cada uno dentro del siguiente. Su tamaño se mide con el <b>grado</b> (<i>degree</i>) <span class="math">[\mathbb Q(a):\mathbb Q]</span> del número <span class="math">a</span> sobre <span class="math">\mathbb Q</span> (<a href="11-extensiones-de-cuerpos.html">capítulo 11</a>), que es el grado de su <b>polinomio minimal</b> (<i>minimal polynomial</i>): el polinomio mónico de menor grado con coeficientes racionales que se anula en <span class="math">a</span>.</p><p>Sea <span class="math">K</span> un cuerpo con <span class="math">\mathbb Q\subseteq K\subseteq\mathbb R</span>. Una recta que pasa por dos puntos con coordenadas en <span class="math">K</span> tiene una ecuación <span class="math">ax+by+c=0</span> con <span class="math">a,b,c\in K</span>, y una circunferencia con centro en <span class="math">K^2</span> por un punto de <span class="math">K^2</span> tiene una ecuación <span class="math">x^2+y^2+dx+ey+f=0</span> con <span class="math">d,e,f\in K</span>. Para cada tipo de intersección:</p><ul><li><i>Recta con recta</i>: el sistema de dos ecuaciones lineales se resuelve por la regla de Cramer, con sumas y cocientes. El punto está en <span class="math">K^2</span>.</li><li><i>Recta con circunferencia</i>: se despeja una variable de la recta y se sustituye en la circunferencia. Queda una ecuación cuadrática con coeficientes en <span class="math">K</span>, de discriminante <span class="math">\delta\in K</span>. Las coordenadas están en <span class="math">K(\sqrt\delta)</span>.</li><li><i>Circunferencia con circunferencia</i>: se restan las dos ecuaciones y queda una recta, que se corta con una de las circunferencias. Es el caso anterior.</li></ul></div><div class="enunciado enunciado-teorema" id="c13-grado"><p class="enunciado-t"><b>Teorema 13.4</b> <span class="nombre">(construible implica grado potencia de 2)</span></p><p>Si <span class="math">a</span> es un número construible, existe una torre <span class="math">\mathbb Q=K_0\subseteq K_1\subseteq\cdots\subseteq K_m\subseteq\mathbb R</span> con <span class="math">[K_{i+1}:K_i]\le2</span> y <span class="math">a\in K_m</span>. En particular <span class="math">[\mathbb Q(a):\mathbb Q]</span> es una potencia de <span class="math">2</span>.</p></div><div class="prose"><p>La idea: cada punto nuevo agrega, a lo más, una raíz cuadrada a las coordenadas, así que el cuerpo crece en pisos de grado 1 o 2, y los grados se multiplican.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c13-grado">Teorema 13.4</a></summary><p>Se ordenan los puntos de una construcción en el orden en que aparecen, <span class="math">P_1,P_2,\dots</span> (los dos puntos de una intersección van seguidos). Se define <span class="math">K_0=\mathbb Q</span>, y se va agregando la raíz <span class="math">\sqrt\delta</span> de cada intersección en la que aparece, de modo que, por el análisis de arriba, las coordenadas de <span class="math">P_j</span> están en el cuerpo <span class="math">K</span> actual con a lo más un piso nuevo <span class="math">K(\sqrt\delta)</span> de grado <span class="math">\le2</span>, y real porque el punto es real. Por inducción, todas las coordenadas de todos los puntos están en el último cuerpo <span class="math">K_m</span> de la torre. Por <a class="ref" href="#c13-coordenadas">Lema 13.2</a>, <span class="math">a\in K_m</span>. La ley de la torre <a class="ref" href="11-extensiones-de-cuerpos.html#c11-torre">Teorema 11.3</a> da <span class="math">[K_m:\mathbb Q]=2^s</span> con <span class="math">s\le m</span>, y como <span class="math">\mathbb Q\subseteq\mathbb Q(a)\subseteq K_m</span>, de nuevo por <a class="ref" href="11-extensiones-de-cuerpos.html#c11-torre">Teorema 11.3</a>, <span class="math">[\mathbb Q(a):\mathbb Q]</span> divide a <span class="math">2^s</span>: es una potencia de 2. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 430" role="img" aria-label="Torres de extensiones cuadráticas. A la izquierda, una torre: Q, luego Q con raíz de 2 de grado 2, luego Q con raíz de 2 y raíz de 3 de grado 4, luego Q con las raíces de 2, 3 y 5 de grado 8. Cada piso se obtiene del anterior agregando una raíz cuadrada, de modo que los grados son 1, 2, 4, 8, potencias de 2. A la derecha, Q con la raíz cúbica de 2, de grado 3: no puede aparecer en ninguna torre de este tipo porque 3 no divide a ninguna potencia de 2.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">LOS NÚMEROS CONSTRUIBLES VIVEN EN TORRES DE GRADO 2</text>
+<rect x="70" y="356" width="190" height="48" rx="10" class="caja c-enl"/>
+<text x="165" y="378" class="t t-b" text-anchor="middle">ℚ</text>
+<text x="165" y="395" class="t t-s t-m" text-anchor="middle">grado 1 sobre ℚ</text>
+<rect x="70" y="276" width="190" height="48" rx="10" class="caja c-apl"/>
+<text x="165" y="298" class="t t-b" text-anchor="middle">ℚ(√2)</text>
+<text x="165" y="315" class="t t-s t-m" text-anchor="middle">grado 2 sobre ℚ</text>
+<path d="M165 324 L165 356" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<text x="180" y="343" class="t t-b t-s" text-anchor="start" style="fill:var(--accent)">×2</text>
+<rect x="70" y="196" width="190" height="48" rx="10" class="caja c-apl"/>
+<text x="165" y="218" class="t t-b" text-anchor="middle">ℚ(√2, √3)</text>
+<text x="165" y="235" class="t t-s t-m" text-anchor="middle">grado 4 sobre ℚ</text>
+<path d="M165 244 L165 276" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<text x="180" y="263" class="t t-b t-s" text-anchor="start" style="fill:var(--accent)">×2</text>
+<rect x="70" y="116" width="190" height="48" rx="10" class="caja c-apl"/>
+<text x="165" y="138" class="t t-b" text-anchor="middle">ℚ(√2, √3, √5)</text>
+<text x="165" y="155" class="t t-s t-m" text-anchor="middle">grado 8 sobre ℚ</text>
+<path d="M165 164 L165 196" class="ln" style="stroke:var(--muted);stroke-width:1.8"/>
+<text x="180" y="183" class="t t-b t-s" text-anchor="start" style="fill:var(--accent)">×2</text>
+<text x="165" y="90" class="t t-s t-m" text-anchor="middle">un piso = agregar una raíz cuadrada</text>
+<text x="165" y="108" class="t t-s t-m" text-anchor="middle">(el grado se duplica)</text>
+<rect x="400" y="150" width="260" height="48" rx="10" class="caja c-red"/>
+<text x="530" y="172" class="t t-b" text-anchor="middle">ℚ(∛2)</text>
+<text x="530" y="190" class="t t-s t-m" text-anchor="middle">grado 3 sobre ℚ</text>
+<rect x="400" y="340" width="260" height="48" rx="10" class="caja c-enl"/>
+<text x="530" y="368" class="t t-b" text-anchor="middle">ℚ</text>
+<path d="M530 340 L530 198" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:5 4"/>
+<text x="545" y="316" class="t t-b t-s" text-anchor="start" style="fill:var(--warm)">×3</text>
+<rect x="400" y="220" width="260" height="56" rx="8" class="caja" style="stroke:var(--warm)"/>
+<text x="530" y="240" class="t t-s" text-anchor="middle">3 no divide a 1, 2, 4, 8, …</text>
+<text x="530" y="258" class="t t-s" text-anchor="middle">∛2 no está en ninguna torre</text>
+</svg></div><figcaption><b>Torres de grado 2.</b> Cada piso agrega una raíz cuadrada y duplica el grado. El número <span class="math">\sqrt[3]2</span> tiene grado 3 y no cabe en ninguna.</figcaption></figure><figure class="fig fig-flujo" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 720 420" role="img" aria-label="Por qué construible implica grado potencia de 2. Un paso de la construcción es una intersección. Recta con recta da un sistema lineal con coeficientes en el cuerpo K, y el punto tiene coordenadas en K. Recta con círculo da una ecuación cuadrática en K, y las coordenadas están en K con una raíz cuadrada. Círculo con círculo se reduce a recta con círculo restando las dos ecuaciones. Entonces cada paso deja el grado en 1 o lo duplica, y después de n pasos el cuerpo tiene grado potencia de 2 sobre Q. Si a es construible, el grado de Q de a divide a esa potencia, y por eso también es una potencia de 2.">
+<defs><marker id="m13-d4-avaraccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">CADA PASO DE LA CONSTRUCCIÓN: GRADO 1 O 2</text>
+<rect x="20" y="44" width="200" height="150" rx="10" class="caja c-apl"/>
+<text x="120" y="70" class="t t-b t-s" text-anchor="middle">Recta con recta</text>
+<text x="120" y="98" class="t t-s" text-anchor="middle">sistema lineal</text>
+<text x="120" y="116" class="t t-s" text-anchor="middle">con coeficientes en K</text>
+<text x="120" y="150" class="t t-s t-b" text-anchor="middle" style="font-family:var(--f-mono)">coordenadas en K</text>
+<text x="120" y="176" class="t t-s t-m" text-anchor="middle">grado 1</text>
+<path d="M120 194 L120 230" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m13-d4-avaraccent)"/>
+<rect x="260" y="44" width="200" height="150" rx="10" class="caja c-tra"/>
+<text x="360" y="70" class="t t-b t-s" text-anchor="middle">Recta con círculo</text>
+<text x="360" y="98" class="t t-s" text-anchor="middle">ecuación cuadrática</text>
+<text x="360" y="116" class="t t-s" text-anchor="middle">con coeficientes en K</text>
+<text x="360" y="150" class="t t-s t-b" text-anchor="middle" style="font-family:var(--f-mono)">coordenadas en K(√d)</text>
+<text x="360" y="176" class="t t-s t-m" text-anchor="middle">grado 1 o 2</text>
+<path d="M360 194 L360 230" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m13-d4-avaraccent)"/>
+<rect x="500" y="44" width="200" height="150" rx="10" class="caja c-red"/>
+<text x="600" y="70" class="t t-b t-s" text-anchor="middle">Círculo con círculo</text>
+<text x="600" y="98" class="t t-s" text-anchor="middle">se restan las dos ecuaciones:</text>
+<text x="600" y="116" class="t t-s" text-anchor="middle">queda una recta con un círculo</text>
+<text x="600" y="150" class="t t-s t-b" text-anchor="middle" style="font-family:var(--f-mono)">coordenadas en K(√d)</text>
+<text x="600" y="176" class="t t-s t-m" text-anchor="middle">grado 1 o 2</text>
+<path d="M600 194 L600 230" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m13-d4-avaraccent)"/>
+<rect x="20" y="232" width="680" height="56" rx="10" class="caja c-enl"/>
+<text x="360" y="256" class="t t-b t-s" text-anchor="middle">Torre  ℚ = K₀ ⊆ K₁ ⊆ K₂ ⊆ … ⊆ Kₙ   con   [Kᵢ₊₁ : Kᵢ] = 1 o 2</text>
+<text x="360" y="276" class="t t-s" text-anchor="middle">por la ley de la torre, [Kₙ : ℚ] = 2ᵐ</text>
+<path d="M360 288 L360 318" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m13-d4-avaraccent)"/>
+<rect x="120" y="320" width="480" height="80" rx="10" class="caja" style="stroke:var(--good);stroke-width:2"/>
+<text x="360" y="346" class="t t-s" text-anchor="middle">Si a es construible, a está en algún Kₙ:</text>
+<text x="360" y="368" class="t t-s t-b" text-anchor="middle">[ℚ(a) : ℚ] divide a 2ᵐ,  así que es una potencia de 2</text>
+<text x="360" y="388" class="t t-s" text-anchor="middle" style="fill:var(--warm)">∛2 y cos 20° tienen grado 3: no son construibles</text>
+</svg></div><figcaption><b>Qué hace cada paso.</b> Recta con recta deja el grado igual, y recta con circunferencia o circunferencia con circunferencia lo duplican a lo sumo. Por eso el grado de todo número construible es una potencia de 2.</figcaption></figure><div class="prose"><p>Hay que leer bien el enunciado. Se prueba que <i>construible</i> implica <i>grado <span class="math">2^k</span></i>. El recíproco, grado <span class="math">2^k</span> implica construible, es falso: el polinomio <span class="math">x^4-x-1</span> es irreducible, así que sus raíces tienen grado 4, pero su grupo de Galois es <span class="math">S_4</span>, de orden 24, y sus raíces no están en ninguna torre de extensiones cuadráticas, así que no son construibles. La condición exacta (que el cuerpo de descomposición de su polinomio minimal tenga grado potencia de 2) es el criterio de <a class="ref" href="14-hacia-galois.html#c14-construible">Teorema 14.15</a>. Para lo que sigue basta la implicación que se probó: para mostrar que algo <b>no</b> se puede construir, se calcula su grado y se ve que no es una potencia de 2.</p></div></section>
+<section><h2>La duplicación del cubo es imposible</h2><div class="prose"><p>Cuenta la leyenda que un oráculo pidió a los habitantes de Delos duplicar el altar cúbico de Apolo. Un cubo de arista <span class="math">1</span> tiene volumen <span class="math">1</span>; uno de volumen <span class="math">2</span> tiene arista <span class="math">\sqrt[3]2\approx1{,}26</span>. Duplicar el cubo es construir <span class="math">\sqrt[3]2</span> con regla y compás desde un segmento de longitud <span class="math">1</span>.</p></div><div class="enunciado enunciado-teorema" id="c13-duplicacion"><p class="enunciado-t"><b>Teorema 13.5</b> <span class="nombre">(la duplicación del cubo es imposible)</span></p><p>El número <span class="math">\sqrt[3]2</span> no es construible.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c13-duplicacion">Teorema 13.5</a></summary><p>El polinomio <span class="math">x^3-2</span> es irreducible sobre <span class="math">\mathbb Q</span> por el criterio de Eisenstein (<i>Eisenstein's criterion</i>, <a class="ref" href="09-anillo-de-polinomios.html#c09-eisenstein">Teorema 9.10</a>) con <span class="math">p=2</span>: <span class="math">2</span> divide a los coeficientes <span class="math">0</span>, <span class="math">0</span> y <span class="math">-2</span>, no divide al coeficiente principal <span class="math">1</span>, y <span class="math">4</span> no divide a <span class="math">-2</span>. Por <a class="ref" href="11-extensiones-de-cuerpos.html#c11-minimal">Teorema 11.7</a> es el polinomio minimal de <span class="math">\sqrt[3]2</span>, así que <span class="math">[\mathbb Q(\sqrt[3]2):\mathbb Q]=3</span> (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-simple">Teorema 11.9</a>). Como <span class="math">3</span> no es una potencia de <span class="math">2</span>, <a class="ref" href="#c13-grado">Teorema 13.4</a> dice que <span class="math">\sqrt[3]2</span> no es construible. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 720 430" role="img" aria-label="La duplicación del cubo. A la izquierda, un cubo de lado 1 y volumen 1, y otro de volumen 2, cuyo lado mide la raíz cúbica de 2, cerca de 1,26. A la derecha, el argumento en cuatro pasos: si la raíz cúbica de 2 fuera construible, su grado sobre Q sería una potencia de 2; pero es raíz de x al cubo menos 2, irreducible por Eisenstein con p igual a 2, así que su grado es 3; 3 no es potencia de 2, y es una contradicción.">
+<defs><marker id="m13-d5-avaraccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">DUPLICAR EL CUBO NECESITA ∛2</text>
+<path d="M40 270 h80 v-80 h-80 z" class="caja" style="fill:var(--accent);fill-opacity:.35;stroke:var(--accent);stroke-width:2"/>
+<path d="M40 190 l36 -36 h80 l-36 36 z" style="fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2"/>
+<path d="M120 270 l36 -36 v-80 l-36 36 z" style="fill:var(--accent);fill-opacity:.15;stroke:var(--accent);stroke-width:2"/>
+<text x="98" y="298" class="t t-s t-b" text-anchor="middle">lado 1</text>
+<text x="98" y="316" class="t t-s t-m" text-anchor="middle">volumen 1</text>
+<path d="M190 270 h100.8 v-100.8 h-100.8 z" class="caja" style="fill:var(--warm);fill-opacity:.35;stroke:var(--warm);stroke-width:2"/>
+<path d="M190 169.2 l45.4 -45.4 h100.8 l-45.4 45.4 z" style="fill:var(--warm);fill-opacity:.2;stroke:var(--warm);stroke-width:2"/>
+<path d="M290.8 270 l45.4 -45.4 v-100.8 l-45.4 45.4 z" style="fill:var(--warm);fill-opacity:.15;stroke:var(--warm);stroke-width:2"/>
+<text x="263.1" y="298" class="t t-s t-b" text-anchor="middle">lado ∛2 ≈ 1,26</text>
+<text x="263.1" y="316" class="t t-s t-m" text-anchor="middle">volumen 2</text>
+<text x="20" y="54" class="t t-s t-b" text-anchor="start">Duplicar un cubo: otro de volumen doble</text>
+<rect x="390" y="50" width="310" height="56" rx="10" class="caja c-apl"/>
+<text x="545" y="83" class="t t-s" text-anchor="middle">Si ∛2 fuera construible…</text>
+<rect x="390" y="132" width="310" height="56" rx="10" class="caja c-tra"/>
+<text x="545" y="165" class="t t-s" text-anchor="middle">…su grado sobre ℚ sería potencia de 2</text>
+<path d="M545 106 L545 132" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m13-d5-avaraccent)"/>
+<rect x="390" y="214" width="310" height="56" rx="10" class="caja c-red"/>
+<text x="545" y="247" class="t t-s" text-anchor="middle">x³ − 2 es irreducible (Eisenstein, p = 2):</text>
+<path d="M545 188 L545 214" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m13-d5-avaraccent)"/>
+<rect x="390" y="296" width="310" height="56" rx="10" class="caja c-enl"/>
+<text x="545" y="329" class="t t-s" text-anchor="middle">grado 3, y 3 no es potencia de 2</text>
+<path d="M545 270 L545 296" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m13-d5-avaraccent)"/>
+<rect x="390" y="368" width="310" height="38" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+<text x="545" y="392" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">contradicción: no se puede</text>
+</svg></div><figcaption><b>Por qué no se duplica el cubo.</b> El lado necesario, <span class="math">\sqrt[3]2</span>, tiene grado 3; el grado de un número construible es una potencia de 2.</figcaption></figure><div class="lab" id="13-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Duplicar el cubo: construye números a partir de 0 y 1 y mira el grado sobre Q de cada uno, siempre una potencia de 2, mientras ∛2 tiene grado 3</h3></div><p class="hint">Parte de <span class="math">1</span> y combina números con suma, resta, producto, cociente y raíz cuadrada de racionales positivos. La tabla da el grado de cada resultado, la lectura da el polinomio minimal del último número, y el gráfico compara los grados con el 3 de <span class="math">\sqrt[3]2</span>.</p><style>
+[id="13-lab-4"] canvas{max-width:100%}
+[id="13-lab-4"] .readout .big{display:block}
+[id="13-lab-4"] .aa13d-t{border-collapse:collapse;font-size:.84rem;width:100%;max-width:640px}
+[id="13-lab-4"] .aa13d-t th,[id="13-lab-4"] .aa13d-t td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+[id="13-lab-4"] .aa13d-t th{color:var(--muted);font:700 .78rem var(--f-display)}
+[id="13-lab-4"] .aa13d-t td.aa13d-g{font-family:var(--f-mono);font-weight:700;color:var(--accent);text-align:center}
+[id="13-lab-4"] .aa13d-w{overflow-x:auto;max-width:100%}
+</style>
+<div class="opciones">
+  <label>Operación
+    <select id="aa13d-op"><option value="+">x + y</option><option value="-">x − y</option><option value="*" selected>x · y</option><option value="/">x / y</option><option value="r">√x (x racional positivo)</option></select></label>
+  <label>x <select id="aa13d-x"></select></label>
+  <label>y <select id="aa13d-y"></select></label>
+  <label>Agregar un entero <input type="number" id="aa13d-n" step="1" value="2" style="width:5em"></label>
+</div>
+<div class="btns" role="group" aria-label="Acciones">
+  <button type="button" class="primary" id="aa13d-go">Calcular</button>
+  <button type="button" id="aa13d-ent">Agregar el entero</button>
+  <button type="button" id="aa13d-ej1">Ejemplo: √2 + √3</button>
+  <button type="button" id="aa13d-ej2">Ejemplo: (1 + √5)/2</button>
+  <button type="button" id="aa13d-rst">Empezar de nuevo</button>
+  <label style="display:inline-flex;gap:6px;align-items:center;font:600 .85rem var(--f-display)"><input type="checkbox" id="aa13d-cub"> comparar con ∛2</label>
+</div>
+<div class="aa13d-w"><table class="aa13d-t" id="aa13d-tab"><thead><tr><th>#</th><th>número</th><th>valor</th><th>grado sobre ℚ</th></tr></thead><tbody></tbody></table></div>
+<canvas id="aa13d-cv" role="img" aria-label="Gráfica de barras con el grado sobre los racionales de cada número construido: siempre uno, dos, cuatro, ocho, una potencia de dos. Si se activa la comparación, una barra naranja para la raíz cúbica de dos, de grado tres, que no es potencia de dos."></canvas>
+<p class="hint">Se parte de 1. Con las cuatro operaciones y la raíz cuadrada de racionales positivos se llega a números como √2 + √3. El grado es el del polinomio minimal: se calcula con todos los conjugados (cambiando el signo de cada raíz).</p>
+<div class="readout texto" id="aa13d-out" aria-live="polite"></div></div></section>
+<section><h2>La trisección del ángulo es imposible en general</h2><div class="prose"><p>Dividir un ángulo en dos partes iguales es fácil con regla y compás: la bisectriz. Dividirlo en tres es otra cosa. Un ángulo <span class="math">\theta</span> es <b>construible</b> si el punto <span class="math">(\cos\theta,\sin\theta)</span> lo es, y por <a class="ref" href="#c13-coordenadas">Lema 13.2</a> eso pasa si y solo si <span class="math">\cos\theta</span> y <span class="math">\sin\theta</span> lo son, es decir (como <span class="math">\sin\theta=\sqrt{1-\cos^2\theta}</span> y <a class="ref" href="#c13-cuerpo">Teorema 13.3</a>) si y solo si <span class="math">\cos\theta</span> es construible. Trisecar <span class="math">\theta</span> es construir <span class="math">\cos(\theta/3)</span> a partir de <span class="math">\cos\theta</span>.</p><p>La relación entre los dos es la fórmula del ángulo triple, <span class="math">\cos3\varphi=4\cos^3\varphi-3\cos\varphi</span>. Con <span class="math">x=\cos(\theta/3)</span> y <span class="math">c=\cos\theta</span>, <span class="math">x</span> es raíz del cúbico <span class="math">4x^3-3x-c</span>.</p></div><div class="enunciado enunciado-teorema" id="c13-triseccion"><p class="enunciado-t"><b>Teorema 13.6</b> <span class="nombre">(el ángulo de <span class="math">60^\circ</span> no se puede trisecar)</span></p><p>El ángulo de <span class="math">20^\circ</span> no es construible. Por tanto el de <span class="math">60^\circ</span>, que sí lo es, no se puede dividir en tres partes iguales con regla y compás.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c13-triseccion">Teorema 13.6</a></summary><p>Con <span class="math">\varphi=20^\circ</span> y <span class="math">\cos60^\circ=\tfrac12</span>, la fórmula da <span class="math">4x^3-3x=\tfrac12</span> para <span class="math">x=\cos20^\circ</span>. Con <span class="math">y=2x</span> queda <span class="math">y^3-3y-1=0</span>. Un cúbico mónico con coeficientes enteros que tiene una raíz racional la tiene entera y divisora del término constante, es decir, <span class="math">\pm1</span>, y ninguna sirve: <span class="math">1-3-1=-3</span> y <span class="math">-1+3-1=1</span>. Sin raíces racionales, un cúbico es irreducible. Entonces <span class="math">\cos20^\circ</span> tiene grado <span class="math">3</span> (su polinomio minimal es <span class="math">8x^3-6x-1</span>), que no es una potencia de <span class="math">2</span>, y <a class="ref" href="#c13-grado">Teorema 13.4</a> dice que <span class="math">\cos20^\circ</span> no es construible. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="13-diagrama-6"><div class="lienzo"><svg viewBox="0 0 720 420" role="img" aria-label="La trisección de 60 grados lleva a una cúbica. A la izquierda, la gráfica de y igual a 4x al cubo menos 3x entre menos 1,2 y 1,2, cortada por la recta horizontal y igual a un medio, que es el coseno de 60 grados. Los tres cortes están en x cerca de 0,94, menos 0,17 y menos 0,77: son los cosenos de 20, 260 y 140 grados. A la derecha, un círculo unitario con los ángulos de 20, 140 y 260 grados, que triplicados dan 60, 420 y 780, o sea 60 grados más vueltas completas. La ecuación es 8x al cubo menos 6x menos 1 igual a cero, sin raíces racionales: irreducible, de grado 3.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">TRISECAR 60°: 4x³ − 3x = 1/2</text>
+<rect x="40" y="50" width="360" height="320" rx="10" class="caja"/>
+<path d="M50 210 L390 210" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M220 360 L220 60" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M79.4 351.5 L80.9 339.7 L82.5 328.3 L84 317.1 L85.5 306.4 L87.1 295.9 L88.6 285.7 L90.2 275.9 L91.7 266.4 L93.3 257.2 L94.8 248.4 L96.4 239.8 L97.9 231.5 L99.5 223.5 L101 215.9 L102.5 208.5 L104.1 201.4 L105.6 194.5 L107.2 188 L108.7 181.7 L110.3 175.8 L111.8 170 L113.4 164.6 L114.9 159.4 L116.5 154.4 L118 149.7 L119.5 145.3 L121.1 141.1 L122.6 137.1 L124.2 133.4 L125.7 129.9 L127.3 126.7 L128.8 123.7 L130.4 120.9 L131.9 118.3 L133.5 115.9 L135 113.7 L136.5 111.8 L138.1 110 L139.6 108.5 L141.2 107.1 L142.7 106 L144.3 105 L145.8 104.2 L147.4 103.6 L148.9 103.2 L150.5 102.9 L152 102.9 L153.5 102.9 L155.1 103.2 L156.6 103.6 L158.2 104.1 L159.7 104.9 L161.3 105.7 L162.8 106.7 L164.4 107.8 L165.9 109.1 L167.5 110.5 L169 112.1 L170.5 113.7 L172.1 115.5 L173.6 117.4 L175.2 119.4 L176.7 121.5 L178.3 123.8 L179.8 126.1 L181.4 128.5 L182.9 131 L184.5 133.6 L186 136.3 L187.5 139.1 L189.1 142 L190.6 144.9 L192.2 147.9 L193.7 151 L195.3 154.1 L196.8 157.3 L198.4 160.6 L199.9 163.9 L201.5 167.3 L203 170.7 L204.5 174.1 L206.1 177.6 L207.6 181.1 L209.2 184.6 L210.7 188.2 L212.3 191.8 L213.8 195.4 L215.4 199.1 L216.9 202.7 L218.5 206.3 L220 210 L221.5 213.7 L223.1 217.3 L224.6 220.9 L226.2 224.6 L227.7 228.2 L229.3 231.8 L230.8 235.4 L232.4 238.9 L233.9 242.4 L235.5 245.9 L237 249.3 L238.5 252.7 L240.1 256.1 L241.6 259.4 L243.2 262.7 L244.7 265.9 L246.3 269 L247.8 272.1 L249.4 275.1 L250.9 278 L252.5 280.9 L254 283.7 L255.5 286.4 L257.1 289 L258.6 291.5 L260.2 293.9 L261.7 296.2 L263.3 298.5 L264.8 300.6 L266.4 302.6 L267.9 304.5 L269.5 306.3 L271 307.9 L272.5 309.5 L274.1 310.9 L275.6 312.2 L277.2 313.3 L278.7 314.3 L280.3 315.1 L281.8 315.9 L283.4 316.4 L284.9 316.8 L286.5 317.1 L288 317.1 L289.5 317.1 L291.1 316.8 L292.6 316.4 L294.2 315.8 L295.7 315 L297.3 314 L298.8 312.9 L300.4 311.5 L301.9 310 L303.5 308.2 L305 306.3 L306.5 304.1 L308.1 301.7 L309.6 299.1 L311.2 296.3 L312.7 293.3 L314.3 290.1 L315.8 286.6 L317.4 282.9 L318.9 278.9 L320.5 274.7 L322 270.3 L323.5 265.6 L325.1 260.6 L326.6 255.4 L328.2 250 L329.7 244.2 L331.3 238.3 L332.8 232 L334.4 225.5 L335.9 218.6 L337.5 211.5 L339 204.1 L340.5 196.5 L342.1 188.5 L343.6 180.2 L345.2 171.6 L346.7 162.8 L348.3 153.6 L349.8 144.1 L351.4 134.3 L352.9 124.1 L354.5 113.6 L356 102.9 L357.5 91.7 L359.1 80.3 L360.6 68.5" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<path d="M50 156.4 L390 156.4" class="ln" style="stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 4"/>
+<text x="267.6" y="148.4" class="t t-s" text-anchor="middle" style="fill:var(--warm)">y = 1/2</text>
+<text x="56" y="74" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">y = 4x³ − 3x</text>
+<circle cx="347.8" cy="156.4" r="6" style="fill:var(--good);stroke:none"/>
+<text x="339.8" y="146.4" class="t t-xs" text-anchor="end" style="letter-spacing:0">cos 20°</text>
+<circle cx="115.8" cy="156.4" r="6" style="fill:var(--good);stroke:none"/>
+<text x="107.8" y="146.4" class="t t-xs" text-anchor="end" style="letter-spacing:0">cos 140°</text>
+<circle cx="196.4" cy="156.4" r="6" style="fill:var(--good);stroke:none"/>
+<text x="200.4" y="178.4" class="t t-xs" text-anchor="middle" style="letter-spacing:0">cos 260°</text>
+<text x="84" y="226" class="t t-xs" text-anchor="middle" style="letter-spacing:0">−1</text>
+<text x="356" y="226" class="t t-xs" text-anchor="middle" style="letter-spacing:0">1</text>
+<circle cx="560" cy="190" r="100" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<path d="M448 190 L672 190" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<path d="M560 78 L560 302" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<path d="M560 190 L654 155.8" class="ln" style="stroke:var(--good);stroke-width:2.2"/>
+<circle cx="654" cy="155.8" r="5" style="fill:var(--good);stroke:none"/>
+<path d="M560 190 L483.4 125.7" class="ln" style="stroke:var(--good);stroke-width:2.2"/>
+<circle cx="483.4" cy="125.7" r="5" style="fill:var(--good);stroke:none"/>
+<path d="M560 190 L542.6 288.5" class="ln" style="stroke:var(--good);stroke-width:2.2"/>
+<circle cx="542.6" cy="288.5" r="5" style="fill:var(--good);stroke:none"/>
+<path d="M560 190 L610 103.4" class="ln" style="stroke:var(--warm);stroke-width:2.6;stroke-dasharray:6 4"/>
+<circle cx="610" cy="103.4" r="5" style="fill:var(--warm);stroke:none"/>
+<text x="676.5" y="147.6" class="t t-s t-b" text-anchor="middle">20°</text>
+<text x="465" y="110.3" class="t t-s t-b" text-anchor="middle">140°</text>
+<text x="538.5" y="312.1" class="t t-s t-b" text-anchor="middle">260°</text>
+<text x="621" y="84.3" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">60°</text>
+<text x="560" y="330" class="t t-s t-m" text-anchor="middle">tres veces cada uno: 60° + vueltas</text>
+<rect x="430" y="345" width="270" height="52" rx="10" class="caja c-red"/>
+<text x="565" y="366" class="t t-b t-mono" text-anchor="middle">8x³ − 6x − 1 = 0</text>
+<text x="565" y="386" class="t t-s" text-anchor="middle">sin raíz racional: grado 3</text>
+</svg></div><figcaption><b>La cúbica de la trisección de 60°.</b> Los cortes de <span class="math">y=4x^3-3x</span> con <span class="math">y=\tfrac12</span> son <span class="math">\cos20^\circ</span>, <span class="math">\cos140^\circ</span> y <span class="math">\cos260^\circ</span>. Ninguno es racional ni construible.</figcaption></figure><div class="prose"><p>No se dice que ningún ángulo se pueda trisecar: <span class="math">90^\circ</span> sí, porque <span class="math">30^\circ</span> es construible. El criterio exacto es una pregunta sobre una raíz racional.</p></div><div class="enunciado enunciado-proposicion" id="c13-criterio"><p class="enunciado-t"><b>Proposición 13.7</b> <span class="nombre">(criterio de trisección)</span></p><p>Sea <span class="math">\theta</span> un ángulo con <span class="math">c=\cos\theta</span> racional. Entonces <span class="math">\theta</span> se puede trisecar con regla y compás si y solo si el cúbico <span class="math">4x^3-3x-c</span> tiene una raíz racional.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c13-criterio">Proposición 13.7</a></summary><p>Si tiene una raíz racional <span class="math">r</span>, se factoriza como <span class="math">(x-r)</span> por un cuadrático con coeficientes racionales, cuyas raíces reales están a lo más en <span class="math">\mathbb Q(\sqrt\delta)</span>: son construibles por <a class="ref" href="#c13-cuerpo">Teorema 13.3</a>, y entre ellas está <span class="math">\cos(\theta/3)</span>. Si no tiene raíces racionales, es irreducible, <span class="math">\cos(\theta/3)</span> tiene grado <span class="math">3</span> y <a class="ref" href="#c13-grado">Teorema 13.4</a> lo descarta. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">c=0</span> la raíz es <span class="math">0</span> (se triseca <span class="math">90^\circ</span>). Con <span class="math">c=-1</span> el cúbico es <span class="math">(x+1)(2x-1)^2</span> (se triseca <span class="math">180^\circ</span>: <span class="math">60^\circ</span> es construible). Con <span class="math">c=\tfrac12</span> no hay raíces racionales, y <span class="math">60^\circ</span> queda sin trisecar.</p></div><div class="lab" id="13-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Se triseca? Elige un ángulo y mira el polinomio cúbico de cos(θ/3): 90° se triseca, 60° no</h3></div><p class="hint">Elige <span class="math">\cos\theta=a/b</span> y mira el cúbico, sus tres raíces en la gráfica y en el círculo, y la prueba de las raíces racionales hecha con enteros. Si hay una, el cúbico se factoriza y el ángulo se triseca; si no, tiene grado 3 y no.</p><style>
+[id="13-lab-5"] canvas{max-width:100%}
+[id="13-lab-5"] .readout .big{display:block}
+[id="13-lab-5"] .aa13e-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+@media (max-width:640px){[id="13-lab-5"] .aa13e-par{grid-template-columns:minmax(0,1fr)}}
+[id="13-lab-5"] .aa13e-par canvas{min-width:0}
+</style>
+<div class="opciones">
+  <label>Ángulo de partida
+    <select id="aa13e-pre">
+      <option value="1,2" selected>60° (cos θ = 1/2)</option>
+      <option value="0,1">90° (cos θ = 0)</option>
+      <option value="-1,2">120° (cos θ = −1/2)</option>
+      <option value="-1,1">180° (cos θ = −1)</option>
+      <option value="1,4">cos θ = 1/4 (≈ 75,5°)</option>
+      <option value="-11,16">cos θ = −11/16 (viene de cos x = 1/4)</option>
+      <option value="3,4">cos θ = 3/4 (≈ 41,4°)</option>
+      <option value="otro">otro: escribe a / b abajo</option>
+    </select></label>
+  <label>cos θ = a <input type="number" id="aa13e-a" step="1" value="1"></label>
+  <label>/ b <input type="number" id="aa13e-b" step="1" min="1" value="2"></label>
+</div>
+<div class="aa13e-par">
+  <canvas id="aa13e-g" role="img" aria-label="Gráfica de y igual a 4x al cubo menos 3x con la recta horizontal y igual a coseno de theta. Los puntos de corte son los cosenos de un tercio del ángulo y de sus dos compañeros, separados 120 grados."></canvas>
+  <canvas id="aa13e-c" role="img" aria-label="Círculo unitario con el ángulo theta y las tres rayas a theta sobre tres, theta sobre tres más 120 grados y theta sobre tres más 240 grados."></canvas>
+</div>
+<div class="legend"><span><i style="background:var(--warm)"></i>θ y y = cos θ</span><span><i style="background:var(--good)"></i>raíz racional: se construye</span><span><i style="background:var(--c-apl)"></i>raíz cuadrática (irracional): se construye</span><span><i style="background:var(--accent)"></i>raíz de grado 3: no se construye</span></div>
+<p class="hint">Las tres raíces de 4x³ − 3x = cos θ son cos(θ/3), cos(θ/3 + 120°) y cos(θ/3 + 240°). Con cos θ racional, θ se triseca si y solo si el cúbico tiene una raíz racional (si no, es irreducible y de grado 3).</p>
+<div class="readout texto" id="aa13e-out" aria-live="polite"></div></div></section>
+<section><h2>La cuadratura del círculo y la trascendencia de π (enunciado)</h2><div class="prose"><p>El tercer problema pide construir un cuadrado con el área de un círculo dado. Con un círculo de radio <span class="math">1</span> y área <span class="math">\pi</span>, hay que construir un lado de longitud <span class="math">\sqrt\pi</span>. Si <span class="math">\sqrt\pi</span> fuera construible, <span class="math">\pi=(\sqrt\pi)^2</span> también lo sería por <a class="ref" href="#c13-cuerpo">Teorema 13.3</a>, y sería algebraico de grado potencia de 2. Pero no es ni algebraico.</p><p>Un número es <b>algebraico</b> (<i>algebraic</i>) si es raíz de un polinomio no nulo con coeficientes racionales, y <b>trascendente</b> (<i>transcendental</i>) si no (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-algebraico">Definición 11.5</a>). Los trascendentes son la mayoría (los algebraicos se pueden contar uno a uno y los reales no), pero probar que un número concreto lo es es difícil: Liouville probó en 1844 que existen y dio su constante en 1851, Hermite probó que <span class="math">e</span> lo es en 1873 y Lindemann hizo lo mismo con <span class="math">\pi</span> en 1882.</p></div><div class="enunciado enunciado-teorema" id="c13-cuadratura"><p class="enunciado-t"><b>Teorema 13.8</b> <span class="nombre">(Lindemann: <span class="math">\pi</span> es trascendente)</span></p><p>El número <span class="math">\pi</span> no es raíz de ningún polinomio no nulo con coeficientes racionales. En consecuencia, <span class="math">\sqrt\pi</span> no es construible y el círculo no se puede cuadrar con regla y compás.</p></div><div class="prose"><p>La demostración de Lindemann, que extiende la de Hermite para <span class="math">e</span>, usa análisis y no cabe aquí; el curso solo usa el enunciado. La parte que sí es del curso es la consecuencia: si <span class="math">\sqrt\pi</span> fuera construible, <a class="ref" href="#c13-grado">Teorema 13.4</a> haría de <span class="math">\pi</span> un número algebraico, contra el teorema.</p></div><figure class="fig fig-esquema" id="13-diagrama-7"><div class="lienzo"><svg viewBox="0 0 740 330" role="img" aria-label="Cinco fechas de la regla y el compás. Hacia el año 300 antes de Cristo, Euclides recoge las construcciones en los Elementos. 1796: Gauss construye el heptadecágono. 1837: Wantzel demuestra que la duplicación del cubo y la trisección del ángulo son imposibles y da el criterio para los polígonos. 1873: Hermite prueba que e es trascendente. 1882: Lindemann prueba que pi es trascendente y con eso cierra la cuadratura del círculo.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">CINCO FECHAS</text>
+<path d="M30 170 L710 170" class="ln" style="stroke:var(--muted);stroke-width:2.4"/>
+<circle cx="90" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M90 170 L90 125" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="20" y="50" width="140" height="75" rx="9" class="caja c-apl"/>
+<text x="90" y="72" class="t t-b t-s" text-anchor="middle">hacia 300 a. C.</text>
+<text x="90" y="90" class="t t-s t-b" text-anchor="middle">Euclides</text>
+<text x="90" y="106" class="t t-xs" text-anchor="middle" style="letter-spacing:0">los Elementos y</text>
+<text x="90" y="118" class="t t-xs" text-anchor="middle" style="letter-spacing:0">las construcciones</text>
+<circle cx="225" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M225 170 L225 215" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="155" y="222" width="140" height="75" rx="9" class="caja c-enl"/>
+<text x="225" y="244" class="t t-b" text-anchor="middle">1796</text>
+<text x="225" y="262" class="t t-s t-b" text-anchor="middle">Gauss</text>
+<text x="225" y="278" class="t t-xs" text-anchor="middle" style="letter-spacing:0">el polígono de</text>
+<text x="225" y="290" class="t t-xs" text-anchor="middle" style="letter-spacing:0">17 lados</text>
+<circle cx="370" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M370 170 L370 125" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="300" y="50" width="140" height="75" rx="9" class="caja c-apl"/>
+<text x="370" y="72" class="t t-b" text-anchor="middle">1837</text>
+<text x="370" y="90" class="t t-s t-b" text-anchor="middle">Wantzel</text>
+<text x="370" y="106" class="t t-xs" text-anchor="middle" style="letter-spacing:0">el cubo y el ángulo</text>
+<text x="370" y="118" class="t t-xs" text-anchor="middle" style="letter-spacing:0">son imposibles</text>
+<circle cx="515" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M515 170 L515 215" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="445" y="222" width="140" height="75" rx="9" class="caja c-enl"/>
+<text x="515" y="244" class="t t-b" text-anchor="middle">1873</text>
+<text x="515" y="262" class="t t-s t-b" text-anchor="middle">Hermite</text>
+<text x="515" y="278" class="t t-xs" text-anchor="middle" style="letter-spacing:0">e es</text>
+<text x="515" y="290" class="t t-xs" text-anchor="middle" style="letter-spacing:0">trascendente</text>
+<circle cx="650" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M650 170 L650 125" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="580" y="50" width="140" height="75" rx="9" class="caja c-apl"/>
+<text x="650" y="72" class="t t-b" text-anchor="middle">1882</text>
+<text x="650" y="90" class="t t-s t-b" text-anchor="middle">Lindemann</text>
+<text x="650" y="106" class="t t-xs" text-anchor="middle" style="letter-spacing:0">π es trascendente:</text>
+<text x="650" y="118" class="t t-xs" text-anchor="middle" style="letter-spacing:0">no hay cuadratura</text>
+</svg></div><figcaption><b>Cinco fechas.</b> De Euclides a Lindemann: veinte siglos para pasar de preguntar a demostrar que no se puede.</figcaption></figure></section>
+<section><h2>Polígonos regulares construibles: Gauss y Wantzel</h2><div class="prose"><p>Un polígono regular de <span class="math">n</span> lados se construye si y solo si el ángulo <span class="math">2\pi/n</span> es construible, es decir, <span class="math">\cos(2\pi/n)</span> lo es. Los griegos sabían hacer el triángulo, el cuadrado, el pentágono y el hexágono, y los que salen de ellos duplicando lados. Durante dos mil años nadie añadió uno nuevo, hasta que Gauss, con solo dieciocho años, construyó en 1796 el polígono de <span class="math">17</span> lados, el <b>heptadecágono</b> (<i>heptadecagon</i>).</p><p>La clave está en los <b>primos de Fermat</b> (<i>Fermat primes</i>), los primos de la forma <span class="math">2^{2^m}+1</span>: <span class="math">3</span>, <span class="math">5</span>, <span class="math">17</span>, <span class="math">257</span> y <span class="math">65537</span>. No se conoce otro.</p></div><div class="enunciado enunciado-teorema" id="c13-poligonos"><p class="enunciado-t"><b>Teorema 13.9</b> <span class="nombre">(Gauss y Wantzel: polígonos construibles)</span></p><p>El polígono regular de <span class="math">n</span> lados se puede construir con regla y compás si y solo si <span class="math">n=2^k\,p_1\cdots p_r</span>, donde <span class="math">k\ge0</span> y los <span class="math">p_i</span> son primos de Fermat distintos.</p></div><figure class="fig fig-mapa" id="13-diagrama-8"><div class="lienzo"><svg viewBox="0 0 720 400" role="img" aria-label="Qué polígonos regulares se pueden construir con regla y compás, de 3 a 42 lados. Se pueden con 3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32, 34 y 40 lados. No se pueden con 7, 9, 11, 13, 14, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29, 31, 33, 35, 36, 37, 38, 39, 41 y 42. Se pueden exactamente los n que son una potencia de 2 por primos de Fermat distintos, 3, 5, 17, 257 y 65537.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">GAUSS–WANTZEL: n = 2ᵏ · (PRIMOS DE FERMAT DISTINTOS)</text>
+<rect x="20" y="44" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="61" y="72" class="t t-b" text-anchor="middle">3</text>
+<circle cx="61" cy="66" r="20" style="fill:none;stroke:var(--good);stroke-width:2.4"/>
+<rect x="106" y="44" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="147" y="72" class="t t-b" text-anchor="middle">4</text>
+<rect x="192" y="44" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="233" y="72" class="t t-b" text-anchor="middle">5</text>
+<circle cx="233" cy="66" r="20" style="fill:none;stroke:var(--good);stroke-width:2.4"/>
+<rect x="278" y="44" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="319" y="72" class="t t-b" text-anchor="middle">6</text>
+<rect x="364" y="44" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="405" y="72" class="t t-b" text-anchor="middle">7</text>
+<rect x="450" y="44" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="491" y="72" class="t t-b" text-anchor="middle">8</text>
+<rect x="536" y="44" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="577" y="72" class="t t-b" text-anchor="middle">9</text>
+<rect x="622" y="44" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="663" y="72" class="t t-b" text-anchor="middle">10</text>
+<rect x="20" y="102" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="61" y="130" class="t t-b" text-anchor="middle">11</text>
+<rect x="106" y="102" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="147" y="130" class="t t-b" text-anchor="middle">12</text>
+<rect x="192" y="102" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="233" y="130" class="t t-b" text-anchor="middle">13</text>
+<rect x="278" y="102" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="319" y="130" class="t t-b" text-anchor="middle">14</text>
+<rect x="364" y="102" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="405" y="130" class="t t-b" text-anchor="middle">15</text>
+<rect x="450" y="102" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="491" y="130" class="t t-b" text-anchor="middle">16</text>
+<rect x="536" y="102" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="577" y="130" class="t t-b" text-anchor="middle">17</text>
+<circle cx="577" cy="124" r="20" style="fill:none;stroke:var(--good);stroke-width:2.4"/>
+<rect x="622" y="102" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="663" y="130" class="t t-b" text-anchor="middle">18</text>
+<rect x="20" y="160" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="61" y="188" class="t t-b" text-anchor="middle">19</text>
+<rect x="106" y="160" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="147" y="188" class="t t-b" text-anchor="middle">20</text>
+<rect x="192" y="160" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="233" y="188" class="t t-b" text-anchor="middle">21</text>
+<rect x="278" y="160" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="319" y="188" class="t t-b" text-anchor="middle">22</text>
+<rect x="364" y="160" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="405" y="188" class="t t-b" text-anchor="middle">23</text>
+<rect x="450" y="160" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="491" y="188" class="t t-b" text-anchor="middle">24</text>
+<rect x="536" y="160" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="577" y="188" class="t t-b" text-anchor="middle">25</text>
+<rect x="622" y="160" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="663" y="188" class="t t-b" text-anchor="middle">26</text>
+<rect x="20" y="218" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="61" y="246" class="t t-b" text-anchor="middle">27</text>
+<rect x="106" y="218" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="147" y="246" class="t t-b" text-anchor="middle">28</text>
+<rect x="192" y="218" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="233" y="246" class="t t-b" text-anchor="middle">29</text>
+<rect x="278" y="218" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="319" y="246" class="t t-b" text-anchor="middle">30</text>
+<rect x="364" y="218" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="405" y="246" class="t t-b" text-anchor="middle">31</text>
+<rect x="450" y="218" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="491" y="246" class="t t-b" text-anchor="middle">32</text>
+<rect x="536" y="218" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="577" y="246" class="t t-b" text-anchor="middle">33</text>
+<rect x="622" y="218" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="663" y="246" class="t t-b" text-anchor="middle">34</text>
+<rect x="20" y="276" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="61" y="304" class="t t-b" text-anchor="middle">35</text>
+<rect x="106" y="276" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="147" y="304" class="t t-b" text-anchor="middle">36</text>
+<rect x="192" y="276" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="233" y="304" class="t t-b" text-anchor="middle">37</text>
+<rect x="278" y="276" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="319" y="304" class="t t-b" text-anchor="middle">38</text>
+<rect x="364" y="276" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="405" y="304" class="t t-b" text-anchor="middle">39</text>
+<rect x="450" y="276" width="82" height="54" rx="8" class="caja c-enl"/>
+<text x="491" y="304" class="t t-b" text-anchor="middle">40</text>
+<rect x="536" y="276" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="577" y="304" class="t t-b" text-anchor="middle">41</text>
+<rect x="622" y="276" width="82" height="54" rx="8" class="caja c-red"/>
+<text x="663" y="304" class="t t-b" text-anchor="middle">42</text>
+<rect x="20" y="340" width="680" height="50" rx="10" class="caja"/>
+<circle cx="40" cy="365" r="8" style="fill:none;stroke:var(--good);stroke-width:2.4"/>
+<text x="55" y="369" class="t t-s" text-anchor="start">primos de Fermat 2^(2^m) + 1:</text>
+<text x="250" y="369" class="t t-s t-mono" text-anchor="start">3, 5, 17, 257, 65537 (no se conocen más)</text>
+<text x="360" y="386" class="t" text-anchor="middle"></text>
+<circle cx="560" cy="360" r="6" style="fill:var(--c-enl);stroke:none"/>
+<text x="572" y="364" class="t t-s" text-anchor="start">construible</text>
+<circle cx="640" cy="360" r="6" style="fill:var(--c-red);stroke:none"/>
+<text x="652" y="364" class="t t-s" text-anchor="start">no</text>
+</svg></div><figcaption><b>Qué polígonos se pueden.</b> De <span class="math">3</span> a <span class="math">42</span> lados, los verdes son los que se construyen. El caso general es <span class="math">n=2^k</span> por primos de Fermat distintos.</figcaption></figure><div class="prose"><p>La demostración tiene dos mitades: por qué solo estos <span class="math">n</span> (necesidad) y por qué estos sí (suficiencia).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c13-poligonos">Teorema 13.9</a></summary><p><i>Necesidad.</i> Sea <span class="math">p</span> un primo impar y <span class="math">\zeta=e^{2\pi i/p}</span>. El polinomio <span class="math">\Phi_p(x)=x^{p-1}+\cdots+x+1</span> es irreducible: <span class="math">\Phi_p(x+1)</span> cumple Eisenstein con <span class="math">p</span> <a class="ref" href="09-anillo-de-polinomios.html#c09-eisenstein">Teorema 9.10</a>. Así <span class="math">[\mathbb Q(\zeta):\mathbb Q]=p-1</span>. Como <span class="math">\zeta</span> es raíz de <span class="math">x^2-2\cos(2\pi/p)\,x+1</span> y no es real, <span class="math">[\mathbb Q(\zeta):\mathbb Q(\cos(2\pi/p))]=2</span>. Entonces <span class="math">\cos(2\pi/p)</span> tiene grado <span class="math">(p-1)/2</span>. Si el <span class="math">p</span>-ágono se construye, <span class="math">p-1</span> es una potencia de <span class="math">2</span>, es decir, <span class="math">p=2^m+1</span>, y si <span class="math">m</span> tuviera un factor impar <span class="math">b&gt;1</span>, <span class="math">2^{m/b}+1</span> dividiría a <span class="math">p</span>: <span class="math">m</span> es una potencia de 2, y <span class="math">p</span> es de Fermat. Lo mismo, con <span class="math">\Phi_{p^2}(x)=\Phi_p(x^p)</span>, da grado <span class="math">p(p-1)/2</span> para <span class="math">\cos(2\pi/p^2)</span>, que es divisible por el impar <span class="math">p</span>: un primo no se repite. Y si el <span class="math">n</span>-ágono se construye, también el <span class="math">d</span>-ágono para cada divisor <span class="math">d</span> de <span class="math">n</span>, tomando un vértice de cada <span class="math">n/d</span>.</p><p><i>Suficiencia.</i> Se puede dividir un ángulo a la mitad, y si <span class="math">\gcd(m,n)=1</span>, de <span class="math">um+vn=1</span> sale <span class="math">\frac{2\pi}{mn}=u\,\frac{2\pi}{n}+v\,\frac{2\pi}{m}</span>: del <span class="math">m</span>-ágono y del <span class="math">n</span>-ágono sale el <span class="math">mn</span>-ágono. Falta cada primo de Fermat <span class="math">p=2^{2^s}+1</span>. El grupo <span class="math">(\mathbb Z/p\mathbb Z)^\times</span> es cíclico de orden <span class="math">2^{2^s}</span> por <a class="ref" href="12-cuerpos-finitos.html#c12-ciclico">Teorema 12.10</a>, con un generador <span class="math">g</span>. Sus subgrupos forman una cadena en la que cada uno tiene índice 2 en el siguiente. Agrupando las potencias <span class="math">\zeta^{g^k}</span> según esa cadena (los <b>períodos de Gauss</b>, <i>Gaussian periods</i>) se obtienen sumas cada vez más cortas, y cada una es raíz de una ecuación cuadrática con coeficientes en el cuerpo de las anteriores. Al final queda <span class="math">\cos(2\pi/p)</span>, a <span class="math">s</span> pisos de grado 2, y <a class="ref" href="#c13-cuerpo">Teorema 13.3</a> lo hace construible. El ejemplo <span class="math">p=17</span> se hace entero a continuación. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para <span class="math">p=17</span> el grupo <span class="math">(\mathbb Z/17\mathbb Z)^\times</span> tiene orden <span class="math">16</span> y el <span class="math">3</span> es un generador. Sea <span class="math">\zeta=e^{2\pi i/17}</span> y <span class="math">v_r=\zeta^{3^r}+\zeta^{-3^r}=2\cos(2\pi\cdot3^r/17)</span>. Se agrupan las <span class="math">16</span> potencias de <span class="math">\zeta</span> de la forma <span class="math">\zeta^{3^k}</span> por el resto de <span class="math">k</span> al dividir entre <span class="math">2</span>, y luego entre <span class="math">4</span>, y por último de <span class="math">8</span> en <span class="math">8</span>:</p><ol class="steps"><li><span>Los dos períodos de ocho términos, <span class="math">\eta_0</span> y <span class="math">\eta_1</span>, cumplen <span class="math">\eta_0+\eta_1=-1</span> y <span class="math">\eta_0\eta_1=-4</span>: son raíces de <span class="math">x^2+x-4</span>, es decir, <span class="math">\eta_0=\frac{-1+\sqrt{17}}2\approx1{,}5616</span> y <span class="math">\eta_1\approx-2{,}5616</span>.</span></li><li><span>Los cuatro períodos de cuatro términos, <span class="math">\gamma_0,\dots,\gamma_3</span>: cada pareja con suma <span class="math">\eta</span> tiene producto <span class="math">-1</span>, así que son raíces de <span class="math">x^2-\eta x-1</span>. Con <span class="math">\eta_0</span> salen <span class="math">\gamma_0\approx2{,}0495</span> y <span class="math">\gamma_2\approx-0{,}4879</span>, y con <span class="math">\eta_1</span>, <span class="math">\gamma_1\approx0{,}3442</span> y <span class="math">\gamma_3\approx-2{,}9057</span>.</span></li><li><span>Cada <span class="math">\gamma_r</span> es suma de dos <span class="math">v</span>: <span class="math">\gamma_0=v_0+v_4</span> y <span class="math">v_0v_4=\gamma_1</span>, así que <span class="math">v_0</span> es raíz de <span class="math">x^2-\gamma_0x+\gamma_1</span>: <span class="math">v_0=2\cos\frac{2\pi}{17}\approx1{,}8649</span>.</span></li></ol><p>Tres ecuaciones cuadráticas, ninguna de grado 3: <span class="math">\cos\frac{2\pi}{17}</span> tiene grado <span class="math">8=2^3</span>. Cada ecuación <span class="math">x^2-sx+p=0</span> se resuelve en el plano con la circunferencia de Carlyle (<i>Carlyle circle</i>): la que tiene por diámetro el segmento de <span class="math">(0,1)</span> a <span class="math">(s,p)</span> corta al eje <span class="math">x</span> en las dos raíces. Después se levanta la vertical por <span class="math">\cos(2\pi/17)</span> y se marcan los 17 vértices con el compás.</p></div><figure class="fig fig-mapa" id="13-diagrama-9"><div class="lienzo"><svg viewBox="0 0 720 440" role="img" aria-label="El camino de Gauss hacia el heptadecágono. A la izquierda, la torre de cuerpos: Q, luego Q con raíz de 17 de grado 2, luego de grado 4, luego Q con el coseno de 2 pi sobre 17 de grado 8. Cada paso es una ecuación cuadrática: x al cuadrado más x menos 4 da dos períodos de ocho términos, cerca de 1,56 y menos 2,56; x al cuadrado menos eta por x menos 1 da períodos de cuatro términos; y x al cuadrado menos gamma por x más otro período da el doble del coseno de 2 pi sobre 17. A la derecha, la cadena de subgrupos del grupo de las unidades módulo 17, que es cíclico de orden 16 generado por 3: cada paso reduce el orden a la mitad.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">17-ÁGONO: TRES ECUACIONES CUADRÁTICAS EN CADENA</text>
+<rect x="20" y="60" width="170" height="52" rx="10" class="caja c-enl"/>
+<text x="105" y="84" class="t t-b t-s" text-anchor="middle">ℚ</text>
+<text x="105" y="102" class="t t-s t-m" text-anchor="middle">grado 1</text>
+<rect x="530" y="60" width="170" height="52" rx="10" class="caja c-enl"/>
+<text x="615" y="84" class="t t-s t-b" text-anchor="middle">subgrupo de orden 8</text>
+<text x="615" y="102" class="t t-s t-m" text-anchor="middle">de ⟨3⟩/{±1}</text>
+<rect x="20" y="150" width="170" height="52" rx="10" class="caja c-apl"/>
+<text x="105" y="174" class="t t-b t-s" text-anchor="middle">ℚ(√17)</text>
+<text x="105" y="192" class="t t-s t-m" text-anchor="middle">grado 2</text>
+<rect x="530" y="150" width="170" height="52" rx="10" class="caja c-apl"/>
+<text x="615" y="174" class="t t-s t-b" text-anchor="middle">subgrupo de orden 4</text>
+<text x="615" y="192" class="t t-s t-m" text-anchor="middle">de ⟨3⟩/{±1}</text>
+<path d="M105 150 L105 112" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<path d="M615 150 L615 112" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<text x="210" y="142" class="t t-s t-mono" text-anchor="start">x² + x − 4 = 0   ⇒   η = (−1 ± √17)/2 ≈ 1,56 ; −2,56</text>
+<text x="560" y="132" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">÷ 2</text>
+<rect x="20" y="240" width="170" height="52" rx="10" class="caja c-apl"/>
+<text x="105" y="264" class="t t-b t-s" text-anchor="middle">cuerpo de grado 4</text>
+<text x="105" y="282" class="t t-s t-m" text-anchor="middle">grado 4</text>
+<rect x="530" y="240" width="170" height="52" rx="10" class="caja c-apl"/>
+<text x="615" y="264" class="t t-s t-b" text-anchor="middle">subgrupo de orden 2</text>
+<text x="615" y="282" class="t t-s t-m" text-anchor="middle">de ⟨3⟩/{±1}</text>
+<path d="M105 240 L105 202" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<path d="M615 240 L615 202" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<text x="210" y="232" class="t t-s t-mono" text-anchor="start">x² − ηx − 1 = 0   ⇒   γ ≈ 2,05 ; −0,49 ; 0,34 ; −2,91</text>
+<text x="560" y="222" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">÷ 2</text>
+<rect x="20" y="330" width="170" height="52" rx="10" class="caja c-red"/>
+<text x="105" y="354" class="t t-b t-s" text-anchor="middle">ℚ(cos 2π/17)</text>
+<text x="105" y="372" class="t t-s t-m" text-anchor="middle">grado 8</text>
+<rect x="530" y="330" width="170" height="52" rx="10" class="caja c-red"/>
+<text x="615" y="354" class="t t-s t-b" text-anchor="middle">subgrupo de orden 1</text>
+<text x="615" y="372" class="t t-s t-m" text-anchor="middle">de ⟨3⟩/{±1}</text>
+<path d="M105 330 L105 292" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<path d="M615 330 L615 292" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<text x="210" y="322" class="t t-s t-mono" text-anchor="start">x² − γx + γ′ = 0   ⇒   2cos(2π/17) ≈ 1,86</text>
+<text x="560" y="312" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">÷ 2</text>
+<text x="360" y="414" class="t t-s" text-anchor="middle">(ℤ/17ℤ)ˣ es cíclico de orden 16, generado por 3 (capítulo 12): sus subgrupos van de 2 en 2</text>
+</svg></div><figcaption><b>El camino de Gauss.</b> Tres ecuaciones cuadráticas en cadena (grados 2, 4 y 8) bajan por la cadena de subgrupos de orden <span class="math">8</span>, <span class="math">4</span>, <span class="math">2</span> y <span class="math">1</span> del cociente <span class="math">\langle3\rangle/\{\pm1\}</span> de <span class="math">(\mathbb Z/17\mathbb Z)^\times=\langle3\rangle</span> (se identifica cada <span class="math">k</span> con <span class="math">-k</span>).</figcaption></figure><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El heptadecágono de Gauss: sigue la construcción del polígono de 17 lados paso a paso</h3></div><p class="hint">Recorre los cinco pasos: las tres ecuaciones cuadráticas con su círculo de Carlyle y sus raíces sobre el eje, y luego los 17 vértices. La lectura comprueba en cada paso las sumas y los productos de las raíces.</p><style>
+[id="13-lab-2"] canvas{max-width:100%}
+[id="13-lab-2"] .readout .big{display:block}
+[id="13-lab-2"] .aa13b-fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0}
+</style>
+<div class="aa13b-fila">
+  <div class="btns" role="group" aria-label="Pasos de la construcción"><button type="button" id="aa13b-ant">← Paso anterior</button><button type="button" class="primary" id="aa13b-sig">Paso siguiente →</button></div>
+  <label>Paso <input type="range" id="aa13b-p" min="0" max="5" step="1" value="0"> <output id="aa13b-p-o"></output></label>
+</div>
+<canvas id="aa13b-cv" role="img" aria-label="Construcción del polígono regular de diecisiete lados en cinco pasos. Los pasos uno a tres resuelven ecuaciones cuadráticas con el círculo de Carlyle, y los pasos cuatro y cinco levantan una vertical y marcan los diecisiete vértices en la circunferencia."></canvas>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>círculo de Carlyle del paso</span><span><i style="background:var(--good)"></i>raíces: puntos del eje</span><span><i style="background:var(--warm)"></i>el punto (s, p) y el (0, 1)</span><span><i style="background:var(--accent)"></i>circunferencia y polígono</span></div>
+<p class="hint">Una ecuación x² − s·x + p = 0 se resuelve con regla y compás: el círculo que tiene por diámetro el segmento de (0, 1) a (s, p) corta al eje x en las dos raíces. Gauss encadena tres de esas ecuaciones.</p>
+<div class="readout texto" id="aa13b-out" aria-live="polite"></div></div><div class="prose"><p>El teorema decide cada caso: el <span class="math">17</span> sí y el <span class="math">7</span>, el <span class="math">9</span>, el <span class="math">11</span> y el <span class="math">13</span> no, y tampoco el <span class="math">14</span> ni el <span class="math">18</span>. El de <span class="math">15</span> sí (<span class="math">3\cdot5</span>), el de <span class="math">20</span> sí, el de <span class="math">34</span> también, y el <span class="math">65537</span> también aunque con ese número de lados Hermes tardó diez años en dar la construcción, en 1894. Los de <span class="math">3</span> a <span class="math">42</span> lados están en la figura.</p></div><div class="ml"><b>En la práctica</b><p><b>Geometría dinámica y papiroflexia.</b> Programas como GeoGebra tienen exactamente las dos herramientas del juego: <i>Recta por dos puntos</i> y <i>Circunferencia (centro, punto)</i>, más <i>Intersección</i>. Una construcción en pantalla es un programa que no cambia al arrastrar los puntos de partida, y eso ayuda a probar que un procedimiento funciona para todos los casos y no solo para el dibujo. Además, el doblez de papel tiene más fuerza que la regla y el compás. Los axiomas de Huzita–Hatori (siete operaciones de doblez, formuladas en los años ochenta) permiten, con el sexto, plegar dos puntos sobre dos rectas a la vez, algo que equivale a resolver una ecuación cúbica (el doblez de Beloch, 1936). Con ese doblez, el papel sí duplica el cubo y sí triseca el ángulo, justo los dos problemas imposibles con regla y compás, porque una cúbica sin raíces racionales no tiene solución en torres de extensiones cuadráticas, pero sí en una torre con un piso de grado 3.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Construye √2 y √3 en GeoGebra</h3></div><p>Entra a GeoGebra Geometría (https://www.geogebra.org/geometry, gratuita y sin registro). Activa la cuadrícula (menú de la vista gráfica, «Cuadrícula») y coloca dos puntos sobre ella con la herramienta de punto: uno en el origen y otro una unidad a su derecha; si prefieres, escribe <code>A=(0,0)</code> y <code>B=(1,0)</code> en la barra de entrada. GeoGebra nombra los puntos nuevos por su cuenta (C, D, …): para seguir el texto, renombra cada punto que se pide con clic derecho y «Renombrar».</p><ol class="steps"><li><span>Traza la recta por <span class="math">A</span> y <span class="math">B</span>, y la circunferencia de centro <span class="math">B</span> que pasa por <span class="math">A</span>. Marca su otro corte con la recta, el punto <span class="math">(2,0)</span>, y renómbralo <span class="math">E</span>.</span></li><li><span>Traza la circunferencia de centro <span class="math">A</span> que pasa por <span class="math">E</span> y la de centro <span class="math">E</span> que pasa por <span class="math">A</span>. Marca sus dos cortes (uno arriba del eje y otro abajo) y renombra el de arriba <span class="math">G</span>.</span></li><li><span>Traza la recta por los dos cortes, que es la vertical <span class="math">x=1</span>, y marca el punto donde corta a la circunferencia de centro <span class="math">B</span> por <span class="math">A</span>, arriba del eje: renómbralo <span class="math">F</span>, es <span class="math">(1,1)</span>.</span></li><li><span>Mide con la herramienta de distancia <span class="math">AF</span>, <span class="math">BG</span> y <span class="math">AB</span>. Para pasar la longitud <span class="math">AF</span> al eje, traza la circunferencia de centro <span class="math">A</span> por <span class="math">F</span> y córtala con la recta <span class="math">AB</span>.</span></li></ol><p><b>Qué observar:</b> con <span class="math">AB=1</span>, <span class="math">AF</span> mide <span class="math">1{,}41</span> (<span class="math">\sqrt2</span>) y <span class="math">BG</span> mide <span class="math">1{,}73</span> (<span class="math">\sqrt3</span>), y las dos salen solo de cortar rectas y circunferencias, como dice el teorema de <a class="ref" href="#c13-cuerpo">Teorema 13.3</a>. Si tu <span class="math">AB</span> no mide <span class="math">1</span>, mira las razones <span class="math">AF/AB</span> y <span class="math">BG/AB</span>. Mueve <span class="math">A</span> o <span class="math">B</span> y mira que la construcción se reajusta, pero esas razones no cambian.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los grados de ∛2 y de cos 20°</h3></div><p>Vas a calcular con SymPy el polinomio minimal de varios números y a ver cuáles tienen grado potencia de <span class="math">2</span>. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala (instala <code>sympy</code> y <code>numpy</code>).</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>grados.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Grado sobre Q de algunos numeros: construibles si el grado es potencia de 2.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python grados.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import cbrt, cos, degree, minimal_polynomial, pi, sqrt, symbols</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln">casos = {</span>
+<span class="ln">    "raiz(2)":                sqrt(2),</span>
+<span class="ln">    "raiz(2)+raiz(3)":        sqrt(2) + sqrt(3),</span>
+<span class="ln">    "cos(2*pi/5)":            cos(2*pi/5),</span>
+<span class="ln">    "cos(2*pi/17)":           cos(2*pi/17),</span>
+<span class="ln">    "cbrt(2)":                cbrt(2),</span>
+<span class="ln">    "cos(pi/9)  (20 grados)": cos(pi/9),</span>
+<span class="ln">    "cos(2*pi/7)":            cos(2*pi/7),</span>
+<span class="ln">}</span>
+<span class="ln">for nombre, valor in casos.items():</span>
+<span class="ln">    m = minimal_polynomial(valor, x)</span>
+<span class="ln">    g = int(degree(m, x))</span>
+<span class="ln">    print(f"{nombre:26s} grado {g:2d}   potencia de 2: {g &amp; (g-1) == 0}   minimal: {m}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo (tarda unos segundos):</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python grados.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 grados.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Debe imprimir:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">raiz(2)                    grado  2   potencia de 2: True   minimal: x**2 - 2</span>
+<span class="ln">raiz(2)+raiz(3)            grado  4   potencia de 2: True   minimal: x**4 - 10*x**2 + 1</span>
+<span class="ln">cos(2*pi/5)                grado  2   potencia de 2: True   minimal: 4*x**2 + 2*x - 1</span>
+<span class="ln">cos(2*pi/17)               grado  8   potencia de 2: True   minimal: 256*x**8 + 128*x**7 - 448*x**6 - 192*x**5 + 240*x**4 + 80*x**3 - 40*x**2 - 8*x + 1</span>
+<span class="ln">cbrt(2)                    grado  3   potencia de 2: False   minimal: x**3 - 2</span>
+<span class="ln">cos(pi/9)  (20 grados)     grado  3   potencia de 2: False   minimal: 8*x**3 - 6*x - 1</span>
+<span class="ln">cos(2*pi/7)                grado  3   potencia de 2: False   minimal: 8*x**3 + 4*x**2 - 4*x - 1</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <span class="math">\sqrt[3]2</span> y <span class="math">\cos20^\circ</span> tienen grado <span class="math">3</span>, que no es potencia de <span class="math">2</span>: no se puede duplicar el cubo ni trisecar <span class="math">60^\circ</span>. En cambio, <span class="math">\sqrt2+\sqrt3</span> (grado 4), el pentágono (grado 2) y el polígono de 17 lados (grado <span class="math">8</span>) sí cumplen la condición, y el heptágono, con <span class="math">\cos(2\pi/7)</span> de grado <span class="math">3</span>, no. Los minimales de <span class="math">\sqrt[3]2</span> y de <span class="math">\cos20^\circ</span> son exactamente los polinomios de las pruebas de las secciones 4 y 5.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c13-ejr-1"><p class="enunciado-t"><b>Ejercicio 13.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Di cuáles de estos números son construibles y calcula el grado de los que lo sean: <span class="math">\frac37</span>, <span class="math">1+\sqrt2+\sqrt3</span>, <span class="math">\sqrt[3]5</span> y <span class="math">\sqrt{2+\sqrt3}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Los que se obtienen de <span class="math">1</span> con las cuatro operaciones y raíces cuadradas son construibles. Para <span class="math">\sqrt[3]5</span> usa Eisenstein con <span class="math">p=5</span>. Para <span class="math">\sqrt{2+\sqrt3}</span> eleva al cuadrado <span class="math">(\sqrt6+\sqrt2)/2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac37</span> es racional: grado <span class="math">1</span>. <span class="math">1+\sqrt2+\sqrt3</span> es construible por <a class="ref" href="#c13-cuerpo">Teorema 13.3</a>, de grado <span class="math">4</span> (su minimal es <span class="math">x^4-4x^3-4x^2+16x-8</span>). <span class="math">\sqrt[3]5</span> es raíz de <span class="math">x^3-5</span>, irreducible por Eisenstein con <span class="math">p=5</span>: grado <span class="math">3</span>, no es construible. <span class="math">\sqrt{2+\sqrt3}</span> es construible, y como <span class="math">\left(\frac{\sqrt6+\sqrt2}2\right)^2=\frac{8+2\sqrt{12}}4=2+\sqrt3</span>, es <span class="math">\frac{\sqrt6+\sqrt2}2</span>, de grado <span class="math">4</span> en <span class="math">\mathbb Q(\sqrt2,\sqrt3)</span>.</p></details><div class="ejercicio" id="c13-ejr-2"><p class="enunciado-t"><b>Ejercicio 13.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Resuelve <span class="math">4x^2+2x-1=0</span> y comprueba que su raíz positiva es <span class="math">\cos72^\circ</span>. Concluye que el pentágono regular es construible.</p></div><details class="pista"><summary>Pista</summary><p>Usa la fórmula cuadrática. El valor aproximado de <span class="math">\cos72^\circ</span> es <span class="math">0{,}309</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x=\frac{-2\pm\sqrt{4+16}}{8}=\frac{-1\pm\sqrt5}4</span>. La raíz positiva es <span class="math">\frac{-1+\sqrt5}{4}\approx0{,}309=\cos72^\circ</span>. Es un número construible por <a class="ref" href="#c13-cuerpo">Teorema 13.3</a> (<span class="math">5</span> es un primo de Fermat, <span class="math">2\pi/5=72^\circ</span>).</p></details><div class="ejercicio" id="c13-ejr-3"><p class="enunciado-t"><b>Ejercicio 13.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Prueba que <span class="math">\sqrt[3]3</span> y <span class="math">\sqrt[3]4</span> no son construibles. ¿Se puede construir un cubo de volumen <span class="math">3</span>? ¿Y uno de volumen <span class="math">4</span>?</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">\sqrt[3]3</span> usa Eisenstein con <span class="math">p=3</span>. Para <span class="math">\sqrt[3]4</span> nota que <span class="math">\sqrt[3]4=(\sqrt[3]2)^2</span> y despeja <span class="math">\sqrt[3]2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x^3-3</span> es irreducible por Eisenstein con <span class="math">p=3</span>: <span class="math">\sqrt[3]3</span> tiene grado <span class="math">3</span> y no es construible. Si <span class="math">\sqrt[3]4</span> lo fuera, <span class="math">\sqrt[3]2=(\sqrt[3]4)^2/2</span> también, contra <a class="ref" href="#c13-duplicacion">Teorema 13.5</a>. Un cubo de volumen <span class="math">3</span> tiene arista <span class="math">\sqrt[3]3</span> y uno de volumen <span class="math">4</span> tiene arista <span class="math">\sqrt[3]4</span>: ninguno se puede construir con regla y compás a partir de la arista <span class="math">1</span>.</p></details><div class="ejercicio" id="c13-ejr-4"><p class="enunciado-t"><b>Ejercicio 13.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa el criterio de trisección para decidir si <span class="math">120^\circ</span> se puede trisecar. ¿Qué dice esto del polígono regular de <span class="math">9</span> lados?</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">c=\cos120^\circ=-\frac12</span>, el cúbico es <span class="math">4x^3-3x+\frac12</span>. Multiplica por <span class="math">2</span> y cambia <span class="math">y=2x</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Queda <span class="math">y^3-3y+1=0</span>. Las raíces racionales posibles son <span class="math">\pm1</span>: <span class="math">1-3+1=-1</span> y <span class="math">-1+3+1=3</span>. Ninguna sirve, así que el cúbico es irreducible y <span class="math">120^\circ</span> no se triseca por <a class="ref" href="#c13-criterio">Proposición 13.7</a>. Entonces <span class="math">40^\circ</span> no es construible, y como <span class="math">40^\circ=360^\circ/9</span>, el polígono regular de <span class="math">9</span> lados no se puede construir (en acuerdo con <a class="ref" href="#c13-poligonos">Teorema 13.9</a>: <span class="math">9=3^2</span> repite un primo de Fermat).</p></details><div class="ejercicio" id="c13-ejr-5"><p class="enunciado-t"><b>Ejercicio 13.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula el grado de <span class="math">\cos(2\pi/p)</span> para <span class="math">p=7</span>, <span class="math">11</span> y <span class="math">13</span>, y decide cuáles de esos polígonos se construyen.</p></div><details class="pista"><summary>Pista</summary><p>El grado de <span class="math">\cos(2\pi/p)</span> es <span class="math">(p-1)/2</span> (<a class="ref" href="#c13-poligonos">Teorema 13.9</a>).</p></details><details class="solucion"><summary>Solución</summary><p>Los grados son <span class="math">3</span>, <span class="math">5</span> y <span class="math">6</span>. Ninguno es potencia de <span class="math">2</span>, así que ninguno de los tres polígonos se construye. Para <span class="math">p=7</span> se puede ver a mano: <span class="math">y=2\cos(2\pi/7)</span> cumple <span class="math">y^3+y^2-2y-1=0</span>, sin raíces racionales (<span class="math">\pm1</span> no sirven), y por eso es irreducible.</p></details><div class="ejercicio" id="c13-ejr-6"><p class="enunciado-t"><b>Ejercicio 13.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Prueba que si el <span class="math">m</span>-ágono y el <span class="math">n</span>-ágono regulares son construibles y <span class="math">\gcd(m,n)=1</span>, también lo es el <span class="math">mn</span>-ágono. Aplícalo al polígono de <span class="math">15</span> lados con ángulos de <span class="math">72^\circ</span> y <span class="math">120^\circ</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa Bézout: <span class="math">um+vn=1</span>. Los ángulos construibles se pueden sumar, restar y multiplicar por enteros.</p></details><details class="solucion"><summary>Solución</summary><p>De <span class="math">um+vn=1</span> sale <span class="math">\frac{2\pi}{mn}=u\cdot\frac{2\pi}n+v\cdot\frac{2\pi}m</span>, y las sumas de ángulos construibles son construibles. Con <span class="math">m=3</span> y <span class="math">n=5</span>: <span class="math">2\cdot3-1\cdot5=1</span>, así que <span class="math">\frac{2\pi}{15}=2\cdot\frac{2\pi}5-\frac{2\pi}3</span>, es decir, <span class="math">24^\circ=2\cdot72^\circ-120^\circ</span>.</p></details><div class="ejercicio" id="c13-ejr-7"><p class="enunciado-t"><b>Ejercicio 13.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Prueba que <span class="math">\sqrt{1+\sqrt2}</span> tiene grado <span class="math">4</span> sobre <span class="math">\mathbb Q</span>; está en una torre de dos pisos cuadráticos.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">\alpha^2=1+\sqrt2</span> y <span class="math">\alpha</span> estuviera en <span class="math">\mathbb Q(\sqrt2)</span>, entonces <span class="math">1+\sqrt2</span> sería un cuadrado <span class="math">(a+b\sqrt2)^2</span> con <span class="math">a,b</span> racionales. Compara la norma <span class="math">a^2-2b^2</span> de los dos lados.</p></details><details class="solucion"><summary>Solución</summary><p>La norma de <span class="math">a+b\sqrt2</span> es <span class="math">a^2-2b^2</span>, y es multiplicativa. Si <span class="math">1+\sqrt2=(a+b\sqrt2)^2</span>, entonces <span class="math">-1=(a^2-2b^2)^2\ge0</span>, absurdo. Luego <span class="math">\alpha\notin\mathbb Q(\sqrt2)</span>, <span class="math">[\mathbb Q(\sqrt2)(\alpha):\mathbb Q(\sqrt2)]=2</span> y por <a class="ref" href="11-extensiones-de-cuerpos.html#c11-torre">Teorema 11.3</a> el grado es <span class="math">4</span>. Su minimal es <span class="math">x^4-2x^2-1</span>. Es construible, con grado <span class="math">2^2</span>.</p></details><div class="ejercicio" id="c13-ejr-8"><p class="enunciado-t"><b>Ejercicio 13.8</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Se puede construir un ángulo de <span class="math">1^\circ</span>? ¿Y uno de <span class="math">3^\circ</span>?</p></div><details class="pista"><summary>Pista</summary><p>Si se construye <span class="math">1^\circ</span>, se construye <span class="math">20^\circ</span> sumándolo veinte veces. Para <span class="math">3^\circ</span>, mira el polígono de <span class="math">120</span> lados.</p></details><details class="solucion"><summary>Solución</summary><p>No: si <span class="math">1^\circ</span> fuera construible, <span class="math">20^\circ=20\cdot1^\circ</span> lo sería, contra <a class="ref" href="#c13-triseccion">Teorema 13.6</a>. En cambio, <span class="math">3^\circ=360^\circ/120</span> y <span class="math">120=2^3\cdot3\cdot5</span> es un producto de potencia de <span class="math">2</span> y primos de Fermat distintos, así que el polígono de <span class="math">120</span> lados, y con él un ángulo de <span class="math">3^\circ</span>, se construye (por ejemplo, <span class="math">3^\circ=18^\circ-15^\circ</span>).</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>La torre de un número</h3></div><div class="code-copia"><pre><code>Dame cinco números construidos con sumas, productos y raíces cuadradas (por ejemplo $\sqrt{3+\sqrt5}$) y pídeme que dibuje la torre de cuerpos de cada uno y calcule su grado sobre $\mathbb Q$. Corrige mis grados con la ley de la torre y dime en cuáles el grado es menor que $2^{\text{número de raíces}}$ y por qué.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Buscar el error en una «trisección»</h3></div><div class="code-copia"><pre><code>Dame una construcción con regla y compás que afirme trisecar un ángulo cualquiera y que tenga un error escondido, sin decirme dónde. Pídeme que lo encuentre usando el hecho de que $\cos20^\circ$ tiene grado $3$, y luego explícame qué se le permite hacer al compás o a la regla (por ejemplo, una regla con marcas) para que esa misma construcción sí funcione.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Con regla y compás solo se alcanzan números de grado potencia de 2; <span class="math">\sqrt[3]2</span> y <span class="math">\cos20^\circ</span> tienen grado 3.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las tres operaciones del juego?</summary><p>Trazar la recta por dos puntos, la circunferencia con centro en un punto por otro, y marcar las intersecciones.</p></details><details><summary>¿Qué tienen de especial los números construibles?</summary><p>Forman un cuerpo, y es cerrado bajo raíces cuadradas de positivos.</p></details><details><summary>¿Qué se prueba sobre el grado de un número construible?</summary><p>Que <span class="math">[\mathbb Q(a):\mathbb Q]</span> es una potencia de <span class="math">2</span>, porque cada paso agrega a lo más una raíz cuadrada.</p></details><details><summary>¿Por qué no se puede duplicar el cubo?</summary><p>Porque <span class="math">\sqrt[3]2</span> tiene polinomio minimal <span class="math">x^3-2</span>, de grado <span class="math">3</span>, que no es potencia de <span class="math">2</span>.</p></details><details><summary>¿Por qué no se puede trisecar <span class="math">60^\circ</span>?</summary><p>Porque <span class="math">\cos20^\circ</span> es raíz de <span class="math">8x^3-6x-1</span>, irreducible, de grado <span class="math">3</span>.</p></details><details><summary>¿Por qué no se puede cuadrar el círculo?</summary><p>Porque <span class="math">\pi</span> es trascendente (Lindemann, 1882): no es algebraico, y los construibles son algebraicos.</p></details><details><summary>¿Qué polígonos regulares se pueden construir?</summary><p>Los de <span class="math">n=2^k\,p_1\cdots p_r</span> lados, con <span class="math">p_i</span> primos de Fermat distintos (<span class="math">3</span>, <span class="math">5</span>, <span class="math">17</span>, <span class="math">257</span>, <span class="math">65537</span>).</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la <i>neusis</i> y cómo Arquímedes triseca un ángulo con una regla marcada?<small>Pista: busca «neusis construction angle trisection Archimedes».</small></li><li>¿Qué polígonos regulares se pueden doblar con papel, y qué son los primos de Pierpont?<small>Pista: busca «origami regular polygons Pierpont primes».</small></li><li>¿Cómo se ve que <span class="math">641</span> divide a <span class="math">2^{32}+1</span> (con <span class="math">641=5\cdot2^7+1=2^4+5^4</span>), y qué se sabe de los números de Fermat compuestos <span class="math">F_5,F_6,\dots</span>?<small>Pista: busca «Fermat numbers factorization 641 Euler».</small></li><li>¿Cómo prueba Hermite que <span class="math">e</span> es trascendente, y qué agrega Lindemann para <span class="math">\pi</span>?<small>Pista: busca «Lindemann–Weierstrass theorem transcendence of pi».</small></li><li>¿Qué es la cuadratriz de Hipias y cómo permite trisecar un ángulo y cuadrar el círculo con una curva que no es ni recta ni circunferencia?<small>Pista: busca «quadratrix of Hippias trisection squaring».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Straightedge_and_compass_construction" target="_blank" rel="noopener">Straightedge and compass construction <small>las reglas, las construcciones básicas y los problemas clásicos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Constructible_number" target="_blank" rel="noopener">Constructible number <small>los números construibles como cuerpo y la condición de grado, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Constructible_polygon" target="_blank" rel="noopener">Constructible polygon <small>el teorema de Gauss y Wantzel y la lista de polígonos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Doubling_the_cube" target="_blank" rel="noopener">Doubling the cube <small>el problema de Delos y la prueba de imposibilidad, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Angle_trisection" target="_blank" rel="noopener">Angle trisection <small>por qué no se puede y qué sí permite trisecar, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Huzita%E2%80%93Hatori_axioms" target="_blank" rel="noopener">Huzita–Hatori axioms <small>los axiomas del doblez de papel y las cúbicas, en inglés</small></a><a class="vid" href="https://www.geogebra.org/geometry" target="_blank" rel="noopener">GeoGebra Geometría <small>la aplicación del navegador para las construcciones de la práctica</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/polys/reference.html" target="_blank" rel="noopener"><code>minimal_polynomial</code> en SymPy <small>el polinomio minimal de un número algebraico, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  /* Reconoce un número como racional o como (a + b√m)/q con m libre de cuadrados chico; si no, decimal. */
+  const MS=[2,3,5,6,7,10,11,13,14,15,17,19,21,22,23];
+  function exacto(v){
+    if(Math.abs(v)<1e-9)return '0';
+    const sg=v<0?'−':'';const w=Math.abs(v);
+    for(let q=1;q<=12;q++){const p=Math.round(w*q);if(Math.abs(p/q-w)<1e-9&&p>0)return sg+(q===1?String(p):p+'/'+q);}
+    for(let q=1;q<=8;q++)for(const m of MS)for(let a=-12;a<=12;a++)for(let b=-12;b<=12;b++){
+      if(b===0)continue;const val=(a+b*Math.sqrt(m))/q;
+      if(Math.abs(val-v)<1e-9){const raiz=(Math.abs(b)===1?'':String(Math.abs(b)))+'√'+m;
+        let t=a===0?(b<0?'−':'')+raiz:String(a).replace('-','−')+(b<0?' − ':' + ')+raiz;
+        if(q>1)t=(a===0?t:'('+t+')')+'/'+q;
+        return t;}}
+    return '≈ '+dec(v,4);}
+
+  const EPS=1e-9,MAXO=14;
+  let objs=[],pts=[],nombres=[],sel=[0,1],ultimo='';
+  const NM=['O','U','A','B','C','D','E','F','G','H','I','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z'];
+  const nom=i=>i<NM.length?NM[i]:'P'+i;
+  const recta=(i,j)=>{const p=pts[i],q=pts[j];const a=q[1]-p[1],b=p[0]-q[0];const n=Math.hypot(a,b);return {t:'r',i:i,j:j,a:a/n,b:b/n,c:(a*p[0]+b*p[1])/n};};
+  const circ=(i,j)=>{const c=pts[i],t=pts[j];return {t:'c',i:i,j:j,x:c[0],y:c[1],r:Math.hypot(t[0]-c[0],t[1]-c[1])};};
+  function inter(A,B){
+    if(A.t==='r'&&B.t==='r'){const d=A.a*B.b-B.a*A.b;if(Math.abs(d)<1e-12)return [];return [[(A.c*B.b-B.c*A.b)/d,(A.a*B.c-B.a*A.c)/d]];}
+    if(A.t==='c'&&B.t==='r')return inter(B,A);
+    if(A.t==='r'&&B.t==='c'){const d=A.a*B.x+A.b*B.y-A.c;if(Math.abs(d)>B.r+1e-9)return [];const h=Math.sqrt(Math.max(0,B.r*B.r-d*d));
+      const fx=B.x-d*A.a,fy=B.y-d*A.b;const tx=-A.b,ty=A.a;
+      return h<1e-9?[[fx,fy]]:[[fx+h*tx,fy+h*ty],[fx-h*tx,fy-h*ty]];}
+    const dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy);if(d<1e-12||d>A.r+B.r+1e-9||d<Math.abs(A.r-B.r)-1e-9)return [];
+    const a=(A.r*A.r-B.r*B.r+d*d)/(2*d),h=Math.sqrt(Math.max(0,A.r*A.r-a*a));const mx=A.x+a*dx/d,my=A.y+a*dy/d;
+    return h<1e-9?[[mx,my]]:[[mx-h*dy/d,my+h*dx/d],[mx+h*dy/d,my-h*dx/d]];}
+  const igual=(A,B)=>A.t===B.t&&(A.t==='r'?(Math.abs(A.a-B.a)<EPS&&Math.abs(A.b-B.b)<EPS&&Math.abs(A.c-B.c)<EPS)||(Math.abs(A.a+B.a)<EPS&&Math.abs(A.b+B.b)<EPS&&Math.abs(A.c+B.c)<EPS):(Math.abs(A.x-B.x)<EPS&&Math.abs(A.y-B.y)<EPS&&Math.abs(A.r-B.r)<EPS));
+  function reconstruir(){
+    pts=[[0,0],[1,0]];const hechos=[];const def=objs;objs=[];
+    def.forEach(o=>{const O=o.t==='r'?recta(o.i,o.j):circ(o.i,o.j);
+      hechos.forEach(H=>inter(O,H).forEach(p=>{if(!pts.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<1e-7))pts.push(p);}));
+      hechos.push(O);objs.push(o);});
+    objsGeo=hechos;}
+  let objsGeo=[];
+  function agregar(t,i,j){
+    if(i===j){ultimo='Elige dos puntos distintos.';return false;}
+    if(objs.length>=MAXO){ultimo='Ya hay '+MAXO+' trazos: deshaz alguno o empieza de nuevo.';return false;}
+    const O=t==='r'?recta(i,j):circ(i,j);
+    if(objsGeo.some(H=>igual(H,O))){ultimo='Ese trazo ya está hecho.';return false;}
+    const antes=pts.length;objs.push({t:t,i:i,j:j});reconstruir();
+    const nuevos=pts.slice(antes);
+    ultimo=(t==='r'?'Recta ':'Círculo de centro ')+nom(i)+(t==='r'?'–':' por ')+nom(j)+'. '+(nuevos.length?'Puntos nuevos: '+nuevos.map((p,k)=>nom(antes+k)+' = ('+exacto(p[0])+', '+exacto(p[1])+')').join('; ')+'.':'No aparecen puntos nuevos.');
+    return true;}
+  const buscar=(x,y)=>{for(let k=0;k<pts.length;k++)if(Math.hypot(pts[k][0]-x,pts[k][1]-y)<1e-7)return k;throw new Error('punto no encontrado '+x+','+y);};
+  const R3=Math.sqrt(3);
+  const PRE={
+    'Punto medio (1/2)':()=>{agregar('r',0,1);agregar('c',0,1);agregar('c',1,0);agregar('r',buscar(.5,R3/2),buscar(.5,-R3/2));},
+    '√3':()=>{agregar('r',0,1);agregar('c',1,0);const D=buscar(2,0);agregar('c',0,D);agregar('c',D,0);},
+    '√2':()=>{agregar('r',0,1);agregar('c',1,0);const D=buscar(2,0);agregar('c',0,D);agregar('c',D,0);agregar('r',buscar(1,R3),buscar(1,-R3));agregar('c',0,buscar(1,1));},
+    'Razón áurea (1+√5)/2':()=>{agregar('r',0,1);agregar('c',1,0);const D=buscar(2,0);agregar('c',0,D);agregar('c',D,0);agregar('r',buscar(1,R3),buscar(1,-R3));
+      agregar('c',0,1);agregar('r',buscar(.5,R3/2),buscar(.5,-R3/2));agregar('c',buscar(.5,0),buscar(1,1));}};
+  const pa=$('#aa13a-pa'),pb=$('#aa13a-pb');
+  function listas(){[pa,pb].forEach((s,k)=>{s.innerHTML='';pts.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=nom(i)+' = ('+exacto(p[0])+', '+exacto(p[1])+')';s.appendChild(o);});s.value=Math.min(sel[k],pts.length-1);});}
+  const X0=-2.4,X1=3.4;let F0=null;
+  const dib=canvasWidget($('#aa13a-cv'),w=>w<520?0.95:0.62,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:X0,x1:X1,equal:true,etiqueta:coma});F0=F;
+    objsGeo.forEach(O=>{
+      F.clip();
+      if(O.t==='r'){const L=40,tx=-O.b,ty=O.a,px=O.a*O.c,py=O.b*O.c;ctx.beginPath();ctx.moveTo(F.X(px-L*tx),F.Y(py-L*ty));ctx.lineTo(F.X(px+L*tx),F.Y(py+L*ty));ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.stroke();}
+      else{ctx.beginPath();ctx.arc(F.X(O.x),F.Y(O.y),O.r*(F.X(1)-F.X(0)),0,Math.PI*2);ctx.strokeStyle=tok('--c-apl');ctx.lineWidth=2;ctx.stroke();}
+      ctx.restore();});
+    pts.forEach((p,i)=>{const x=F.X(p[0]),y=F.Y(p[1]);if(x<0||y<0||x>w||y>h)return;
+      const s=sel.indexOf(i)>=0;dot(ctx,x,y,s?tok('--warm'):(i<2?tok('--ink'):tok('--good')),s?7:5);
+      ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(nom(i),x+7,y-5);});
+  });
+  const cv=$('#aa13a-cv');
+  cv.addEventListener('pointerdown',ev=>{const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=-1,bd=1e9;
+    pts.forEach((p,i)=>{const d=Math.hypot(F0.X(p[0])-x,F0.Y(p[1])-y);if(d<bd){bd=d;best=i;}});
+    if(bd<24){if(sel.length>=2||sel.length===0)sel=[best];else if(sel[0]!==best)sel.push(best);else sel=[best];if(sel.length===2){pa.value=sel[0];pb.value=sel[1];}else{pa.value=best;}leer(false);}});
+  function leer(rec){
+    if(rec!==false)listas();
+    const L=[];
+    const nr=objs.filter(o=>o.t==='r').length,nc=objs.length-nr;
+    L.push('<span class="big">'+nr+' recta'+(nr===1?'':'s')+', '+nc+' círculo'+(nc===1?'':'s')+' y '+pts.length+' puntos.</span>');
+    if(ultimo)L.push('<span>'+ultimo+'</span>');
+    const vals=[];const add=v=>{const a=Math.abs(v);if(a>1e-9&&!vals.some(u=>Math.abs(u-a)<1e-7))vals.push(a);};
+    pts.forEach(p=>{add(p[0]);add(p[1]);});vals.sort((a,b)=>a-b);
+    L.push('<span class="ok">Longitudes que ya tienes (valores absolutos de las coordenadas): '+(vals.length?vals.slice(0,14).map(exacto).join(', ')+(vals.length>14?', …':''):'solo 1')+'.</span>');
+    L.push('<span>Cada intersección de círculos o de recta con círculo agrega a lo sumo una raíz cuadrada: todo lo que aparece sale de 0 y 1 con sumas, productos, cocientes y raíces cuadradas.</span>');
+    $('#aa13a-out').innerHTML=L.join('');dib();}
+  const rehacer=()=>{reconstruir();sel=sel.filter(i=>i<pts.length);if(sel.length<2)sel=[0,1];};
+  $('#aa13a-rec').addEventListener('click',()=>{if(agregar('r',+pa.value,+pb.value))sel=[+pa.value,+pb.value];leer();});
+  $('#aa13a-cir').addEventListener('click',()=>{if(agregar('c',+pa.value,+pb.value))sel=[+pa.value,+pb.value];leer();});
+  $('#aa13a-und').addEventListener('click',()=>{objs.pop();ultimo='Se deshizo el último trazo.';rehacer();leer();});
+  $('#aa13a-rst').addEventListener('click',()=>{objs=[];ultimo='';sel=[0,1];reconstruir();leer();});
+  pa.addEventListener('change',()=>{sel=[+pa.value,+pb.value];leer(false);});pb.addEventListener('change',()=>{sel=[+pa.value,+pb.value];leer(false);});
+  Object.keys(PRE).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.addEventListener('click',()=>{objs=[];ultimo='';reconstruir();PRE[k]();sel=[0,1];ultimo='Construcción «'+k+'» hecha en '+objs.length+' trazos. '+ultimo;leer();});$('#aa13a-pre').appendChild(b);});
+  reconstruir();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  /* Reconoce un número como racional o como (a + b√m)/q con m libre de cuadrados chico; si no, decimal. */
+  const MS=[2,3,5,6,7,10,11,13,14,15,17,19,21,22,23];
+  function exacto(v){
+    if(Math.abs(v)<1e-9)return '0';
+    const sg=v<0?'−':'';const w=Math.abs(v);
+    for(let q=1;q<=12;q++){const p=Math.round(w*q);if(Math.abs(p/q-w)<1e-9&&p>0)return sg+(q===1?String(p):p+'/'+q);}
+    for(let q=1;q<=8;q++)for(const m of MS)for(let a=-12;a<=12;a++)for(let b=-12;b<=12;b++){
+      if(b===0)continue;const val=(a+b*Math.sqrt(m))/q;
+      if(Math.abs(val-v)<1e-9){const raiz=(Math.abs(b)===1?'':String(Math.abs(b)))+'√'+m;
+        let t=a===0?(b<0?'−':'')+raiz:String(a).replace('-','−')+(b<0?' − ':' + ')+raiz;
+        if(q>1)t=(a===0?t:'('+t+')')+'/'+q;
+        return t;}}
+    return '≈ '+dec(v,4);}
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+
+  const U=[Math.cos(40*Math.PI/180),Math.sin(40*Math.PI/180)];
+  const cross=(p,q)=>p[0]*q[1]-p[1]*q[0];
+  let G=null;
+  function geometria(m,a,b){
+    const o=[0,0];
+    if(m==='p'){const E=[1,0],A=[a,0],B=[b*U[0],b*U[1]],d=[B[0]-E[0],B[1]-E[1]];
+      const s=cross(A,d)/cross(U,d);const P=[s*U[0],s*U[1]];
+      return {m:m,pts:{O:o,E:E,A:A,B:B,P:P},res:s,box:[-0.3,Math.max(1,a,P[0],B[0])+0.5,-0.4,Math.max(P[1],B[1])+0.5],
+        lin:[['E','B','--accent',false],['A','P','--c-apl',true]],rayos:[Math.max(1,a)+0.4,Math.max(b,s)+0.4],lab:{E:'1',A:'a',B:'b',P:'a·b'}};}
+    if(m==='c'){const B=[b,0],A=[a,0],E=[U[0],U[1]],d=[E[0]-B[0],E[1]-B[1]];
+      const s=cross([A[0],A[1]],d)/cross(U,d);const P=[s*U[0],s*U[1]];
+      return {m:m,pts:{O:o,B:B,A:A,E:E,P:P},res:s,box:[-0.3,Math.max(a,b,P[0])+0.5,-0.4,Math.max(E[1],P[1])+0.5],
+        lin:[['B','E','--accent',false],['A','P','--c-apl',true]],rayos:[Math.max(a,b)+0.4,Math.max(1,s)+0.4],lab:{B:'b',A:'a',E:'1',P:'a/b'}};}
+    const R=(1+a)/2,Y=[1,0],Z=[1+a,0],W=[1,Math.sqrt(R*R-(1-R)*(1-R))];
+    return {m:m,pts:{O:o,Y:Y,Z:Z,W:W},res:W[1],box:[-0.3,1+a+0.3,-0.4,R+0.4],lab:{O:'0',Y:'1',Z:'1 + a',W:'√a'},R:R};}
+  const dib=canvasWidget($('#aa13c-cv'),w=>w<520?0.95:0.6,(ctx,w,h)=>{
+    if(!G)return;ctx.clearRect(0,0,w,h);const [x0,x1,y0,y1]=G.box;const sc=Math.min((w-44)/(x1-x0),(h-40)/(y1-y0));
+    const X=x=>22+(x-x0)*sc,Y=y=>h-20-(y-y0)*sc;
+    const ln=(p,q,col,lw,dash)=>{ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[1]));ctx.lineTo(X(q[0]),Y(q[1]));ctx.strokeStyle=tok(col);ctx.lineWidth=lw;ctx.setLineDash(dash?[6,5]:[]);ctx.stroke();ctx.setLineDash([]);};
+    const nm=(t,p,dx,dy,col)=>{ctx.fillStyle=col?tok(col):tok('--ink');ctx.font='700 13px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,X(p[0])+dx,Y(p[1])+dy);};
+    const P=G.pts;
+    if(G.m==='r'){
+      ln([-0.1,0],[G.pts.Z[0]+0.1,0],'--muted',1.6);
+      ctx.beginPath();ctx.arc(X(G.R),Y(0),G.R*sc,Math.PI,0);ctx.strokeStyle=tok('--c-apl');ctx.lineWidth=2.2;ctx.stroke();
+      ln(P.Y,P.W,'--good',3);ln(P.O,P.W,'--accent',1.4,true);ln(P.W,P.Z,'--accent',1.4,true);
+      const k=0.12;ctx.beginPath();ctx.moveTo(X(1+k),Y(0));ctx.lineTo(X(1+k),Y(k));ctx.lineTo(X(1),Y(k));ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.2;ctx.stroke();
+      ['O','Y','Z'].forEach(t=>{dot(ctx,X(P[t][0]),Y(P[t][1]),tok('--ink'),4.5);nm(G.lab[t],P[t],0,16);});
+      dot(ctx,X(P.W[0]),Y(P.W[1]),tok('--good'),6.5);nm(G.lab.W,P.W,16,-4,'--good');
+      return;}
+    ln(P.O,[G.rayos[0],0],'--muted',1.6);ln(P.O,[G.rayos[1]*U[0],G.rayos[1]*U[1]],'--muted',1.6);
+    G.lin.forEach(([p,q,c,d])=>ln(P[p],P[q],c,d?2.4:2.2,d));
+    dot(ctx,X(0),Y(0),tok('--ink'),4.5);nm('O',P.O,-12,12);
+    Object.keys(G.lab).forEach(t=>{const onx=P[t][1]===0;const res=t==='P';
+      dot(ctx,X(P[t][0]),Y(P[t][1]),res?tok('--good'):tok('--ink'),res?6.5:4.5);
+      nm(G.lab[t],P[t],onx?0:(res?18:-14),onx?16:(res?-4:-2),res?'--good':null);});
+  });
+  const sa=$('#aa13c-a'),sb=$('#aa13c-b'),sm=$('#aa13c-m');
+  const fraccion=(n,d)=>{const f=fr(n,d);return f.d===1?f.s():f.s();};
+  function leer(){
+    const A=+sa.value,B=+sb.value,m=sm.value;sb.disabled=m==='r';
+    $('#aa13c-a-o').textContent=dec(A/10,1);$('#aa13c-b-o').textContent=m==='r'?'(no se usa)':dec(B/10,1);
+    const a=A/10,b=B/10;G=geometria(m,a,b);
+    const fa=fr(A,10),fb=fr(B,10),L=[];
+    if(m==='p'){const e=fa.mul(fb);
+      L.push('<span class="big">a·b = '+fa.s()+' · '+fb.s()+' = '+e.s()+' = '+dec(e.v(),4)+'</span>');
+      L.push('<span>Medido en el dibujo: OP = '+dec(G.res,4)+'. Por semejanza de los triángulos OEB y OAP: OP / OB = OA / OE, es decir OP / b = a / 1, así que OP = a·b.</span>');
+      L.push('<span class="ok">'+(Math.abs(G.res-e.v())<1e-9?'La longitud construida coincide con a·b.':'No coincide.')+' Para construirlo bastó una recta, una paralela y los dos rayos.</span>');}
+    if(m==='c'){const e=fa.div(fb);
+      L.push('<span class="big">a / b = '+fa.s()+' / '+fb.s()+' = '+e.s()+(e.d===1?'':' ≈ '+dec(e.v(),4))+'</span>');
+      L.push('<span>Medido en el dibujo: OP = '+dec(G.res,4)+'. Por semejanza de los triángulos OBE y OAP: OP / OE = OA / OB, es decir OP / 1 = a / b.</span>');
+      L.push('<span class="ok">'+(Math.abs(G.res-e.v())<1e-9?'La longitud construida coincide con a / b.':'No coincide.')+' El cociente sale con los mismos trazos que el producto, cambiando de lugar b y 1.</span>');}
+    if(m==='r'){const q=Math.sqrt(a);
+      L.push('<span class="big">√a = √'+fa.s()+' ≈ '+dec(q,4)+'</span>');
+      L.push('<span>Medido en el dibujo: la altura en el punto 1 del semicírculo de diámetro 1 + a mide '+dec(G.res,4)+'. El triángulo de diámetro 1 + a y vértice en la altura es rectángulo (Tales), y en él la altura al cuadrado es el producto de los dos trozos: altura² = 1 · a.</span>');
+      L.push('<span class="ok">'+(Math.abs(G.res-q)<1e-9?'La altura construida coincide con √a: '+dec(G.res*G.res,4)+' = '+dec(a,1)+'.':'No coincide.')+'</span>');}
+    L.push('<span>Con suma, resta, producto, cociente y raíz cuadrada se obtienen todos los números construibles: forman un cuerpo cerrado bajo raíces cuadradas.</span>');
+    $('#aa13c-out').innerHTML=L.join('');dib();}
+  [sa,sb,sm].forEach(e=>e.addEventListener('input',leer));sm.addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  /* Reconoce un número como racional o como (a + b√m)/q con m libre de cuadrados chico; si no, decimal. */
+  const MS=[2,3,5,6,7,10,11,13,14,15,17,19,21,22,23];
+  function exacto(v){
+    if(Math.abs(v)<1e-9)return '0';
+    const sg=v<0?'−':'';const w=Math.abs(v);
+    for(let q=1;q<=12;q++){const p=Math.round(w*q);if(Math.abs(p/q-w)<1e-9&&p>0)return sg+(q===1?String(p):p+'/'+q);}
+    for(let q=1;q<=8;q++)for(const m of MS)for(let a=-12;a<=12;a++)for(let b=-12;b<=12;b++){
+      if(b===0)continue;const val=(a+b*Math.sqrt(m))/q;
+      if(Math.abs(val-v)<1e-9){const raiz=(Math.abs(b)===1?'':String(Math.abs(b)))+'√'+m;
+        let t=a===0?(b<0?'−':'')+raiz:String(a).replace('-','−')+(b<0?' − ':' + ')+raiz;
+        if(q>1)t=(a===0?t:'('+t+')')+'/'+q;
+        return t;}}
+    return '≈ '+dec(v,4);}
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+
+  /* Elementos de ℚ(√p₁,…,√pₖ): {clave libre de cuadrados: Fr}. Aritmética exacta. */
+  const clean=a=>{for(const k in a)if(a[k].z())delete a[k];return a;};
+  const sum=(a,b)=>{const r={};for(const k in a)r[k]=a[k];for(const k in b)r[k]=(r[k]||fr(0)).add(b[k]);return clean(r);};
+  const neg=a=>{const r={};for(const k in a)r[k]=a[k].neg();return r;};
+  const mulE=(a,b)=>{const r={};for(const k1 in a)for(const k2 in b){const s1=+k1,s2=+k2,g=gcd(s1,s2),s=s1*s2/(g*g);const c=a[k1].mul(b[k2]).mul(fr(g));r[s]=(r[s]||fr(0)).add(c);}return clean(r);};
+  const rac=f=>f.z()?{}:{1:f};
+  const primosDe=k=>{const P=[];let m=k;for(let p=2;p*p<=m;p++){if(m%p===0){P.push(p);while(m%p===0)m/=p;}}if(m>1)P.push(m);return P;};
+  const primos=a=>{const S=new Set();for(const k in a)primosDe(+k).forEach(p=>S.add(p));return [...S].sort((x,y)=>x-y);};
+  const flip=(a,S)=>{const r={};for(const k in a){const pk=primosDe(+k);const c=pk.filter(p=>S.includes(p)).length;r[k]=c%2?a[k].neg():a[k];}return r;};
+  const esCero=a=>Object.keys(a).length===0;
+  function inv(a){const P=primos(a);if(!P.length){const c=a[1];return rac(fr(1).div(c));}
+    const cj=flip(a,[P[0]]);const n=mulE(a,cj);return mulE(cj,inv(n));}
+  const val=a=>{let s=0;for(const k in a)s+=a[k].v()*Math.sqrt(+k);return s;};
+  const sqrtRac=f=>{let m=f.n*f.d,k=1;for(let i=2;i*i<=m;i++)while(m%(i*i)===0){m/=i*i;k*=i;}
+    return clean({[m]:fr(k,f.d)});};
+  const clave=a=>Object.keys(a).sort((x,y)=>x-y).map(k=>k+':'+a[k].s()).join('|');
+  const conjugados=a=>{const P=primos(a),N=1<<P.length,vistos=new Map();
+    for(let m=0;m<N;m++){const S=P.filter((_,i)=>m&(1<<i));const c=flip(a,S);vistos.set(clave(c),c);}
+    return [...vistos.values()];};
+  const mcm=(a,b)=>a/gcd(a,b)*b;
+  function minimal(a){const C=conjugados(a);let Pn=[rac(fr(1))];
+    C.forEach(b=>{const nb=neg(b),R=new Array(Pn.length+1).fill(null).map(()=>({}));Pn.forEach((c,i)=>{R[i+1]=sum(R[i+1],c);R[i]=sum(R[i],mulE(c,nb));});Pn=R;});
+    const co=Pn.map(c=>{const ks=Object.keys(c);if(ks.length===0)return fr(0);if(ks.length===1&&ks[0]==='1')return c[1];return null;});
+    if(co.some(c=>c===null))return null;
+    let L=1;co.forEach(c=>{L=mcm(L,c.d);});const ent=co.map(c=>c.n*(L/c.d));return ent;}
+  const polS=ent=>{const t=[];for(let i=ent.length-1;i>=0;i--){const c=ent[i];if(!c)continue;const ab=Math.abs(c);const x=i===0?'':(i===1?'x':'x'+sup(i));const num=(ab===1&&i>0)?'':String(ab);
+    t.push({neg:c<0,s:num+x});}
+    return t.map((u,j)=>(j===0?(u.neg?'−':''):(u.neg?' − ':' + '))+u.s).join('');};
+  const exprE=a=>{const ks=Object.keys(a).sort((x,y)=>x-y);if(!ks.length)return '0';
+    let L=1;ks.forEach(k=>{L=mcm(L,a[k].d);});
+    const term=(k,first)=>{const c=a[k].mul(fr(L));const n=c.n;const ab=Math.abs(n);let t;
+      if(+k===1)t=String(ab);else t=(ab===1?'':String(ab))+'√'+k;
+      return (first?(n<0?'−':''):(n<0?' − ':' + '))+t;};
+    const body=ks.map((k,i)=>term(k,i===0)).join('');
+    return L===1?body:(ks.length>1?'('+body+')':body)+'/'+L;};
+  let nums=[],raizCub=false;
+  const un={1:fr(1)};
+  const reiniciar=()=>{nums=[{e:un,txt:'1'}];};
+  const sx=$('#aa13d-x'),sy=$('#aa13d-y');
+  function opciones(){[sx,sy].forEach((s,j)=>{const v=s.value;s.innerHTML='';nums.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent='n'+(i+1)+' = '+exprE(n.e);s.appendChild(o);});if(v!==''&&+v<nums.length)s.value=v;else s.value=Math.max(0,nums.length-1-j);});}
+  function agregar(e,aviso){if(nums.length>=14){return 'Ya hay 14 números: empieza de nuevo para seguir.';}
+    if(esCero(e)){nums.push({e:e,txt:'0'});return aviso||'';}
+    if(primos(e).length>4)return 'Esto llevaría a más de cuatro raíces independientes: el laboratorio llega hasta ℚ(√p₁,…,√p₄).';
+    nums.push({e:e,txt:exprE(e)});return aviso||'';}
+  let msg='';
+  function calcular(){
+    const op=$('#aa13d-op').value,x=nums[+sx.value],y=nums[+sy.value];if(!x)return;
+    let e=null;
+    if(op==='+')e=sum(x.e,y.e);else if(op==='-')e=sum(x.e,neg(y.e));else if(op==='*')e=mulE(x.e,y.e);
+    else if(op==='/'){if(esCero(y.e)){msg='No se puede dividir entre 0.';return;}e=mulE(x.e,inv(y.e));}
+    else{const ks=Object.keys(x.e);if(ks.length>1||(ks.length===1&&ks[0]!=='1')||(ks.length===0)){msg='Aquí la raíz se toma de números racionales positivos. (√(1+√2) también es construible y de grado 4: se ve en los ejercicios.)';return;}
+      const f=x.e[1];if(f.n<=0){msg='La raíz cuadrada de un número no positivo no es un número real construible.';return;}e=sqrtRac(f);}
+    msg=agregar(e,'');}
+  function leer(){
+    opciones();
+    const tb=$('#aa13d-tab').querySelector('tbody');tb.innerHTML='';
+    nums.forEach((n,i)=>{const d=esCero(n.e)?1:conjugados(n.e).length;const tr=document.createElement('tr');
+      tr.innerHTML='<td>n'+(i+1)+'</td><td>'+exprE(n.e)+'</td><td>'+dec(val(n.e),5)+'</td><td class="aa13d-g">'+d+'</td>';tb.appendChild(tr);});
+    const L=[],ult=nums[nums.length-1],d=esCero(ult.e)?1:conjugados(ult.e).length,P=primos(ult.e);
+    if(msg)L.push('<span class="warn">'+msg+'</span>');
+    L.push('<span class="big">n'+nums.length+' = '+exprE(ult.e)+' ≈ '+dec(val(ult.e),5)+':  grado '+d+(d===1?' (es racional)':'')+'.</span>');
+    if(d>1){const ent=minimal(ult.e);
+      L.push('<span>Conjugados (cambiando el signo de las raíces '+P.map(p=>'√'+p).join(', ')+'): '+conjugados(ult.e).map(c=>dec(val(c),4)).join(';  ')+'. Hay '+d+' distintos, así que el polinomio minimal tiene grado '+d+': '+(ent?'<b>'+polS(ent)+'</b>':'?')+'.</span>');}
+    const t=P.length;
+    L.push('<span>'+(t?'Este número está en ℚ('+P.map(p=>'√'+p).join(', ')+'), una torre de '+t+(t===1?' extensión cuadrática':' extensiones cuadráticas')+', de grado 2<sup>'+t+'</sup> = '+Math.pow(2,t)+' sobre ℚ. El grado '+d+' divide a '+Math.pow(2,t)+', como dice la ley de la torre.':'Es un racional: grado 1 = 2⁰.')+'</span>');
+    L.push('<span class="'+(nums.every(n=>{const k=esCero(n.e)?1:conjugados(n.e).length;return (k&(k-1))===0;})?'ok':'warn')+'">Todos los grados de la tabla: '+nums.map(n=>esCero(n.e)?1:conjugados(n.e).length).join(', ')+'. '+(nums.every(n=>{const k=esCero(n.e)?1:conjugados(n.e).length;return (k&(k-1))===0;})?'Siempre una potencia de 2.':'')+'</span>');
+    if(raizCub)L.push('<span class="warn">∛2 es raíz de x³ − 2, irreducible (Eisenstein con p = 2), de grado 3. Ningún número de la tabla, ni ninguno que se pueda construir, tiene grado 3: 3 no es potencia de 2. Por eso no se puede duplicar el cubo.</span>');
+    $('#aa13d-out').innerHTML=L.join('');dib();}
+  const dib=canvasWidget($('#aa13d-cv'),w=>w<520?0.85:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const ds=nums.map(n=>esCero(n.e)?1:conjugados(n.e).length);const barras=ds.map((g,i)=>({g:g,c:tok('--accent'),n:'n'+(i+1)}));
+    if(raizCub)barras.push({g:3,c:tok('--warm'),n:'∛2'});
+    const gm=Math.max.apply(null,barras.map(b=>b.g).concat([8])),top=Math.log2(gm)+0.6;
+    const l=34,b=26,t=14,r=10,pw=w-l-r,ph=h-t-b;const Y=g=>t+ph-(Math.log2(g)+0.3)/(top+0.3)*ph;
+    ctx.font='11px '+tok('--f-mono');ctx.textBaseline='middle';
+    [1,2,4,8,16,32].filter(g=>g<=gm*1.01).forEach(g=>{ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(l,Y(g));ctx.lineTo(w-r,Y(g));ctx.stroke();ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText(String(g),l-5,Y(g));});
+    const bw=Math.min(34,pw/Math.max(barras.length,1)*0.7),paso=pw/Math.max(barras.length,1);
+    barras.forEach((bb,i)=>{const x=l+paso*(i+0.5);ctx.fillStyle=bb.c;ctx.fillRect(x-bw/2,Y(bb.g),bw,Y(0.75)-Y(bb.g));
+      ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.fillText(String(bb.g),x,Y(bb.g)-8);ctx.fillStyle=tok('--muted');ctx.fillText(bb.n,x,h-10);});
+    ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.fillText('grado (escala de potencias de 2)',l,9);});
+  $('#aa13d-go').addEventListener('click',()=>{calcular();leer();});
+  $('#aa13d-ent').addEventListener('click',()=>{const n=Math.round(parseFloat($('#aa13d-n').value));if(!Number.isFinite(n)){msg='Escribe un entero.';}else msg=agregar(rac(fr(n)),'');leer();});
+  $('#aa13d-op').addEventListener('change',()=>{sy.disabled=$('#aa13d-op').value==='r';});
+  $('#aa13d-rst').addEventListener('click',()=>{reiniciar();msg='';leer();});
+  $('#aa13d-cub').addEventListener('change',()=>{raizCub=$('#aa13d-cub').checked;leer();});
+  $('#aa13d-ej1').addEventListener('click',()=>{reiniciar();msg='';[2,3].forEach(k=>{agregar(rac(fr(k)),'');agregar(sqrtRac(fr(k)),'');});
+    const i2=nums.findIndex(n=>exprE(n.e)==='√2'),i3=nums.findIndex(n=>exprE(n.e)==='√3');agregar(sum(nums[i2].e,nums[i3].e),'');leer();});
+  $('#aa13d-ej2').addEventListener('click',()=>{reiniciar();msg='';agregar(rac(fr(5)),'');const s5=sqrtRac(fr(5));agregar(s5,'');agregar(sum(rac(fr(1)),s5),'');agregar(mulE(nums[nums.length-1].e,rac(fr(1,2))),'');leer();});
+  reiniciar();$('#aa13d-ej1').click();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,hexRgb,arrow,seg}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  /* Reconoce un número como racional o como (a + b√m)/q con m libre de cuadrados chico; si no, decimal. */
+  const MS=[2,3,5,6,7,10,11,13,14,15,17,19,21,22,23];
+  function exacto(v){
+    if(Math.abs(v)<1e-9)return '0';
+    const sg=v<0?'−':'';const w=Math.abs(v);
+    for(let q=1;q<=12;q++){const p=Math.round(w*q);if(Math.abs(p/q-w)<1e-9&&p>0)return sg+(q===1?String(p):p+'/'+q);}
+    for(let q=1;q<=8;q++)for(const m of MS)for(let a=-12;a<=12;a++)for(let b=-12;b<=12;b++){
+      if(b===0)continue;const val=(a+b*Math.sqrt(m))/q;
+      if(Math.abs(val-v)<1e-9){const raiz=(Math.abs(b)===1?'':String(Math.abs(b)))+'√'+m;
+        let t=a===0?(b<0?'−':'')+raiz:String(a).replace('-','−')+(b<0?' − ':' + ')+raiz;
+        if(q>1)t=(a===0?t:'('+t+')')+'/'+q;
+        return t;}}
+    return '≈ '+dec(v,4);}
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>String(n).split('').map(c=>SUPD[+c]).join('');
+
+  const colorDe=r=>tok(r.kind==='rat'?'--good':r.kind==='quad'?'--c-apl':'--accent');
+  const divisores=n=>{n=Math.abs(n);const d=[];for(let i=1;i<=n;i++)if(n%i===0)d.push(i);return d;};
+  let A=1,B=2,roots=[],rat=[];
+  const polStr=(a3,a1,a0)=>{const t=[];const cf=(c,x)=>{const ab=Math.abs(c);return {neg:c<0,s:(ab===1&&x?'':String(ab))+x};};
+    [[a3,'x³'],[a1,'x'],[a0,'']].forEach(([c,x])=>{if(c)t.push(cf(c,x));});
+    return t.map((u,j)=>(j===0?(u.neg?'−':''):(u.neg?' − ':' + '))+u.s).join('');};
+  const dibG=canvasWidget($('#aa13e-g'),w=>w<520?0.9:0.8,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-1.3,x1:1.3,y0:-1.5,y1:1.5,etiqueta:coma});const c=A/B;
+    seg(ctx,F,x=>4*x*x*x-3*x,-1.3,1.3,tok('--accent'),2.6);
+    F.clip();ctx.beginPath();ctx.moveTo(F.X(-1.3),F.Y(c));ctx.lineTo(F.X(1.3),F.Y(c));ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    roots.forEach((r,k)=>{dot(ctx,F.X(r.x),F.Y(c),colorDe(r),7);
+      ctx.fillStyle=tok('--ink');ctx.font='600 11px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(dec(r.x,3),F.X(r.x),F.Y(c)-10);});});
+  const dibC=canvasWidget($('#aa13e-c'),w=>w<520?0.9:0.8,(ctx,w,h)=>{
+    const cx=w/2,cy=h/2,R=Math.min(w,h)/2-44;const th=Math.acos(Math.max(-1,Math.min(1,A/B)));
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-R-8,cy);ctx.lineTo(cx+R+8,cy);ctx.moveTo(cx,cy-R-8);ctx.lineTo(cx,cy+R+8);ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.stroke();
+    const P=a=>[cx+R*Math.cos(a),cy-R*Math.sin(a)];
+    // ángulo θ
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R*0.3,0,-th,true);ctx.closePath();ctx.fillStyle=rgba('--warm',.2);ctx.fill();
+    let p=P(th);arrow(ctx,cx,cy,p[0],p[1],tok('--warm'),3);
+    roots.forEach(r=>{const q=P(r.ang);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=colorDe(r);ctx.lineWidth=2.2;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);dot(ctx,q[0],q[1],colorDe(r),5.5);
+      ctx.fillStyle=tok('--ink');ctx.font='600 11px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';const t=P(r.ang);const tx=dec(r.ang*180/Math.PI,1)+'°',tw=ctx.measureText(tx).width/2+4;ctx.fillText(tx,Math.max(tw,Math.min(w-tw,cx+(t[0]-cx)*1.17)),Math.max(10,Math.min(h-10,cy+(t[1]-cy)*1.17)));});
+    ctx.fillStyle=tok('--warm');ctx.font='700 12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';const tt='θ = '+dec(th*180/Math.PI,1)+'°',twt=ctx.measureText(tt).width/2+4;ctx.fillText(tt,Math.max(twt,Math.min(w-twt,cx+(p[0]-cx)*1.22)),Math.max(10,Math.min(h-10,cy+(p[1]-cy)*1.22)));});
+  function leer(){
+    A=Math.round(parseFloat($('#aa13e-a').value));B=Math.round(parseFloat($('#aa13e-b').value));
+    const L=[];
+    if(!Number.isFinite(A)||!Number.isFinite(B)||B<1||Math.abs(A)>B){$('#aa13e-out').innerHTML='<span class="warn">Escribe a / b con b ≥ 1 y |a| ≤ b (es un coseno).</span>';A=1;B=2;return;}
+    const g=gcd(A,B);A/=g;B/=g;
+    const th=Math.acos(A/B);
+    roots=[0,1,2].map(k=>{const ang=(th+2*Math.PI*k)/3;return {x:Math.cos(ang),ang:ang,kind:'cub',k:k};});
+    // raíces racionales: 4b x³ − 3b x − a = 0
+    const a3=4*B,a1=-3*B,a0=-A;const racionales=[];
+    const cand=[];divisores(a0===0?1:a0).forEach(p=>divisores(a3).forEach(q=>{if(gcd(p,q)===1){cand.push([p,q]);cand.push([-p,q]);}}));
+    if(a0===0)cand.push([0,1]);
+    cand.forEach(([p,q])=>{if(a3*p*p*p+a1*p*q*q+a0*q*q*q===0&&!racionales.some(r=>r[0]===p&&r[1]===q))racionales.push([p,q]);});
+    if(racionales.length)roots.forEach(r=>{r.kind='quad';});
+    racionales.forEach(([p,q])=>{roots.forEach(r=>{if(Math.abs(r.x-p/q)<1e-9)r.kind='rat';});});
+    const ang=Math.round(th*180/Math.PI*10)/10;
+    L.push('<span class="big">cos θ = '+(B===1?String(A).replace('-','−'):fr(A,B).s())+'  (θ ≈ '+dec(th*180/Math.PI,2)+'°).  Cúbico de cos(θ/3): '+polStr(a3,a1,a0)+' = 0.</span>');
+    L.push('<span>Las tres raíces son cos '+dec(th*60/Math.PI,2)+'°, cos '+dec((th*180/Math.PI+360)/3,2)+'° y cos '+dec((th*180/Math.PI+720)/3,2)+'°: '+roots.map(r=>dec(r.x,4)).join(';  ')+'.</span>');
+    const cn=a0===0?[0]:null;
+    L.push('<span>Raíces racionales posibles (± p/q con p | '+Math.abs(a0)+(a0===0?' (el término constante es 0: la raíz 0 siempre sirve)':'')+' y q | '+a3+'): '+(a0===0?'0, ':'')+[...new Set(cand.filter(c=>c[0]>0).map(c=>c[0]+(c[1]===1?'':'/'+c[1])))].slice(0,14).map(s=>'±'+s).join(', ')+(cand.length>28?', …':'')+'.</span>');
+    if(racionales.length){
+      const r=racionales[0],rv=fr(r[0],r[1]);
+      // división sintética (x − r)
+      const q2=fr(a3),q1=fr(0).add(rv.mul(q2)),q0=fr(a1).add(rv.mul(q1)),rem=fr(a0).add(rv.mul(q0));
+      L.push('<span class="ok">Raíz racional: x = '+rv.s()+'. El cúbico se factoriza: ('+(rv.z()?'x':'x '+(rv.n<0?'+ ':'− ')+fr(Math.abs(rv.n),rv.d).s())+')('+q2.s()+'x² '+(q1.n<0?'− ':'+ ')+fr(Math.abs(q1.n),q1.d).s()+'x '+(q0.n<0?'− ':'+ ')+fr(Math.abs(q0.n),q0.d).s()+'), con resto '+rem.s()+'.</span>');
+      const D=q1.mul(q1).sub(fr(4).mul(q2).mul(q0));
+      L.push('<span class="ok">Como el cúbico es reducible, el resto es una ecuación cuadrática (discriminante '+D.s()+'): sus raíces están en una extensión de grado a lo sumo 2 y las tres raíces, entre ellas cos(θ/3), son construibles. <b>θ se triseca con regla y compás.</b></span>');
+    }else{
+      L.push('<span class="warn">Ninguna de esas candidatas es raíz: el cúbico no tiene raíz racional, y un cúbico sin raíces en ℚ es irreducible. Entonces cos(θ/3) tiene grado 3 sobre ℚ, que no es potencia de 2, y no es construible. <b>θ no se puede trisecar con regla y compás.</b></span>');
+      if(A===1&&B===2)L.push('<span>Es el caso de 60°: 8x³ − 6x − 1 = 0, el minimal de cos 20°. Por eso un ángulo de 20° no se construye.</span>');}
+    $('#aa13e-out').innerHTML=L.join('');dibG();dibC();}
+  const pre=$('#aa13e-pre');
+  pre.addEventListener('change',()=>{if(pre.value!=='otro'){const [a,b]=pre.value.split(',').map(Number);$('#aa13e-a').value=a;$('#aa13e-b').value=b;}leer();});
+  ['#aa13e-a','#aa13e-b'].forEach(s=>$(s).addEventListener('input',()=>{pre.value='otro';leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,hexRgb,arrow}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  /* Reconoce un número como racional o como (a + b√m)/q con m libre de cuadrados chico; si no, decimal. */
+  const MS=[2,3,5,6,7,10,11,13,14,15,17,19,21,22,23];
+  function exacto(v){
+    if(Math.abs(v)<1e-9)return '0';
+    const sg=v<0?'−':'';const w=Math.abs(v);
+    for(let q=1;q<=12;q++){const p=Math.round(w*q);if(Math.abs(p/q-w)<1e-9&&p>0)return sg+(q===1?String(p):p+'/'+q);}
+    for(let q=1;q<=8;q++)for(const m of MS)for(let a=-12;a<=12;a++)for(let b=-12;b<=12;b++){
+      if(b===0)continue;const val=(a+b*Math.sqrt(m))/q;
+      if(Math.abs(val-v)<1e-9){const raiz=(Math.abs(b)===1?'':String(Math.abs(b)))+'√'+m;
+        let t=a===0?(b<0?'−':'')+raiz:String(a).replace('-','−')+(b<0?' − ':' + ')+raiz;
+        if(q>1)t=(a===0?t:'('+t+')')+'/'+q;
+        return t;}}
+    return '≈ '+dec(v,4);}
+
+  const raiz=(s,p)=>{const D=Math.sqrt(s*s-4*p);return [(s+D)/2,(s-D)/2];};
+  const e=raiz(-1,-4);                       // η0, η1
+  const g02=raiz(e[0],-1),g13=raiz(e[1],-1); // γ0, γ2 ; γ1, γ3
+  const g0=g02[0],g2=g02[1],g1=g13[0],g3=g13[1];
+  const fin=raiz(g0,g1);                     // 2cos(2π/17), 2cos(26π/17)
+  const c1=fin[0]/2;
+  const PASOS=[
+    {t:'Qué se quiere',eq:null},
+    {t:'Paso 1',eq:[[-1,-4,'η']],s:'x² + x − 4 = 0',raices:[['η₀',e[0]],['η₁',e[1]]],ex:'(−1 ± √17)/2'},
+    {t:'Paso 2',eq:[[e[0],-1,'γ'],[e[1],-1,'γ']],s:'x² − η·x − 1 = 0, con η = η₀ y con η = η₁',raices:[['γ₀',g0],['γ₂',g2],['γ₁',g1],['γ₃',g3]],ex:''},
+    {t:'Paso 3',eq:[[g0,g1,'c']],s:'x² − γ₀·x + γ₁ = 0',raices:[['2cos(2π/17)',fin[0]],['otra raíz',fin[1]]],ex:''},
+    {t:'Paso 4',eq:null},{t:'Paso 5',eq:null}];
+  let paso=0;
+  const sl=$('#aa13b-p');
+  const dib=canvasWidget($('#aa13b-cv'),w=>w<520?0.95:0.7,(ctx,w,h)=>{
+    const cir=paso>=4;
+    const F=cir?frame(ctx,w,h,{x0:-1.5,x1:1.5,equal:true,etiqueta:coma}):paso===1?frame(ctx,w,h,{x0:-4.5,x1:4.5,cy:-1.6,equal:true,etiqueta:coma}):frame(ctx,w,h,{x0:-3.6,x1:3.6,equal:true,etiqueta:coma});
+    const linea=(x0,y0,x1,y1,col,lw,dash)=>{ctx.beginPath();ctx.moveTo(F.X(x0),F.Y(y0));ctx.lineTo(F.X(x1),F.Y(y1));ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);};
+    const rot=(t,x,y,col,al)=>{ctx.fillStyle=col;ctx.font='600 12px '+tok('--f-body');ctx.textAlign=al||'center';ctx.textBaseline='bottom';ctx.fillText(t,F.X(x),F.Y(y)-8);};
+    if(!cir){
+      // acumulados: raíces de los pasos anteriores sobre el eje
+      const hasta=paso;
+      PASOS.forEach((P,k)=>{if(k<1||k>hasta||!P.eq)return;
+        if(k===hasta)P.eq.forEach(([s,p])=>{const cx=s/2,cy=(1+p)/2,r=Math.hypot(s/2,(1-p)/2);
+          F.clip();ctx.beginPath();ctx.arc(F.X(cx),F.Y(cy),r*(F.X(1)-F.X(0)),0,Math.PI*2);ctx.strokeStyle=tok('--c-apl');ctx.lineWidth=2.4;ctx.stroke();ctx.restore();
+          linea(0,1,s,p,tok('--c-apl'),1.5,[5,4]);dot(ctx,F.X(0),F.Y(1),tok('--warm'),5);dot(ctx,F.X(s),F.Y(p),tok('--warm'),5);
+          rot('(0, 1)',0,1,tok('--warm'),'right');rot('(s, p)',s,p,tok('--warm'),'left');});
+        P.raices.forEach(([n,v],i)=>{dot(ctx,F.X(v),F.Y(0),tok('--good'),k===hasta?6.5:4.5);if(k===hasta){rot(n,v,0.0,tok('--good'));}});});
+      if(paso===0){linea(-3.6,0,3.6,0,tok('--muted'),1);ctx.fillStyle=tok('--muted');ctx.font='13px '+tok('--f-body');ctx.textAlign='center';ctx.fillText('Se parte de la circunferencia de radio 1 y se quiere cos(2π/17) sobre el eje',w/2,24);
+        ctx.beginPath();ctx.arc(F.X(0),F.Y(0),F.X(1)-F.X(0),0,Math.PI*2);ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.4;ctx.stroke();dot(ctx,F.X(1),F.Y(0),tok('--ink'),5);dot(ctx,F.X(0),F.Y(0),tok('--ink'),5);rot('O',0,0,tok('--ink'));rot('U',1,0,tok('--ink'));}
+    }else{
+      ctx.beginPath();ctx.arc(F.X(0),F.Y(0),F.X(1)-F.X(0),0,Math.PI*2);ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.4;ctx.stroke();
+      const th=2*Math.PI/17,vx=c1,vy=Math.sin(th);
+      linea(c1,-1.3,c1,1.3,tok('--c-apl'),1.6,[5,4]);dot(ctx,F.X(c1),F.Y(0),tok('--good'),5);rot('cos(2π/17)',c1,0,tok('--good'));
+      if(paso===4){dot(ctx,F.X(vx),F.Y(vy),tok('--warm'),6);rot('V₁',vx,vy+0.02,tok('--warm'));
+        linea(0,0,vx,vy,tok('--warm'),1.5);linea(0,0,1,0,tok('--muted'),1.5);}
+      if(paso>=5){const P=[];for(let k=0;k<17;k++)P.push([Math.cos(k*th),Math.sin(k*th)]);
+        ctx.beginPath();P.forEach((p,k)=>k?ctx.lineTo(F.X(p[0]),F.Y(p[1])):ctx.moveTo(F.X(p[0]),F.Y(p[1])));ctx.closePath();ctx.fillStyle=rgba('--accent',.12);ctx.fill();ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.2;ctx.stroke();
+        P.forEach((p,k)=>dot(ctx,F.X(p[0]),F.Y(p[1]),k<2?tok('--warm'):tok('--good'),k<2?6:4.5));}
+      dot(ctx,F.X(0),F.Y(0),tok('--ink'),4);dot(ctx,F.X(1),F.Y(0),tok('--ink'),5);}
+  });
+  function leer(){
+    paso=+sl.value;$('#aa13b-p-o').textContent=paso+' de 5';
+    $('#aa13b-ant').disabled=paso===0;$('#aa13b-sig').disabled=paso===5;
+    const L=[],P=PASOS[paso];
+    const s=(v)=>dec(v,4);
+    if(paso===0){
+      L.push('<span class="big">Meta: el polígono regular de 17 lados, o sea el punto (cos 2π/17, sen 2π/17) de la circunferencia.</span>');
+      L.push('<span>Basta construir el número cos(2π/17) = 0,9324…; el resto es trazar un círculo. Gauss (1796) lo logró con tres ecuaciones cuadráticas encadenadas, porque 17 es un primo de Fermat: 17 − 1 = 16 = 2⁴ y el grupo de las unidades módulo 17 es cíclico de orden 16 (capítulo 12).</span>');}
+    if(paso===1){L.push('<span class="big">Paso 1: x² + x − 4 = 0, de raíces η₀ = '+s(e[0])+' y η₁ = '+s(e[1])+'.</span>');
+      L.push('<span>Son (−1 ± √17)/2. Con la forma x² − s·x + p, s = −1 y p = −4: el círculo de diámetro de (0, 1) a (−1, −4) corta al eje en esas dos raíces. Comprobación: η₀ + η₁ = '+s(e[0]+e[1])+' y η₀·η₁ = '+s(e[0]*e[1])+'.</span>');
+      L.push('<span>Cada η es la suma de cuatro de los números 2cos(2πk/17): los «períodos» de ocho raíces de la unidad.</span>');}
+    if(paso===2){L.push('<span class="big">Paso 2: x² − η·x − 1 = 0, dos veces.</span>');
+      L.push('<span>Con η₀ = '+s(e[0])+': γ₀ = '+s(g0)+' y γ₂ = '+s(g2)+'. Con η₁ = '+s(e[1])+': γ₁ = '+s(g1)+' y γ₃ = '+s(g3)+'. Comprobación: γ₀ + γ₂ = '+s(g0+g2)+' = η₀ y γ₀·γ₂ = '+s(g0*g2)+'.</span>');
+      L.push('<span>Cada γ es la suma de dos de los números 2cos(2πk/17): períodos de cuatro raíces.</span>');}
+    if(paso===3){L.push('<span class="big">Paso 3: x² − γ₀·x + γ₁ = 0, de raíces '+s(fin[0])+' y '+s(fin[1])+'.</span>');
+      L.push('<span>La mayor es 2cos(2π/17) = '+s(2*Math.cos(2*Math.PI/17))+' (la calculadora da el mismo valor: diferencia '+Math.abs(fin[0]-2*Math.cos(2*Math.PI/17)).toExponential(1).replace('.',',')+'). La suma de las dos raíces es γ₀ = '+s(g0)+' y su producto es γ₁ = '+s(g1)+'.</span>');
+      L.push('<span>Tres ecuaciones cuadráticas en cadena, con grados 2, 4 y 8 sobre ℚ: 8 = φ(17)/2 es una potencia de 2.</span>');}
+    if(paso===4){L.push('<span class="big">Paso 4: cos(2π/17) = '+s(c1)+' (la mitad de '+s(fin[0])+'): se toma el punto medio y se levanta la vertical.</span>');
+      L.push('<span>La vertical x = '+s(c1)+' corta a la circunferencia en V₁ = ('+s(c1)+', '+s(Math.sin(2*Math.PI/17))+'), el primer vértice después de U = (1, 0).</span>');}
+    if(paso===5){const ch=Math.hypot(Math.cos(2*Math.PI/17)-1,Math.sin(2*Math.PI/17));
+      L.push('<span class="big">Paso 5: se abre el compás de U a V₁ y se marcan los 17 vértices uno tras otro.</span>');
+      L.push('<span>Cada lado mide '+s(ch)+' = 2·sen(π/17). El último compás cae sobre U: 17 pasos de '+dec(360/17,3)+'° dan una vuelta completa. Todo salió de 0 y 1 con 3 ecuaciones cuadráticas, así que el polígono se construye con regla y compás.</span>');}
+    $('#aa13b-out').innerHTML=L.join('');dib();}
+  $('#aa13b-sig').addEventListener('click',()=>{sl.value=Math.min(5,+sl.value+1);leer();});
+  $('#aa13b-ant').addEventListener('click',()=>{sl.value=Math.max(0,+sl.value-1);leer();});
+  sl.addEventListener('input',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

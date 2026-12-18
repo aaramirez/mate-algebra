@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hacia Galois · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="hacia-galois">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 14</span><h1>Una mirada a Galois: por qué no hay fórmula para la quíntica</h1><p class="lede">La ecuación de segundo grado se resuelve desde la antigüedad; las de tercero y cuarto, desde 1545. Para la de quinto grado nadie halló una fórmula en casi tres siglos, hasta que Abel y Galois explicaron por qué no existe: las raíces de un polinomio tienen simetrías, esas simetrías forman un grupo, y que haya fórmula depende de un rasgo de ese grupo, ser resoluble. El capítulo recorre la idea con un ejemplo, $x^4-2$, cuyas ocho simetrías son las del cuadrado del capítulo 1.</p><p class="descargas"><a href="14-hacia-galois.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Fórmulas para grados 2, 3 y 4</h2><div class="prose"><p>«Resolver» una ecuación polinomial suele querer decir esto: dar las raíces con una expresión hecha de los coeficientes mediante sumas, restas, productos, cocientes y raíces. Para <span class="math">x^2-2</span> la expresión es <span class="math">\pm\sqrt2</span>. Para <span class="math">x^2+bx+c</span> es la fórmula de siempre. La pregunta del capítulo es si existe una para el grado <span class="math">5</span>.</p></div><div class="enunciado enunciado-definicion" id="c14-radicales"><p class="enunciado-t"><b>Definición 14.1</b> <span class="nombre">(fórmula por radicales)</span></p><p>Sea <span class="math">K</span> un cuerpo de característica <span class="math">0</span> y <span class="math">f\in K[x]</span>. Una raíz <span class="math">\alpha</span> de <span class="math">f</span> se expresa <b>por radicales</b> (<i>by radicals</i>) sobre <span class="math">K</span> si existe una torre <span class="math">K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m</span> con <span class="math">K_i=K_{i-1}(\beta_i)</span> y <span class="math">\beta_i^{n_i}\in K_{i-1}</span> para algún entero <span class="math">n_i\ge1</span>, de modo que <span class="math">\alpha\in K_m</span>. El polinomio <span class="math">f</span> se <b>resuelve por radicales</b> (<i>is solvable by radicals</i>) si todas sus raíces se expresan así.</p></div><div class="prose"><p>Cada escalón de la torre agrega una raíz <span class="math">n_i</span>-ésima de algo que ya está. Ejemplo: <span class="math">\sqrt[3]2+\sqrt{3}</span> se expresa por radicales sobre <span class="math">\mathbb Q</span> con la torre <span class="math">\mathbb Q\subset\mathbb Q(\sqrt3)\subset\mathbb Q(\sqrt3,\sqrt[3]2)</span>. Un contraejemplo serían las raíces de <span class="math">x^5-4x+2</span>: la última sección dice que ninguna torre las contiene.</p><p>La <b>cuadrática</b> <span class="math">x^2+bx+c</span> se resuelve completando el cuadrado: <span class="math">\bigl(x+\tfrac b2\bigr)^2=\tfrac{b^2-4c}4</span>, de modo que <span class="math">x=\tfrac{-b\pm\sqrt{b^2-4c}}2</span>. Una torre de un escalón.</p><p>La <b>cúbica</b> la resolvieron en el siglo XVI Scipione del Ferro y Niccolò Tartaglia, y la publicó Gerolamo Cardano en 1545 en su <i>Ars Magna</i>, junto con la <b>cuártica</b> de su alumno Lodovico Ferrari.</p></div><figure class="fig fig-esquema" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Línea de tiempo no a escala. 1545: Cardano publica la fórmula de la cúbica, con la cuártica de Ferrari. 1572: Bombelli usa números complejos en el caso irreducible. 1770: Lagrange estudia las permutaciones de las raíces. 1799: Ruffini publica un argumento incompleto de que la quíntica no se resuelve. 1824: Abel da la demostración completa. 1832: Galois muere a los veinte años y deja el criterio por grupos. 1846: Liouville publica los escritos de Galois.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE LA CÚBICA A GALOIS</text>
+<line x1="30" y1="170" x2="730" y2="170" style="stroke:var(--ink);stroke-width:2.2;fill:none;"/>
+<circle cx="60" cy="170" r="7" style="fill:var(--good);stroke:none"/>
+<line x1="60" y1="163" x2="60" y2="118" style="stroke:var(--good);stroke-width:1.4;fill:none;"/>
+<text x="60" y="104" class="t t-b" text-anchor="middle">1545</text>
+<text x="60" y="88" class="t t-s t-b" text-anchor="middle">Cardano y Ferrari</text>
+<text x="60" y="58" class="t t-xs t-m" text-anchor="middle">cúbica y cuártica por</text>
+<text x="60" y="72" class="t t-xs t-m" text-anchor="middle">radicales</text>
+<circle cx="167" cy="170" r="7" style="fill:var(--c-apl);stroke:none"/>
+<line x1="167" y1="177" x2="167" y2="222" style="stroke:var(--c-apl);stroke-width:1.4;fill:none;"/>
+<text x="167" y="244" class="t t-b" text-anchor="middle">1572</text>
+<text x="167" y="262" class="t t-s t-b" text-anchor="middle">Bombelli</text>
+<text x="167" y="280" class="t t-xs t-m" text-anchor="middle">complejos en el caso</text>
+<text x="167" y="296" class="t t-xs t-m" text-anchor="middle">irreducible</text>
+<circle cx="274" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<line x1="274" y1="163" x2="274" y2="118" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<text x="274" y="104" class="t t-b" text-anchor="middle">1770</text>
+<text x="274" y="88" class="t t-s t-b" text-anchor="middle">Lagrange</text>
+<text x="274" y="58" class="t t-xs t-m" text-anchor="middle">mira las permutaciones</text>
+<text x="274" y="72" class="t t-xs t-m" text-anchor="middle">de las raíces</text>
+<circle cx="381" cy="170" r="7" style="fill:var(--warm);stroke:none"/>
+<line x1="381" y1="177" x2="381" y2="222" style="stroke:var(--warm);stroke-width:1.4;fill:none;"/>
+<text x="381" y="244" class="t t-b" text-anchor="middle">1799</text>
+<text x="381" y="262" class="t t-s t-b" text-anchor="middle">Ruffini</text>
+<text x="381" y="280" class="t t-xs t-m" text-anchor="middle">argumento con un hueco</text>
+<circle cx="488" cy="170" r="7" style="fill:var(--warm);stroke:none"/>
+<line x1="488" y1="163" x2="488" y2="118" style="stroke:var(--warm);stroke-width:1.4;fill:none;"/>
+<text x="488" y="104" class="t t-b" text-anchor="middle">1824</text>
+<text x="488" y="88" class="t t-s t-b" text-anchor="middle">Abel</text>
+<text x="488" y="72" class="t t-xs t-m" text-anchor="middle">demostración completa</text>
+<circle cx="595" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<line x1="595" y1="177" x2="595" y2="222" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<text x="595" y="244" class="t t-b" text-anchor="middle">1832</text>
+<text x="595" y="262" class="t t-s t-b" text-anchor="middle">Galois</text>
+<text x="595" y="280" class="t t-xs t-m" text-anchor="middle">el criterio con grupos</text>
+<circle cx="702" cy="170" r="7" style="fill:var(--good);stroke:none"/>
+<line x1="702" y1="163" x2="702" y2="118" style="stroke:var(--good);stroke-width:1.4;fill:none;"/>
+<text x="702" y="104" class="t t-b" text-anchor="middle">1846</text>
+<text x="702" y="88" class="t t-s t-b" text-anchor="middle">Liouville</text>
+<text x="702" y="58" class="t t-xs t-m" text-anchor="middle">publica los escritos de</text>
+<text x="702" y="72" class="t t-xs t-m" text-anchor="middle">Galois</text>
+<text x="380" y="322" class="t t-xs t-m" text-anchor="middle">(no está a escala: entre 1545 y 1770 pasan más de dos siglos)</text>
+</svg></div><figcaption><b>Tres siglos en una línea.</b> De la fórmula de la cúbica (1545) a la teoría de Galois publicada en 1846.</figcaption></figure><div class="prose"><p>Con el cambio <span class="math">x=y-\tfrac a3</span> la cúbica <span class="math">x^3+ax^2+bx+c</span> pierde el término cuadrático y queda <span class="math">y^3+py+q=0</span>.</p></div><div class="enunciado enunciado-proposicion" id="c14-cardano"><p class="enunciado-t"><b>Proposición 14.2</b> <span class="nombre">(la fórmula de Cardano)</span></p><p>Sea <span class="math">y^3+py+q=0</span> y sean <span class="math">u,v</span> números complejos con <span class="math">u^3</span> y <span class="math">v^3</span> las raíces de <span class="math">t^2+qt-\tfrac{p^3}{27}=0</span> y <span class="math">uv=-\tfrac p3</span>. Entonces <span class="math">y=u+v</span> es una raíz, y las otras dos son <span class="math">\omega u+\omega^2v</span> y <span class="math">\omega^2u+\omega v</span>, con <span class="math">\omega=e^{2\pi i/3}</span>. Explícitamente,</p><div class="math-display" id="eq:c14-cardano">y=\sqrt[3]{-\tfrac q2+\sqrt{\tfrac{q^2}4+\tfrac{p^3}{27}}}+\sqrt[3]{-\tfrac q2-\sqrt{\tfrac{q^2}4+\tfrac{p^3}{27}}}.\tag{14.1}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-cardano">Proposición 14.2</a></summary><p>Con <span class="math">y=u+v</span>: <span class="math">y^3=u^3+v^3+3uv(u+v)=u^3+v^3-py</span>, porque <span class="math">3uv=-p</span>. Por tanto <span class="math">y^3+py+(-u^3-v^3)=0</span>, y basta <span class="math">u^3+v^3=-q</span>. Las dos condiciones <span class="math">u^3+v^3=-q</span> y <span class="math">u^3v^3=-\tfrac{p^3}{27}</span> dicen que <span class="math">u^3</span> y <span class="math">v^3</span> son las raíces de <span class="math">t^2+qt-\tfrac{p^3}{27}</span>, con discriminante <span class="math">q^2+\tfrac{4p^3}{27}</span>. Cambiar <span class="math">(u,v)</span> por <span class="math">(\omega u,\omega^2v)</span> conserva <span class="math">u^3</span>, <span class="math">v^3</span> y <span class="math">uv</span>, y da las otras dos raíces. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c14-ej-cardano"><p class="enunciado-t"><b>Ejemplo 14.3</b> <span class="nombre">(un ejemplo clásico)</span></p><p>Para <span class="math">y^3+6y-20=0</span>: <span class="math">p=6</span>, <span class="math">q=-20</span> y la resolvente es <span class="math">t^2-20t-8=0</span>, con <span class="math">t=10\pm\sqrt{108}</span>. Como <span class="math">(1+\sqrt3)^3=10+6\sqrt3=10+\sqrt{108}</span> y <span class="math">(1-\sqrt3)^3=10-6\sqrt3=10-\sqrt{108}</span>, y además <span class="math">uv=(1+\sqrt3)(1-\sqrt3)=-2=-p/3</span>, se tiene <span class="math">u=1+\sqrt3</span>, <span class="math">v=1-\sqrt3</span> y <span class="math">y=u+v=2</span>. De verdad, <span class="math">2^3+12-20=0</span>. Las otras dos raíces son complejas, <span class="math">-1\pm3i</span>.</p></div><div class="prose"><p>Hay una rareza: <span class="math">x^3-15x-4=0</span> tiene tres raíces reales (una es <span class="math">4</span>), pero la fórmula da <span class="math">u^3,v^3=2\pm11i</span> y obliga a pasar por los complejos. Lo notó Rafael Bombelli hacia 1572 (<span class="math">u=2+i</span>, <span class="math">v=2-i</span> y <span class="math">u+v=4</span>), y fue una de las razones para tomar en serio los números complejos.</p><p>La cuártica <span class="math">y^4+py^2+qy+r=0</span> se reduce a la cúbica: para cualquier <span class="math">m</span>, <span class="math">(y^2+m)^2=(2m-p)y^2-qy+(m^2-r)</span>, y el lado derecho es un cuadrado perfecto cuando su discriminante se anula, es decir cuando <span class="math">8m^3-4pm^2-8rm+4pr-q^2=0</span>. Esa <b>cúbica resolvente</b> (<i>resolvent cubic</i>, la cúbica auxiliar que baja el grado) se resuelve con Cardano; con una de sus raíces, la cuártica se parte en dos cuadráticas, <span class="math">y^2+m=\pm\bigl(sy-\tfrac q{2s}\bigr)</span> con <span class="math">s=\sqrt{2m-p}</span>.</p></div><figure class="fig fig-flujo" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Cada grado se reduce a uno menor. Grado dos: x igual a menos b más o menos raíz cuadrada de b al cuadrado menos cuatro c, todo sobre dos. Grado tres: se quita el término cuadrático y se resuelve con raíces cúbicas de u y v, que son las raíces de una cuadrática. Grado cuatro: se resuelve una cúbica resolvente y con una de sus raíces la cuártica se parte en dos cuadráticas. Grado cinco: no hay fórmula por radicales en general.">
+<defs><marker id="m14-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m14-d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m14-d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CADA GRADO SE REDUCE A UNO MENOR</text>
+<rect x="15" y="44" width="730" height="82" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="35" y="74" class="t t-b" text-anchor="start" style="fill:var(--good)">grado 2</text>
+<text x="35" y="102" class="t t-s t-mono" text-anchor="start">x² + bx + c = 0</text>
+<text x="215" y="74" class="t t-s t-b" text-anchor="start">x = (−b ± √(b² − 4c)) / 2</text>
+<text x="215" y="102" class="t t-xs t-m" text-anchor="start">→ una raíz cuadrada</text>
+<path d="M380 126 L380 136" style="stroke:var(--good);stroke-width:1.8;fill:none;" marker-end="url(#m14-d2-good)"/>
+<rect x="15" y="136" width="730" height="82" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="35" y="166" class="t t-b" text-anchor="start" style="fill:var(--accent)">grado 3</text>
+<text x="35" y="194" class="t t-s t-mono" text-anchor="start">y³ + py + q = 0</text>
+<text x="215" y="166" class="t t-s t-b" text-anchor="start">y = u + v, con u³, v³ raíces de t² + qt − p³/27</text>
+<text x="215" y="194" class="t t-xs t-m" text-anchor="start">→ una cuadrática y raíces cúbicas</text>
+<path d="M380 218 L380 228" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m14-d2-accent)"/>
+<rect x="15" y="228" width="730" height="82" rx="10" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6;"/>
+<text x="35" y="258" class="t t-b" text-anchor="start" style="fill:var(--c-apl)">grado 4</text>
+<text x="35" y="286" class="t t-s t-mono" text-anchor="start">y⁴ + py² + qy + r = 0</text>
+<text x="215" y="258" class="t t-s t-b" text-anchor="start">cúbica resolvente 8m³ − 4pm² − 8rm + 4pr − q² = 0</text>
+<text x="215" y="286" class="t t-xs t-m" text-anchor="start">→ una cúbica y dos cuadráticas</text>
+<path d="M380 310 L380 320" style="stroke:var(--c-apl);stroke-width:1.8;fill:none;" marker-end="url(#m14-d2-apl)"/>
+<rect x="15" y="320" width="730" height="82" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="35" y="350" class="t t-b" text-anchor="start" style="fill:var(--warm)">grado 5</text>
+<text x="35" y="378" class="t t-s t-mono" text-anchor="start">x⁵ + a₄x⁴ + … + a₀ = 0</text>
+<text x="215" y="350" class="t t-s t-b k-warm" text-anchor="start">no hay fórmula por radicales (Abel–Ruffini)</text>
+<text x="215" y="378" class="t t-xs t-m" text-anchor="start">→ ningún grado menor alcanza</text>
+</svg></div><figcaption><b>Bajar de grado.</b> Cada fórmula reduce el problema a uno de grado menor: la cuadrática, a una raíz cuadrada; la cúbica, a una cuadrática y raíces cúbicas; la cuártica, a una cúbica y raíces cuadradas.</figcaption></figure><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fórmulas por grado: escribe un polinomio de grado 2, 3 o 4 y mira su fórmula por radicales aplicada paso a paso</h3></div><p class="hint">Elige el grado y los coeficientes. El laboratorio quita el término de grado siguiente, calcula las cantidades intermedias de la fórmula (discriminante, resolvente, raíces cúbicas y cuadradas), da las raíces en el plano complejo y comprueba cada una evaluando el polinomio.</p><style>
+[id="14-lab-2"] canvas{max-width:100%}
+[id="14-lab-2"] .readout .big{display:block}
+[id="14-lab-2"] .aa14b-mono{font-family:var(--f-mono)}
+</style>
+<div class="opciones">
+  <label>Grado
+    <select id="aa14b-n"><option value="2">2 (cuadrática)</option><option value="3" selected>3 (cúbica, Cardano)</option><option value="4">4 (cuártica, Ferrari)</option></select></label>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="aa14b-a" id="aa14b-al">Coeficiente de x²</label><output id="aa14b-a-o"></output><input type="range" id="aa14b-a" min="-9" max="9" step="1" value="0"></div>
+  <div class="ctl"><label for="aa14b-b" id="aa14b-bl">Coeficiente de x</label><output id="aa14b-b-o"></output><input type="range" id="aa14b-b" min="-9" max="9" step="1" value="6"></div>
+  <div class="ctl"><label for="aa14b-c" id="aa14b-cl">Término independiente</label><output id="aa14b-c-o"></output><input type="range" id="aa14b-c" min="-30" max="30" step="1" value="-20"></div>
+  <div class="ctl"><label for="aa14b-d" id="aa14b-dl">Término independiente</label><output id="aa14b-d-o"></output><input type="range" id="aa14b-d" min="-30" max="30" step="1" value="0"></div>
+</div>
+<div class="btns"><button type="button" id="aa14b-e1">Ejemplo del capítulo: y³ + 6y − 20</button><button type="button" id="aa14b-e2">Tres raíces reales: x³ − 15x − 4</button><button type="button" id="aa14b-e3">Cuártica con resolvente: x⁴ − x − 1</button><button type="button" id="aa14b-e4">Bicuadrática: x⁴ − 10x² + 1</button></div>
+<canvas id="aa14b-cv" role="img" aria-label="Plano complejo con las raíces del polinomio elegido, calculadas por la fórmula de su grado."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>raíz real</span><span><i style="background:var(--accent)"></i>raíz compleja</span></div>
+<p class="hint">El polinomio es mónico (su coeficiente de mayor grado es 1). Para el grado 3 se quita el término cuadrático; para el 4, el cúbico. Las fórmulas se aplican paso a paso con aritmética compleja y al final se evalúa el polinomio en cada raíz como comprobación.</p>
+<div class="readout texto" id="aa14b-out" aria-live="polite"></div></div><div class="prose"><p>¿Por qué funciona hasta el grado <span class="math">4</span> y se detiene? Lagrange (1770) lo estudió observando qué pasa cuando se permutan las raíces; esa es la pista que siguieron Ruffini, Abel y Galois, y la que sigue el resto del capítulo.</p></div></section>
+<section><h2>Simetrías de las raíces: el grupo de Galois</h2><div class="prose"><p>Las raíces de <span class="math">x^2-2</span> son <span class="math">\sqrt2</span> y <span class="math">-\sqrt2</span>, y desde el punto de vista del álgebra no se distinguen: cualquier ecuación con coeficientes racionales que cumple una la cumple la otra. Esa indistinguibilidad es una simetría: un <b>automorfismo</b> (<i>automorphism</i>: una biyección del cuerpo en sí mismo que respeta la suma y el producto) de <span class="math">\mathbb Q(\sqrt2)</span> que cambia <span class="math">\sqrt2</span> por <span class="math">-\sqrt2</span>.</p></div><div class="enunciado enunciado-definicion" id="c14-galois"><p class="enunciado-t"><b>Definición 14.4</b> <span class="nombre">(grupo de Galois)</span></p><p>Sea <span class="math">L/K</span> una extensión de cuerpos (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-extension">Definición 11.1</a>). Un automorfismo <span class="math">\sigma\colon L\to L</span> es <b>sobre <span class="math">K</span></b> si fija cada elemento de <span class="math">K</span>. Los automorfismos forman un grupo con la composición, el <b>grupo de Galois</b> (<i>Galois group</i>) <span class="math">\operatorname{Gal}(L/K)</span>. Si <span class="math">L</span> es el cuerpo de descomposición (<i>splitting field</i>) de <span class="math">f\in K[x]</span> (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-descomposicion">Definición 11.12</a>), se escribe <span class="math">\operatorname{Gal}(f)=\operatorname{Gal}(L/K)</span>.</p></div><div class="enunciado enunciado-proposicion" id="c14-accion"><p class="enunciado-t"><b>Proposición 14.5</b> <span class="nombre">(el grupo actúa sobre las raíces)</span></p><p>Sea <span class="math">L</span> el cuerpo de descomposición de <span class="math">f\in K[x]</span> con raíces <span class="math">\alpha_1,\dots,\alpha_n</span>. Todo <span class="math">\sigma\in\operatorname{Gal}(f)</span> permuta las raíces, y <span class="math">\sigma\mapsto(\text{esa permutación})</span> es un homomorfismo inyectivo <span class="math">\operatorname{Gal}(f)\to S_n</span>: el grupo actúa <b>fielmente</b> (<i>faithfully</i>: solo la identidad deja quietas todas las raíces) sobre las raíces (<a class="ref" href="05-acciones-de-grupos.html#c05-accion">Definición 5.1</a>). Si <span class="math">f</span> es irreducible, la acción es <b>transitiva</b> (<i>transitive</i>: cualquier raíz puede llevarse a cualquier otra).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-accion">Proposición 14.5</a></summary><p>Si <span class="math">f=\sum a_kx^k</span> con <span class="math">a_k\in K</span> y <span class="math">f(\alpha)=0</span>, entonces <span class="math">0=\sigma(f(\alpha))=\sum a_k\sigma(\alpha)^k=f(\sigma(\alpha))</span>: <span class="math">\sigma(\alpha)</span> es otra raíz. <span class="math">\sigma</span> es inyectiva, luego permuta las <span class="math">n</span> raíces. Es un homomorfismo porque <span class="math">(\sigma\tau)(\alpha)=\sigma(\tau(\alpha))</span>. Es inyectivo porque <span class="math">L=K(\alpha_1,\dots,\alpha_n)</span> y un automorfismo que fija cada raíz y cada elemento de <span class="math">K</span> es la identidad. Si <span class="math">f</span> es irreducible y <span class="math">\alpha,\beta</span> son raíces, <span class="math">K(\alpha)\cong K[x]/(f)\cong K(\beta)</span> por <a class="ref" href="11-extensiones-de-cuerpos.html#c11-simple">Teorema 11.9</a>, con <span class="math">\alpha\mapsto\beta</span>; ese isomorfismo se extiende a un automorfismo de <span class="math">L</span> por la unicidad del cuerpo de descomposición (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-descomposicion">Definición 11.12</a>), que lleva <span class="math">\alpha</span> a <span class="math">\beta</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Cuántos son los automorfismos lo dice el grado.</p></div><div class="enunciado enunciado-teorema" id="c14-orden"><p class="enunciado-t"><b>Teorema 14.6</b> <span class="nombre">(el orden del grupo de Galois)</span></p><p>Si <span class="math">L</span> es el cuerpo de descomposición de un polinomio <span class="math">f\in K[x]</span> sin raíces repetidas (en característica <span class="math">0</span>, basta que cada factor irreducible aparezca una vez), entonces <span class="math">|\operatorname{Gal}(L/K)|=[L:K]</span>.</p></div><div class="prose"><p>La idea: se cuenta paso a paso en la torre <span class="math">K\subseteq K(\alpha_1)\subseteq K(\alpha_1,\alpha_2)\subseteq\cdots</span>. Un automorfismo de <span class="math">K(\alpha)</span> queda determinado por la raíz del polinomio minimal <span class="math">m_\alpha</span> a la que manda <span class="math">\alpha</span>, y hay tantas elecciones como raíces distintas, o sea <span class="math">\deg m_\alpha=[K(\alpha):K]</span>. Los grados se multiplican (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-torre">Teorema 11.3</a>), y las elecciones, también.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-orden">Teorema 14.6</a></summary><p>Se prueba algo más fuerte, por inducción sobre <span class="math">[L:K]</span>: si <span class="math">\sigma\colon K\to K'</span> es un isomorfismo de cuerpos, <span class="math">L</span> es el cuerpo de descomposición de <span class="math">f</span> sobre <span class="math">K</span> y <span class="math">L'</span> el de <span class="math">\sigma(f)</span> sobre <span class="math">K'</span> (ni <span class="math">f</span> ni <span class="math">\sigma(f)</span> tienen raíces repetidas), entonces <span class="math">\sigma</span> tiene exactamente <span class="math">[L:K]</span> extensiones a isomorfismos <span class="math">L\to L'</span>. El teorema es el caso <span class="math">K'=K</span>, <span class="math">L'=L</span>, <span class="math">\sigma=\mathrm{id}</span>, porque las extensiones de <span class="math">\mathrm{id}</span> son los elementos de <span class="math">\operatorname{Gal}(L/K)</span>.</p><p>Si <span class="math">[L:K]=1</span>, entonces <span class="math">L=K</span> y hay una sola extensión. Si <span class="math">[L:K]&gt;1</span>, <span class="math">f</span> tiene una raíz <span class="math">\alpha\in L</span> que no está en <span class="math">K</span>. Su minimal <span class="math">m</span> divide a <span class="math">f</span>, es irreducible de grado <span class="math">d=[K(\alpha):K]</span> (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-simple">Teorema 11.9</a>) y tiene <span class="math">d</span> raíces distintas en <span class="math">L</span>. Entonces <span class="math">\sigma(m)</span> divide a <span class="math">\sigma(f)</span>, que se parte en <span class="math">L'</span> con raíces distintas, así que <span class="math">\sigma(m)</span> tiene exactamente <span class="math">d</span> raíces distintas <span class="math">\beta_1,\dots,\beta_d</span> en <span class="math">L'</span>. Una extensión de <span class="math">\sigma</span> a <span class="math">L</span> manda <span class="math">\alpha</span> a una de ellas (el cálculo de <a class="ref" href="#c14-accion">Proposición 14.5</a>), y su restricción a <span class="math">K(\alpha)</span> es el isomorfismo <span class="math">K(\alpha)\to K'(\beta_j)</span> que extiende a <span class="math">\sigma</span> y manda <span class="math">\alpha\mapsto\beta_j</span>: existe por <a class="ref" href="11-extensiones-de-cuerpos.html#c11-extension-iso">Lema 11.14</a> y es único porque <span class="math">\alpha</span> genera <span class="math">K(\alpha)</span> sobre <span class="math">K</span>. Ahora <span class="math">L</span> es el cuerpo de descomposición de <span class="math">f</span> sobre <span class="math">K(\alpha)</span> y <span class="math">L'</span> el de <span class="math">\sigma(f)</span> sobre <span class="math">K'(\beta_j)</span>, con <span class="math">[L:K(\alpha)]&lt;[L:K]</span>; por la hipótesis de inducción cada uno de esos <span class="math">d</span> isomorfismos se extiende a <span class="math">L</span> de exactamente <span class="math">[L:K(\alpha)]</span> maneras. En total hay <span class="math">d\,[L:K(\alpha)]=[K(\alpha):K]\,[L:K(\alpha)]=[L:K]</span> extensiones, por la ley de la torre (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-torre">Teorema 11.3</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para <span class="math">x^2-2</span> el grupo tiene <span class="math">2</span> elementos, la identidad y <span class="math">\sqrt2\mapsto-\sqrt2</span>: es <span class="math">S_2</span>. Para <span class="math">x^3-2</span>, de raíces <span class="math">\sqrt[3]2,\omega\sqrt[3]2,\omega^2\sqrt[3]2</span> con <span class="math">\omega=e^{2\pi i/3}</span>, el cuerpo de descomposición es <span class="math">\mathbb Q(\sqrt[3]2,\omega)</span>, de grado <span class="math">3\cdot2=6</span>, así que <span class="math">\operatorname{Gal}(x^3-2)</span> tiene orden <span class="math">6</span> y, al estar dentro de <span class="math">S_3</span>, es todo <span class="math">S_3</span>. Otra manera de verlo, con el <a href="05-acciones-de-grupos.html">capítulo 5</a>: la acción sobre las tres raíces es transitiva, la órbita de <span class="math">\sqrt[3]2</span> tiene <span class="math">3</span> puntos, su estabilizador solo puede cambiar <span class="math">\omega</span> por <span class="math">\omega^2</span> (tiene <span class="math">2</span> elementos) y <span class="math">|G|=3\cdot2=6</span>.</p><p>Ahora el ejemplo que recorre el capítulo. Sea <span class="math">\alpha=\sqrt[4]2</span>, la raíz real positiva de <span class="math">x^4-2</span>. Las cuatro raíces son <span class="math">\alpha,\ i\alpha,\ -\alpha,\ -i\alpha</span>, y en el plano complejo son los vértices de un cuadrado, el del <a href="01-grupos.html">capítulo 1</a> girado <span class="math">45^\circ</span>. Se numeran en sentido antihorario como <span class="math">1,2,3,4</span>: <span class="math">\alpha=1</span>, <span class="math">i\alpha=2</span>, <span class="math">-\alpha=3</span>, <span class="math">-i\alpha=4</span>.</p></div><figure class="fig fig-esquema" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Plano complejo con las cuatro raíces de x a la cuarta menos dos como vértices de un cuadrado girado. La raíz uno, alfa, está sobre el eje real a la derecha. La dos, i alfa, arriba en el eje imaginario. La tres, menos alfa, a la izquierda. La cuatro, menos i alfa, abajo. Multiplicar por i gira cada raíz un cuarto de vuelta en sentido antihorario: es la permutación uno dos tres cuatro, llamada r. La conjugación compleja es el reflejo por el eje real, que deja fijas la uno y la tres e intercambia la dos con la cuatro: es la permutación dos cuatro, llamada tau, el reflejo r s del capítulo uno. A la derecha, los ocho elementos del grupo.">
+<defs><marker id="m14-d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m14-d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS RAÍCES DE x⁴ − 2 SON UN CUADRADO</text>
+<path d="M25 215 L375 215" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m14-d3-muted)"/>
+<path d="M200 380 L200 50" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m14-d3-muted)"/>
+<text x="370" y="235" class="t t-xs t-m" text-anchor="end">real</text>
+<text x="208" y="55" class="t t-xs t-m" text-anchor="start">imaginario</text>
+<path d="M320 215 L200 95 L80 215 L200 335Z" style="stroke:var(--accent);stroke-width:2;fill:var(--accent-soft);"/>
+<line x1="35" y1="215" x2="365" y2="215" style="stroke:var(--warm);stroke-width:2.4;fill:none;stroke-dasharray:7 5;"/>
+<circle cx="320" cy="215" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="320" y="220" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="200" cy="95" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="200" y="100" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="80" cy="215" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="80" y="220" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="200" cy="335" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="200" y="340" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="344" y="251" class="t t-s t-b" text-anchor="middle">α = ⁴√2</text>
+<text x="220" y="81" class="t t-s t-b" text-anchor="start">iα</text>
+<text x="56" y="251" class="t t-s t-b" text-anchor="middle">−α</text>
+<text x="222" y="355" class="t t-s t-b" text-anchor="start">−iα</text>
+<path d="M305.9 200.9 Q277 138 214.1 109.1" style="stroke:var(--good);stroke-width:2;fill:none;" marker-end="url(#m14-d3-good)"/>
+<path d="M185.9 109.1 Q123 138 94.1 200.9" style="stroke:var(--good);stroke-width:2;fill:none;" marker-end="url(#m14-d3-good)"/>
+<path d="M94.1 229.1 Q123 292 185.9 320.9" style="stroke:var(--good);stroke-width:2;fill:none;" marker-end="url(#m14-d3-good)"/>
+<path d="M214.1 320.9 Q277 292 305.9 229.1" style="stroke:var(--good);stroke-width:2;fill:none;" marker-end="url(#m14-d3-good)"/>
+<text x="292" y="125" class="t t-b k-good" text-anchor="middle">r</text>
+<text x="240" y="235" class="t t-xs t-b k-warm" text-anchor="start">τ: eje real</text>
+<text x="590" y="56" class="t t-b" text-anchor="middle">Gal(x⁴ − 2) ≅ D₄</text>
+<text x="490" y="84" class="t t-xs t-b t-m" text-anchor="middle">automorfismo</text>
+<text x="620" y="84" class="t t-xs t-b t-m" text-anchor="middle">permutación</text>
+<text x="720" y="84" class="t t-xs t-b t-m" text-anchor="middle">nombre</text>
+<rect x="430" y="96" width="320" height="30" rx="6" style="fill:var(--accent-soft);"/>
+<text x="440" y="117" class="t t-s t-mono" text-anchor="start">α↦α, i↦i</text>
+<text x="620" y="117" class="t t-s t-mono" text-anchor="middle">id</text>
+<text x="720" y="117" class="t t-s t-b t-mono" text-anchor="middle">e</text>
+<text x="440" y="149" class="t t-s t-mono" text-anchor="start">α↦iα, i↦i</text>
+<text x="620" y="149" class="t t-s t-mono" text-anchor="middle">(1 2 3 4)</text>
+<text x="720" y="149" class="t t-s t-b t-mono" text-anchor="middle">r</text>
+<rect x="430" y="160" width="320" height="30" rx="6" style="fill:var(--accent-soft);"/>
+<text x="440" y="181" class="t t-s t-mono" text-anchor="start">α↦−α, i↦i</text>
+<text x="620" y="181" class="t t-s t-mono" text-anchor="middle">(1 3)(2 4)</text>
+<text x="720" y="181" class="t t-s t-b t-mono" text-anchor="middle">r²</text>
+<text x="440" y="213" class="t t-s t-mono" text-anchor="start">α↦−iα, i↦i</text>
+<text x="620" y="213" class="t t-s t-mono" text-anchor="middle">(1 4 3 2)</text>
+<text x="720" y="213" class="t t-s t-b t-mono" text-anchor="middle">r³</text>
+<rect x="430" y="224" width="320" height="30" rx="6" style="fill:var(--accent-soft);"/>
+<text x="440" y="245" class="t t-s t-mono" text-anchor="start">α↦α, i↦−i</text>
+<text x="620" y="245" class="t t-s t-mono" text-anchor="middle">(2 4)</text>
+<text x="720" y="245" class="t t-s t-b t-mono" text-anchor="middle">rs = τ</text>
+<text x="440" y="277" class="t t-s t-mono" text-anchor="start">α↦iα, i↦−i</text>
+<text x="620" y="277" class="t t-s t-mono" text-anchor="middle">(1 2)(3 4)</text>
+<text x="720" y="277" class="t t-s t-b t-mono" text-anchor="middle">r²s</text>
+<rect x="430" y="288" width="320" height="30" rx="6" style="fill:var(--accent-soft);"/>
+<text x="440" y="309" class="t t-s t-mono" text-anchor="start">α↦−α, i↦−i</text>
+<text x="620" y="309" class="t t-s t-mono" text-anchor="middle">(1 3)</text>
+<text x="720" y="309" class="t t-s t-b t-mono" text-anchor="middle">r³s</text>
+<text x="440" y="341" class="t t-s t-mono" text-anchor="start">α↦−iα, i↦−i</text>
+<text x="620" y="341" class="t t-s t-mono" text-anchor="middle">(1 4)(2 3)</text>
+<text x="720" y="341" class="t t-s t-b t-mono" text-anchor="middle">s</text>
+<rect x="430" y="362" width="320" height="40" rx="8" class="caja c-red"/>
+<text x="590" y="387" class="t t-s t-b" text-anchor="middle">τ r τ⁻¹ = r⁻¹: es D₄</text>
+</svg></div><figcaption><b>El cuadrado de las raíces.</b> Las cuatro raíces de <span class="math">x^4-2</span> son los vértices de un cuadrado; <span class="math">r</span> (multiplicar por <span class="math">i</span>) lo gira, y la conjugación compleja es el reflejo por el eje real.</figcaption></figure><div class="prose"><p>El cuerpo de descomposición es <span class="math">L=\mathbb Q(\alpha,i)</span>. Su grado es <span class="math">8</span>: <span class="math">x^4-2</span> es irreducible por Eisenstein con <span class="math">p=2</span> (<a class="ref" href="09-anillo-de-polinomios.html#c09-eisenstein">Teorema 9.10</a>), así que <span class="math">[\mathbb Q(\alpha):\mathbb Q]=4</span>; y <span class="math">i\notin\mathbb Q(\alpha)</span>, que está dentro de <span class="math">\mathbb R</span>, así que <span class="math">[L:\mathbb Q(\alpha)]=2</span>.</p></div><figure class="fig fig-esquema" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="A la izquierda, la torre de cuerpos para x a la cuarta menos dos: Q, luego Q de alfa de grado cuatro sobre Q, luego L igual a Q de alfa e i, de grado dos más. El grado total es ocho. A la derecha, una cuadrícula de cuatro columnas por dos filas con los ocho automorfismos: la columna elige a qué raíz va alfa, la fila elige si i va a i o a menos i.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA TORRE DE GRADO 8 Y OCHO AUTOMORFISMOS</text>
+<rect x="60" y="52" width="140" height="36" rx="10" class="caja"/>
+<text x="130" y="76" class="t t-b" text-anchor="middle">L = ℚ(α, i)</text>
+<rect x="60" y="182" width="140" height="36" rx="10" class="caja c-apl"/>
+<text x="130" y="206" class="t t-b" text-anchor="middle">ℚ(α)</text>
+<rect x="60" y="312" width="140" height="36" rx="10" class="caja"/>
+<text x="130" y="336" class="t t-b" text-anchor="middle">ℚ</text>
+<line x1="130" y1="88" x2="130" y2="182" style="stroke:var(--ink);stroke-width:1.8;fill:none;"/>
+<line x1="130" y1="218" x2="130" y2="312" style="stroke:var(--ink);stroke-width:1.8;fill:none;"/>
+<text x="144" y="140" class="t t-xs t-m" text-anchor="start">grado 2: i ∉ ℝ</text>
+<text x="144" y="270" class="t t-xs t-m" text-anchor="start">grado 4: Eisenstein, p = 2</text>
+<text x="130" y="380" class="t t-b k-good" text-anchor="middle">[L : ℚ] = 2 · 4 = 8</text>
+<text x="540" y="56" class="t t-s t-b" text-anchor="middle">σ(α) = iᵏα</text>
+<text x="360" y="100" class="t t-xs t-b t-m" text-anchor="middle">σ(i)</text>
+<text x="425" y="92" class="t t-xs t-b t-m" text-anchor="middle">k = 0</text>
+<text x="515" y="92" class="t t-xs t-b t-m" text-anchor="middle">k = 1</text>
+<text x="605" y="92" class="t t-xs t-b t-m" text-anchor="middle">k = 2</text>
+<text x="695" y="92" class="t t-xs t-b t-m" text-anchor="middle">k = 3</text>
+<text x="360" y="170" class="t t-b" text-anchor="middle">i</text>
+<rect x="385" y="110" width="80" height="110" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="425" y="150" class="t t-b t-mono" text-anchor="middle">e</text>
+<text x="425" y="182" class="t t-xs t-mono" text-anchor="middle">id</text>
+<rect x="475" y="110" width="80" height="110" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="515" y="150" class="t t-b t-mono" text-anchor="middle">r</text>
+<text x="515" y="182" class="t t-xs t-mono" text-anchor="middle">(1 2 3 4)</text>
+<rect x="565" y="110" width="80" height="110" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="605" y="150" class="t t-b t-mono" text-anchor="middle">r²</text>
+<text x="605" y="182" class="t t-xs t-mono" text-anchor="middle">(1 3)(2 4)</text>
+<rect x="655" y="110" width="80" height="110" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="695" y="150" class="t t-b t-mono" text-anchor="middle">r³</text>
+<text x="695" y="182" class="t t-xs t-mono" text-anchor="middle">(1 4 3 2)</text>
+<text x="360" y="300" class="t t-b" text-anchor="middle">−i</text>
+<rect x="385" y="240" width="80" height="110" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="425" y="280" class="t t-b t-mono" text-anchor="middle">rs</text>
+<text x="425" y="312" class="t t-xs t-mono" text-anchor="middle">(2 4)</text>
+<rect x="475" y="240" width="80" height="110" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="515" y="280" class="t t-b t-mono" text-anchor="middle">r²s</text>
+<text x="515" y="312" class="t t-xs t-mono" text-anchor="middle">(1 2)(3 4)</text>
+<rect x="565" y="240" width="80" height="110" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="605" y="280" class="t t-b t-mono" text-anchor="middle">r³s</text>
+<text x="605" y="312" class="t t-xs t-mono" text-anchor="middle">(1 3)</text>
+<rect x="655" y="240" width="80" height="110" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="695" y="280" class="t t-b t-mono" text-anchor="middle">s</text>
+<text x="695" y="312" class="t t-xs t-mono" text-anchor="middle">(1 4)(2 3)</text>
+<text x="520" y="385" class="t t-s t-b" text-anchor="middle">4 elecciones de α × 2 de i = 8 = [L : ℚ]</text>
+</svg></div><figcaption><b>La torre y los ocho automorfismos.</b> Cuatro elecciones para la imagen de <span class="math">\alpha</span> por dos para la imagen de <span class="math">i</span> dan los ocho automorfismos, tantos como el grado de <span class="math">L</span>.</figcaption></figure><div class="prose"><p>Por <a class="ref" href="#c14-orden">Teorema 14.6</a>, <span class="math">\operatorname{Gal}(L/\mathbb Q)</span> tiene <span class="math">8</span> elementos, y como <span class="math">\alpha</span> puede ir a cualquiera de las cuatro raíces e <span class="math">i</span> a <span class="math">\pm i</span>, son exactamente los <span class="math">\sigma_{k,\varepsilon}</span> definidos por <span class="math">\sigma_{k,\varepsilon}(\alpha)=i^k\alpha</span> y <span class="math">\sigma_{k,\varepsilon}(i)=\varepsilon i</span>, con <span class="math">k\in\{0,1,2,3\}</span> y <span class="math">\varepsilon=\pm1</span>. Dos son especiales: <span class="math">r=\sigma_{1,1}</span> (<span class="math">\alpha\mapsto i\alpha</span>, <span class="math">i\mapsto i</span>), que multiplica cada raíz por <span class="math">i</span> y es la permutación <span class="math">(1\ 2\ 3\ 4)</span>; y <span class="math">\tau=\sigma_{0,-1}</span>, la conjugación compleja, que fija <span class="math">\alpha</span> y cambia <span class="math">i</span> por <span class="math">-i</span>, o sea la permutación <span class="math">(2\ 4)</span> (fija las raíces reales <span class="math">1</span> y <span class="math">3</span>). Se calcula <span class="math">\tau r\tau^{-1}(\alpha)=\tau(r(\alpha))=\tau(i\alpha)=-i\alpha=r^{-1}(\alpha)</span>, y lo mismo sobre <span class="math">i</span>: <span class="math">\tau r\tau^{-1}=r^{-1}</span>. Con <span class="math">r^4=\tau^2=\mathrm{id}</span>, es la presentación de <span class="math">D_4</span> del <a href="01-grupos.html">capítulo 1</a>, con <span class="math">\tau</span> en el papel de <span class="math">rs</span>.</p></div><div class="enunciado enunciado-proposicion" id="c14-d4"><p class="enunciado-t"><b>Proposición 14.7</b> <span class="nombre">(el grupo de x⁴ − 2)</span></p><p><span class="math">\operatorname{Gal}(x^4-2)\cong D_4</span>, y la acción sobre las raíces es la de <span class="math">D_4</span> sobre los vértices del cuadrado. Los ocho automorfismos son <span class="math">e,r,r^2,r^3</span> y los cuatro reflejos <span class="math">\tau,\,r\tau,\,r^2\tau,\,r^3\tau</span>, que en la notación del capítulo 1 son, en ese orden, <span class="math">rs=(2\ 4)</span>, <span class="math">r^2s=(1\ 2)(3\ 4)</span>, <span class="math">r^3s=(1\ 3)</span> y <span class="math">s=(1\ 4)(2\ 3)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-d4">Proposición 14.7</a></summary><p>Los <span class="math">8</span> automorfismos <span class="math">\sigma_{k,\varepsilon}</span> son distintos. Las potencias <span class="math">r^k=\sigma_{k,1}</span> (<span class="math">k=0,\dots,3</span>) dan cuatro, y <span class="math">\sigma_{k,-1}</span> es el producto de <span class="math">\tau</span> con <span class="math">r^k</span> en algún orden: <span class="math">\sigma_{k,-1}=r^k\tau</span> (aplica <span class="math">\tau</span> y luego <span class="math">r^k</span>: <span class="math">\alpha\mapsto\alpha\mapsto i^k\alpha</span> e <span class="math">i\mapsto-i\mapsto-i</span>). Con <span class="math">\tau r\tau^{-1}=r^{-1}</span> la tabla de multiplicar es la de <span class="math">D_4</span>. Calcular las permutaciones de los vértices de cada <span class="math">r^k\tau</span> da las listadas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="14-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Permutar raíces: dibuja las raíces de x⁴ − 2 en el plano complejo y aplica los automorfismos como giros y reflejos del cuadrado que forman</h3></div><p class="hint">Elige un automorfismo (o compón <span class="math">r</span> y <span class="math">\tau</span> paso a paso). Se dibuja cómo mueve las cuatro raíces, y se leen su permutación, su nombre en <span class="math">D_4</span>, sus imágenes de <span class="math">\alpha</span> e <span class="math">i</span> y su orden.</p><style>
+[id="14-lab-3"] canvas{max-width:100%}
+[id="14-lab-3"] .aa14c-fila{display:flex;flex-wrap:wrap;gap:8px 18px}
+[id="14-lab-3"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Primero aplica
+    <select id="aa14c-a"></select></label>
+  <label>Después aplica
+    <select id="aa14c-b"></select></label>
+</div>
+<div class="btns"><button type="button" id="aa14c-sw">Intercambiar el orden</button><button type="button" id="aa14c-r">Solo r (giro de i)</button><button type="button" id="aa14c-t">Solo τ (conjugación)</button></div>
+<canvas id="aa14c-cv" role="img" aria-label="Plano complejo con las cuatro raíces de x a la cuarta menos dos como vértices de un cuadrado: uno a la derecha, dos arriba, tres a la izquierda, cuatro abajo. Las flechas muestran adónde manda cada raíz el automorfismo compuesto elegido."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>raíz (1 = α, 2 = iα, 3 = −α, 4 = −iα)</span><span><i style="background:var(--good)"></i>σ(raíz) en el resultado</span><span><i style="background:var(--warm)"></i>raíz que no se mueve</span></div>
+<p class="hint">Cada automorfismo de ℚ(α, i) manda α a una raíz y i a ±i, y queda determinado por eso: son los ocho elementos de D₄. «Después» se aplica al resultado de «primero»: se componen de derecha a izquierda. Prueba con r y τ en los dos órdenes.</p>
+<div class="readout texto" id="aa14c-out" aria-live="polite"></div></div></section>
+<section><h2>La correspondencia entre subgrupos y subcuerpos, en un ejemplo</h2><div class="prose"><p>La teoría de Galois dice que los cuerpos entre <span class="math">K</span> y <span class="math">L</span> y los subgrupos de <span class="math">\operatorname{Gal}(L/K)</span> son lo mismo visto de dos maneras. Para un subgrupo <span class="math">H</span> se escribe <span class="math">L^H=\{a\in L:\sigma(a)=a\ \forall\sigma\in H\}</span>, el <b>cuerpo fijo</b> (<i>fixed field</i>) de <span class="math">H</span>, que es un cuerpo entre <span class="math">K</span> y <span class="math">L</span>. Para un cuerpo intermedio <span class="math">F</span> se toma <span class="math">\operatorname{Gal}(L/F)</span>, los automorfismos que además fijan <span class="math">F</span>. Ambas operaciones invierten las inclusiones: a más grande el subgrupo, más chico el cuerpo.</p><p>En <span class="math">L=\mathbb Q(\alpha,i)</span> los diez subgrupos de <span class="math">D_4</span> (los del capítulo 1) tienen estos cuerpos fijos, con los generadores comprobados abajo:</p><ul><li><span class="math">\{e\}\leftrightarrow L</span>, de grado <span class="math">8</span>, y <span class="math">D_4\leftrightarrow\mathbb Q</span>, de grado <span class="math">1</span>.</li><li><span class="math">\langle r\rangle\leftrightarrow\mathbb Q(i)</span>; <span class="math">\{e,r^2,rs,r^3s\}</span> (diagonales) <span class="math">\leftrightarrow\mathbb Q(\sqrt2)</span>; <span class="math">\{e,r^2,s,r^2s\}</span> (ejes) <span class="math">\leftrightarrow\mathbb Q(\sqrt{-2})</span>: los tres de orden <span class="math">4</span> y grado <span class="math">2</span>.</li><li><span class="math">\langle r^2\rangle\leftrightarrow\mathbb Q(i,\sqrt2)</span>, de grado <span class="math">4</span>.</li><li>Los cuatro reflejos: <span class="math">\langle rs\rangle\leftrightarrow\mathbb Q(\alpha)</span>, <span class="math">\langle r^3s\rangle\leftrightarrow\mathbb Q(i\alpha)</span>, <span class="math">\langle r^2s\rangle\leftrightarrow\mathbb Q((1+i)\alpha)</span> y <span class="math">\langle s\rangle\leftrightarrow\mathbb Q((1-i)\alpha)</span>, todos de grado <span class="math">4</span>.</li></ul></div><div class="enunciado enunciado-teorema" id="c14-correspondencia"><p class="enunciado-t"><b>Teorema 14.8</b> <span class="nombre">(correspondencia de Galois para x⁴ − 2)</span></p><p>Sea <span class="math">L=\mathbb Q(\alpha,i)</span>, <span class="math">G=\operatorname{Gal}(L/\mathbb Q)\cong D_4</span>. Las funciones <span class="math">H\mapsto L^H</span> y <span class="math">F\mapsto\operatorname{Gal}(L/F)</span> son biyecciones inversas entre los diez subgrupos de <span class="math">G</span> y los diez cuerpos intermedios, con <span class="math">[L^H:\mathbb Q]=[G:H]</span>. Además <span class="math">H</span> es normal en <span class="math">G</span> si y solo si <span class="math">L^H</span> es una <b>extensión normal</b> de <span class="math">\mathbb Q</span> (<i>normal extension</i>: el cuerpo de descomposición de algún polinomio sobre <span class="math">\mathbb Q</span>), y entonces <span class="math">\operatorname{Gal}(L^H/\mathbb Q)\cong G/H</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-correspondencia">Teorema 14.8</a></summary><p>Primero un hecho general. Para un cuerpo intermedio <span class="math">F</span>, sea <span class="math">H=\operatorname{Gal}(L/F)</span>. Como <span class="math">L</span> es el cuerpo de descomposición de <span class="math">x^4-2</span> sobre <span class="math">F</span>, <a class="ref" href="#c14-orden">Teorema 14.6</a> da <span class="math">|H|=[L:F]</span>. Además <span class="math">F\subseteq L^H</span>, y <span class="math">\operatorname{Gal}(L/L^H)=H</span>: contiene a <span class="math">H</span> por definición de <span class="math">L^H</span> y está contenido en <span class="math">\operatorname{Gal}(L/F)=H</span> porque <span class="math">F\subseteq L^H</span>. Aplicando <a class="ref" href="#c14-orden">Teorema 14.6</a> otra vez, <span class="math">[L:L^H]=|H|=[L:F]</span>, luego <span class="math">L^{\operatorname{Gal}(L/F)}=F</span>. Así <span class="math">F\mapsto\operatorname{Gal}(L/F)</span> es inyectiva.</p><p>Ahora la sobreyectividad, subgrupo por subgrupo. Sea <span class="math">F_H</span> el cuerpo generado por el elemento listado. Cada generador es fijo por <span class="math">H</span>: <span class="math">r^2</span> fija <span class="math">i</span> y <span class="math">\alpha^2=\sqrt2</span>; <span class="math">\tau</span> fija <span class="math">\alpha</span>; <span class="math">r^3s=\sigma_{2,-1}</span> fija <span class="math">i\alpha</span>, pues <span class="math">(-i)(-\alpha)=i\alpha</span>; <span class="math">r^2s=\sigma_{1,-1}</span> fija <span class="math">(1+i)\alpha</span>, pues <span class="math">(1-i)\,i\alpha=(1+i)\alpha</span>; <span class="math">s=\sigma_{3,-1}</span> fija <span class="math">(1-\,i)\alpha</span>; los tres subgrupos de orden <span class="math">4</span> fijan <span class="math">i</span>, <span class="math">\sqrt2</span> e <span class="math">i\sqrt2</span>. Los grados salen de los minimales: <span class="math">x^4-2</span> para <span class="math">\alpha</span> e <span class="math">i\alpha</span>, <span class="math">x^4+8</span> para <span class="math">(1\pm i)\alpha</span>, <span class="math">x^2+1</span>, <span class="math">x^2-2</span> y <span class="math">x^2+2</span> para los cuadráticos, y <span class="math">\mathbb Q(i,\sqrt2)</span> tiene grado <span class="math">4</span> por la torre. En cada fila <span class="math">[F_H:\mathbb Q]=[G:H]</span>, es decir <span class="math">[L:F_H]=|H|</span>. Pero <span class="math">H\subseteq\operatorname{Gal}(L/F_H)</span> y este último tiene <span class="math">[L:F_H]=|H|</span> elementos: <span class="math">H=\operatorname{Gal}(L/F_H)</span>. Por el hecho general, <span class="math">L^H=F_H</span>. Hay entonces diez cuerpos distintos, uno por subgrupo, y no más (cada cuerpo intermedio corresponde a su <span class="math">\operatorname{Gal}</span>, que es uno de los diez subgrupos).</p><p>Normalidad. Los seis subgrupos normales (<span class="math">\{e\}</span>, <span class="math">\langle r^2\rangle</span>, los tres de orden <span class="math">4</span> y <span class="math">D_4</span>) tienen por cuerpos fijos <span class="math">L</span>, <span class="math">\mathbb Q(i,\sqrt2)</span>, <span class="math">\mathbb Q(i)</span>, <span class="math">\mathbb Q(\sqrt2)</span>, <span class="math">\mathbb Q(\sqrt{-2})</span> y <span class="math">\mathbb Q</span>, que son cuerpos de descomposición de <span class="math">x^4-2</span>, <span class="math">(x^2+1)(x^2-2)</span>, <span class="math">x^2+1</span>, <span class="math">x^2-2</span>, <span class="math">x^2+2</span> y <span class="math">x</span>. Los cuatro cuerpos de los reflejos no lo son: contienen una raíz de <span class="math">x^4-2</span> o de <span class="math">x^4+8</span> sin contener todas (por ejemplo <span class="math">\mathbb Q(\alpha)\subset\mathbb R</span> no contiene a <span class="math">i\alpha</span>; y ningún reflejo fija <span class="math">i</span>, luego <span class="math">i\notin\mathbb Q((1\pm i)\alpha)</span>). Cuando <span class="math">F=L^H</span> es normal, <span class="math">\sigma\mapsto\sigma|_F</span> manda <span class="math">G</span> en <span class="math">\operatorname{Gal}(F/\mathbb Q)</span> con núcleo <span class="math">H</span> y es sobreyectiva, porque ambos lados tienen <span class="math">[G:H]</span> elementos: <span class="math">\operatorname{Gal}(F/\mathbb Q)\cong G/H</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Dos retículos lado a lado con diez nodos cada uno, en las mismas posiciones. A la izquierda los subgrupos de D cuatro: arriba D cuatro; debajo los tres de orden cuatro (V uno con identidad, r cuadrado, s y r cuadrado s; el cíclico generado por r; y V dos con identidad, r cuadrado, r s y r cubo s); debajo los cinco de orden dos (generados por s, r cuadrado s, r cuadrado, r s y r cubo s); abajo la identidad. A la derecha los cuerpos fijos: arriba Q; debajo Q de raíz de menos dos, Q de i y Q de raíz de dos; debajo Q de uno menos i por alfa, Q de uno más i por alfa, Q de i y raíz de dos, Q de alfa y Q de i alfa; abajo L. Los normales están en verde y los no normales en naranja.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">SUBGRUPOS DE D₄  ↔  CUERPOS INTERMEDIOS</text>
+<line x1="190" y1="86" x2="115" y2="144" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="190" y1="86" x2="190" y2="144" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="190" y1="86" x2="265" y2="144" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="115" y1="176" x2="40" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="115" y1="176" x2="115" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="115" y1="176" x2="190" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="190" y1="176" x2="190" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="265" y1="176" x2="190" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="265" y1="176" x2="265" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="265" y1="176" x2="340" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="40" y1="286" x2="190" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="115" y1="286" x2="190" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="190" y1="286" x2="190" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="265" y1="286" x2="190" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="340" y1="286" x2="190" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<rect x="163" y="54" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="190" y="75" class="t t-xs t-b" text-anchor="middle">D₄</text>
+<rect x="88" y="144" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="115" y="165" class="t t-xs t-b" text-anchor="middle">V₁</text>
+<rect x="163" y="144" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="190" y="165" class="t t-xs t-b" text-anchor="middle">⟨r⟩</text>
+<rect x="238" y="144" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="265" y="165" class="t t-xs t-b" text-anchor="middle">V₂</text>
+<rect x="13" y="254" width="54" height="32" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="40" y="275" class="t t-xs t-b" text-anchor="middle">⟨s⟩</text>
+<rect x="88" y="254" width="54" height="32" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="115" y="275" class="t t-xs t-b" text-anchor="middle">⟨r²s⟩</text>
+<rect x="163" y="254" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="190" y="275" class="t t-xs t-b" text-anchor="middle">⟨r²⟩</text>
+<rect x="238" y="254" width="54" height="32" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="265" y="275" class="t t-xs t-b" text-anchor="middle">⟨rs⟩</text>
+<rect x="313" y="254" width="54" height="32" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="340" y="275" class="t t-xs t-b" text-anchor="middle">⟨r³s⟩</text>
+<rect x="163" y="364" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="190" y="385" class="t t-xs t-b" text-anchor="middle">{e}</text>
+<text x="190" y="50" class="t t-xs t-b t-m" text-anchor="middle">subgrupos (a más grande, menos cuerpo)</text>
+<line x1="570" y1="86" x2="495" y2="144" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="570" y1="86" x2="570" y2="144" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="570" y1="86" x2="645" y2="144" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="495" y1="176" x2="420" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="495" y1="176" x2="495" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="495" y1="176" x2="570" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="570" y1="176" x2="570" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="645" y1="176" x2="570" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="645" y1="176" x2="645" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="645" y1="176" x2="720" y2="254" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="420" y1="286" x2="570" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="495" y1="286" x2="570" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="570" y1="286" x2="570" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="645" y1="286" x2="570" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<line x1="720" y1="286" x2="570" y2="364" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<rect x="543" y="54" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="570" y="75" class="t t-xs t-b" text-anchor="middle">ℚ</text>
+<rect x="468" y="144" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="495" y="165" class="t t-xs t-b" text-anchor="middle">ℚ(√−2)</text>
+<rect x="543" y="144" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="570" y="165" class="t t-xs t-b" text-anchor="middle">ℚ(i)</text>
+<rect x="618" y="144" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="645" y="165" class="t t-xs t-b" text-anchor="middle">ℚ(√2)</text>
+<rect x="384.2" y="254" width="71.6" height="32" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="420" y="275" class="t t-xs t-b" text-anchor="middle">ℚ((1−i)α)</text>
+<rect x="459.2" y="254" width="71.6" height="32" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="495" y="275" class="t t-xs t-b" text-anchor="middle">ℚ((1+i)α)</text>
+<rect x="540.6" y="254" width="58.8" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="570" y="275" class="t t-xs t-b" text-anchor="middle">ℚ(i,√2)</text>
+<rect x="618" y="254" width="54" height="32" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="645" y="275" class="t t-xs t-b" text-anchor="middle">ℚ(α)</text>
+<rect x="693" y="254" width="54" height="32" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="720" y="275" class="t t-xs t-b" text-anchor="middle">ℚ(iα)</text>
+<rect x="543" y="364" width="54" height="32" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="570" y="385" class="t t-xs t-b" text-anchor="middle">L</text>
+<text x="570" y="50" class="t t-xs t-b t-m" text-anchor="middle">cuerpos fijos</text>
+<line x1="375" y1="40" x2="375" y2="420" style="stroke:var(--muted);stroke-width:1;fill:none;stroke-dasharray:4 5;"/>
+<text x="20" y="432" class="t t-xs t-m" text-anchor="start">V₁ = {e, r², s, r²s}; V₂ = {e, r², rs, r³s}. Verde: normal; naranja: no normal.</text>
+</svg></div><figcaption><b>Dos retículos, uno invertido.</b> Un retículo (<i>lattice</i>) es un diagrama que ordena por inclusión, con lo chico abajo y lo grande arriba. A la izquierda los diez subgrupos de <span class="math">D_4</span>; a la derecha los diez cuerpos intermedios, en el mismo lugar. Cada subgrupo y su cuerpo fijo están a la misma altura: lo grande se corresponde con lo chico.</figcaption></figure><div class="prose"><p>Con esto, el retículo de cuerpos se lee en el del grupo. Dos cosas se ven en el ejemplo. Los cuerpos intermedios están contados: solo <span class="math">10</span>, por mucho que <span class="math">\mathbb Q(\alpha,i)</span> parezca un espacio grande. Y lo normal se corresponde con lo normal: el subgrupo no normal <span class="math">\langle s\rangle</span> (el del capítulo 2) tiene por cuerpo fijo <span class="math">\mathbb Q((1-i)\alpha)</span>, que no es normal sobre <span class="math">\mathbb Q</span>; el cociente <span class="math">D_4/\langle r^2\rangle\cong V_4</span> es el grupo de Galois de <span class="math">\mathbb Q(i,\sqrt2)</span>.</p></div><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El retículo de Galois: para x⁴ − 2, mira el diagrama de subgrupos y el de subcuerpos uno frente al otro</h3></div><p class="hint">Toca un subgrupo o un cuerpo. Se resalta su pareja en el otro retículo y se leen el orden, el índice, el grado, si es normal y qué automorfismo fija qué elemento.</p><style>
+[id="14-lab-1"] .aa14a-par{display:flex;flex-wrap:wrap;gap:10px}
+[id="14-lab-1"] .aa14a-par>div{flex:1 1 300px;min-width:0}
+[id="14-lab-1"] .aa14a-t{font:700 .82rem var(--f-display);color:var(--muted);margin:2px 0}
+[id="14-lab-1"] svg{width:100%;height:auto;display:block}
+[id="14-lab-1"] .nd{cursor:pointer}
+[id="14-lab-1"] .nd rect{stroke-width:1.6}
+[id="14-lab-1"] .nd text{font:700 11.5px var(--f-body);fill:var(--ink);text-anchor:middle;pointer-events:none}
+[id="14-lab-1"] .nd:focus{outline:none}
+[id="14-lab-1"] .nd:focus rect{stroke:var(--warm);stroke-width:3.4}
+[id="14-lab-1"] .nd.sel rect{stroke:var(--warm);stroke-width:3.4}
+[id="14-lab-1"] .readout .big{display:block}
+</style>
+<div class="aa14a-par">
+  <div><div class="aa14a-t">Subgrupos de Gal(x⁴ − 2) ≅ D₄</div><svg id="aa14a-g" viewBox="0 0 400 330" role="group" aria-label="Retículo de los diez subgrupos de D cuatro"></svg></div>
+  <div><div class="aa14a-t">Cuerpos entre ℚ y L = ℚ(α, i)</div><svg id="aa14a-f" viewBox="0 0 400 330" role="group" aria-label="Retículo de los diez cuerpos intermedios"></svg></div>
+</div>
+<div class="legend"><span><i style="background:var(--good)"></i>normal / cuerpo normal sobre ℚ</span><span><i style="background:var(--warm)"></i>no normal</span><span><i style="background:none;border:3px solid var(--warm);box-sizing:border-box"></i>borde grueso: el elegido</span></div>
+<p class="hint">Toca o enfoca un nodo de cualquiera de los dos retículos: se marca su pareja en el otro. Verde: normal; naranja: no normal. V₁ = {e, r², s, r²s} y V₂ = {e, r², rs, r³s}. Se calculan los subgrupos de D₄ por cerradura y se pregunta si cada uno es normal (gHg⁻¹ = H).</p>
+<div class="readout texto" id="aa14a-out" aria-live="polite"></div></div></section>
+<section><h2>Grupos resolubles</h2><div class="prose"><p>La condición que decide si hay fórmula es una propiedad del grupo: poder desarmarlo en pasos abelianos.</p></div><div class="enunciado enunciado-definicion" id="c14-resoluble"><p class="enunciado-t"><b>Definición 14.9</b> <span class="nombre">(grupo resoluble)</span></p><p>Un grupo <span class="math">G</span> es <b>resoluble</b> (<i>solvable group</i>) si existe una cadena <span class="math">\{e\}=G_0\trianglelefteq G_1\trianglelefteq\cdots\trianglelefteq G_k=G</span>, donde cada <span class="math">G_{i-1}</span> es normal en <span class="math">G_i</span> y cada cociente <span class="math">G_i/G_{i-1}</span> es abeliano.</p></div><div class="prose"><p>Todo grupo abeliano es resoluble (cadena de un paso). <span class="math">S_3</span> lo es: <span class="math">\{e\}\trianglelefteq A_3\trianglelefteq S_3</span>, con cocientes <span class="math">\mathbb Z/3\mathbb Z</span> y <span class="math">\mathbb Z/2\mathbb Z</span> (<a class="ref" href="04-grupo-simetrico.html#c04-alternante">Definición 4.10</a>). <span class="math">S_4</span> también: <span class="math">\{e\}\trianglelefteq V_4\trianglelefteq A_4\trianglelefteq S_4</span>, donde <span class="math">V_4=\{e,(1\ 2)(3\ 4),(1\ 3)(2\ 4),(1\ 4)(2\ 3)\}</span> es normal en <span class="math">S_4</span> (unión de una clase de conjugación) y los cocientes son <span class="math">V_4</span>, <span class="math">\mathbb Z/3\mathbb Z</span> y <span class="math">\mathbb Z/2\mathbb Z</span>. Y <span class="math">D_4</span>: <span class="math">\{e\}\trianglelefteq\langle r^2\rangle\trianglelefteq\langle r\rangle\trianglelefteq D_4</span>, con tres cocientes <span class="math">\mathbb Z/2\mathbb Z</span>. El ejemplo de la sección anterior, <span class="math">\operatorname{Gal}(x^4-2)</span>, es resoluble, y <span class="math">x^4-2</span> se resuelve por radicales: <span class="math">\alpha=\sqrt[4]2</span> e <span class="math">i</span>.</p></div><figure class="fig fig-esquema" id="14-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Cuatro columnas de cadenas de subgrupos. S tres: S tres, A tres, identidad, con cocientes Z sobre dos y Z sobre tres. S cuatro: S cuatro, A cuatro, V cuatro, identidad, con cocientes Z sobre dos, Z sobre tres y V cuatro. D cuatro: D cuatro, el cíclico generado por r, el generado por r al cuadrado, identidad, con tres cocientes Z sobre dos. S cinco: S cinco, A cinco, y ahí se detiene porque A cinco es simple y no abeliana: no hay cadena que llegue a la identidad.">
+<defs><marker id="m14-d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CADENAS CON COCIENTES ABELIANOS</text>
+<text x="95" y="60" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">S₃ resoluble</text>
+<rect x="50" y="82" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="95" y="105" class="t t-b" text-anchor="middle">S₃</text>
+<path d="M95 120 L95 160" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="105" y="146" class="t t-xs t-mono" text-anchor="start">ℤ/2</text>
+<rect x="50" y="162" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="95" y="185" class="t t-b" text-anchor="middle">A₃</text>
+<path d="M95 200 L95 240" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="105" y="226" class="t t-xs t-mono" text-anchor="start">ℤ/3</text>
+<rect x="50" y="242" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="95" y="265" class="t t-b" text-anchor="middle">{e}</text>
+<text x="280" y="60" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">S₄ resoluble</text>
+<rect x="235" y="82" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="280" y="105" class="t t-b" text-anchor="middle">S₄</text>
+<path d="M280 120 L280 160" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="290" y="146" class="t t-xs t-mono" text-anchor="start">ℤ/2</text>
+<rect x="235" y="162" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="280" y="185" class="t t-b" text-anchor="middle">A₄</text>
+<path d="M280 200 L280 240" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="290" y="226" class="t t-xs t-mono" text-anchor="start">ℤ/3</text>
+<rect x="235" y="242" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="280" y="265" class="t t-b" text-anchor="middle">V₄</text>
+<path d="M280 280 L280 320" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="290" y="306" class="t t-xs t-mono" text-anchor="start">V₄</text>
+<rect x="235" y="322" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="280" y="345" class="t t-b" text-anchor="middle">{e}</text>
+<text x="465" y="60" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">D₄ resoluble</text>
+<rect x="420" y="82" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="465" y="105" class="t t-b" text-anchor="middle">D₄</text>
+<path d="M465 120 L465 160" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="475" y="146" class="t t-xs t-mono" text-anchor="start">ℤ/2</text>
+<rect x="420" y="162" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="465" y="185" class="t t-b" text-anchor="middle">⟨r⟩</text>
+<path d="M465 200 L465 240" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="475" y="226" class="t t-xs t-mono" text-anchor="start">ℤ/2</text>
+<rect x="420" y="242" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="465" y="265" class="t t-b" text-anchor="middle">⟨r²⟩</text>
+<path d="M465 280 L465 320" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="475" y="306" class="t t-xs t-mono" text-anchor="start">ℤ/2</text>
+<rect x="420" y="322" width="90" height="36" rx="9" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="465" y="345" class="t t-b" text-anchor="middle">{e}</text>
+<text x="650" y="60" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">S₅ no resoluble</text>
+<rect x="605" y="82" width="90" height="36" rx="9" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="650" y="105" class="t t-b" text-anchor="middle">S₅</text>
+<path d="M650 120 L650 160" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="660" y="146" class="t t-xs t-mono" text-anchor="start">ℤ/2</text>
+<rect x="605" y="162" width="90" height="36" rx="9" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="650" y="185" class="t t-b" text-anchor="middle">A₅</text>
+<path d="M650 200 L650 240" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d6-muted)"/>
+<text x="660" y="226" class="t t-xs t-b t-mono k-warm" text-anchor="start">¡no es abeliano!</text>
+<rect x="605" y="242" width="90" height="36" rx="9" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="650" y="265" class="t t-b" text-anchor="middle">A₅ …</text>
+<text x="650" y="330" class="t t-xs k-warm" text-anchor="middle">A₅ es simple: no hay</text>
+<text x="650" y="346" class="t t-xs k-warm" text-anchor="middle">paso intermedio</text>
+<text x="380" y="415" class="t t-xs t-m" text-anchor="middle">Un paso «▷» es un subgrupo normal; el cociente se lee a la derecha de la flecha.</text>
+</svg></div><figcaption><b>Cadenas de cocientes abelianos.</b> <span class="math">S_3</span>, <span class="math">S_4</span> y <span class="math">D_4</span> bajan hasta <span class="math">\{e\}</span> por pasos abelianos; <span class="math">S_5</span> baja hasta <span class="math">A_5</span> y ahí se detiene.</figcaption></figure><div class="prose"><p>Para decidir si un grupo es resoluble hay una cadena canónica. El <b>subgrupo de conmutadores</b> (<i>commutator subgroup</i>) <span class="math">G'</span> es el generado por los <span class="math">aba^{-1}b^{-1}</span>; es normal (el conjugado de un conmutador es un conmutador), y un cociente <span class="math">G/N</span> es abeliano si y solo si <span class="math">G'\subseteq N</span>, porque <span class="math">aNbN=bNaN</span> equivale a <span class="math">aba^{-1}b^{-1}\in N</span>. La <b>serie derivada</b> (<i>derived series</i>) es <span class="math">G\supseteq G'\supseteq G''\supseteq\cdots</span>.</p></div><div class="enunciado enunciado-proposicion" id="c14-derivada"><p class="enunciado-t"><b>Proposición 14.10</b> <span class="nombre">(la serie derivada)</span></p><p><span class="math">G</span> es resoluble si y solo si su serie derivada llega a <span class="math">\{e\}</span>. Los subgrupos y los cocientes de un grupo resoluble son resolubles.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-derivada">Proposición 14.10</a></summary><p>Si la serie llega a <span class="math">\{e\}</span>, ella misma es una cadena como la de la definición (cada cociente <span class="math">G^{(j)}/G^{(j+1)}</span> es abeliano). Recíprocamente, si <span class="math">\{e\}=G_0\trianglelefteq\cdots\trianglelefteq G_k=G</span> con cocientes abelianos, <span class="math">G/G_{k-1}</span> abeliano da <span class="math">G'\subseteq G_{k-1}</span>, luego <span class="math">G''\subseteq G_{k-1}'\subseteq G_{k-2}</span>, y así <span class="math">G^{(j)}\subseteq G_{k-j}</span>: la serie llega a <span class="math">\{e\}</span> en <span class="math">k</span> pasos. Para un subgrupo <span class="math">H</span>, la cadena <span class="math">H\cap G_i</span> tiene por cociente <span class="math">(H\cap G_i)/(H\cap G_{i-1})</span>, que es isomorfo a un subgrupo de <span class="math">G_i/G_{i-1}</span> (primer teorema de isomorfismo, <a class="ref" href="03-homomorfismos.html#c03-primer-iso">Teorema 3.12</a>), y por tanto abeliano. Para un cociente <span class="math">G/N</span>, la cadena <span class="math">G_iN/N</span> sirve. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la serie derivada <span class="math">S_5\supset A_5\supset A_5\supset\cdots</span> se ve el problema: <span class="math">A_5'=A_5</span>. Que esto es inevitable lo da un hecho sobre <span class="math">A_5</span>, y se demuestra con lo del <a href="05-acciones-de-grupos.html">capítulo 5</a>.</p></div><div class="enunciado enunciado-lema" id="c14-a5-simple"><p class="enunciado-t"><b>Lema 14.11</b> <span class="nombre">(A₅ es simple)</span></p><p>Los únicos subgrupos normales de <span class="math">A_5</span> son <span class="math">\{e\}</span> y <span class="math">A_5</span> (un grupo así se llama <b>simple</b>, <i>simple group</i>). Como <span class="math">A_5</span> no es abeliano, no es resoluble.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-a5-simple">Lema 14.11</a></summary><p>Un subgrupo normal es unión de clases de conjugación y su orden divide a <span class="math">60</span>. Las clases de <span class="math">A_5</span> son: la identidad (<span class="math">1</span>); los productos de dos transposiciones disjuntas, como <span class="math">(1\ 2)(3\ 4)</span> (<span class="math">15</span> elementos); los <span class="math">3</span>-ciclos (<span class="math">20</span>); y los <span class="math">5</span>-ciclos, que forman dos clases de <span class="math">12</span>. Los tamaños salen de órbita-estabilizador: en <span class="math">S_5</span> esos elementos son <span class="math">15</span>, <span class="math">20</span> y <span class="math">24</span>, con centralizadores de orden <span class="math">8</span>, <span class="math">6</span> y <span class="math">5</span>; en <span class="math">A_5</span> el centralizador tiene solo los pares, <span class="math">4</span>, <span class="math">3</span> y <span class="math">5</span>, y la clase tiene <span class="math">60/4=15</span>, <span class="math">60/3=20</span> y <span class="math">60/5=12</span> elementos (los <span class="math">24</span> cinco-ciclos se reparten en dos clases). Para que un subgrupo normal contenga <span class="math">e</span> y tenga orden que divide a <span class="math">60</span> hay que escoger de entre <span class="math">\{15,20,12,12\}</span> unos cuantos y sumar <span class="math">1</span>: las sumas posibles <span class="math">1,\ 13,\ 16,\ 21,\ 25,\ 28,\ 33,\ 36,\ 40,\ 45,\ 48,\ 60</span> solo dividen a <span class="math">60</span> en <span class="math">1</span> y en <span class="math">60</span>. Por tanto el subgrupo normal es <span class="math">\{e\}</span> o <span class="math">A_5</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="14-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Una barra de sesenta unidades dividida en las cinco clases de conjugación de A cinco: la identidad con uno, los productos de dos transposiciones con quince, los tres ciclos con veinte y dos clases de cinco ciclos con doce cada una. Debajo, los órdenes posibles de un subgrupo normal, que es la unión de la identidad con algunas clases: solo uno y sesenta dividen a sesenta; los demás, como trece, dieciséis o cuarenta y cinco, no.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">A₅ TIENE CLASES DE TAMAÑO 1, 12, 12, 15, 20</text>
+<rect x="40" y="70" width="11" height="50" rx="4" style="fill:var(--grid);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="44" y="62" class="t t-xs t-b" text-anchor="middle">1</text>
+<rect x="51" y="70" width="165" height="50" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="133.5" y="95" class="t t-b" text-anchor="middle">15</text>
+<text x="133.5" y="140" class="t t-xs t-m" text-anchor="middle">(12)(34)</text>
+<rect x="216" y="70" width="220" height="50" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4;"/>
+<text x="326" y="95" class="t t-b" text-anchor="middle">20</text>
+<text x="326" y="140" class="t t-xs t-m" text-anchor="middle">(123)</text>
+<rect x="436" y="70" width="132" height="50" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="502" y="95" class="t t-b" text-anchor="middle">12</text>
+<text x="502" y="140" class="t t-xs t-m" text-anchor="middle">5-ciclos</text>
+<rect x="568" y="70" width="132" height="50" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="634" y="95" class="t t-b" text-anchor="middle">12</text>
+<text x="634" y="140" class="t t-xs t-m" text-anchor="middle">5-ciclos</text>
+<text x="40" y="160" class="t t-s t-b" text-anchor="start">Un subgrupo normal es {e} ∪ (clases enteras) y su orden divide a 60.</text>
+<rect x="20" y="182" width="80" height="34" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="60" y="204" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="60" y="230" class="t t-xs t-b k-good" text-anchor="middle">divide a 60</text>
+<rect x="135" y="182" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="175" y="204" class="t t-b t-mono" text-anchor="middle">13</text>
+<text x="175" y="230" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="250" y="182" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="290" y="204" class="t t-b t-mono" text-anchor="middle">16</text>
+<text x="290" y="230" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="365" y="182" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="405" y="204" class="t t-b t-mono" text-anchor="middle">21</text>
+<text x="405" y="230" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="480" y="182" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="520" y="204" class="t t-b t-mono" text-anchor="middle">25</text>
+<text x="520" y="230" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="595" y="182" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="635" y="204" class="t t-b t-mono" text-anchor="middle">28</text>
+<text x="635" y="230" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="20" y="234" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="60" y="256" class="t t-b t-mono" text-anchor="middle">33</text>
+<text x="60" y="282" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="135" y="234" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="175" y="256" class="t t-b t-mono" text-anchor="middle">36</text>
+<text x="175" y="282" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="250" y="234" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="290" y="256" class="t t-b t-mono" text-anchor="middle">40</text>
+<text x="290" y="282" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="365" y="234" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="405" y="256" class="t t-b t-mono" text-anchor="middle">45</text>
+<text x="405" y="282" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="480" y="234" width="80" height="34" rx="8" style="fill:var(--grid);stroke:var(--muted);stroke-width:1.4;"/>
+<text x="520" y="256" class="t t-b t-mono" text-anchor="middle">48</text>
+<text x="520" y="282" class="t t-xs t-m" text-anchor="middle">no divide</text>
+<rect x="595" y="234" width="80" height="34" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4;"/>
+<text x="635" y="256" class="t t-b t-mono" text-anchor="middle">60</text>
+<text x="635" y="282" class="t t-xs t-b k-good" text-anchor="middle">divide a 60</text>
+<text x="380" y="326" class="t t-s t-b" text-anchor="middle">solo 1 y 60 son órdenes posibles: A₅ no tiene subgrupos normales propios</text>
+</svg></div><figcaption><b>Por qué <span class="math">A_5</span> es simple.</b> La barra de <span class="math">60</span> elementos partida en sus cinco clases de conjugación, y las sumas <span class="math">1+\ldots</span> que podrían ser el orden de un subgrupo normal: solo <span class="math">1</span> y <span class="math">60</span> dividen a <span class="math">60</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="c14-s5"><p class="enunciado-t"><b>Teorema 14.12</b> <span class="nombre">(S₅ no es resoluble)</span></p><p><span class="math">S_5</span> no es resoluble, y tampoco <span class="math">S_n</span> para <span class="math">n\ge5</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-s5">Teorema 14.12</a></summary><p><span class="math">A_5\le S_5</span> y <span class="math">A_5</span> no es resoluble: si lo fuera, tendría una cadena <span class="math">\{e\}=H_0\trianglelefteq\cdots\trianglelefteq H_k=A_5</span> con cocientes abelianos y sin repeticiones (<span class="math">k\ge1</span>). El penúltimo término <span class="math">H_{k-1}</span> es normal y propio en <span class="math">A_5</span>, así que por <a class="ref" href="#c14-a5-simple">Lema 14.11</a> es <span class="math">\{e\}</span>, y entonces <span class="math">A_5=H_k/H_0</span> sería abeliano, lo que no es. Como los subgrupos de un grupo resoluble son resolubles (<a class="ref" href="#c14-derivada">Proposición 14.10</a>), <span class="math">S_5</span> tampoco lo es. Para <span class="math">n&gt;5</span>, <span class="math">S_5\le S_n</span> (fijando los demás puntos). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="14-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Resoluble? Elige S₃, S₄ o S₅ y mira su cadena de subgrupos con cocientes abelianos, o dónde se detiene</h3></div><p class="hint">Elige un grupo. El laboratorio calcula su serie derivada con los conmutadores de todos los pares de elementos, muestra los órdenes y los cocientes de cada paso y dice si baja hasta <span class="math">\{e\}</span> o se queda atascada.</p><style>
+[id="14-lab-4"] .aa14d-pasos{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:8px 0}
+[id="14-lab-4"] .aa14d-p{border:2px solid var(--good);background:var(--good-soft);border-radius:10px;padding:8px 12px;font:700 .95rem var(--f-body);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+[id="14-lab-4"] .aa14d-p.x{border-color:var(--warm);background:var(--warm-soft)}
+[id="14-lab-4"] .aa14d-p span{font:600 .82rem var(--f-mono);color:var(--muted)}
+[id="14-lab-4"] .aa14d-q{align-self:center;font:600 .84rem var(--f-mono);padding:5px 0;color:var(--ink)}
+[id="14-lab-4"] .aa14d-q.x{color:var(--warm)}
+[id="14-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grupo
+    <select id="aa14d-g">
+      <option value="s3">S₃ (orden 6)</option>
+      <option value="d4">D₄ (orden 8, el de x⁴ − 2)</option>
+      <option value="a4">A₄ (orden 12)</option>
+      <option value="s4">S₄ (orden 24)</option>
+      <option value="a5">A₅ (orden 60)</option>
+      <option value="s5" selected>S₅ (orden 120)</option>
+    </select></label>
+</div>
+<div class="aa14d-pasos" id="aa14d-p" aria-live="polite"></div>
+<p class="hint">Cada paso toma el subgrupo generado por todos los conmutadores aba⁻¹b⁻¹ del grupo anterior (la serie derivada). Si llega a {e}, el grupo es resoluble; si se repite un grupo no trivial, nunca llegará: está atascado.</p>
+<div class="readout texto" id="aa14d-out" aria-live="polite"></div></div></section>
+<section><h2>El teorema de Abel-Ruffini: idea de la demostración</h2><div class="prose"><p>Paolo Ruffini publicó en 1799 un argumento de que la quíntica general no se resuelve por radicales, con un hueco; Niels Henrik Abel dio una demostración completa en 1824. Évariste Galois dio el criterio exacto en una memoria escrita en 1830–1831. Murió en 1832, a los veinte años, tras un duelo; la noche anterior resumió sus ideas en una carta a su amigo Auguste Chevalier. Joseph Liouville publicó sus escritos en 1846.</p></div><div class="enunciado enunciado-teorema" id="c14-abel-ruffini"><p class="enunciado-t"><b>Teorema 14.13</b> <span class="nombre">(Abel–Ruffini y Galois)</span></p><p>Sea <span class="math">K</span> un cuerpo de característica <span class="math">0</span> y <span class="math">f\in K[x]</span>. (a) Si <span class="math">f</span> se resuelve por radicales, <span class="math">\operatorname{Gal}(f)</span> es resoluble. (b) Recíprocamente, si <span class="math">\operatorname{Gal}(f)</span> es resoluble, <span class="math">f</span> se resuelve por radicales. En consecuencia, si <span class="math">\operatorname{Gal}(f)</span> no es resoluble (por ejemplo, si es <span class="math">S_5</span>), ninguna fórmula por radicales da las raíces de <span class="math">f</span>.</p></div><div class="prose"><p>La demostración completa necesita el teorema fundamental de la teoría de Galois, que queda fuera de este capítulo, pero la idea cabe en tres pasos.</p></div><figure class="fig fig-flujo" id="14-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="A la izquierda, una torre de cuerpos K, K uno, K dos, hasta L, donde cada escalón agrega una raíz n-ésima. A la derecha, la cadena de grupos de Galois correspondiente: el grupo de L sobre K arriba, luego el grupo de L sobre K uno, el de L sobre K dos y la identidad. Las flechas muestran que cada cuerpo se corresponde con un subgrupo y cada escalón radical con un cociente abeliano: cíclico por agregar una raíz n-ésima con la raíz de la unidad ya presente, y abeliano por agregar la raíz de la unidad.">
+<defs><marker id="m14-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m14-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">TORRE DE RADICALES  ↔  CADENA DE SUBGRUPOS</text>
+<text x="150" y="60" class="t t-xs t-b t-m" text-anchor="middle">cuerpos</text>
+<text x="610" y="60" class="t t-xs t-b t-m" text-anchor="middle">Gal(L/ ·)</text>
+<rect x="70" y="72" width="160" height="36" rx="10" class="caja c-apl"/>
+<text x="150" y="96" class="t t-b" text-anchor="middle">K</text>
+<rect x="520" y="72" width="180" height="36" rx="10" class="caja"/>
+<text x="610" y="96" class="t t-b" text-anchor="middle">G = Gal(L/K)</text>
+<path d="M236 90 L514 90" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;" marker-end="url(#m14-d8-accent)"/>
+<path d="M150 110 L150 155" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d8-muted)"/>
+<line x1="610" y1="110" x2="610" y2="155" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<rect x="70" y="157" width="160" height="36" rx="10" class="caja c-apl"/>
+<text x="150" y="181" class="t t-b" text-anchor="middle">K₁ = K(ζ)</text>
+<rect x="520" y="157" width="180" height="36" rx="10" class="caja"/>
+<text x="610" y="181" class="t t-b" text-anchor="middle">Gal(L/K₁)</text>
+<path d="M236 175 L514 175" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;" marker-end="url(#m14-d8-accent)"/>
+<path d="M150 195 L150 240" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d8-muted)"/>
+<line x1="610" y1="195" x2="610" y2="240" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<rect x="70" y="242" width="160" height="36" rx="10" class="caja c-apl"/>
+<text x="150" y="266" class="t t-b" text-anchor="middle">K₂ = K₁(β)</text>
+<rect x="520" y="242" width="180" height="36" rx="10" class="caja"/>
+<text x="610" y="266" class="t t-b" text-anchor="middle">Gal(L/K₂)</text>
+<path d="M236 260 L514 260" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;" marker-end="url(#m14-d8-accent)"/>
+<path d="M150 280 L150 325" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d8-muted)"/>
+<line x1="610" y1="280" x2="610" y2="325" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<rect x="70" y="327" width="160" height="36" rx="10" class="caja c-apl"/>
+<text x="150" y="351" class="t t-b" text-anchor="middle">L = K_m</text>
+<rect x="520" y="327" width="180" height="36" rx="10" class="caja"/>
+<text x="610" y="351" class="t t-b" text-anchor="middle">{e}</text>
+<path d="M236 345 L514 345" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;" marker-end="url(#m14-d8-accent)"/>
+<text x="160" y="138" class="t t-xs t-m" text-anchor="start">agregar ζ: Gal abeliano</text>
+<text x="620" y="138" class="t t-xs t-m" text-anchor="start">cociente abeliano</text>
+<text x="160" y="223" class="t t-xs t-m" text-anchor="start">agregar β con βⁿ ∈ K₁: Gal ⊆ ℤ/n</text>
+<text x="620" y="223" class="t t-xs t-m" text-anchor="start">cociente cíclico</text>
+<text x="160" y="308" class="t t-xs t-m" text-anchor="start">…</text>
+<text x="620" y="308" class="t t-xs t-m" text-anchor="start">…</text>
+<text x="380" y="380" class="t t-s t-b" text-anchor="middle">sube de K a L en los cuerpos y baja de G a {e} en los grupos</text>
+<text x="380" y="402" class="t t-xs t-m" text-anchor="middle">los cocientes abelianos son los escalones de la torre</text>
+</svg></div><figcaption><b>Idea de (a).</b> Una torre de radicales sobre <span class="math">K</span> se vuelve, por el teorema fundamental, una cadena de subgrupos de <span class="math">\operatorname{Gal}</span>; cada escalón de la torre es una extensión con grupo abeliano, y cada cociente de la cadena es ese grupo.</figcaption></figure><div class="prose"><p>Primero, se puede suponer que la torre empieza por agregar una <b>raíz de la unidad</b> <span class="math">\zeta</span> (<i>root of unity</i>: una solución de <span class="math">x^n=1</span>; es <b>primitiva</b>, <i>primitive</i>, si sus potencias dan todas las demás; basta tomar el producto de todos los <span class="math">n_i</span>) y que todo es normal sobre <span class="math">K</span> (se agregan los conjugados de lo que ya está). Segundo, los dos tipos de escalón dan grupos abelianos:</p></div><div class="enunciado enunciado-lema" id="c14-kummer"><p class="enunciado-t"><b>Lema 14.14</b> <span class="nombre">(escalones radicales)</span></p><p>(a) Si <span class="math">\zeta</span> es una raíz primitiva <span class="math">n</span>-ésima de la unidad, <span class="math">\operatorname{Gal}(K(\zeta)/K)</span> es abeliano. (b) Si <span class="math">K</span> contiene una raíz primitiva <span class="math">n</span>-ésima de la unidad y <span class="math">\beta^n\in K</span>, <span class="math">\operatorname{Gal}(K(\beta)/K)</span> es isomorfo a un subgrupo de <span class="math">\mathbb Z/n\mathbb Z</span>, y es abeliano.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-kummer">Lema 14.14</a></summary><p>(a) Cada <span class="math">\sigma</span> lleva <span class="math">\zeta</span> a otra raíz primitiva, <span class="math">\sigma(\zeta)=\zeta^{a_\sigma}</span> con <span class="math">a_\sigma</span> un entero módulo <span class="math">n</span> que tiene inverso. Entonces <span class="math">\sigma\tau(\zeta)=\sigma(\zeta^{a_\tau})=\zeta^{a_\sigma a_\tau}=\tau\sigma(\zeta)</span> y <span class="math">\sigma\tau=\tau\sigma</span> porque <span class="math">\zeta</span> genera <span class="math">K(\zeta)</span>. (b) <span class="math">\sigma(\beta)</span> es raíz de <span class="math">x^n-\beta^n</span>, cuyas raíces son <span class="math">\zeta^j\beta</span>, luego <span class="math">\sigma(\beta)=\zeta^{j_\sigma}\beta</span>. Como <span class="math">\zeta\in K</span> queda fijo, <span class="math">\sigma\tau(\beta)=\sigma(\zeta^{j_\tau}\beta)=\zeta^{j_\tau}\zeta^{j_\sigma}\beta</span>, así que <span class="math">\sigma\mapsto j_\sigma</span> es un homomorfismo a <span class="math">\mathbb Z/n\mathbb Z</span>, inyectivo porque <span class="math">\sigma</span> queda determinado por <span class="math">\sigma(\beta)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Tercero, por el teorema fundamental, la torre <span class="math">K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m=L'</span> se corresponde con la cadena <span class="math">\operatorname{Gal}(L'/K)=H_0\supseteq H_1\supseteq\cdots\supseteq H_m=\{e\}</span> de grupos de Galois sobre cada <span class="math">K_i</span>, y como cada <span class="math">K_i/K_{i-1}</span> es normal, <span class="math">H_i\trianglelefteq H_{i-1}</span> con <span class="math">H_{i-1}/H_i\cong\operatorname{Gal}(K_i/K_{i-1})</span> abeliano. Es la cadena de <a class="ref" href="#c14-resoluble">Definición 14.9</a>: <span class="math">\operatorname{Gal}(L'/K)</span> es resoluble, y <span class="math">\operatorname{Gal}(f)</span> es un cociente suyo, luego también (<a class="ref" href="#c14-derivada">Proposición 14.10</a>). Para (b) se recorre la cadena al revés.</p><p>Una conexión con el capítulo 13. Allí se probó que si un número es construible, su grado sobre <span class="math">\mathbb Q</span> es una potencia de <span class="math">2</span> (<a class="ref" href="13-regla-y-compas.html#c13-grado">Teorema 13.4</a>), y que el recíproco es falso. La teoría de Galois da la condición exacta.</p></div><div class="enunciado enunciado-teorema" id="c14-construible"><p class="enunciado-t"><b>Teorema 14.15</b> <span class="nombre">(criterio de Galois para regla y compás)</span></p><p>Un número real <span class="math">a</span> es construible con regla y compás si y solo si el cuerpo de descomposición del polinomio minimal de <span class="math">a</span> sobre <span class="math">\mathbb Q</span> tiene grado potencia de <span class="math">2</span>; por <a class="ref" href="#c14-orden">Teorema 14.6</a>, si y solo si <span class="math">|\operatorname{Gal}(m_a)|</span> es una potencia de <span class="math">2</span>.</p></div><div class="prose"><p>La demostración completa usa el teorema fundamental, que queda fuera de este capítulo; la idea es esta. Si <span class="math">a</span> es construible, está en una torre de extensiones de grado <span class="math">2</span> (<a class="ref" href="13-regla-y-compas.html#c13-cuerpo">Teorema 13.3</a>); si a cada escalón se le agregan también sus conjugados, se obtiene una torre de escalones de grado <span class="math">\le2</span> que termina en un cuerpo <span class="math">M</span> de grado <span class="math">2^k</span> con todas las raíces de <span class="math">m_a</span>, así que el cuerpo de descomposición de <span class="math">m_a</span> está entre <span class="math">\mathbb Q</span> y <span class="math">M</span> y su grado divide a <span class="math">2^k</span> (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-torre">Teorema 11.3</a>). Al revés, un grupo de orden <span class="math">2^k</span> (un <span class="math">2</span>-grupo, o en general un <i><span class="math">p</span>-group</i>: un grupo cuyo orden es potencia del primo <span class="math">p</span>) tiene una cadena de subgrupos <span class="math">G=H_0\supset H_1\supset\cdots\supset H_k=\{e\}</span>, cada uno de índice <span class="math">2</span> en el anterior; sus cuerpos fijos forman una torre de escalones de grado <span class="math">2</span>, cada uno agrega una raíz cuadrada, y por <a class="ref" href="13-regla-y-compas.html#c13-cuerpo">Teorema 13.3</a> todos sus números son construibles.</p><p>Para <span class="math">x^3-2</span> el grupo tiene orden <span class="math">6</span> (visto arriba): no es potencia de <span class="math">2</span>, y por eso <span class="math">\sqrt[3]2</span> no es construible y el cubo no se duplica. El criterio es más fino que «el grado es potencia de <span class="math">2</span>». El polinomio <span class="math">x^4-x-1</span> es irreducible, de grado <span class="math">4</span> y con raíces reales, pero su grupo es <span class="math">S_4</span>, de orden <span class="math">24</span>: su cúbica resolvente <span class="math">x^3+4x-1</span> es irreducible y su discriminante, <span class="math">-283</span>, no es un cuadrado (<code>galois_group</code> lo confirma). Sus raíces, aunque tienen grado <span class="math">4</span>, no se construyen. Y un grupo de orden potencia de <span class="math">2</span> siempre es resoluble (ejercicio 6), de modo que los números construibles se escriben con raíces cuadradas anidadas.</p><p>La demostración de que no hay fórmula <b>general</b> de grado <span class="math">5</span> queda así reducida a encontrar un ejemplo concreto cuyo grupo sea <span class="math">S_5</span>. Con coeficientes que son letras <span class="math">a_4,\dots,a_0</span> el grupo de la quíntica general es <span class="math">S_5</span>, pero basta con uno de coeficientes enteros.</p></div></section>
+<section><h2>Un polinomio de grado 5 con grupo S₅</h2><div class="prose"><p>Se necesita un polinomio de grado primo <span class="math">5</span> irreducible con exactamente tres raíces reales. Hay una receta simple que lo asegura.</p></div><div class="enunciado enunciado-lema" id="c14-generadores"><p class="enunciado-t"><b>Lema 14.16</b> <span class="nombre">(un 5-ciclo y una transposición)</span></p><p>Un subgrupo de <span class="math">S_5</span> que contiene un <span class="math">5</span>-ciclo y una transposición es <span class="math">S_5</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-generadores">Lema 14.16</a></summary><p>Sean <span class="math">\rho</span> el <span class="math">5</span>-ciclo y <span class="math">(a\ b)</span> la transposición. Los puntos <span class="math">a,b</span> están en el único ciclo de <span class="math">\rho</span>; para algún <span class="math">k</span> (<span class="math">1\le k\le4</span>), <span class="math">\rho^k(a)=b</span>, y <span class="math">\rho^k</span> es de nuevo un <span class="math">5</span>-ciclo (su orden es <span class="math">5</span>, que es primo). Renombrando los puntos queda <span class="math">\rho^k=(1\ 2\ 3\ 4\ 5)</span> y <span class="math">(a\ b)=(1\ 2)</span>. Conjugar <span class="math">(1\ 2)</span> por potencias de <span class="math">\rho^k</span> da <span class="math">(2\ 3),(3\ 4),(4\ 5)</span>. Con las transposiciones <span class="math">(i\ i+1)</span> se obtiene toda <span class="math">(i\ j)</span> con <span class="math">i&lt;j</span>, porque <span class="math">(i\ j+1)=(j\ j+1)(i\ j)(j\ j+1)</span>, y toda permutación es producto de transposiciones (<a class="ref" href="04-grupo-simetrico.html#c04-transposiciones">Teorema 4.6</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c14-quintica"><p class="enunciado-t"><b>Teorema 14.17</b> <span class="nombre">(x⁵ − 4x + 2)</span></p><p>El polinomio <span class="math">f=x^5-4x+2</span> es irreducible sobre <span class="math">\mathbb Q</span>, tiene exactamente tres raíces reales y dos complejas no reales, y <span class="math">\operatorname{Gal}(f)\cong S_5</span>. En consecuencia, no se resuelve por radicales.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c14-quintica">Teorema 14.17</a></summary><p>Irreducible: Eisenstein con <span class="math">p=2</span>, porque <span class="math">2</span> divide a <span class="math">-4</span> y a <span class="math">2</span> y <span class="math">4</span> no divide a <span class="math">2</span> (<a class="ref" href="09-anillo-de-polinomios.html#c09-eisenstein">Teorema 9.10</a>). Raíces reales: <span class="math">f'=5x^4-4</span> se anula en <span class="math">\pm a</span> con <span class="math">a=(4/5)^{1/4}\approx0{,}946</span>; <span class="math">f(-a)\approx5{,}03&gt;0</span> y <span class="math">f(a)\approx-1{,}03&lt;0</span>, <span class="math">f\to-\infty</span> en <span class="math">-\infty</span> y <span class="math">f\to+\infty</span> en <span class="math">+\infty</span>. Entonces hay una raíz real en cada uno de <span class="math">(-\infty,-a)</span>, <span class="math">(-a,a)</span> y <span class="math">(a,\infty)</span>, y no más (crece, decrece y crece); las otras dos son complejas conjugadas. Grupo: sea <span class="math">G=\operatorname{Gal}(f)\le S_5</span>. Por <a class="ref" href="#c14-accion">Proposición 14.5</a> la acción sobre las <span class="math">5</span> raíces es transitiva; su órbita es de tamaño <span class="math">5</span> y divide a <span class="math">|G|</span> (<a class="ref" href="05-acciones-de-grupos.html#c05-orbita-estabilizador">Teorema 5.5</a>), así que <span class="math">5\mid|G|</span>. Por <a class="ref" href="05-acciones-de-grupos.html#c05-cauchy">Teorema 5.13</a> hay un elemento de orden <span class="math">5</span> que, en <span class="math">S_5</span>, es un <span class="math">5</span>-ciclo. La conjugación compleja, restringida al cuerpo de descomposición <span class="math">L\subset\mathbb C</span>, es un automorfismo que fija las tres raíces reales y cambia las dos complejas: una transposición. Por <a class="ref" href="#c14-generadores">Lema 14.16</a>, <span class="math">G=S_5</span>. Por <a class="ref" href="#c14-s5">Teorema 14.12</a> no es resoluble y por <a class="ref" href="#c14-abel-ruffini">Teorema 14.13</a> no se resuelve por radicales. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="14-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="A la izquierda, la gráfica de x a la quinta menos cuatro x más dos entre menos uno coma siete y uno coma cinco, que corta el eje horizontal tres veces: cerca de menos uno coma cinco dos, cero coma cinco uno y uno coma dos cuatro. Tiene un máximo local cerca de menos cero coma nueve cuatro seis y un mínimo local cerca de cero coma nueve cuatro seis. A la derecha, la cadena de razones: Eisenstein con p igual a dos da irreducible; irreducible implica transitiva y orden divisible por cinco; Cauchy da un cinco ciclo; tres raíces reales y dos complejas dan una transposición, la conjugación; un cinco ciclo y una transposición generan S cinco, que no es resoluble: no hay fórmula.">
+<defs><marker id="m14-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">x⁵ − 4x + 2 Y SU GRUPO</text>
+<rect x="20" y="48" width="330" height="350" rx="10" style="fill:var(--grid);stroke:var(--muted);stroke-width:1;"/>
+<line x1="40" y1="215" x2="348.8" y2="215" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<line x1="201.5" y1="358" x2="201.5" y2="33" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M40 355.4 L41.5 339.7 L43.1 324.8 L44.6 310.5 L46.2 296.7 L47.7 283.6 L49.3 271.1 L50.8 259.1 L52.4 247.7 L53.9 236.8 L55.4 226.5 L57 216.6 L58.5 207.2 L60.1 198.3 L61.6 189.9 L63.2 181.8 L64.7 174.2 L66.2 167 L67.8 160.2 L69.3 153.8 L70.9 147.8 L72.4 142.1 L74 136.8 L75.5 131.8 L77 127.1 L78.6 122.7 L80.1 118.6 L81.7 114.8 L83.2 111.3 L84.8 108 L86.3 105 L87.9 102.3 L89.4 99.8 L90.9 97.5 L92.5 95.4 L94 93.5 L95.6 91.8 L97.1 90.4 L98.7 89.1 L100.2 87.9 L101.8 87 L103.3 86.2 L104.8 85.5 L106.4 85 L107.9 84.7 L109.5 84.4 L111 84.3 L112.6 84.3 L114.1 84.5 L115.6 84.7 L117.2 85 L118.7 85.4 L120.3 86 L121.8 86.6 L123.4 87.2 L124.9 88 L126.5 88.8 L128 89.7 L129.5 90.7 L131.1 91.7 L132.6 92.8 L134.2 93.9 L135.7 95.1 L137.3 96.3 L138.8 97.6 L140.3 98.9 L141.9 100.3 L143.4 101.6 L145 103.1 L146.5 104.5 L148.1 106 L149.6 107.5 L151.1 109 L152.7 110.5 L154.2 112.1 L155.8 113.6 L157.3 115.2 L158.9 116.8 L160.4 118.4 L162 120 L163.5 121.7 L165 123.3 L166.6 125 L168.1 126.6 L169.7 128.3 L171.2 129.9 L172.8 131.6 L174.3 133.3 L175.8 135 L177.4 136.6 L178.9 138.3 L180.5 140 L182 141.7 L183.6 143.4 L185.1 145.1 L186.7 146.8 L188.2 148.4 L189.7 150.1 L191.3 151.8 L192.8 153.5 L194.4 155.2 L195.9 156.9 L197.5 158.6 L199 160.3 L200.5 162 L202.1 163.6 L203.6 165.3 L205.2 167 L206.7 168.7 L208.3 170.4 L209.8 172.1 L211.4 173.8 L212.9 175.5 L214.4 177.2 L216 178.9 L217.5 180.5 L219.1 182.2 L220.6 183.9 L222.2 185.6 L223.7 187.3 L225.2 189 L226.8 190.7 L228.3 192.3 L229.9 194 L231.4 195.7 L233 197.3 L234.5 199 L236.1 200.7 L237.6 202.3 L239.1 204 L240.7 205.6 L242.2 207.2 L243.8 208.8 L245.3 210.4 L246.9 212 L248.4 213.6 L249.9 215.1 L251.5 216.7 L253 218.2 L254.6 219.7 L256.1 221.2 L257.7 222.6 L259.2 224 L260.8 225.4 L262.3 226.8 L263.8 228.1 L265.4 229.4 L266.9 230.6 L268.5 231.8 L270 232.9 L271.6 234 L273.1 235.1 L274.6 236 L276.2 237 L277.7 237.8 L279.3 238.6 L280.8 239.3 L282.4 239.9 L283.9 240.4 L285.5 240.9 L287 241.2 L288.5 241.5 L290.1 241.6 L291.6 241.7 L293.2 241.6 L294.7 241.4 L296.3 241.1 L297.8 240.6 L299.4 240 L300.9 239.2 L302.4 238.3 L304 237.2 L305.5 235.9 L307.1 234.5 L308.6 232.9 L310.2 231.1 L311.7 229 L313.2 226.8 L314.8 224.3 L316.3 221.6 L317.9 218.7 L319.4 215.5 L321 212 L322.5 208.3 L324.1 204.3 L325.6 200 L327.1 195.4 L328.7 190.4 L330.2 185.2 L331.8 179.6 L333.3 173.6 L334.9 167.3 L336.4 160.6 L337.9 153.5 L339.5 146 L341 138 L342.6 129.7 L344.1 120.9 L345.7 111.6 L347.2 101.8 L348.8 91.6" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="57.2" cy="215" r="6" style="fill:var(--warm);stroke:none"/>
+<circle cx="249.8" cy="215" r="6" style="fill:var(--warm);stroke:none"/>
+<circle cx="319.6" cy="215" r="6" style="fill:var(--warm);stroke:none"/>
+<text x="57.2" y="237" class="t t-xs t-b k-warm" text-anchor="middle">−1,52</text>
+<text x="249.8" y="237" class="t t-xs t-b k-warm" text-anchor="middle">0,51</text>
+<text x="319.6" y="237" class="t t-xs t-b k-warm" text-anchor="middle">1,24</text>
+<circle cx="111.7" cy="84.2" r="4" style="fill:var(--good);stroke:none"/>
+<circle cx="291.3" cy="241.8" r="4" style="fill:var(--good);stroke:none"/>
+<text x="121.7" y="74.2" class="t t-xs" text-anchor="start">máx ≈ 5,03</text>
+<text x="285.3" y="261.8" class="t t-xs" text-anchor="end">mín ≈ −1,03</text>
+<text x="185" y="388" class="t t-xs t-b t-m" text-anchor="middle">3 raíces reales, 2 complejas</text>
+<rect x="380" y="52" width="360" height="44" rx="9" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="560" y="79" class="t t-s t-b" text-anchor="middle">Eisenstein (p = 2): irreducible</text>
+<path d="M560 96 L560 110" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d9-muted)"/>
+<rect x="380" y="110" width="360" height="44" rx="9" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="560" y="137" class="t t-s t-b" text-anchor="middle">irreducible: acción transitiva, 5 ∣ |G|</text>
+<path d="M560 154 L560 168" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d9-muted)"/>
+<rect x="380" y="168" width="360" height="44" rx="9" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="560" y="195" class="t t-s t-b" text-anchor="middle">Cauchy: hay un 5-ciclo</text>
+<path d="M560 212 L560 226" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d9-muted)"/>
+<rect x="380" y="226" width="360" height="44" rx="9" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="560" y="253" class="t t-s t-b" text-anchor="middle">3 reales + 2 complejas: τ es una transposición</text>
+<path d="M560 270 L560 284" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d9-muted)"/>
+<rect x="380" y="284" width="360" height="44" rx="9" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="560" y="311" class="t t-s t-b" text-anchor="middle">5-ciclo + transposición generan S₅</text>
+<path d="M560 328 L560 342" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m14-d9-muted)"/>
+<rect x="380" y="342" width="360" height="44" rx="9" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5;"/>
+<text x="560" y="369" class="t t-s t-b" text-anchor="middle">S₅ no es resoluble: no hay fórmula</text>
+</svg></div><figcaption><b>La quíntica sin fórmula.</b> A la izquierda la gráfica de <span class="math">x^5-4x+2</span> con sus tres raíces reales; a la derecha, la cadena de razones: irreducible, un <span class="math">5</span>-ciclo, una transposición, <span class="math">S_5</span>, no resoluble.</figcaption></figure><div class="prose"><p>No es que las raíces no existan: existen, son números concretos, y se calculan con tanta precisión como se quiera. Lo que no hay es una expresión con radicales para ellas. Tampoco todas las quínticas son iguales: <span class="math">x^5-2</span> tiene un grupo de orden <span class="math">20</span>, resoluble, y sí se resuelve por radicales.</p></div><div class="lab" id="14-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Grado 5 con S₅: dibuja x⁵ − 4x + 2, cuenta sus raíces reales y mira cómo tres reales y dos complejas obligan al grupo a ser S₅</h3></div><p class="hint">Cambia el término independiente <span class="math">c</span> de <span class="math">x^5-4x+c</span>. Se dibuja la gráfica y las cinco raíces en el plano complejo; se leen el número de raíces reales, si aplica Eisenstein y qué concluye el argumento de la transposición.</p><style>
+[id="14-lab-5"] canvas{max-width:100%}
+[id="14-lab-5"] .aa14e-par{display:flex;flex-wrap:wrap;gap:10px}
+[id="14-lab-5"] .aa14e-par>div{flex:1 1 280px;min-width:0}
+[id="14-lab-5"] .aa14e-t{font:700 .82rem var(--f-display);color:var(--muted);margin:2px 0}
+[id="14-lab-5"] .readout .big{display:block}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="aa14e-c">Término independiente c en x⁵ − 4x + c</label><output id="aa14e-c-o"></output><input type="range" id="aa14e-c" min="-8" max="8" step="1" value="2"></div>
+</div>
+<div class="btns"><button type="button" id="aa14e-b">c = 2: el polinomio del capítulo</button><button type="button" id="aa14e-b2">c = 4: una sola raíz real</button></div>
+<div class="aa14e-par">
+  <div><div class="aa14e-t">Gráfica de f(x) = x⁵ − 4x + c</div><canvas id="aa14e-g" role="img" aria-label="Gráfica del polinomio x a la quinta menos cuatro x más c con sus raíces reales marcadas sobre el eje horizontal."></canvas></div>
+  <div><div class="aa14e-t">Las cinco raíces en el plano complejo</div><canvas id="aa14e-z" role="img" aria-label="Plano complejo con las cinco raíces del polinomio: las reales sobre el eje horizontal y las complejas en pares conjugados."></canvas></div>
+</div>
+<div class="legend"><span><i style="background:var(--warm)"></i>raíz real</span><span><i style="background:var(--accent)"></i>raíz compleja (con su conjugada)</span><span><i style="background:var(--good)"></i>extremos locales</span></div>
+<p class="hint">Los extremos de f están en ±(4/5)^¼ ≈ ±0,946 y valen c ± 3,026: con |c| ≤ 3 la gráfica cruza el eje tres veces; con |c| ≥ 4, una sola. El criterio de Eisenstein con p = 2 pide que 2 divida a c y 4 no.</p>
+<div class="readout texto" id="aa14e-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Las raíces de x⁵ − 4x + 2 y su grupo de Galois</h3></div><p>Vas a calcular las raíces de <span class="math">x^5-4x+2</span> de dos maneras (la segunda con la <i>matriz compañera</i>, <i>companion matrix</i>: una matriz cuyos autovalores son las raíces del polinomio), a contar las reales y a pedirle a SymPy su grupo de Galois (<code>galois_group</code>, desde SymPy 1.12; el polinomio debe ser irreducible). Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>quintica.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Las raíces de x^5 - 4x + 2 y su grupo de Galois.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python quintica.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">from sympy import Poly, nroots, symbols</span>
+<span class="ln">from sympy.polys.numberfields.galoisgroups import galois_group</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln">f = Poly(x**5 - 4 * x + 2, x)</span>
+<span class="ln">print("irreducible sobre Q:", f.is_irreducible)</span>
+<span class="ln">print("raíces reales:", f.count_roots(), "de", f.degree())</span>
+<span class="ln">print("raíces numéricas (SymPy):", nroots(f, n=6))</span>
+<span class="ln"></span>
+<span class="ln"># numpy.roots calcula los autovalores de la matriz compañera de f</span>
+<span class="ln">A = np.zeros((5, 5))</span>
+<span class="ln">A[1:, :-1] = np.eye(4)</span>
+<span class="ln">A[:, -1] = [-2, 4, 0, 0, 0]</span>
+<span class="ln">print("autovalores de la matriz compañera:", np.round(np.sort_complex(np.linalg.eigvals(A)), 5))</span>
+<span class="ln"></span>
+<span class="ln"># El grupo de Galois de tres polinomios de grado 4 y 5</span>
+<span class="ln">for g in (x**4 - 2, x**5 - 2, x**5 - 4 * x + 2):</span>
+<span class="ln">    G, _ = galois_group(Poly(g, x))</span>
+<span class="ln">    nombre = galois_group(Poly(g, x), by_name=True)[0].name</span>
+<span class="ln">    print(f"{g}: orden {G.order()}, grupo {nombre}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 25 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python quintica.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 quintica.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">irreducible sobre Q: True</span>
+<span class="ln">raíces reales: 3 de 5</span>
+<span class="ln">raíces numéricas (SymPy): [-1.51851, 0.508500, 1.24360, -0.116792 - 1.43845*I, -0.116792 + 1.43845*I]</span>
+<span class="ln">autovalores de la matriz compañera: [-1.51851+0.j      -0.11679-1.43845j -0.11679+1.43845j  0.5085 +0.j</span>
+<span class="ln">  1.2436 +0.j     ]</span>
+<span class="ln">x**4 - 2: orden 8, grupo D4</span>
+<span class="ln">x**5 - 2: orden 20, grupo M20</span>
+<span class="ln">x**5 - 4*x + 2: orden 120, grupo S5</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el polinomio tiene tres raíces reales y dos complejas conjugadas, y las dos maneras de calcularlas coinciden (la de NumPy es la de «autovalores de una matriz», porque no hay fórmula). Su grupo de Galois es <span class="math">S_5</span>, de orden <span class="math">120</span>, que no es resoluble: no hay expresión con radicales. Compáralo con <span class="math">x^4-2</span>, de grupo <span class="math">D_4</span> de orden <span class="math">8</span>, el del cuadrado, y con <span class="math">x^5-2</span>, otro de grado <span class="math">5</span> pero de orden <span class="math">20</span> y resoluble (en SymPy <code>M20</code>, el grupo de Frobenius de orden <span class="math">20</span>).</p></div><div class="ml"><b>En la práctica</b><p><b>No hay fórmula, así que se calcula.</b> Cuando un ingeniero necesita las raíces de un polinomio de grado alto, no busca una fórmula: usa un método numérico. <code>numpy.roots</code> arma la matriz compañera del polinomio y devuelve sus autovalores, que son las raíces; el trabajo pesado lo hace el cálculo numérico de autovalores, tema de <a href="https://aaramirez.github.io/mate-analisis-numerico/temario.html" target="_blank" rel="noopener">Análisis numérico</a>. Y cuando lo que se quiere es el <i>grupo</i> de Galois, no las raíces, hay programas: SymPy (<code>galois_group</code>), PARI/GP (<code>polgalois</code>) y Sage, que se apoya en PARI y GAP. Los usan quienes estudian cuerpos de números y sus simetrías.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c14-ejr-1"><p class="enunciado-t"><b>Ejercicio 14.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Resuelve <span class="math">y^3+9y-26=0</span> con <a class="ref" href="#c14-cardano">Proposición 14.2</a>.</p></div><details class="pista"><summary>Pista</summary><p>Aquí <span class="math">p=9</span> y <span class="math">q=-26</span>. La resolvente es <span class="math">t^2-26t-27=0</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">q^2/4+p^3/27=169+27=196=14^2</span>. Entonces <span class="math">u^3=13+14=27</span> y <span class="math">v^3=13-14=-1</span>, es decir <span class="math">u=3</span>, <span class="math">v=-1</span> y <span class="math">y=2</span>. Verifica: <span class="math">8+18-26=0</span>. Las otras dos raíces son <span class="math">\omega\cdot3+\omega^2(-1)</span> y su conjugada, complejas.</p></details><div class="ejercicio" id="c14-ejr-2"><p class="enunciado-t"><b>Ejercicio 14.2</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla el grupo de Galois de <span class="math">x^4-5x^2+6</span> sobre <span class="math">\mathbb Q</span> y di si es resoluble.</p></div><details class="pista"><summary>Pista</summary><p>Factoriza: <span class="math">x^4-5x^2+6=(x^2-2)(x^2-3)</span>. El cuerpo de descomposición es <span class="math">\mathbb Q(\sqrt2,\sqrt3)</span>, de grado <span class="math">4</span> (<a class="ref" href="11-extensiones-de-cuerpos.html#c11-torre">Teorema 11.3</a>).</p></details><details class="solucion"><summary>Solución</summary><p>Por <a class="ref" href="#c14-orden">Teorema 14.6</a> el grupo tiene <span class="math">4</span> elementos. Cada automorfismo manda <span class="math">\sqrt2\mapsto\pm\sqrt2</span> y <span class="math">\sqrt3\mapsto\pm\sqrt3</span> con las cuatro combinaciones, y cada uno tiene orden <span class="math">\le2</span>: es <span class="math">V_4=\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z</span>, abeliano, luego resoluble.</p></details><div class="ejercicio" id="c14-ejr-3"><p class="enunciado-t"><b>Ejercicio 14.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\tau r</span> y <span class="math">r\tau</span> como automorfismos de <span class="math">L=\mathbb Q(\alpha,i)</span> (imágenes de <span class="math">\alpha</span> e <span class="math">i</span>) y como permutaciones de las raíces. ¿Son iguales?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\tau r</span> es «primero <span class="math">r</span>, después <span class="math">\tau</span>». Aplícalos a <span class="math">\alpha</span> y a <span class="math">i</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\tau r(\alpha)=\tau(i\alpha)=-i\alpha</span> y <span class="math">\tau r(i)=\tau(i)=-i</span>: es <span class="math">\sigma_{3,-1}=s=(1\ 4)(2\ 3)</span>. <span class="math">r\tau(\alpha)=r(\alpha)=i\alpha</span> y <span class="math">r\tau(i)=r(-i)=-i</span>: es <span class="math">\sigma_{1,-1}=r^2s=(1\ 2)(3\ 4)</span>. No son iguales, porque <span class="math">D_4</span> no es abeliano (<span class="math">\tau r=r^{-1}\tau</span>).</p></details><div class="ejercicio" id="c14-ejr-4"><p class="enunciado-t"><b>Ejercicio 14.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\mathbb Q(i,\sqrt2)</span> es el cuerpo fijo de <span class="math">\langle r^2\rangle</span> y que su grupo de Galois sobre <span class="math">\mathbb Q</span> es <span class="math">V_4</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">r^2</span> lleva <span class="math">\alpha\mapsto-\alpha</span> y fija <span class="math">i</span>. El grupo de Galois de <span class="math">\mathbb Q(i,\sqrt2)</span> es <span class="math">G/\langle r^2\rangle</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">r^2(i)=i</span> y <span class="math">r^2(\sqrt2)=r^2(\alpha^2)=(-\alpha)^2=\sqrt2</span>, así que <span class="math">\mathbb Q(i,\sqrt2)\subseteq L^{\langle r^2\rangle}</span>; el primero tiene grado <span class="math">4</span> y el segundo, <span class="math">8/2=4</span> por <a class="ref" href="#c14-correspondencia">Teorema 14.8</a>. Son iguales. <span class="math">\langle r^2\rangle</span> es normal (es el centro), y <span class="math">\operatorname{Gal}(\mathbb Q(i,\sqrt2)/\mathbb Q)\cong D_4/\langle r^2\rangle\cong V_4</span>.</p></details><div class="ejercicio" id="c14-ejr-5"><p class="enunciado-t"><b>Ejercicio 14.5</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Comprueba que <span class="math">A_4</span> es resoluble pero no abeliano, y escribe su serie derivada.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">V_4\trianglelefteq A_4</span> y <span class="math">A_4/V_4</span> tiene orden <span class="math">3</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A_4</span> no es abeliano (<span class="math">(1\ 2\ 3)</span> y <span class="math">(1\ 2)(3\ 4)</span> no conmutan). Su cadena <span class="math">\{e\}\trianglelefteq V_4\trianglelefteq A_4</span> tiene cocientes <span class="math">V_4</span> y <span class="math">A_4/V_4\cong\mathbb Z/3\mathbb Z</span>, abelianos. La serie derivada es <span class="math">A_4'=V_4</span> y <span class="math">V_4'=\{e\}</span>.</p></details><div class="ejercicio" id="c14-ejr-6"><p class="enunciado-t"><b>Ejercicio 14.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que todo <span class="math">p</span>-grupo finito es resoluble.</p></div><details class="pista"><summary>Pista</summary><p>Por inducción sobre <span class="math">|G|</span>: el centro <span class="math">Z(G)</span> no es trivial (<a class="ref" href="05-acciones-de-grupos.html#c05-p-grupo">Teorema 5.11</a>). Si <span class="math">N\trianglelefteq G</span> y tanto <span class="math">N</span> como <span class="math">G/N</span> son resolubles, <span class="math">G</span> lo es.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">|G|=1</span> es trivial. Si no, <span class="math">Z(G)\ne\{e\}</span> es abeliano (y normal), y <span class="math">G/Z(G)</span> tiene orden menor y es un <span class="math">p</span>-grupo: resoluble por inducción, con cadena <span class="math">\{e\}=\bar H_0\trianglelefteq\cdots\trianglelefteq\bar H_k=G/Z(G)</span> de cocientes abelianos. Sean <span class="math">H_i</span> sus imágenes inversas en <span class="math">G</span>: <span class="math">Z(G)=H_0\trianglelefteq H_1\trianglelefteq\cdots\trianglelefteq H_k=G</span> con <span class="math">H_i/H_{i-1}\cong\bar H_i/\bar H_{i-1}</span> (tercer teorema de isomorfismo, <a class="ref" href="03-homomorfismos.html#c03-segundo-tercero">Teorema 3.14</a>) abeliano. Anteponiendo <span class="math">\{e\}\trianglelefteq Z(G)</span> se tiene la cadena buscada.</p></details><div class="ejercicio" id="c14-ejr-7"><p class="enunciado-t"><b>Ejercicio 14.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">x^5-6x+3</span> tiene grupo de Galois <span class="math">S_5</span> sobre <span class="math">\mathbb Q</span>.</p></div><details class="pista"><summary>Pista</summary><p>Eisenstein con <span class="math">p=3</span>. La derivada es <span class="math">5x^4-6</span>, con ceros <span class="math">\pm(6/5)^{1/4}\approx\pm1{,}047</span>. Evalúa <span class="math">f</span> en ellos.</p></details><details class="solucion"><summary>Solución</summary><p>Es irreducible por Eisenstein con <span class="math">p=3</span> (<span class="math">3\mid-6</span>, <span class="math">3\mid3</span>, <span class="math">9\nmid3</span>). Con <span class="math">a=(6/5)^{1/4}\approx1{,}047</span>: <span class="math">f(-a)=-a^5+6a+3\approx8{,}02&gt;0</span> y <span class="math">f(a)=a^5-6a+3\approx-2{,}02&lt;0</span>. Como en <a class="ref" href="#c14-quintica">Teorema 14.17</a>, hay tres raíces reales y dos complejas, y la misma demostración da <span class="math">\operatorname{Gal}(f)=S_5</span>.</p></details><div class="ejercicio" id="c14-ejr-8"><p class="enunciado-t"><b>Ejercicio 14.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>El polinomio <span class="math">x^5-2</span> tiene grupo de Galois de orden <span class="math">20</span> (el cuerpo de descomposición es <span class="math">\mathbb Q(\beta,\zeta)</span> con <span class="math">\beta=\sqrt[5]2</span> y <span class="math">\zeta=e^{2\pi i/5}</span>, de grado <span class="math">5\cdot4=20</span>). Usa <a class="ref" href="#c14-kummer">Lema 14.14</a> para ver que es resoluble.</p></div><details class="pista"><summary>Pista</summary><p>Considera la torre <span class="math">\mathbb Q\subset\mathbb Q(\zeta)\subset\mathbb Q(\zeta,\beta)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Gal}(\mathbb Q(\zeta)/\mathbb Q)</span> es abeliano, de orden <span class="math">4</span>, por la parte (a) del lema; <span class="math">\operatorname{Gal}(\mathbb Q(\zeta,\beta)/\mathbb Q(\zeta))</span> es abeliano, subgrupo de <span class="math">\mathbb Z/5\mathbb Z</span> (parte (b), pues <span class="math">\zeta</span> está en la base). Los dos son cocientes sucesivos de <span class="math">\operatorname{Gal}(x^5-2)</span>: <span class="math">\{e\}\trianglelefteq\operatorname{Gal}(L/\mathbb Q(\zeta))\trianglelefteq\operatorname{Gal}(L/\mathbb Q)</span>. Es resoluble, y <span class="math">x^5-2</span> se resuelve por radicales: sus raíces son <span class="math">\zeta^j\sqrt[5]2</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi propio retículo de Galois</h3></div><div class="code-copia"><pre><code>Elige un polinomio de grado 4 con grupo de Galois $D_4$ distinto de $x^4-2$ (por ejemplo $x^4-3$) y guíame, sin darme la respuesta, a calcular su cuerpo de descomposición, su grado y su grupo, y a emparejar cada subgrupo con su cuerpo fijo. Al final pídeme que verifique los grados con SymPy (`minimal_polynomial`) y revisa mi tabla.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Una quíntica a mi medida</h3></div><div class="code-copia"><pre><code>Dame tres polinomios de grado 5 con coeficientes enteros: uno con grupo $S_5$, uno resoluble y uno reducible. No me digas cuál es cuál: pídeme que decida con el criterio de Eisenstein, el número de raíces reales y `galois_group`, y después revisa mi razonamiento. Pregúntame también por qué $x^5-4x+2$ y no $x^5-4x+4$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un polinomio se resuelve por radicales si y solo si su grupo de Galois es resoluble.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es resolver por radicales?</summary><p>Dar las raíces con sumas, restas, productos, cocientes y raíces <span class="math">n</span>-ésimas de los coeficientes; formalmente, una torre de extensiones <span class="math">K(\beta)</span> con <span class="math">\beta^n</span> ya en el cuerpo anterior.</p></details><details><summary>¿Qué es el grupo de Galois de un polinomio?</summary><p>El grupo de automorfismos de su cuerpo de descomposición que fijan <span class="math">K</span>; actúa fielmente sobre las raíces, así que es un subgrupo de <span class="math">S_n</span>.</p></details><details><summary>¿Cuántos elementos tiene?</summary><p>El grado del cuerpo de descomposición, <span class="math">[L:K]</span> (si no hay raíces repetidas).</p></details><details><summary>¿Cuál es el grupo de <span class="math">x^4-2</span>?</summary><p><span class="math">D_4</span>, de orden <span class="math">8</span>: las simetrías del cuadrado formado por sus raíces.</p></details><details><summary>¿Qué dice la correspondencia de Galois?</summary><p>Los subgrupos y los cuerpos intermedios se emparejan invirtiendo las inclusiones; los subgrupos normales, con las extensiones normales.</p></details><details><summary>¿Qué es un grupo resoluble?</summary><p>Uno con una cadena <span class="math">\{e\}\trianglelefteq G_1\trianglelefteq\cdots\trianglelefteq G</span> de cocientes abelianos; equivalente: su serie derivada llega a <span class="math">\{e\}</span>.</p></details><details><summary>¿Por qué <span class="math">S_5</span> no es resoluble?</summary><p>Contiene a <span class="math">A_5</span>, que es simple y no abeliano.</p></details><details><summary>¿Por qué <span class="math">x^5-4x+2</span> no se resuelve por radicales?</summary><p>Es irreducible con tres raíces reales; su grupo contiene un <span class="math">5</span>-ciclo y una transposición, así que es <span class="math">S_5</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son las funciones elípticas y cómo resolvieron Hermite y Kronecker la quíntica con ellas, ya que los radicales no alcanzan?<small>Pista: busca «Hermite Kronecker quintic elliptic modular functions».</small></li><li>¿Qué es la forma normal de Bring–Jerrard y por qué toda quíntica se reduce a <span class="math">x^5+ax+b=0</span>?<small>Pista: busca «Bring–Jerrard quintic Tschirnhaus transformation».</small></li><li>¿Qué significa que una extensión sea <i>separable</i> y por qué en característica <span class="math">p</span> los polinomios pueden tener raíces repetidas aunque sean irreducibles?<small>Pista: busca «separable extension perfect field inseparable polynomial».</small></li><li>¿Qué es el problema inverso de Galois y por qué no se sabe si todo grupo finito es el grupo de Galois de una extensión de <span class="math">\mathbb Q</span>?<small>Pista: busca «inverse Galois problem».</small></li><li>¿Cómo se calcula en la práctica el grupo de Galois de un polinomio de grado <span class="math">\ge6</span>, con resolventes o reducciones módulo primos?<small>Pista: busca «Chebotarev Frobenius cycle type Galois group computation».</small></li><li>¿Qué es el discriminante de un polinomio y qué dice sobre si el grupo de Galois está dentro de <span class="math">A_n</span>?<small>Pista: busca «discriminant polynomial Galois group alternating group».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Abel%E2%80%93Ruffini_theorem" target="_blank" rel="noopener">Abel–Ruffini theorem <small>enunciado, historia y la demostración con grupos resolubles, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Galois_theory" target="_blank" rel="noopener">Galois theory <small>correspondencia fundamental, ejemplos y la solubilidad por radicales, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Solvable_group" target="_blank" rel="noopener">Solvable group <small>definiciones equivalentes, serie derivada y ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cubic_equation" target="_blank" rel="noopener">Cubic equation <small>la fórmula de Cardano, el caso irreducible y la historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Quartic_function" target="_blank" rel="noopener">Quartic function <small>la solución de Ferrari por la cúbica resolvente, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Galois/" target="_blank" rel="noopener">Biografía de Évariste Galois <small>MacTutor, la vida y las cartas de la última noche, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/polys/numberfields.html" target="_blank" rel="noopener">Cálculo de grupos de Galois en SymPy <small><code>galois_group</code> y los grupos de Galois transitivos, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.roots.html" target="_blank" rel="noopener"><code>numpy.roots</code> <small>raíces como autovalores de la matriz compañera, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,label}=window.Lab;
+  const el=id=>document.getElementById(id);
+  // aritmética compleja mínima: [re, im]
+  const C=(a,b)=>[a,b||0],sum=(a,b)=>[a[0]+b[0],a[1]+b[1]],sb=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+  const esc=(a,k)=>[a[0]*k,a[1]*k],ab=a=>Math.hypot(a[0],a[1]);
+  const dv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];};
+  const sqrtc=a=>{const m=ab(a);if(m===0)return [0,0];const re=Math.sqrt((m+a[0])/2),im=Math.sqrt(Math.max(0,(m-a[0])/2));return [re,a[1]<0?-im:im];};
+  const cbrt=a=>{const m=ab(a);if(m===0)return [0,0];const t=Math.atan2(a[1],a[0])/3,r=Math.cbrt(m);return [r*Math.cos(t),r*Math.sin(t)];};
+  const W=[-0.5,Math.sqrt(3)/2];
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const cx=(z,d)=>{d=d===undefined?3:d;if(Math.abs(z[1])<5e-9)return dec(z[0],d);if(Math.abs(z[0])<5e-9)return dec(z[1],d)+'i';return dec(z[0],d)+(z[1]<0?' − ':' + ')+dec(Math.abs(z[1]),d)+'i';};
+  // cúbica x³ + a x² + b x + c (a,b,c complejos o reales)
+  function cubica(a,b,c,paso){
+    const p=b-a*a/3,q=2*a*a*a/27-a*b/3+c,D=sqrtc(C(q*q/4+p*p*p/27,0));
+    let u3=sum(C(-q/2),D);const v3a=sb(C(-q/2),D);if(ab(v3a)>ab(u3))u3=v3a;
+    const u=cbrt(u3);let v=ab(u)>1e-12?dv(C(-p/3),u):C(0);
+    if(paso)paso.push('p = '+dec(p,3)+', q = '+dec(q,3)+';  discriminante q²/4 + p³/27 = '+dec(q*q/4+p*p*p/27,3)+(q*q/4+p*p*p/27<0?' (negativo: pasa por los complejos aunque las raíces sean reales)':'')+'.','u³ = '+cx(u3)+',  u = '+cx(u)+',  v = −p/(3u) = '+cx(v)+'.');
+    const w2=mul(W,W);
+    return [0,1,2].map(k=>{const wk=k===0?C(1):k===1?W:w2,wk2=k===0?C(1):k===1?w2:W;return sb(sum(mul(wk,u),mul(wk2,v)),C(a/3));});
+  }
+  function cuartica(a,b,c,d,paso){
+    const p=b-3*a*a/8,q=c-a*b/2+a*a*a/8,r=d-a*c/4+a*a*b/16-3*a*a*a*a/256;
+    const sh=C(a/4);let ys=[];
+    if(Math.abs(q)<1e-9){
+      const dd=sqrtc(C(p*p-4*r));
+      [1,-1].forEach(sg=>{const z=esc(sum(C(-p),esc(dd,sg)),.5),sq=sqrtc(z);ys.push(sq,esc(sq,-1));});
+      if(paso)paso.push('Depresivada: y⁴'+sg(p)+'y²'+sg(r)+' = 0 (q = 0): es bicuadrática, se resuelve con dos cuadráticas sucesivas, sin resolvente.');
+    }else{
+      const ms=cubica(-p/2,-r,(4*p*r-q*q)/8,null).map(z=>z);
+      const reales=ms.filter(z=>Math.abs(z[1])<1e-7),cand=reales.length?reales:ms;let m=cand[0];cand.forEach(z=>{if(ab(sb(esc(z,2),C(p)))>ab(sb(esc(m,2),C(p))))m=z;});
+      const s=sqrtc(sb(esc(m,2),C(p)));
+      if(paso)paso.push('Depresivada: y⁴'+sg(p)+'y²'+sg(q)+'y'+sg(r)+' = 0.','Resolvente m³ − (p/2)m² − r·m + (4pr − q²)/8 = 0; una raíz: m = '+cx(m)+',  s = √(2m − p) = '+cx(s)+'.','La cuártica se parte en dos cuadráticas: y² ∓ s·y + (m ± q/(2s)) = 0.');
+      [1,-1].forEach(sg=>{const B=esc(s,-sg),Cc=sum(m,esc(dv(C(q),esc(s,2)),sg)),Dd=sqrtc(sb(mul(B,B),esc(Cc,4)));ys.push(esc(sum(sb(C(0),B),Dd),.5),esc(sb(sb(C(0),B),Dd),.5));});
+    }
+    return ys.map(y=>sb(y,sh));
+  }
+  const sg=x=>(x<0?' − ':' + ')+dec(Math.abs(x),3);
+  let raices=[];
+  const ev=(co,z)=>{let r=C(0);co.forEach(k=>{r=sum(mul(r,z),C(k));});return r;};
+  function leer(){
+    const n=+el('aa14b-n').value;
+    const names=n===2?[['Coeficiente de x (b)',-9,9],['Término independiente (c)',-30,30]]:n===3?[['Coeficiente de x² (a)',-9,9],['Coeficiente de x (b)',-30,30],['Término independiente (c)',-30,30]]:[['Coeficiente de x³ (a)',-9,9],['Coeficiente de x² (b)',-30,30],['Coeficiente de x (c)',-30,30],['Término independiente (d)',-30,30]];
+    ['a','b','c','d'].forEach((id,i)=>{const w=el('aa14b-'+id).closest('.ctl');if(i<names.length){w.style.display='';el('aa14b-'+id+'l').textContent=names[i][0];el('aa14b-'+id).min=names[i][1];el('aa14b-'+id).max=names[i][2];}else w.style.display='none';
+      el('aa14b-'+id+'-o').textContent=dec(+el('aa14b-'+id).value,0);});
+    const v=['a','b','c','d'].map(id=>+el('aa14b-'+id).value).slice(0,n);
+    const co=[1].concat(v);
+    const paso=[];
+    if(n===2){const [b,c]=v;const D=b*b-4*c,s=sqrtc(C(D));paso.push('Discriminante b² − 4c = '+dec(D,3)+(D<0?' (negativo: dos raíces complejas conjugadas)':'')+'.');raices=[esc(sum(C(-b),s),.5),esc(sb(C(-b),s),.5)];}
+    else if(n===3){raices=cubica(v[0],v[1],v[2],paso);}
+    else raices=cuartica(v[0],v[1],v[2],v[3],paso);
+    const err=Math.max(...raices.map(z=>ab(ev(co,z))));
+    const L=[];
+    const sup=['','','²','³','⁴'];
+    const pol=co.map((k,i)=>{const e=n-i,m=e>1?'x'+sup[e]:e===1?'x':'';if(i===0)return m;if(k===0)return '';return (k<0?' − ':' + ')+(Math.abs(k)===1&&e>0?'':Math.abs(k))+m;}).join('');
+    L.push('<span class="big">'+pol+' = 0</span>');
+    paso.forEach(t=>L.push('<span>'+t+'</span>'));
+    L.push('<span>Raíces: '+raices.map((z,i)=>'x'+(i+1)+' = '+cx(z)).join(';  ')+'.</span>');
+    L.push('<span class="'+(err<1e-6?'ok':'warn')+'">Comprobación: el mayor |f(raíz)| es '+(err<1e-9?'menor que 10⁻⁹':dec(err,9))+'.</span>');
+    el('aa14b-out').innerHTML=L.join('');
+    dib();
+  }
+  const dib=canvasWidget($('#aa14b-cv'),w=>w<520?.9:.55,(ctx,w,h)=>{
+    let R=1;raices.forEach(z=>{R=Math.max(R,ab(z));});R=Math.ceil(R*1.15);
+    const asp=(w-44)/(h-32),st=Math.max(1,Math.round(R/4));
+    const F=frame(ctx,w,h,{x0:-R*asp,x1:R*asp,y0:-R,y1:R,sx:st,sy:st,etiqueta:n=>String(n).replace('-','−')});
+    raices.forEach((z,i)=>{const real=Math.abs(z[1])<1e-7;dot(ctx,F.X(z[0]),F.Y(z[1]),tok(real?'--warm':'--accent'),7);label(ctx,'x'+(i+1),F.X(z[0])+9,F.Y(z[1])-11,tok('--ink'));});
+  });
+  ['aa14b-a','aa14b-b','aa14b-c','aa14b-d'].forEach(i=>el(i).addEventListener('input',leer));
+  function pon(n,vals){el('aa14b-n').value=n;leer();['a','b','c','d'].forEach((id,i)=>{if(vals[i]!==undefined)el('aa14b-'+id).value=vals[i];});leer();}
+  el('aa14b-n').addEventListener('change',()=>{const n=+el('aa14b-n').value;pon(n,n===2?[-3,2]:n===3?[0,6,-20]:[0,0,-1,-1]);});
+  el('aa14b-e1').addEventListener('click',()=>pon(3,[0,6,-20]));
+  el('aa14b-e2').addEventListener('click',()=>pon(3,[0,-15,-4]));
+  el('aa14b-e3').addEventListener('click',()=>pon(4,[0,0,-1,-1]));
+  el('aa14b-e4').addEventListener('click',()=>pon(4,[0,-10,0,1]));
+  pon(3,[0,6,-20]);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,arrow,label}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const comp=(a,b)=>a.map((_,i)=>a[b[i]]);
+  const key=a=>a.join(',');
+  const e=[0,1,2,3],r=[1,2,3,0],s=[3,2,1,0];
+  const pot=(a,k)=>{let x=e;for(let i=0;i<k;i++)x=comp(a,x);return x;};
+  const ELEM=[],NOM=[];
+  [[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1]].forEach(([a,b])=>{ELEM.push(comp(pot(r,a),b?s:e));NOM.push((a===0&&b===0)?'e':((a?('r'+['','','²','³'][a]):'')+(b?'s':'')));});
+  const NOMC=NOM.map(n=>n==='rs'?'rs = τ':n);
+  const ciclos=a=>{const vis=new Set(),out=[];a.forEach((_,i)=>{if(vis.has(i)||a[i]===i){vis.add(i);return;}const c=[];let j=i;while(!vis.has(j)){vis.add(j);c.push(j+1);j=a[j];}out.push('('+c.join(' ')+')');});return out.length?out.join(''):'id';};
+  const idx=p=>ELEM.findIndex(g=>key(g)===key(p));
+  const orden=p=>{let x=p,k=1;while(key(x)!==key(e)){x=comp(p,x);k++;}return k;};
+  const imgAlfa=p=>['α','iα','−α','−iα'][p[0]];
+  const imgI=p=>(((p[1]-p[0])%4+4)%4)===1?'i':'−i';
+  ['aa14c-a','aa14c-b'].forEach((id,j)=>{el(id).innerHTML=NOMC.map((n,i)=>'<option value="'+i+'"'+(i===(j?5:1)?' selected':'')+'>'+n+' = '+ciclos(ELEM[i])+'</option>').join('');});
+  let res=e;
+  const dib=canvasWidget($('#aa14c-cv'),w=>w<520?.95:.6,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const cx=w/2,cy=h/2,R=Math.min(w,h)*.34;
+    const P=[[cx+R,cy],[cx,cy-R],[cx-R,cy],[cx,cy+R]];
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(8,cy);ctx.lineTo(w-8,cy);ctx.moveTo(cx,8);ctx.lineTo(cx,h-8);ctx.stroke();
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.beginPath();P.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.stroke();
+    label(ctx,'real',w-10,cy-12,tok('--muted'),'right');label(ctx,'imag.',cx+8,14,tok('--muted'));
+    // flechas j -> res[j]
+    for(let j=0;j<4;j++){
+      const k=res[j];if(k===j)continue;
+      const dx=P[k][0]-P[j][0],dy=P[k][1]-P[j][1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy*7,ny=ux*7;
+      arrow(ctx,P[j][0]+ux*24+nx,P[j][1]+uy*24+ny,P[k][0]-ux*24+nx,P[k][1]-uy*24+ny,tok('--good'),2.6);
+    }
+    for(let j=0;j<4;j++){
+      const fijo=res[j]===j;
+      dot(ctx,P[j][0],P[j][1],tok(fijo?'--warm':'--accent'),16);
+      ctx.font='700 14px '+tok('--f-mono');ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(j+1),P[j][0],P[j][1]+1);
+    }
+    
+    const rt=['α','iα','−α','−iα'];
+    rt.forEach((t,j)=>label(ctx,t,P[j][0]+(j===0?24:j===2?-24:14),P[j][1]+(j===1?-24:j===3?26:-22),tok('--ink'),j===2?'right':'left'));
+  });
+  function leer(){
+    const a=ELEM[+el('aa14c-a').value],b=ELEM[+el('aa14c-b').value];
+    res=comp(b,a);const ab=comp(a,b);
+    const i=idx(res),conm=key(res)===key(ab);
+    const L=[];
+    L.push('<span class="big">'+NOMC[+el('aa14c-b').value]+' ∘ '+NOMC[+el('aa14c-a').value]+' = '+NOMC[i]+' = '+ciclos(res)+'</span>');
+    L.push('<span>El automorfismo resultante manda α ↦ '+imgAlfa(res)+' e i ↦ '+imgI(res)+'. Su orden en D₄ es '+orden(res)+'.</span>');
+    const fijas=[0,1,2,3].filter(j=>res[j]===j).map(j=>['α','iα','−α','−iα'][j]);
+    L.push('<span>'+(fijas.length===4?'Es la identidad: fija las cuatro raíces.':(fijas.length?'Deja fijas las raíces '+fijas.join(' y ')+'.':'No deja fija ninguna raíz.'))+'</span>');
+    L.push(conm?'<span class="ok">En el otro orden sale lo mismo ('+NOMC[idx(ab)]+'): estos dos conmutan.</span>':'<span class="warn">En el otro orden sale '+NOMC[idx(ab)]+' = '+ciclos(ab)+', distinto: D₄ no es abeliano (τ r τ⁻¹ = r⁻¹).</span>');
+    el('aa14c-out').innerHTML=L.join('');
+    dib();
+  }
+  ['aa14c-a','aa14c-b'].forEach(id=>el(id).addEventListener('change',leer));
+  el('aa14c-sw').addEventListener('click',()=>{const a=el('aa14c-a').value;el('aa14c-a').value=el('aa14c-b').value;el('aa14c-b').value=a;leer();});
+  el('aa14c-r').addEventListener('click',()=>{el('aa14c-a').value=0;el('aa14c-b').value=1;leer();});
+  el('aa14c-t').addEventListener('click',()=>{el('aa14c-a').value=0;el('aa14c-b').value=5;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const comp=(a,b)=>a.map((_,i)=>a[b[i]]);      // a∘b: primero b
+  const inv=a=>{const r=new Array(a.length);a.forEach((x,i)=>{r[x]=i;});return r;};
+  const key=a=>a.join(',');
+  const e=[0,1,2,3],r=[1,2,3,0],s=[3,2,1,0];
+  const pot=(a,k)=>{let x=e;for(let i=0;i<k;i++)x=comp(a,x);return x;};
+  const ELEM={};   // nombre -> permutación
+  const NOMBRES=['e','r','r²','r³','s','rs','r²s','r³s'];
+  [0,1,2,3].forEach(a=>[0,1].forEach(b=>{const g=comp(pot(r,a),b?s:e);ELEM[(a===0&&b===0)?'e':((a?('r'+['','','²','³'][a]):'')+(b?'s':''))]=g;}));
+  const POR={};Object.keys(ELEM).forEach(n=>{POR[key(ELEM[n])]=n;});
+  const ciclos=a=>{const vis=new Set(),out=[];a.forEach((_,i)=>{if(vis.has(i)||a[i]===i){vis.add(i);return;}const c=[];let j=i;while(!vis.has(j)){vis.add(j);c.push(j+1);j=a[j];}out.push('('+c.join(' ')+')');});return out.length?out.join(''):'id';};
+  function cierre(gens){const vis=new Map([[key(e),e]]);let cola=[e];
+    while(cola.length){const nueva=[];cola.forEach(g=>gens.forEach(h=>{const x=comp(h,g);if(!vis.has(key(x))){vis.set(key(x),x);nueva.push(x);}}));cola=nueva;}
+    return Array.from(vis.values());}
+  // los diez subgrupos: generados por cada subconjunto de a lo más dos elementos
+  const dist=new Map();
+  const nm=Object.keys(ELEM);
+  nm.forEach(a=>nm.forEach(b=>{const H=cierre([ELEM[a],ELEM[b]]);const k=H.map(g=>POR[key(g)]).sort().join(',');if(!dist.has(k))dist.set(k,H);}));
+  const sub=k=>Array.from(dist.keys()).find(x=>x===k.split(',').sort().join(','));
+  // nodos: [clave del subgrupo, etiqueta del subgrupo, cuerpo, nivel, columna, "fijo por"]
+  const defs=[
+    ['e,r,r²,r³,s,rs,r²s,r³s','D₄','ℚ',0,2,'todo el grupo fija solo ℚ'],
+    ['e,r²,s,r²s','V₁','ℚ(√−2)',1,1,'r² y s fijan iα² = √−2'],
+    ['e,r,r²,r³','⟨r⟩','ℚ(i)',1,2,'r fija i (multiplica por i y deja i)'],
+    ['e,r²,rs,r³s','V₂','ℚ(√2)',1,3,'r² y τ = rs fijan √2 = α²'],
+    ['e,s','⟨s⟩','ℚ((1−i)α)',2,0,'s = (1 4)(2 3) fija (1−i)α'],
+    ['e,r²s','⟨r²s⟩','ℚ((1+i)α)',2,1,'r²s = (1 2)(3 4) fija (1+i)α'],
+    ['e,r²','⟨r²⟩','ℚ(i, √2)',2,2,'r² fija i y √2'],
+    ['e,rs','⟨rs⟩','ℚ(α)',2,3,'τ = rs = (2 4), la conjugación, fija α'],
+    ['e,r³s','⟨r³s⟩','ℚ(iα)',2,4,'r³s = (1 3) fija iα'],
+    ['e','{e}','L = ℚ(α, i)',3,2,'la identidad fija todo L']];
+  const arist=[[0,1],[0,2],[0,3],[1,4],[1,5],[1,6],[2,6],[3,6],[3,7],[3,8],[4,9],[5,9],[6,9],[7,9],[8,9]];
+  const G=defs.map(d=>{const k=d[0].split(',').sort().join(',');const H=dist.get(k);return H;});
+  const X=c=>40+c*80,Y=l=>[40,125,215,295][l];
+  const normal=H=>{const ks=new Set(H.map(key));return Object.keys(ELEM).every(n=>H.every(h=>ks.has(key(comp(comp(ELEM[n],h),inv(ELEM[n]))))));};
+  const norm=G.map(normal);
+  let sel=6;
+  function svgNS(t,a){const x=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)x.setAttribute(k,a[k]);return x;}
+  function armar(id,col){
+    const S=el(id);S.innerHTML='';
+    arist.forEach(([a,b])=>S.appendChild(svgNS('line',{x1:X(defs[a][4]),y1:Y(defs[a][3])+15,x2:X(defs[b][4]),y2:Y(defs[b][3])-15,style:'stroke:var(--muted);stroke-width:1.4'})));
+    defs.forEach((d,i)=>{const w=Math.max(56,d[col].length*6+14);
+      const g=svgNS('g',{class:'nd',tabindex:0,role:'button','aria-label':(col===1?'Subgrupo ':'Cuerpo ')+d[col]+(norm[i]?', normal':', no normal'),'data-i':i});
+      g.appendChild(svgNS('rect',{x:X(d[4])-w/2,y:Y(d[3])-15,width:w,height:30,rx:8,style:'fill:var(--'+(norm[i]?'good':'warm')+'-soft);stroke:var(--'+(norm[i]?'good':'warm')+')'}));
+      const t=svgNS('text',{x:X(d[4]),y:Y(d[3])+4});t.textContent=d[col];g.appendChild(t);
+      g.addEventListener('click',()=>{sel=i;dib();});g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel=i;dib();}});
+      S.appendChild(g);});
+  }
+  const tipoCoc=n=>n===1?'trivial':n===2?'ℤ/2ℤ':n===4?'V₄ = ℤ/2ℤ × ℤ/2ℤ':'D₄';
+  function dib(){
+    ['aa14a-g','aa14a-f'].forEach(id=>el(id).querySelectorAll('.nd').forEach(g=>g.classList.toggle('sel',+g.getAttribute('data-i')===sel)));
+    const d=defs[sel],H=G[sel],o=H.length,idx=8/o;
+    const L=[];
+    L.push('<span class="big">H = {'+Object.keys(ELEM).filter(n=>H.some(h=>key(h)===key(ELEM[n]))).join(', ')+'}  ↔  L<sup>H</sup> = '+d[2]+'</span>');
+    L.push('<span>|H| = '+o+', índice [G : H] = '+idx+'. El cuerpo fijo tiene grado [L<sup>H</sup> : ℚ] = '+idx+' sobre ℚ y L tiene grado '+o+' sobre él (8 = '+idx+' · '+o+').</span>');
+    L.push('<span>Elementos de H como permutaciones de las raíces: '+H.map(h=>ciclos(h)).join(' , ')+'.</span>');
+    L.push('<span>'+d[5]+'.</span>');
+    if(norm[sel])L.push('<span class="ok">H es normal en D₄, así que '+d[2]+' es un cuerpo de descomposición sobre ℚ y Gal('+d[2]+'/ℚ) ≅ D₄/H ≅ '+tipoCoc(idx)+'.</span>');
+    else L.push('<span class="warn">H no es normal en D₄ (algún conjugado se sale de H): '+d[2]+' contiene una raíz de su polinomio mínimo pero no todas, y no es normal sobre ℚ.</span>');
+    el('aa14a-out').innerHTML=L.join('');
+  }
+  armar('aa14a-g',1);armar('aa14a-f',2);dib();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const comp=(a,b)=>a.map((_,i)=>a[b[i]]);
+  const inv=a=>{const r=new Array(a.length);a.forEach((x,i)=>{r[x]=i;});return r;};
+  const key=a=>a.join(',');
+  const ident=m=>Array.from({length:m},(_,i)=>i);
+  function cierre(gens,m){const e=ident(m),vis=new Map([[key(e),e]]);let cola=[e];
+    while(cola.length){const nueva=[];cola.forEach(g=>gens.forEach(h=>{const x=comp(h,g);const k=key(x);if(!vis.has(k)){vis.set(k,x);nueva.push(x);}}));cola=nueva;}
+    return Array.from(vis.values());}
+  const GR={
+    s3:{n:'S₃',m:3,g:[[1,0,2],[1,2,0]]},
+    d4:{n:'D₄',m:4,g:[[1,2,3,0],[3,2,1,0]]},
+    a4:{n:'A₄',m:4,g:[[1,2,0,3],[1,0,3,2]]},
+    s4:{n:'S₄',m:4,g:[[1,0,2,3],[1,2,3,0]]},
+    a5:{n:'A₅',m:5,g:[[1,2,0,3,4],[0,1,3,4,2]]},
+    s5:{n:'S₅',m:5,g:[[1,0,2,3,4],[1,2,3,4,0]]}};
+  const primo=n=>{for(let p=2;p<=n;p++)if(n%p===0)return p;return n;};
+  function derivado(H,m){
+    const ks=new Map();
+    H.forEach(a=>H.forEach(b=>{const c=comp(comp(a,b),comp(inv(a),inv(b)));ks.set(key(c),c);}));
+    return {sub:cierre(Array.from(ks.values()),m),nconm:ks.size};
+  }
+  function tipo(H,D,m){            // tipo de H/D (abeliano)
+    const n=H.length/D.length;if(n===1)return 'trivial';
+    if(n===4){const ds=new Set(D.map(key));return H.every(h=>ds.has(key(comp(h,h))))?'V₄ = ℤ/2ℤ × ℤ/2ℤ':'ℤ/4ℤ';}
+    const p=primo(n);return n===p?'ℤ/'+p+'ℤ':'abeliano de orden '+n;
+  }
+  function calcular(){
+    const g=GR[el('aa14d-g').value],m=g.m;
+    let H=cierre(g.g,m);const serie=[{H,nc:0}];
+    let resoluble=false,estancado=false;
+    for(let paso=0;paso<8;paso++){
+      const {sub,nconm}=derivado(H,m);
+      serie[serie.length-1].nc=nconm;
+      serie.push({H:sub,nc:0});
+      if(sub.length===1){resoluble=true;break;}
+      if(sub.length===H.length){estancado=true;break;}
+      H=sub;
+    }
+    const caja=el('aa14d-p');caja.innerHTML='';
+    serie.forEach((st,j)=>{
+      const ult=j===serie.length-1,malo=estancado&&ult;
+      const nom=j===0?g.n:(j===1?g.n+"′":g.n+'⁽'+j+'⁾');
+      const d=document.createElement('div');d.className='aa14d-p'+(malo?' x':'');
+      d.innerHTML='<b>'+(st.H.length===1?'{e}':nom)+'</b><span>orden '+st.H.length+'</span>';
+      caja.appendChild(d);
+      if(!ult){const q=document.createElement('div');const sig=serie[j+1];
+        const rep=estancado&&j+1===serie.length-1;
+        q.className='aa14d-q'+(rep?' x':'');
+        q.textContent=rep?'▽  el cociente G/G′ es trivial: G′ = G, no se avanza':'▽  cociente '+tipo(st.H,sig.H,m)+' (orden '+(st.H.length/sig.H.length)+'), abeliano';
+        caja.appendChild(q);}
+    });
+    const L=[];
+    if(resoluble)L.push('<span class="big ok">'+g.n+' es resoluble: la serie derivada llega a {e} en '+(serie.length-1)+' paso'+(serie.length===2?'':'s')+'.</span>');
+    else L.push('<span class="big warn">'+g.n+' no es resoluble: la serie derivada se queda en un grupo de orden '+serie[serie.length-1].H.length+' que no cambia (su subgrupo de conmutadores es él mismo).</span>');
+    if(!resoluble){const U=serie[serie.length-1].H;L.push('<span>Ese grupo es '+(U.length===60?'A₅, simple: sus únicos subgrupos normales son {e} y él mismo; ninguna cadena de subgrupos normales con cocientes abelianos puede bajar a {e}.':'no abeliano y no se descompone en pasos abelianos.')+'</span>');}
+    L.push('<span>Conmutadores distintos del primer paso: '+serie[0].nc+'. Genera el subgrupo <i>G′</i>, de orden '+serie[1].H.length+'.</span>');
+    L.push('<span>'+(g.n==='D₄'?'Ejemplo del capítulo: el grupo de Galois de x⁴ − 2 es resoluble, y x⁴ − 2 se resuelve por radicales.':g.n==='S₅'?'Ejemplo del capítulo: el grupo de Galois de x⁵ − 4x + 2 es S₅, así que no hay fórmula por radicales.':'')+'</span>');
+    el('aa14d-out').innerHTML=L.join('');
+  }
+  el('aa14d-g').addEventListener('change',calcular);
+  calcular();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,label}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const A=Math.pow(0.8,0.25);
+  const REDUCIBLES=[-3,0,3];     // comprobado con SymPy: x⁵ − 4x + c es reducible solo aquí
+  let c=2,raices=[];
+  function durand(c){
+    const co=[1,0,0,0,-4,c];let z=[];for(let k=0;k<5;k++){const a=2*Math.PI*k/5+.4;z.push([1.6*Math.cos(a),1.6*Math.sin(a)]);}
+    const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],dv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];};
+    const ev=x=>{let r=[0,0];co.forEach(k=>{r=mul(r,x);r[0]+=k;});return r;};
+    for(let it=0;it<300;it++){z=z.map((zi,i)=>{let d=[1,0];z.forEach((zj,j)=>{if(j!==i)d=mul(d,sub(zi,zj));});const q=dv(ev(zi),d);return sub(zi,q);});}
+    return z;
+  }
+  function leer(){
+    c=+el('aa14e-c').value;el('aa14e-c-o').textContent='c = '+c;
+    raices=durand(c);
+    const reales=raices.filter(z=>Math.abs(z[1])<1e-6).length,tres=Math.abs(c)<3.026;
+    const eis=(c%2===0)&&(c%4!==0);
+    const irr=!REDUCIBLES.includes(c);
+    const L=[];
+    L.push('<span class="big">f(x) = x⁵ − 4x '+(c<0?'−':'+')+' '+Math.abs(c)+'   →   '+reales+' '+(reales===1?'raíz':'raíces')+' real'+(reales===1?'':'es')+' y '+(5-reales)+' compleja'+(5-reales===1?'':'s')+'</span>');
+    L.push('<span>Extremos locales: f(−0,946) = '+dec(c+3.026,3)+' y f(0,946) = '+dec(c-3.026,3)+'. '+(tres?'Tienen signos opuestos: la gráfica corta el eje tres veces.':'Tienen el mismo signo: solo hay una raíz real.')+'</span>');
+    L.push('<span>Raíces numéricas: '+raices.slice().sort((a,b)=>a[0]-b[0]).map(z=>Math.abs(z[1])<1e-6?dec(z[0],4):dec(z[0],4)+(z[1]<0?' − ':' + ')+dec(Math.abs(z[1]),4)+'i').join(';  ')+'.</span>');
+    L.push('<span>Irreducible sobre ℚ: '+(irr?(eis?'sí, por Eisenstein con p = 2 ('+(c)+' es par y no múltiplo de 4).':'sí (SymPy lo confirma; Eisenstein con p = 2 no se aplica porque '+(c%2?'c es impar':'4 divide a c')+').'):'no, tiene un factor lineal: ya no hay grupo de grado 5 que estudiar.')+'</span>');
+    if(!irr)L.push('<span class="warn">Reducible: el argumento del capítulo no se aplica (el grupo es más pequeño que S₅).</span>');
+    else if(tres)L.push('<span class="ok">Se cumple lo que pide el capítulo: irreducible de grado 5 con exactamente 3 raíces reales. Un 5-ciclo (por 5 ∣ |G|) y una transposición (la conjugación compleja) generan S₅: Gal(f) = S₅, que no es resoluble. Sin fórmula por radicales.</span>');
+    else L.push('<span class="warn">Con una sola raíz real, la conjugación compleja cambia dos pares de raíces: es un producto de dos transposiciones, no una transposición. Este argumento no concluye; el grupo sigue siendo S₅ (galois_group de SymPy lo confirma), pero la demostración necesita otra idea.</span>');
+    el('aa14e-out').innerHTML=L.join('');
+    dg();dz();
+  }
+  const f=x=>Math.pow(x,5)-4*x+c;
+  const dg=canvasWidget($('#aa14e-g'),w=>w<520?1.0:.85,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-2,x1:2,y0:-10,y1:10,sx:1,sy:5,etiqueta:n=>String(n).replace('-','−')});
+    curve(ctx,F,f,tok('--accent'),2.8);
+    raices.filter(z=>Math.abs(z[1])<1e-6).forEach(z=>dot(ctx,F.X(z[0]),F.Y(0),tok('--warm'),6));
+    dot(ctx,F.X(-A),F.Y(f(-A)),tok('--good'),5);dot(ctx,F.X(A),F.Y(f(A)),tok('--good'),5);
+  });
+  const dz=canvasWidget($('#aa14e-z'),w=>w<520?1.0:.85,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-2.2,x1:2.2,y0:-2.2,y1:2.2,sx:1,sy:1,equal:true,cy:0,etiqueta:n=>String(n).replace('-','−')});
+    raices.forEach(z=>dot(ctx,F.X(z[0]),F.Y(z[1]),tok(Math.abs(z[1])<1e-6?'--warm':'--accent'),7));
+  });
+  el('aa14e-c').addEventListener('input',leer);
+  el('aa14e-b').addEventListener('click',()=>{el('aa14e-c').value=2;leer();});
+  el('aa14e-b2').addEventListener('click',()=>{el('aa14e-c').value=4;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

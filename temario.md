@@ -183,7 +183,7 @@ Todo dominio de integridad vive dentro de un cuerpo, construido igual que los ra
 
 - Fracciones de polinomios: simplifica p/q eliminando factores comunes y mira cómo se identifican las clases
 - La misma construcción dos veces: arma ℚ desde Z y K(x) desde K[x] en dos columnas paralelas, con las mismas definiciones
-- La propiedad universal: elige un homomorfismo inyectivo de Z en un cuerpo y mira cómo se extiende, de una sola forma, a ℚ
+- La propiedad universal: elige el cuerpo de llegada y mira cuándo Z → K se extiende, de una sola forma, a ℚ
 - Sumar fracciones de polinomios: suma dos fracciones y mira el denominador común calculado con el máximo común divisor
 - Localizar: invierte solo los impares de Z y mira qué fracciones aparecen y cuáles quedan fuera
 
@@ -315,7 +315,7 @@ Todo cuerpo finito tiene pⁿ elementos, hay uno solo de cada tamaño y su grupo
 
 - GF(8) por dentro: elige un polinomio irreducible de grado 3 y mira las tablas de suma y producto
 - Elemento primitivo: eleva un elemento a potencias sucesivas y mira si recorre todo el cuerpo
-- Un cuerpo de 6 elementos: intenta completar sus tablas de suma y producto y mira qué axioma se rompe
+- Un cuerpo de 6 elementos: mira la tabla del producto de Z/6Z y descubre qué axioma se rompe
 - ¿Irreducible módulo p? Prueba polinomios de grado 2 y 3 sobre Z/2Z y Z/3Z buscando raíces y mira cuántos quedan
 - Frobenius: aplica x ↦ xᵖ a cada elemento de GF(9) y mira la permutación que deja fijo a Z/3Z
 

@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuerpo de fracciones · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cuerpo-de-fracciones">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 14</span><h1>El cuerpo de fracciones y la localización</h1><p class="lede">En los enteros no se puede dividir, y la escuela lo resolvió inventando las fracciones. Este capítulo muestra que esa invención no usa nada especial de los enteros: funciona en cualquier anillo donde un producto cero obligue a un factor cero. Con la misma receta, los polinomios producen las funciones racionales, y cada anillo de ese tipo vive dentro de un cuerpo mínimo, el único que lo contiene sin sobrar nada. Y si no se quiere dividir entre todo, sino solo entre una parte, la receta da la localización: dividir entre los impares y no entre los pares.</p><p class="descargas"><a href="07-cuerpo-de-fracciones.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Generalizar la construcción de los racionales (en Sistemas numéricos)</h2><div class="prose"><p>En los enteros, la ecuación <span class="math">4x=3</span> no tiene solución. En los polinomios <span class="math">\mathbb Q[x]</span>, la ecuación <span class="math">x\cdot y=1</span> tampoco: ningún polinomio multiplicado por <span class="math">x</span> da <span class="math">1</span>. En los dos casos falta una división. El <a href="06-anillos-e-ideales.html">capítulo 6</a> dejó claro que solo en los cuerpos se divide siempre; la pregunta es si cada anillo se puede <b>meter</b> dentro de un cuerpo.</p><p>La respuesta para <span class="math">\mathbb Z</span> ya se dio en <a href="https://aaramirez.github.io/mate-numeros/04-racionales.html" target="_blank" rel="noopener">Sistemas numéricos</a>: los racionales se construyen como clases de pares. No hay que repetirla, pero sí recordar su esqueleto, porque este capítulo la va a copiar palabra por palabra con otro anillo.</p><ol class="steps"><li><span>Se toman los <b>pares</b> <span class="math">(a,b)</span> de enteros con <span class="math">b\ne0</span>.</span></li><li><span>Se declara <span class="math">(a,b)\sim(c,d)</span> cuando <span class="math">ad=bc</span>, que es «<span class="math">a/b=c/d</span>» sin usar la división.</span></li><li><span>Se definen la suma <span class="math">\frac ab+\frac cd=\frac{ad+bc}{bd}</span> y el producto <span class="math">\frac ab\cdot\frac cd=\frac{ac}{bd}</span>.</span></li><li><span>Se demuestra que <span class="math">\sim</span> es una equivalencia, que las operaciones no dependen del representante y que el resultado es un cuerpo, en el que <span class="math">a</span> se identifica con <span class="math">\frac a1</span>.</span></li></ol></div><div class="analogia"><b>Imagínalo así</b><p>Una fracción es una fotografía que se puede ampliar o reducir: <span class="math">\frac34</span>, <span class="math">\frac68</span> y <span class="math">\frac{9}{12}</span> son la misma foto a distintos tamaños. Dos fotos son «la misma» si, al cruzar los lados, salen iguales: <span class="math">3\cdot8=4\cdot6</span>. Para que esa regla de cruzar tenga sentido hace falta que ningún lado se <b>anule</b> al ampliar. En ese cuidado está todo el capítulo.</p></div><div class="prose"><p>¿Qué usó la construcción de <span class="math">\mathbb Z</span>? Mirando los cuatro pasos, solo estas propiedades: que el producto es conmutativo, que existe el <span class="math">1</span> y, en un único lugar, que <b>un producto cero obliga a un factor cero</b>. Ese lugar es la transitividad de <span class="math">\sim</span>: de <span class="math">ad=bc</span> y <span class="math">cf=de</span> se obtiene <span class="math">d(af-be)=0</span>, y para concluir <span class="math">af=be</span> hay que poder cancelar <span class="math">d\ne0</span>. También lo usa el denominador <span class="math">bd</span> de la suma, que tiene que seguir siendo distinto de cero.</p></div><div class="enunciado enunciado-observacion" id="c07-necesita-dominio"><p class="enunciado-t"><b>Observación 7.1</b> <span class="nombre">(sin dominio, la construcción se rompe)</span></p><p>En <span class="math">\mathbb Z/6\mathbb Z</span> se tiene <span class="math">(2,1)\sim(0,3)</span>, porque <span class="math">2\cdot3=0=1\cdot0</span>, y <span class="math">(0,3)\sim(4,1)</span>, porque <span class="math">0\cdot1=0=3\cdot4</span> (en <span class="math">\mathbb Z/6\mathbb Z</span>, <span class="math">12=0</span>). Pero <span class="math">(2,1)\not\sim(4,1)</span>, porque <span class="math">2\cdot1=2\ne4=1\cdot4</span>. La relación no es transitiva: el divisor de cero <span class="math">3</span> en el denominador lo arruina todo.</p></div><div class="prose"><p>Por eso el anillo de partida debe ser un dominio de integridad (<a class="ref" href="06-anillos-e-ideales.html#c06-clases">Definición 6.3</a>). Y ahora el recorrido tiene cuatro pasos que se escriben igual en cualquier dominio.</p></div><figure class="fig fig-comparacion" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="La misma construcción en dos columnas. A la izquierda, de Z a Q; a la derecha, de un dominio D a su cuerpo de fracciones. Cuatro filas con las mismas frases: los pares con segundo término distinto de cero; la relación a d igual a b c; la suma y el producto con las fórmulas de siempre; y el resultado, un cuerpo que contiene al anillo de partida como las fracciones a sobre 1. En la columna de la derecha, un cuadro dice que la hipótesis de dominio se usa en la transitividad y en que b d no sea cero.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA MISMA RECETA CON OTRO ANILLO</text>
+<rect x="30" y="44" width="340" height="40" rx="10" class="caja c-red"/>
+<text x="200" y="70" class="t t-b" text-anchor="middle">De ℤ a ℚ</text>
+<rect x="390" y="44" width="340" height="40" rx="10" class="caja c-enl"/>
+<text x="560" y="70" class="t t-b" text-anchor="middle">De un dominio D a Frac(D)</text>
+<rect x="30" y="100" width="340" height="58" rx="10" class="caja"/>
+<rect x="390" y="100" width="340" height="58" rx="10" class="caja"/>
+<text x="44" y="122" class="t t-b t-s" text-anchor="start">1. Pares</text>
+<text x="200" y="144" class="t t-s" text-anchor="middle">pares (a, b) de enteros, b ≠ 0</text>
+<text x="560" y="144" class="t t-s" text-anchor="middle">pares (a, b) de D, b ≠ 0</text>
+<rect x="30" y="170" width="340" height="58" rx="10" class="caja"/>
+<rect x="390" y="170" width="340" height="58" rx="10" class="caja"/>
+<text x="44" y="192" class="t t-b t-s" text-anchor="start">2. Relación</text>
+<text x="200" y="214" class="t t-s" text-anchor="middle">(a, b) ~ (c, d)  si  ad = bc</text>
+<text x="560" y="214" class="t t-s" text-anchor="middle">(a, b) ~ (c, d)  si  ad = bc</text>
+<rect x="30" y="240" width="340" height="58" rx="10" class="caja"/>
+<rect x="390" y="240" width="340" height="58" rx="10" class="caja"/>
+<text x="44" y="262" class="t t-b t-s" text-anchor="start">3. Operaciones</text>
+<text x="200" y="284" class="t t-s" text-anchor="middle">a/b + c/d = (ad + bc)/bd;  a/b·c/d = ac/bd</text>
+<text x="560" y="284" class="t t-s" text-anchor="middle">a/b + c/d = (ad + bc)/bd;  a/b·c/d = ac/bd</text>
+<rect x="30" y="310" width="340" height="58" rx="10" class="caja"/>
+<rect x="390" y="310" width="340" height="58" rx="10" class="caja"/>
+<text x="44" y="332" class="t t-b t-s" text-anchor="start">4. Resultado</text>
+<text x="200" y="354" class="t t-s" text-anchor="middle">ℚ es un cuerpo; ℤ ⊂ ℚ con n = n/1</text>
+<text x="560" y="354" class="t t-s" text-anchor="middle">Frac(D) es un cuerpo; D ⊂ Frac(D) con a = a/1</text>
+<rect x="30" y="390" width="700" height="40" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="380" y="415" class="t t-s t-b" text-anchor="middle">La hipótesis «D es dominio» se usa en dos sitios: transitividad de ~ y bd ≠ 0</text>
+</svg></div><figcaption><b>La misma construcción en dos columnas.</b> A la izquierda, <span class="math">\mathbb Z\to\mathbb Q</span>; a la derecha, un dominio <span class="math">D\to\operatorname{Frac}(D)</span>. Cuatro filas con las mismas cuatro frases: los pares <span class="math">(a,b)</span> con <span class="math">b\ne0</span> en el dominio de partida; la relación <span class="math">ad=bc</span>; la suma y el producto con las fórmulas de siempre; y el resultado, un cuerpo que contiene a <span class="math">\mathbb Z</span>, o a <span class="math">D</span>, como las fracciones <span class="math">\frac a1</span>. En la columna de la derecha, un cuadro dice dónde se usa la hipótesis de dominio: en la transitividad y en <span class="math">bd\ne0</span>.</figcaption></figure><figure class="fig fig-esquema" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres pares de los enteros módulo 6 en fila: 2 sobre 1, 0 sobre 3 y 4 sobre 1. Una flecha doble marcada equivalente une el primero con el segundo y otra une el segundo con el tercero. Una flecha tachada marcada no equivalente une el primero con el tercero por debajo. Un recuadro explica que el culpable es el divisor de cero 3 por 2 igual a cero en el denominador.">
+<defs><marker id="m07-d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">SIN DOMINIO, LA RELACIÓN NO ES TRANSITIVA (EN ℤ/6ℤ)</text>
+<rect x="75" y="60" width="110" height="50" rx="12" class="caja c-red"/>
+<text x="130" y="92" class="t t-b t-mono" text-anchor="middle">(2, 1)</text>
+<rect x="325" y="60" width="110" height="50" rx="12" class="caja c-red"/>
+<text x="380" y="92" class="t t-b t-mono" text-anchor="middle">(0, 3)</text>
+<rect x="575" y="60" width="110" height="50" rx="12" class="caja c-red"/>
+<text x="630" y="92" class="t t-b t-mono" text-anchor="middle">(4, 1)</text>
+<path d="M187 85 L323 85" class="ln" style="stroke:var(--good);stroke-width:2.4" marker-end="url(#m07-d2-good)" marker-start="url(#m07-d2-good)"/>
+<text x="255" y="76" class="t t-b" text-anchor="middle">~</text>
+<text x="255" y="128" class="t t-s t-m" text-anchor="middle">2·3 = 0 = 1·0</text>
+<path d="M437 85 L573 85" class="ln" style="stroke:var(--good);stroke-width:2.4" marker-end="url(#m07-d2-good)" marker-start="url(#m07-d2-good)"/>
+<text x="505" y="76" class="t t-b" text-anchor="middle">~</text>
+<text x="505" y="128" class="t t-s t-m" text-anchor="middle">0·1 = 0 = 3·4</text>
+<path d="M130 112 L130 190 L630 190 L630 112" style="fill:none;stroke:var(--warm);stroke-width:2.4" stroke-dasharray="6 4"/>
+<text x="380" y="180" class="t t-b k-warm" text-anchor="middle" style="font-size:22px">≁</text>
+<text x="380" y="214" class="t t-s k-warm" text-anchor="middle">2·1 = 2  y  1·4 = 4: distintos en ℤ/6ℤ</text>
+<rect x="60" y="240" width="640" height="70" rx="12" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="380" y="266" class="t t-b" text-anchor="middle">El culpable es el divisor de cero: 3·2 = 0 en ℤ/6ℤ</text>
+<text x="380" y="288" class="t t-s" text-anchor="middle">al pasar de (2,1) a (0,3) se multiplicó por 3, y 3 no se puede cancelar</text>
+</svg></div><figcaption><b>Dónde falla sin dominio.</b> Los tres pares <span class="math">(2,1)</span>, <span class="math">(0,3)</span> y <span class="math">(4,1)</span> de <span class="math">\mathbb Z/6\mathbb Z</span> en fila. Una flecha doble marcada «<span class="math">\sim</span>» une el primero con el segundo y otra une el segundo con el tercero. Una flecha tachada, marcada «<span class="math">\not\sim</span>», une el primero con el tercero por debajo. Un recuadro explica que el culpable es el divisor de cero <span class="math">3\cdot2=0</span> en el denominador.</figcaption></figure></section>
+<section><h2>El cuerpo de fracciones de un dominio de integridad</h2><div class="enunciado enunciado-definicion" id="c07-fracciones"><p class="enunciado-t"><b>Definición 7.2</b> <span class="nombre">(cuerpo de fracciones)</span></p><p>Sea <span class="math">D</span> un dominio de integridad. Sobre los pares <span class="math">D\times(D\setminus\{0\})</span> se define <span class="math">(a,b)\sim(c,d)\iff ad=bc</span>. El <b>cuerpo de fracciones</b> (<i>field of fractions</i>) de <span class="math">D</span> es el conjunto de las clases, que se escriben <span class="math">\frac ab</span> o <span class="math">a/b</span>,</p><div class="math-display">\operatorname{Frac}(D)=\big(D\times(D\setminus\{0\})\big)/{\sim},</div><p>con la suma <span class="math">\frac ab+\frac cd=\frac{ad+bc}{bd}</span> y el producto <span class="math">\frac ab\cdot\frac cd=\frac{ac}{bd}</span>.</p></div><div class="prose"><p>Ejemplos. <span class="math">\operatorname{Frac}(\mathbb Z)=\mathbb Q</span>. <span class="math">\operatorname{Frac}(K[x])=K(x)</span>, el cuerpo de las funciones racionales de la cuarta sección. <span class="math">\operatorname{Frac}(\mathbb Z[i])=\mathbb Q(i)</span>, los <span class="math">a+bi</span> con <span class="math">a,b</span> racionales (ejercicio 6): por ejemplo <span class="math">\frac{1+i}{2-i}=\frac{(1+i)(2+i)}{5}=\frac{1+3i}{5}</span>. <span class="math">\operatorname{Frac}(\mathbb Z[x])=\mathbb Q(x)</span>. Si <span class="math">D</span> ya es un cuerpo, <span class="math">\operatorname{Frac}(D)=D</span>: no se agrega nada, porque ya se puede dividir. Contraejemplo: <span class="math">\mathbb Z/6\mathbb Z</span> no es dominio, y no tiene cuerpo de fracciones: se acaba de ver por qué.</p></div><div class="enunciado enunciado-teorema" id="c07-bien-definido"><p class="enunciado-t"><b>Teorema 7.3</b> <span class="nombre">(la construcción está bien definida)</span></p><p>La relación <span class="math">\sim</span> es una equivalencia, y la suma y el producto de <a class="ref" href="#c07-fracciones">Definición 7.2</a> no dependen de los representantes. Es decir: si <span class="math">(a,b)\sim(a',b')</span> y <span class="math">(c,d)\sim(c',d')</span>, entonces <span class="math">(ad+bc,\,bd)\sim(a'd'+b'c',\,b'd')</span> y <span class="math">(ac,\,bd)\sim(a'c',\,b'd')</span>. Los denominadores <span class="math">bd</span> no son cero.</p></div><div class="prose"><p>La idea: es exactamente la prueba de <a href="https://aaramirez.github.io/mate-numeros/04-racionales.html" target="_blank" rel="noopener">Sistemas numéricos</a>, y donde allí se cancelaba un entero distinto de cero, aquí se cancela un elemento de un dominio.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-bien-definido">Teorema 7.3</a></summary><p>Por ser <span class="math">D</span> un dominio, <span class="math">b,d\ne0</span> implica <span class="math">bd\ne0</span>. Reflexiva y simétrica son inmediatas (<span class="math">ab=ba</span>; <span class="math">ad=bc\Rightarrow cb=da</span>). Transitiva: de <span class="math">ad=bc</span> y <span class="math">cf=de</span> sale <span class="math">adf=bcf=bde</span>, es decir, <span class="math">d(af-be)=0</span>, y como <span class="math">d\ne0</span> y <span class="math">D</span> es dominio, <span class="math">af=be</span> (<a class="ref" href="06-anillos-e-ideales.html#c06-unidad-divisor">Proposición 6.5</a>). Producto: con <span class="math">ab'=ba'</span> y <span class="math">cd'=dc'</span>, <span class="math">(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c')</span>. Suma, cambiando solo el primer representante: <span class="math">(ad+bc)b'd=ab'd^2+bb'cd</span> y <span class="math">(a'd+b'c)bd=a'bd^2+bb'cd</span> son iguales porque <span class="math">ab'=a'b</span>; cambiar el segundo es simétrico, y la transitiva encadena los dos cambios. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c07-cuerpo-fracciones"><p class="enunciado-t"><b>Teorema 7.4</b> <span class="nombre">(Frac(D) es un cuerpo que contiene a D)</span></p><p><span class="math">\operatorname{Frac}(D)</span> es un cuerpo, con cero <span class="math">\frac01</span>, uno <span class="math">\frac11</span>, opuesto <span class="math">-\frac ab=\frac{-a}b</span> e inverso <span class="math">\left(\frac ab\right)^{-1}=\frac ba</span> si <span class="math">a\ne0</span>. La función <span class="math">\iota\colon D\to\operatorname{Frac}(D)</span>, <span class="math">\iota(a)=\frac a1</span>, es un homomorfismo inyectivo de anillos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-cuerpo-fracciones">Teorema 7.4</a></summary><p>Por <a class="ref" href="#c07-bien-definido">Teorema 7.3</a> se puede calcular con cualquier representante, y los axiomas de anillo se reducen a identidades en <span class="math">D</span>. Por ejemplo, la distributiva: <span class="math">\frac ab\left(\frac cd+\frac ef\right)=\frac{a(cf+de)}{bdf}</span> y <span class="math">\frac{ac}{bd}+\frac{ae}{bf}=\frac{b\,a(cf+de)}{b\cdot bdf}</span>, que son la misma clase porque <span class="math">\frac{bx}{by}=\frac xy</span> (de <span class="math">(bx)y=(by)x</span>). Neutros: <span class="math">\frac ab+\frac01=\frac ab</span> y <span class="math">\frac ab\cdot\frac11=\frac ab</span>. Opuesto: <span class="math">\frac ab+\frac{-a}b=\frac{0}{b^2}=\frac01</span>. Inverso: <span class="math">\frac ab\ne\frac01</span> quiere decir <span class="math">a\cdot1\ne b\cdot0</span>, es decir, <span class="math">a\ne0</span>; entonces <span class="math">(b,a)</span> es un par permitido y <span class="math">\frac ab\cdot\frac ba=\frac{ab}{ba}=\frac11</span>. Además <span class="math">\frac11\ne\frac01</span> porque <span class="math">1\ne0</span>. Para <span class="math">\iota</span>: <span class="math">\frac a1+\frac b1=\frac{a+b}1</span>, <span class="math">\frac a1\cdot\frac b1=\frac{ab}1</span> y <span class="math">\frac11=1</span>; es inyectiva porque <span class="math">\frac a1=\frac b1</span> significa <span class="math">a=b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Desde aquí <span class="math">D</span> se identifica con su imagen: se escribe <span class="math">a</span> en lugar de <span class="math">\frac a1</span>, y <span class="math">D\subseteq\operatorname{Frac}(D)</span>. Todo elemento de <span class="math">\operatorname{Frac}(D)</span> es un cociente <span class="math">ab^{-1}</span> de dos elementos de <span class="math">D</span>, y por eso no sobra nada.</p></div><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Cuatro filas de cajas, cada una un dominio dentro de su cuerpo de fracciones y este dentro de un cuerpo mayor. Primera: Z contenido en Q contenido en R. Segunda: Z de i contenido en Q de i contenido en C. Tercera: K de x contenido en K de x en paréntesis. Cuarta: Z de x contenido en Q de x en paréntesis. En cada fila, el cuerpo del medio va resaltado con el rótulo Frac.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CADA DOMINIO, DENTRO DE SU CUERPO DE FRACCIONES</text>
+<rect x="40" y="50" width="150" height="56" rx="12" class="caja c-fis"/>
+<text x="115" y="84" class="t t-b" text-anchor="middle">ℤ</text>
+<text x="213" y="84" class="t t-b" text-anchor="middle">⊂</text>
+<rect x="236" y="50" width="280" height="56" rx="12" class="caja c-enl"/>
+<text x="376" y="84" class="t t-b" text-anchor="middle">ℚ = Frac(ℤ)</text>
+<text x="540" y="84" class="t t-b" text-anchor="middle">⊂</text>
+<rect x="562" y="50" width="150" height="56" rx="12" class="caja"/>
+<text x="637" y="84" class="t t-b" text-anchor="middle">ℝ</text>
+<rect x="40" y="134" width="150" height="56" rx="12" class="caja c-fis"/>
+<text x="115" y="168" class="t t-b" text-anchor="middle">ℤ[i]</text>
+<text x="213" y="168" class="t t-b" text-anchor="middle">⊂</text>
+<rect x="236" y="134" width="280" height="56" rx="12" class="caja c-enl"/>
+<text x="376" y="168" class="t t-b" text-anchor="middle">ℚ(i) = Frac(ℤ[i])</text>
+<text x="540" y="168" class="t t-b" text-anchor="middle">⊂</text>
+<rect x="562" y="134" width="150" height="56" rx="12" class="caja"/>
+<text x="637" y="168" class="t t-b" text-anchor="middle">ℂ</text>
+<rect x="40" y="218" width="150" height="56" rx="12" class="caja c-fis"/>
+<text x="115" y="252" class="t t-b" text-anchor="middle">K[x]</text>
+<text x="213" y="252" class="t t-b" text-anchor="middle">⊂</text>
+<rect x="236" y="218" width="280" height="56" rx="12" class="caja c-enl"/>
+<text x="376" y="252" class="t t-b" text-anchor="middle">K(x) = Frac(K[x])</text>
+<text x="560" y="252" class="t t-s t-m" text-anchor="start">se divide entre todo ≠ 0</text>
+<rect x="40" y="302" width="150" height="56" rx="12" class="caja c-fis"/>
+<text x="115" y="336" class="t t-b" text-anchor="middle">ℤ[x]</text>
+<text x="213" y="336" class="t t-b" text-anchor="middle">⊂</text>
+<rect x="236" y="302" width="280" height="56" rx="12" class="caja c-enl"/>
+<text x="376" y="336" class="t t-b" text-anchor="middle">ℚ(x) = Frac(ℤ[x])</text>
+<text x="560" y="336" class="t t-s t-m" text-anchor="start">se divide entre todo ≠ 0</text>
+<text x="380" y="392" class="t t-s t-m" text-anchor="middle">el cuerpo del medio es el más pequeño que contiene al dominio</text>
+</svg></div><figcaption><b>Cada dominio, dentro de su cuerpo.</b> Cuatro filas de cajas anidadas, cada una un dominio dentro de su cuerpo de fracciones y este dentro de un cuerpo mayor. Primera: <span class="math">\mathbb Z\subset\mathbb Q\subset\mathbb R</span>. Segunda: <span class="math">\mathbb Z[i]\subset\mathbb Q(i)\subset\mathbb C</span>. Tercera: <span class="math">K[x]\subset K(x)</span>. Cuarta: <span class="math">\mathbb Z[x]\subset\mathbb Q(x)</span>. En cada fila, el cuerpo del medio va resaltado y lleva el rótulo «Frac».</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La misma construcción dos veces: arma ℚ desde Z y K(x) desde K[x] en dos columnas paralelas, con las mismas definiciones</h3></div><p class="hint">A la izquierda se escriben dos fracciones de enteros y a la derecha dos fracciones de polinomios con coeficientes racionales. Un paso a la vez (igualdad con la prueba cruzada <span class="math">ad=bc</span>, suma, producto, inverso), el laboratorio calcula en las dos columnas con las mismas fórmulas y reduce el resultado. Un botón cambia un representante por otro equivalente y muestra que el resultado, aunque se vea distinto, es la misma clase.</p><style>
+[id="07-lab-2"] .aa7b-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+[id="07-lab-2"] .aa7b-c{align-content:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px;min-width:0}
+[id="07-lab-2"] .aa7b-c h4{margin:0;font:700 .9rem var(--f-display);color:var(--muted)}
+[id="07-lab-2"] .aa7b-c input[type=text]{font:600 .9rem var(--f-mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
+[id="07-lab-2"] .aa7b-c input[type=number]{width:4.2em;font:600 .95rem var(--f-mono);padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="07-lab-2"] .aa7b-r{display:grid;gap:4px;font:.88rem var(--f-mono);overflow-x:auto}
+[id="07-lab-2"] .aa7b-r b{font-family:var(--f-display);color:var(--muted)}
+[id="07-lab-2"] .aa7b-r .ok{color:var(--good);font-weight:600}
+[id="07-lab-2"] .aa7b-r .big{color:var(--accent);font-weight:600}
+[id="07-lab-2"] .aa7b-r .warn{color:var(--warm);font-weight:600}
+</style>
+<div class="opciones">
+  <label>Qué calcular
+    <select id="aa7b-op"><option value="eq">¿Son iguales? (ad = bc)</option><option value="add" selected>Suma</option><option value="mul">Producto</option><option value="inv">Inverso de la primera</option></select></label>
+  <label>Cambiar de representante <select id="aa7b-alt"><option value="0">No</option><option value="1" selected>Sí: multiplicar numerador y denominador</option></select></label>
+</div>
+<div class="aa7b-col">
+  <div class="aa7b-c"><h4>Desde ℤ: construcción de ℚ</h4>
+    <div>a/b = <input type="number" id="aa7b-a" value="3" step="1"> / <input type="number" id="aa7b-b" value="4" step="1"></div>
+    <div>c/d = <input type="number" id="aa7b-c" value="1" step="1"> / <input type="number" id="aa7b-d" value="6" step="1"></div>
+    <div>factor k = <input type="number" id="aa7b-k" value="-2" step="1"></div>
+    <div class="aa7b-r readout texto" id="aa7b-L" aria-live="polite"></div></div>
+  <div class="aa7b-c"><h4>Desde ℚ[x]: construcción de ℚ(x)</h4>
+    <div>p/q = <input type="text" id="aa7b-p" value="x^2-1" spellcheck="false"> / <input type="text" id="aa7b-q" value="x^2+x" spellcheck="false"></div>
+    <div>r/s = <input type="text" id="aa7b-r" value="1" spellcheck="false"> / <input type="text" id="aa7b-s" value="x" spellcheck="false"></div>
+    <div>factor h = <input type="text" id="aa7b-h" value="x-3" spellcheck="false"></div>
+    <div class="aa7b-r readout texto" id="aa7b-R" aria-live="polite"></div></div>
+</div>
+<p class="hint">Las dos columnas usan exactamente las mismas fórmulas. Cambiar de representante (multiplicar arriba y abajo por k o por h) no cambia el resultado, aunque se vea distinto, porque es la misma clase.</p></div></section>
+<section><h2>La propiedad universal</h2><div class="prose"><p>Hasta aquí <span class="math">\operatorname{Frac}(D)</span> es una construcción. Lo que la justifica es una propiedad que la caracteriza, la <b>propiedad universal</b> (<i>universal property</i>): es el cuerpo <b>más pequeño</b> que contiene a <span class="math">D</span>, y cualquier homomorfismo inyectivo de <span class="math">D</span> en un cuerpo se extiende a él de una sola manera. Se enuncia con funciones, sin lenguaje de categorías.</p></div><div class="enunciado enunciado-teorema" id="c07-universal"><p class="enunciado-t"><b>Teorema 7.5</b> <span class="nombre">(propiedad universal del cuerpo de fracciones)</span></p><p>Sea <span class="math">D</span> un dominio de integridad, <span class="math">K</span> un cuerpo y <span class="math">f\colon D\to K</span> un homomorfismo de anillos <b>inyectivo</b>. Entonces existe un único homomorfismo <span class="math">F\colon\operatorname{Frac}(D)\to K</span> con <span class="math">F(a/1)=f(a)</span> para todo <span class="math">a\in D</span>. Se cumple <span class="math">F(a/b)=f(a)f(b)^{-1}</span>.</p></div><div class="prose"><p>La idea: si <span class="math">F</span> existe, <span class="math">F(a/b)</span> debe ser <span class="math">f(a)f(b)^{-1}</span>, porque <span class="math">\frac ab\cdot\frac b1=\frac a1</span>. Eso prueba la unicidad, y basta ver que esa fórmula está bien definida y respeta las operaciones.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-universal">Teorema 7.5</a></summary><p>Unicidad: de <span class="math">\frac ab\cdot\frac b1=\frac a1</span> sale <span class="math">F(\frac ab)f(b)=f(a)</span>, y <span class="math">f(b)\ne0</span> porque <span class="math">f</span> es inyectiva y <span class="math">b\ne0</span>; luego <span class="math">F(\frac ab)=f(a)f(b)^{-1}</span>. Existencia: se toma esa fórmula. Bien definida: si <span class="math">\frac ab=\frac cd</span>, entonces <span class="math">ad=bc</span>, <span class="math">f(a)f(d)=f(b)f(c)</span>, y dividiendo entre <span class="math">f(b)f(d)\ne0</span> queda <span class="math">f(a)f(b)^{-1}=f(c)f(d)^{-1}</span>. Suma: <span class="math">F(\frac{ad+bc}{bd})=\big(f(a)f(d)+f(b)f(c)\big)f(b)^{-1}f(d)^{-1}=f(a)f(b)^{-1}+f(c)f(d)^{-1}</span>. Producto y <span class="math">F(1)=1</span> son directos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c07-minimo"><p class="enunciado-t"><b>Corolario 7.6</b> <span class="nombre">(el menor cuerpo que contiene a D)</span></p><p>Si <span class="math">D</span> es un subanillo de un cuerpo <span class="math">L</span>, entonces <span class="math">\{ab^{-1}:a,b\in D,\ b\ne0\}</span> es un <b>subcuerpo</b> (<i>subfield</i>) de <span class="math">L</span> isomorfo a <span class="math">\operatorname{Frac}(D)</span>, y está contenido en todo subcuerpo de <span class="math">L</span> que contenga a <span class="math">D</span>. En particular, si <span class="math">L</span> es un cuerpo que contiene a <span class="math">D</span> y todo elemento de <span class="math">L</span> es un cociente de elementos de <span class="math">D</span>, entonces <span class="math">L\cong\operatorname{Frac}(D)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-minimo">Corolario 7.6</a></summary><p>Se aplica <a class="ref" href="#c07-universal">Teorema 7.5</a> a la inclusión <span class="math">D\subseteq L</span>: la imagen de <span class="math">F</span> es el conjunto <span class="math">\{ab^{-1}\}</span>, y <span class="math">F</span> es inyectiva porque su dominio es un cuerpo (<a class="ref" href="06-anillos-e-ideales.html#c06-cuerpo-inyectivo">Proposición 6.17</a>). Todo subcuerpo que contenga a <span class="math">D</span> contiene a cada <span class="math">ab^{-1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplos. <span class="math">\mathbb Z\subset\mathbb C</span> da <span class="math">\mathbb Q\subset\mathbb C</span>, y en general <span class="math">\mathbb Q</span> vive dentro de todo cuerpo en el que <span class="math">n\cdot1\ne0</span> para todo <span class="math">n\ne0</span>. La inclusión <span class="math">\mathbb Z[i]\subset\mathbb C</span> da <span class="math">\mathbb Q(i)=\{a+bi:a,b\in\mathbb Q\}\subset\mathbb C</span>, el menor subcuerpo de <span class="math">\mathbb C</span> que contiene a <span class="math">i</span>. Y <span class="math">\mathbb Z[\sqrt{-5}]\subset\mathbb C</span> da <span class="math">\mathbb Q(\sqrt{-5})</span>. Esto es lo que vuelve a aparecer en el <a href="11-extensiones-de-cuerpos.html">capítulo 11</a> con las extensiones de cuerpos. La misma propiedad dice, en el lenguaje de la <a href="https://aaramirez.github.io/mate-teoria-de-categorias/temario.html" target="_blank" rel="noopener">Teoría de categorías</a>, que <span class="math">\operatorname{Frac}</span> resuelve un problema universal.</p><p>¿Qué pasa si <span class="math">f</span> no es inyectiva? Tómese la reducción <span class="math">\mathbb Z\to\mathbb F_7</span>. Allí <span class="math">7\mapsto0</span>, y la fracción <span class="math">\frac17</span> no tendría imagen, porque <span class="math">f(7)^{-1}=0^{-1}</span> no existe. La hipótesis de inyectividad es justo lo que impide eso: un homomorfismo <span class="math">\mathbb Z\to K</span> es inyectivo exactamente cuando <span class="math">K</span> tiene <b>característica</b> (<i>characteristic</i>) <span class="math">0</span>, es decir, cuando <span class="math">n\cdot1\ne0</span> para todo <span class="math">n\ne0</span>.</p></div><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Triángulo de la propiedad universal. Arriba a la izquierda el dominio D, arriba en el centro Frac de D, abajo el cuerpo K. Una flecha iota va de D a Frac de D y manda a en a sobre 1. Una flecha f inyectiva va de D a K. Una flecha punteada F, única, va de Frac de D a K y manda a sobre b en f de a por el inverso de f de b. A la derecha, el caso D igual a Z, K igual a R: F de tres cuartos es 3 por el inverso de 4, que es 0,75.">
+<defs><marker id="m07-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m07-d4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">PROPIEDAD UNIVERSAL DEL CUERPO DE FRACCIONES</text>
+<rect x="40" y="60" width="140" height="52" rx="12" class="caja c-fis"/>
+<text x="110" y="92" class="t t-b" text-anchor="middle">D</text>
+<rect x="300" y="60" width="170" height="52" rx="12" class="caja c-enl"/>
+<text x="385" y="92" class="t t-b" text-anchor="middle">Frac(D)</text>
+<rect x="300" y="240" width="170" height="52" rx="12" class="caja c-red"/>
+<text x="385" y="272" class="t t-b" text-anchor="middle">K  (cuerpo)</text>
+<path d="M182 86 L298 86" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m07-d4-accent)"/>
+<text x="240" y="76" class="t t-b" text-anchor="middle">ι</text>
+<text x="240" y="106" class="t t-s t-m" text-anchor="middle">a ↦ a/1</text>
+<path d="M150 114 L300 245" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m07-d4-accent)"/>
+<text x="180" y="190" class="t t-s t-b" text-anchor="end">f inyectivo</text>
+<path d="M385 114 L385 238" class="ln" style="stroke:var(--good);stroke-width:2.6" stroke-dasharray="7 5" marker-end="url(#m07-d4-good)"/>
+<text x="398" y="170" class="t t-b" text-anchor="start">F  (única)</text>
+<text x="398" y="190" class="t t-s t-mono" text-anchor="start">a/b ↦ f(a)·f(b)⁻¹</text>
+<rect x="520" y="120" width="220" height="150" rx="12" class="caja"/>
+<text x="630" y="146" class="t t-b t-s" text-anchor="middle">Caso D = ℤ, K = ℝ</text>
+<text x="630" y="172" class="t t-s t-mono" text-anchor="middle">f(n) = n</text>
+<text x="630" y="194" class="t t-s t-mono" text-anchor="middle">F(3/4) = 3 · 4⁻¹</text>
+<text x="630" y="216" class="t t-s t-mono" text-anchor="middle">= 3 · 0,25 = 0,75</text>
+<text x="630" y="244" class="t t-s t-m" text-anchor="middle">no hay otra opción</text>
+<text x="380" y="336" class="t t-s t-m" text-anchor="middle">ι es la inclusión: F(a/1) = f(a)</text>
+</svg></div><figcaption><b>El triángulo de la propiedad universal.</b> Un triángulo de tres objetos. Arriba a la izquierda, <span class="math">D</span>; arriba a la derecha, <span class="math">\operatorname{Frac}(D)</span>; abajo, <span class="math">K</span>. Una flecha <span class="math">\iota</span> va de <span class="math">D</span> a <span class="math">\operatorname{Frac}(D)</span> y se marca «<span class="math">a\mapsto a/1</span>»; una flecha <span class="math">f</span> (inyectiva) va de <span class="math">D</span> a <span class="math">K</span>; una flecha punteada <span class="math">F</span> va de <span class="math">\operatorname{Frac}(D)</span> a <span class="math">K</span> y se marca «única, <span class="math">a/b\mapsto f(a)f(b)^{-1}</span>». A la derecha, el caso <span class="math">D=\mathbb Z</span>, <span class="math">K=\mathbb R</span>: <span class="math">F(\frac34)=3\cdot4^{-1}=0{,}75</span>.</figcaption></figure><figure class="fig fig-comparacion" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Dos paneles. A la izquierda, Z a R, inyectivo: la fracción 3 sobre 5 se manda al punto 0,6 de la recta real y 1 sobre 7 al punto 0,142857; todas las fracciones tienen imagen. A la derecha, Z a F7, un reloj de siete marcas de 0 a 6: 3 sobre 5 va a 3 por el inverso de 5, que es 3 por 3 igual a 9, o sea 2; en cambio 1 sobre 7 lleva una flecha tachada, porque 7 se manda a 0 y no se puede dividir entre 0.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA INYECTIVIDAD EVITA DIVIDIR ENTRE CERO</text>
+<rect x="20" y="44" width="350" height="316" rx="12" class="caja"/>
+<rect x="390" y="44" width="350" height="316" rx="12" class="caja"/>
+<text x="195" y="70" class="t t-b t-s" text-anchor="middle">ℤ → ℝ (inyectivo): se extiende</text>
+<text x="565" y="70" class="t t-b t-s" text-anchor="middle">ℤ → 𝔽₇ (no inyectivo): falla</text>
+<path d="M50 190 L340 190" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="50" cy="190" r="4" style="fill:var(--muted)"/>
+<text x="50" y="214" class="t t-s t-m" text-anchor="middle">0</text>
+<circle cx="340" cy="190" r="4" style="fill:var(--muted)"/>
+<text x="340" y="214" class="t t-s t-m" text-anchor="middle">1</text>
+<circle cx="224.0" cy="190" r="7" style="fill:var(--accent)"/>
+<text x="224.0" y="168" class="t t-s t-b" text-anchor="middle">3/5 ↦ 0,6</text>
+<circle cx="91.42857142857142" cy="190" r="7" style="fill:var(--good)"/>
+<text x="96.42857142857142" y="150" class="t t-s t-b" text-anchor="start">1/7 ↦ 0,142857…</text>
+<path d="M91.42857142857142 156 L91.42857142857142 181" class="ln" style="stroke:var(--good);stroke-width:1.2"/>
+<text x="195" y="270" class="t t-s" text-anchor="middle">todas las fracciones tienen imagen:</text>
+<text x="195" y="290" class="t t-s t-m" text-anchor="middle">f(b) ≠ 0 siempre que b ≠ 0</text>
+<circle cx="565.0" cy="96.0" r="13" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="565.0" y="101.0" class="t t-s t-b" text-anchor="middle">0</text>
+<circle cx="615.0372148779539" cy="120.09665268104105" r="13" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="615.0372148779539" y="125.09665268104105" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="627.3953863796368" cy="174.24133977320412" r="13" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="627.3953863796368" y="179.24133977320412" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="592.7685593035237" cy="217.66200754575482" r="13" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="592.7685593035237" y="222.66200754575482" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="537.2314406964763" cy="217.66200754575482" r="13" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="537.2314406964763" y="222.66200754575482" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="502.6046136203633" cy="174.24133977320415" r="13" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="502.6046136203633" y="179.24133977320415" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="514.9627851220461" cy="120.09665268104106" r="13" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="514.9627851220461" y="125.09665268104106" class="t t-s t-b" text-anchor="middle">6</text>
+<circle cx="565" cy="160" r="2" style="fill:var(--muted)"/>
+<text x="565" y="262" class="t t-s t-b k-enl" text-anchor="middle">3/5 ↦ 3·3 = 2   (5·3 = 15 = 1)</text>
+<rect x="448" y="284" width="234" height="56" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="565" y="308" class="t t-s t-b k-warm" text-anchor="middle">1/7: 7 ↦ 0, no hay 0⁻¹</text>
+<text x="565" y="327" class="t t-s k-warm" text-anchor="middle">¡sin imagen!</text>
+</svg></div><figcaption><b>Con <span class="math">f</span> inyectiva se extiende, sin ella no.</b> Dos paneles. A la izquierda, <span class="math">\mathbb Z\to\mathbb R</span> (inyectivo): la fracción <span class="math">\frac{3}{5}</span> se manda al punto <span class="math">0{,}6</span> de la recta real, y la fracción <span class="math">\frac17</span> al punto <span class="math">0{,}142857\ldots</span>; todas las fracciones tienen imagen. A la derecha, <span class="math">\mathbb Z\to\mathbb F_7</span>, un reloj de siete marcas <span class="math">0</span> a <span class="math">6</span>: <span class="math">\frac35\mapsto3\cdot5^{-1}=3\cdot3=2</span>, con una flecha al 2; en cambio, <span class="math">\frac17</span> lleva una flecha tachada, porque <span class="math">7\mapsto0</span> y no se puede dividir entre <span class="math">0</span>.</figcaption></figure><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La propiedad universal: elige el cuerpo de llegada y mira cuándo ℤ→K se extiende, de una sola forma, a ℚ</h3></div><p class="hint">Elige el cuerpo de llegada: <span class="math">\mathbb R</span> (el homomorfismo <span class="math">\mathbb Z\to\mathbb R</span> es inyectivo) o un cuerpo finito <span class="math">\mathbb F_p</span> (no lo es). Escribe una fracción <span class="math">\frac ab</span>, y también otro representante de la misma. El laboratorio calcula <span class="math">F(\frac ab)=f(a)f(b)^{-1}</span> con los dos representantes y muestra que coinciden, comprueba <span class="math">F(x+y)=F(x)+F(y)</span> y <span class="math">F(xy)=F(x)F(y)</span> con una segunda fracción, y dibuja las imágenes en la recta (o en el reloj de <span class="math">\mathbb F_p</span>). Con <span class="math">\mathbb F_p</span> y <span class="math">p\mid b</span>, el laboratorio muestra que la extensión no existe.</p><style>
+[id="07-lab-3"] .aa7c-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+[id="07-lab-3"] .aa7c-f input[type=number]{width:4.4em;font:600 .95rem var(--f-mono);padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="07-lab-3"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Cuerpo de llegada K
+    <select id="aa7c-k"><option value="0">ℝ (ℤ → ℝ es inyectivo)</option><option value="5">𝔽₅ (no inyectivo)</option><option value="7" selected>𝔽₇ (no inyectivo)</option><option value="11">𝔽₁₁ (no inyectivo)</option><option value="13">𝔽₁₃ (no inyectivo)</option></select></label>
+</div>
+<div class="aa7c-f">
+  <span>x = <input type="number" id="aa7c-a" value="3" step="1">/<input type="number" id="aa7c-b" value="5" step="1"></span>
+  <span>y = <input type="number" id="aa7c-c" value="1" step="1">/<input type="number" id="aa7c-d" value="2" step="1"></span>
+  <span>otro representante de x: multiplicar por <input type="number" id="aa7c-m" value="2" step="1"></span>
+</div>
+<canvas id="aa7c-cv" role="img" aria-label="Imágenes de las fracciones x, y y su suma en la recta real o en el reloj de un cuerpo finito"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>F(x)</span><span><i style="background:var(--c-apl)"></i>F(y)</span><span><i style="background:var(--good)"></i>F(x + y) = F(x) + F(y)</span></div>
+<p class="hint">F(a/b) = f(a)·f(b)⁻¹, la única forma posible. En ℝ siempre está bien definida; en 𝔽ₚ falla cuando p divide a un denominador.</p>
+<div class="readout texto" id="aa7c-out" aria-live="polite"></div></div></section>
+<section><h2>Funciones racionales como fracciones de polinomios</h2><div class="prose"><p>Sea <span class="math">K</span> un cuerpo (por ejemplo <span class="math">\mathbb Q</span> o <span class="math">\mathbb F_p</span>). <span class="math">K[x]</span> es un dominio, porque el grado de un producto es la suma de los grados y no hay divisores de cero (<a class="ref" href="09-anillo-de-polinomios.html#c09-euclideo">Teorema 9.1</a>). Su cuerpo de fracciones tiene nombre propio.</p></div><div class="enunciado enunciado-definicion" id="c07-racionales"><p class="enunciado-t"><b>Definición 7.7</b> <span class="nombre">(funciones racionales)</span></p><p>El cuerpo de <b>funciones racionales</b> (<i>rational function field</i>) sobre <span class="math">K</span> es <span class="math">K(x)=\operatorname{Frac}(K[x])</span>: sus elementos son fracciones <span class="math">\frac{p}{q}</span> con <span class="math">p,q\in K[x]</span> y <span class="math">q\ne0</span>, con <span class="math">\frac pq=\frac{p'}{q'}</span> si <span class="math">pq'=qp'</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">\frac{x^2-1}{x^2+x}=\frac{x-1}{x}</span>, porque <span class="math">(x^2-1)\cdot x=(x^2+x)(x-1)</span>. Contraejemplo: <span class="math">\frac1x\ne\frac{1}{x+1}</span>.</p><p>Como con los racionales, cada fracción tiene un representante preferido, el «simplificado». Hace falta el máximo común divisor de polinomios y la identidad de Bézout, que el <a href="09-anillo-de-polinomios.html">capítulo 9</a> construye con la división con resto (<a class="ref" href="09-anillo-de-polinomios.html#c09-mcd">Definición 9.4</a>).</p></div><div class="enunciado enunciado-proposicion" id="c07-forma-irreducible"><p class="enunciado-t"><b>Proposición 7.8</b> <span class="nombre">(forma irreducible en K(x))</span></p><p>Todo elemento de <span class="math">K(x)</span> tiene un único representante <span class="math">\frac pq</span> con <span class="math">\operatorname{mcd}(p,q)=1</span> y <span class="math">q</span> <b>mónico</b> (coeficiente principal 1).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-forma-irreducible">Proposición 7.8</a></summary><p>Existencia: se divide numerador y denominador entre su <span class="math">\operatorname{mcd}</span>, y después entre el coeficiente principal del denominador. Unicidad: si <span class="math">\frac pq=\frac{p'}{q'}</span> con ambos así, <span class="math">pq'=qp'</span>, y como <span class="math">\operatorname{mcd}(p,q)=1</span> existen <span class="math">u,v</span> con <span class="math">up+vq=1</span>. Multiplicando por <span class="math">q'</span>, <span class="math">q'=upq'+vqq'=uqp'+vqq'=q(up'+vq')</span>: <span class="math">q\mid q'</span>. Por simetría <span class="math">q'\mid q</span>, y como ambos son mónicos, <span class="math">q=q'</span>. Cancelando <span class="math">q</span> en <span class="math">pq'=qp'</span> queda <span class="math">p=p'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para la suma, el denominador común más corto no es <span class="math">qq'</span> sino el mínimo común múltiplo, <span class="math">\operatorname{mcm}(q,q')=qq'/\operatorname{mcd}(q,q')</span>.</p></div><div class="enunciado enunciado-proposicion" id="c07-suma-mcd"><p class="enunciado-t"><b>Proposición 7.9</b> <span class="nombre">(suma con el mínimo denominador común)</span></p><p>Si <span class="math">g=\operatorname{mcd}(q,q')</span>, entonces <span class="math">\dfrac pq+\dfrac{p'}{q'}=\dfrac{p\,(q'/g)+p'\,(q/g)}{qq'/g}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-suma-mcd">Proposición 7.9</a></summary><p>Con <span class="math">q=gq_1</span> y <span class="math">q'=gq_1'</span>, se tiene <span class="math">\dfrac p{gq_1}=\dfrac{pq_1'}{g\,q_1q_1'}</span> y <span class="math">\dfrac{p'}{gq_1'}=\dfrac{p'q_1}{g\,q_1q_1'}</span>, porque multiplicar numerador y denominador por el mismo elemento no cambia la clase. Sumando fracciones con el mismo denominador, <span class="math">\dfrac{pq_1'+p'q_1}{g\,q_1q_1'}</span>, y <span class="math">g\,q_1q_1'=qq'/g</span>, <span class="math">q_1'=q'/g</span>, <span class="math">q_1=q/g</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplo: <span class="math">\operatorname{mcd}(x^2-1,\ x^2+x)=x+1</span>, el <span class="math">\operatorname{mcm}</span> es <span class="math">x(x-1)(x+1)=x^3-x</span> y</p><div class="math-display" id="eq:c07-suma">\frac1{x^2-1}+\frac1{x^2+x}=\frac{x+(x-1)}{x^3-x}=\frac{2x-1}{x^3-x}.\tag{7.1}</div></div><figure class="fig fig-flujo" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Flujo de cinco pasos para sumar uno sobre x al cuadrado menos uno más uno sobre x al cuadrado más x. Uno: el mcd de los denominadores, x al cuadrado menos 1 igual a x menos 1 por x más 1 y x al cuadrado más x igual a x por x más 1, así que g es x más 1. Dos: el mínimo común múltiplo x por x menos 1 por x más 1, que es x al cubo menos x. Tres: reescribir como x sobre x al cubo menos x y x menos 1 sobre x al cubo menos x. Cuatro: sumar numeradores, 2x menos 1. Cinco: comprobar que el mcd del numerador y el denominador es 1. A la derecha, el camino largo con denominador de grado 4 que obliga a simplificar.">
+<defs><marker id="m07-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">SUMAR FRACCIONES DE POLINOMIOS</text>
+<rect x="30" y="46" width="440" height="58" rx="10" class="caja c-red"/>
+<text x="44" y="68" class="t t-b t-s" text-anchor="start">1. mcd de los denominadores</text>
+<text x="44" y="90" class="t t-s" text-anchor="start">x²−1 = (x−1)(x+1),  x²+x = x(x+1):  g = x+1</text>
+<path d="M250 106 L250 120" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m07-d6-accent)"/>
+<rect x="30" y="122" width="440" height="58" rx="10" class="caja c-enl"/>
+<text x="44" y="144" class="t t-b t-s" text-anchor="start">2. mínimo común múltiplo</text>
+<text x="44" y="166" class="t t-s" text-anchor="start">q·q′/g = x(x−1)(x+1) = x³ − x</text>
+<path d="M250 182 L250 196" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m07-d6-accent)"/>
+<rect x="30" y="198" width="440" height="58" rx="10" class="caja c-fis"/>
+<text x="44" y="220" class="t t-b t-s" text-anchor="start">3. reescribir</text>
+<text x="44" y="242" class="t t-s" text-anchor="start">1/(x²−1) = x/(x³−x),  1/(x²+x) = (x−1)/(x³−x)</text>
+<path d="M250 258 L250 272" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m07-d6-accent)"/>
+<rect x="30" y="274" width="440" height="58" rx="10" class="caja c-tra"/>
+<text x="44" y="296" class="t t-b t-s" text-anchor="start">4. sumar numeradores</text>
+<text x="44" y="318" class="t t-s" text-anchor="start">x + (x−1) = 2x − 1</text>
+<path d="M250 334 L250 348" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m07-d6-accent)"/>
+<rect x="30" y="350" width="440" height="58" rx="10" class="caja c-apl"/>
+<text x="44" y="372" class="t t-b t-s" text-anchor="start">5. comprobar y simplificar</text>
+<text x="44" y="394" class="t t-s" text-anchor="start">mcd(2x−1, x³−x) = 1: ya es irreducible</text>
+<rect x="500" y="46" width="240" height="200" rx="12" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="620" y="72" class="t t-b" text-anchor="middle">Camino largo</text>
+<text x="620" y="96" class="t t-s" text-anchor="middle">denominador q·q′</text>
+<text x="620" y="116" class="t t-s t-mono" text-anchor="middle">(x²−1)(x²+x)</text>
+<text x="620" y="138" class="t t-s t-b" text-anchor="middle">grado 4</text>
+<text x="620" y="162" class="t t-s t-mono" text-anchor="middle">numerador: (x²+x) + (x²−1)</text>
+<text x="620" y="184" class="t t-s t-mono" text-anchor="middle">= 2x² + x − 1</text>
+<text x="620" y="208" class="t t-s t-m" text-anchor="middle">hay que simplificar:</text>
+<text x="620" y="226" class="t t-s t-m" text-anchor="middle">factor común (x+1)</text>
+<rect x="500" y="266" width="240" height="100" rx="12" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="620" y="292" class="t t-b" text-anchor="middle">Camino corto</text>
+<text x="620" y="314" class="t t-s" text-anchor="middle">denominador mcm: grado 3</text>
+<text x="620" y="336" class="t t-s t-mono" text-anchor="middle">resultado (2x−1)/(x³−x)</text>
+<text x="620" y="354" class="t t-s t-m" text-anchor="middle">casi nada que simplificar</text>
+</svg></div><figcaption><b>Sumar fracciones de polinomios.</b> Un flujo de cinco pasos con el ejemplo de <a class="ref" href="#eq:c07-suma">(7.1)</a>. Uno: factorizar o calcular el <span class="math">\operatorname{mcd}</span> de los denominadores, <span class="math">x^2-1=(x-1)(x+1)</span> y <span class="math">x^2+x=x(x+1)</span>, así que <span class="math">g=x+1</span>. Dos: el mínimo común múltiplo, <span class="math">x(x-1)(x+1)=x^3-x</span>. Tres: reescribir cada fracción con ese denominador, <span class="math">\frac{x}{x^3-x}</span> y <span class="math">\frac{x-1}{x^3-x}</span>. Cuatro: sumar los numeradores, <span class="math">2x-1</span>. Cinco: comprobar que <span class="math">\operatorname{mcd}(2x-1,x^3-x)=1</span>; si no, simplificar. A la derecha, el camino largo con denominador <span class="math">qq'=(x^2-1)(x^2+x)</span>, de grado 4 en lugar de 3, que obliga a simplificar al final.</figcaption></figure><div class="lab" id="07-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sumar fracciones de polinomios: suma dos fracciones y mira el denominador común calculado con el máximo común divisor</h3></div><p class="hint">Escribe dos fracciones de polinomios con coeficientes enteros, cada una con su numerador y su denominador en cajas separadas (por ejemplo, numerador <code>1</code> y denominador <code>x^2-1</code> para la primera, y numerador <code>1</code> y denominador <code>x^2+x</code> para la segunda). El laboratorio calcula el <span class="math">\operatorname{mcd}</span> de los denominadores con Euclides, el mínimo común múltiplo, la suma y su forma irreducible. La figura dibuja las dos fracciones y la suma como funciones; un deslizador elige un punto <span class="math">x_0</span> y comprueba, con números, que el valor de la suma es la suma de los valores.</p><style>
+[id="07-lab-4"] .aa7d-f{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+[id="07-lab-4"] .aa7d-f input[type=text]{font:600 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
+[id="07-lab-4"] .aa7d-f label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);flex:1 1 160px}
+[id="07-lab-4"] canvas{max-width:100%}
+</style>
+<div class="aa7d-f">
+  <label>Numerador 1<input type="text" id="aa7d-p1" value="1" spellcheck="false" autocomplete="off"></label>
+  <label>Denominador 1<input type="text" id="aa7d-q1" value="x^2-1" spellcheck="false" autocomplete="off"></label>
+  <label>Numerador 2<input type="text" id="aa7d-p2" value="1" spellcheck="false" autocomplete="off"></label>
+  <label>Denominador 2<input type="text" id="aa7d-q2" value="x^2+x" spellcheck="false" autocomplete="off"></label>
+</div>
+<div class="ctls"><label>Punto x₀ <input type="range" id="aa7d-x" min="-4" max="4" step="0.05" value="2"> <output id="aa7d-x-o"></output></label></div>
+<div class="btns" id="aa7d-bs"></div>
+<canvas id="aa7d-cv" role="img" aria-label="Gráficas de las dos fracciones y de su suma, con un punto en x cero sobre cada curva"></canvas>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>fracción 1</span><span><i style="background:var(--muted)"></i>fracción 2</span><span><i style="background:var(--good)"></i>suma</span></div>
+<p class="hint">Mueve x₀: el punto verde está siempre a la altura de la suma de las alturas de los otros dos (donde estén definidos).</p>
+<div class="readout texto" id="aa7d-out" aria-live="polite"></div></div><div class="prose"><p>Una advertencia que parece sutil y no lo es. Los elementos de <span class="math">K(x)</span> <b>no son funciones</b> en el sentido de Funciones: son clases de fracciones. <span class="math">\frac{x^2-x}{x}</span> y <span class="math">x-1</span> son el mismo elemento de <span class="math">K(x)</span>, aunque como funciones difieren en <span class="math">x=0</span>, donde la primera no está definida. Y sobre un cuerpo finito el efecto es más fuerte: en <span class="math">\mathbb F_2</span>, el polinomio <span class="math">x^2+x</span> vale <span class="math">0</span> en <span class="math">x=0</span> y en <span class="math">x=1</span>, pero <b>no es el polinomio cero</b>, y por eso <span class="math">\frac{x^2+x}{1}\ne\frac01</span> en <span class="math">\mathbb F_2(x)</span>. Un polinomio no es la función que define. Además, <span class="math">K(x)</span> es siempre infinito, aun si <span class="math">K</span> es finito: <span class="math">1,x,x^2,\dots</span> son distintos.</p></div><figure class="fig fig-comparacion" id="07-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Dos gráficas lado a lado. A la izquierda, la recta y igual a x más 1 con un círculo vacío en el punto uno, dos: es la función x al cuadrado menos 1 sobre x menos 1 en los reales, que no está definida en x igual a 1. A la derecha, la recta y igual a x más 1 completa. Debajo, la igualdad de los dos como elementos de Q de x, justificada con x al cuadrado menos 1 por 1 igual a x menos 1 por x más 1.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">IGUAL COMO ELEMENTO, DISTINTA COMO FUNCIÓN</text>
+<rect x="30" y="44" width="320" height="230" rx="12" class="caja"/>
+<text x="190.0" y="66" class="t t-b t-s" text-anchor="middle">(x² − 1)/(x − 1) como función</text>
+<path d="M60.0 208.88888888888889 L320.0 208.88888888888889" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<path d="M164.0 240.0 L164.0 100.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<path d="M70.39999999999999 233.77777777777777 L288.8 103.11111111111111" class="ln" style="stroke:var(--accent);stroke-width:2.6"/>
+<text x="112.0" y="223.88888888888889" class="t t-s t-m" text-anchor="middle">-1</text>
+<text x="216.0" y="223.88888888888889" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="268.0" y="223.88888888888889" class="t t-s t-m" text-anchor="middle">2</text>
+<circle cx="216.0" cy="146.66666666666669" r="6" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4"/>
+<text x="228.0" y="164.66666666666669" class="t t-s k-warm" text-anchor="start">hueco en x = 1</text>
+<rect x="410" y="44" width="320" height="230" rx="12" class="caja"/>
+<text x="570.0" y="66" class="t t-b t-s" text-anchor="middle">x + 1 como función</text>
+<path d="M440.0 208.88888888888889 L700.0 208.88888888888889" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<path d="M544.0 240.0 L544.0 100.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<path d="M450.4 233.77777777777777 L668.8 103.11111111111111" class="ln" style="stroke:var(--accent);stroke-width:2.6"/>
+<text x="492.0" y="223.88888888888889" class="t t-s t-m" text-anchor="middle">-1</text>
+<text x="596.0" y="223.88888888888889" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="648.0" y="223.88888888888889" class="t t-s t-m" text-anchor="middle">2</text>
+<circle cx="596.0" cy="146.66666666666669" r="4" style="fill:var(--accent)"/>
+<text x="606.0" y="164.66666666666669" class="t t-s t-m" text-anchor="start">definida en x = 1</text>
+<rect x="30" y="286" width="700" height="34" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="380" y="308" class="t t-s t-b" text-anchor="middle">En ℚ(x) son el mismo elemento: (x²−1)·1 = (x−1)(x+1)</text>
+</svg></div><figcaption><b>Igual como elemento, distinta como función.</b> Una gráfica con la recta <span class="math">y=x+1</span> y un círculo vacío en <span class="math">(1,2)</span>: es la función <span class="math">\frac{x^2-1}{x-1}</span> en los reales, que no está definida en <span class="math">x=1</span>. A la derecha, la recta <span class="math">y=x+1</span> completa. Debajo de las dos, la igualdad <span class="math">\frac{x^2-1}{x-1}=x+1</span> en <span class="math">\mathbb Q(x)</span>, justificada con <span class="math">(x^2-1)\cdot1=(x-1)(x+1)</span>.</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fracciones de polinomios: simplifica p/q eliminando factores comunes y mira cómo se identifican las clases</h3></div><p class="hint">Escribe un numerador <span class="math">p</span> y un denominador <span class="math">q</span> (con productos y potencias, como <code>(x-1)(x+1)</code>). El laboratorio los multiplica por un factor de tu elección para mostrar representantes equivalentes, calcula el <span class="math">\operatorname{mcd}</span> con Euclides, da la forma irreducible con denominador mónico y dibuja la función: los huecos en las raíces del <span class="math">\operatorname{mcd}</span> y las asíntotas de la forma irreducible.</p><style>
+[id="07-lab-1"] .aa7a-f{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+[id="07-lab-1"] .aa7a-f input[type=text]{font:600 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
+[id="07-lab-1"] .aa7a-f label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);flex:1 1 200px}
+[id="07-lab-1"] canvas{max-width:100%}
+</style>
+<div class="aa7a-f">
+  <label>Numerador p(x)<input type="text" id="aa7a-p" value="(x-1)(x+1)" spellcheck="false" autocomplete="off"></label>
+  <label>Denominador q(x)<input type="text" id="aa7a-q" value="x^2+x" spellcheck="false" autocomplete="off"></label>
+  <label>Multiplicar los dos por h(x)<input type="text" id="aa7a-h" value="x+2" spellcheck="false" autocomplete="off"></label>
+</div>
+<div class="btns" id="aa7a-bs"></div>
+<canvas id="aa7a-cv" role="img" aria-label="Gráfica de la función racional simplificada, con círculos vacíos en los huecos que dejan los factores comunes"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>forma irreducible</span><span><i style="background:var(--warm)"></i>hueco: factor común que se canceló</span><span><i style="background:var(--muted)"></i>asíntota vertical</span></div>
+<p class="hint">Escribe polinomios con enteros, x, ^, +, − y paréntesis: (x-1)(x+1), x^2+x, 2x-2. El producto por h da otro representante de la misma clase.</p>
+<div class="readout texto" id="aa7a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Fracciones exactas de enteros y de polinomios</h3></div><p>Vas a comparar <code>Fraction</code> con las funciones racionales de SymPy, y a ver la diferencia entre <code>together</code> y <code>cancel</code>. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>fracciones.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Fracciones exactas: Fraction de Python y funciones racionales en SymPy. Uso: python fracciones.py"""</span>
+<span class="ln">from fractions import Fraction</span>
+<span class="ln">from sympy import symbols, cancel, together, factor, gcd, lcm</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln"></span>
+<span class="ln">print("Fraction(84, -126) =", Fraction(84, -126))</span>
+<span class="ln">print("1/2 + 1/3 =", Fraction(1, 2) + Fraction(1, 3))</span>
+<span class="ln"></span>
+<span class="ln">f = (x**2 - 1) / (x**2 + x)</span>
+<span class="ln">print("cancel((x^2-1)/(x^2+x)) =", cancel(f))</span>
+<span class="ln"></span>
+<span class="ln">g = 1 / (x**2 - 1) + 1 / (x**2 + x)</span>
+<span class="ln">print("together(g) =", together(g))</span>
+<span class="ln">print("cancel(g)   =", cancel(g))</span>
+<span class="ln">print("factor(cancel(g)) =", factor(cancel(g)))</span>
+<span class="ln">print("mcd =", gcd(x**2 - 1, x**2 + x), "  mcm =", lcm(x**2 - 1, x**2 + x))</span>
+<span class="ln"></span>
+<span class="ln"># El mismo cálculo con coeficientes módulo 2</span>
+<span class="ln">print("módulo 2: (x^2+1)/(x+1) =", cancel((x**2 + 1) / (x + 1), modulus=2))</span>
+<span class="ln">print("x^2 + x en 0 y 1, módulo 2:", [(t**2 + t) % 2 for t in (0, 1)])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 21 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python fracciones.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 fracciones.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> <code>Fraction(84, -126)</code> da <code>-2/3</code>, la forma irreducible del <a href="https://aaramirez.github.io/mate-numeros/04-racionales.html" target="_blank" rel="noopener">capítulo de los racionales</a>. <code>cancel</code> lleva <span class="math">\frac{x^2-1}{x^2+x}</span> a <span class="math">\frac{x-1}{x}</span>, la forma irreducible. Con la suma, <code>together</code> deja una fracción que <b>no</b> está simplificada (mismo elemento de <span class="math">\mathbb Q(x)</span>, otro representante), y <code>cancel</code> da <span class="math">\frac{2x-1}{x^3-x}</span>, la de <a class="ref" href="#eq:c07-suma">(7.1)</a>; <code>mcd</code> y <code>mcm</code> son <span class="math">x+1</span> y <span class="math">x^3-x</span>. Con coeficientes módulo 2, <span class="math">\frac{x^2+1}{x+1}=x+1</span> porque <span class="math">x^2+1=(x+1)^2</span>, y el polinomio <span class="math">x^2+x</span> vale 0 en los dos puntos de <span class="math">\mathbb F_2</span> sin ser el polinomio cero.</p></div></section>
+<section><h2>Localización: invertir solo una parte</h2><div class="prose"><p>El cuerpo de fracciones invierte <b>todo</b> lo que no es cero. A veces conviene invertir menos: dividir solo entre los impares, o solo entre las potencias de 10, o entre los polinomios que no se anulan en un punto. Se necesita un conjunto de denominadores permitidos.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una calculadora cuya tecla de dividir solo funciona con ciertos divisores: aquí, solo con los impares. Puedes dividir entre 3, entre 5, entre 15; la tecla ÷2 está bloqueada. Con esa calculadora, <span class="math">\frac35</span> y <span class="math">\frac{7}{9}</span> son resultados válidos, y <span class="math">\frac12</span> no. Lo que se puede calcular es un anillo, y está entre <span class="math">\mathbb Z</span> y <span class="math">\mathbb Q</span>.</p></div><div class="enunciado enunciado-definicion" id="c07-localizacion"><p class="enunciado-t"><b>Definición 7.10</b> <span class="nombre">(localización)</span></p><p>Sea <span class="math">D</span> un dominio de integridad. Un conjunto <span class="math">S\subseteq D</span> es <b>multiplicativo</b> (<i>multiplicative set</i>) si <span class="math">1\in S</span>, <span class="math">0\notin S</span> y <span class="math">st\in S</span> siempre que <span class="math">s,t\in S</span>. La <b>localización</b> (<i>localization</i>) de <span class="math">D</span> en <span class="math">S</span> es</p><div class="math-display">S^{-1}D=\Big\{\tfrac as:\ a\in D,\ s\in S\Big\}\subseteq\operatorname{Frac}(D).</div></div><div class="enunciado enunciado-proposicion" id="c07-localizacion-anillo"><p class="enunciado-t"><b>Proposición 7.11</b> <span class="nombre">(S⁻¹D es un anillo entre D y Frac(D))</span></p><p><span class="math">S^{-1}D</span> es un subanillo de <span class="math">\operatorname{Frac}(D)</span> que contiene a <span class="math">D</span>, y todo elemento de <span class="math">S</span> es una unidad de <span class="math">S^{-1}D</span>. Es el menor subanillo de <span class="math">\operatorname{Frac}(D)</span> con esas dos propiedades.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-localizacion-anillo">Proposición 7.11</a></summary><p><span class="math">\frac as+\frac bt=\frac{at+bs}{st}</span> y <span class="math">\frac as\cdot\frac bt=\frac{ab}{st}</span> están en <span class="math">S^{-1}D</span> porque <span class="math">st\in S</span>; <span class="math">\frac a1\in S^{-1}D</span> porque <span class="math">1\in S</span>. Si <span class="math">s\in S</span>, <span class="math">\frac s1</span> tiene inverso <span class="math">\frac1s\in S^{-1}D</span>. Y todo subanillo que contenga a <span class="math">D</span> y a los <span class="math">\frac1s</span> contiene los productos <span class="math">a\cdot\frac1s</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplos.</p><ul><li><span class="math">S=D\setminus\{0\}</span> da <span class="math">S^{-1}D=\operatorname{Frac}(D)</span>: el caso límite de invertir todo.</li><li><span class="math">S=\{\text{los enteros impares}\}</span> en <span class="math">\mathbb Z</span> da <span class="math">S^{-1}\mathbb Z=\mathbb Z_{(2)}</span>, las fracciones con <b>denominador impar</b>: <span class="math">\frac35,\ \frac{-7}9,\ \frac46=\frac23\in\mathbb Z_{(2)}</span> y <span class="math">\frac12,\ \frac58\notin\mathbb Z_{(2)}</span>.</li><li><span class="math">S=\{1,10,100,\dots\}</span> da <span class="math">\mathbb Z[\frac1{10}]</span>, los números con desarrollo decimal finito.</li><li><span class="math">S=\{1,x,x^2,\dots\}</span> en <span class="math">K[x]</span> da <span class="math">K[x,\frac1x]</span>, los polinomios con potencias negativas de <span class="math">x</span>.</li><li><span class="math">S=\{f\in K[x]: f(a)\ne0\}</span> da las funciones racionales que <b>están definidas en <span class="math">a</span></b>, se pueden evaluar allí.</li></ul><p>Un detalle: la definición usa que <span class="math">D</span> es un dominio, para que <span class="math">S^{-1}D</span> viva dentro de <span class="math">\operatorname{Frac}(D)</span>. Para anillos con divisores de cero existe una versión con una condición extra (<span class="math">t(au-bs)=0</span> para algún <span class="math">t\in S</span>), que queda fuera de este curso.</p></div><div class="enunciado enunciado-teorema" id="c07-local"><p class="enunciado-t"><b>Teorema 7.12</b> <span class="nombre">(Z₍₂₎ es un anillo local)</span></p><p>En <span class="math">\mathbb Z_{(2)}</span>, las unidades son las fracciones <span class="math">\frac ab</span> con <span class="math">a</span> y <span class="math">b</span> impares; los demás elementos, los <span class="math">\frac ab</span> con <span class="math">a</span> par y <span class="math">b</span> impar, forman el ideal <span class="math">2\mathbb Z_{(2)}</span>, que es el <b>único ideal maximal</b>; un anillo con un único ideal maximal se llama <b>anillo local</b> (<i>local ring</i>). Además <span class="math">\mathbb Z_{(2)}/2\mathbb Z_{(2)}\cong\mathbb Z/2\mathbb Z</span>.</p></div><div class="prose"><p>La idea: dar vuelta una fracción con numerador impar mantiene el denominador impar, y eso es una unidad; si el numerador es par no se puede dar vuelta sin un par abajo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-local">Teorema 7.12</a></summary><p>La paridad del numerador no depende del representante con denominador impar: si <span class="math">\frac ab=\frac cd</span> con <span class="math">b,d</span> impares, <span class="math">ad=bc</span> y <span class="math">a,c</span> tienen la misma paridad. Si <span class="math">a,b</span> son impares, <span class="math">\frac ba\in\mathbb Z_{(2)}</span> es el inverso de <span class="math">\frac ab</span>. Si <span class="math">a</span> es par y <span class="math">\frac ab\cdot\frac cd=1</span>, entonces <span class="math">ac=bd</span> con <span class="math">bd</span> impar y <span class="math">ac</span> par: imposible. Así, los no unidades son exactamente <span class="math">2\mathbb Z_{(2)}</span>, que es un ideal, y todo ideal propio, por <a class="ref" href="06-anillos-e-ideales.html#c06-ideal-unidad">Proposición 6.10</a>, solo contiene no unidades, de modo que está dentro de <span class="math">2\mathbb Z_{(2)}</span>: este es el único maximal. La función <span class="math">\frac ab\mapsto a\bmod2</span> es un homomorfismo sobreyectivo (cada <span class="math">a</span> con <span class="math">b=1</span>) con núcleo <span class="math">2\mathbb Z_{(2)}</span>, y <a class="ref" href="06-anillos-e-ideales.html#c06-iso-anillos">Teorema 6.16</a> da el cociente. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Esto conecta con el capítulo anterior: <span class="math">\mathbb Z_{(2)}</span> solo conserva <b>un</b> ideal primo no nulo, <span class="math">(2)</span>, de los infinitos primos de <span class="math">\mathbb Z</span>. Invertir los demás primos los borra del anillo, y de allí viene el nombre: se mira el anillo «localmente en 2».</p></div><figure class="fig fig-esquema" id="07-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Tres filas de ideales primos. En Z están de pie 0, 2, 3, 5, 7 y los demás primos. En Z sub 2, donde se invierten los impares, quedan el ideal 0 y el ideal generado por 2, y los demás primos van tachados. En Q, donde se invierte todo, solo queda el ideal 0. A la izquierda de cada fila, la cadena de anillos Z contenido en Z sub 2 contenido en Q, con una fracción de ejemplo: un medio está en Q y no en Z sub 2; tres quintos está en Z sub 2 y no en Z.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">INVERTIR MÁS: MENOS IDEALES PRIMOS</text>
+<rect x="20" y="54" width="150" height="74" rx="12" class="caja c-fis"/>
+<text x="95" y="88" class="t t-b" text-anchor="middle">ℤ</text>
+<text x="95" y="110" class="t t-s t-m" text-anchor="middle">sin invertir nada</text>
+<rect x="187" y="72" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="215" y="96" class="t t-b t-s" text-anchor="middle">(0)</text>
+<rect x="265" y="72" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="293" y="96" class="t t-b t-s" text-anchor="middle">(2)</text>
+<rect x="343" y="72" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="371" y="96" class="t t-b t-s" text-anchor="middle">(3)</text>
+<rect x="421" y="72" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="449" y="96" class="t t-b t-s" text-anchor="middle">(5)</text>
+<rect x="499" y="72" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="527" y="96" class="t t-b t-s" text-anchor="middle">(7)</text>
+<rect x="577" y="72" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="605" y="96" class="t t-b t-s" text-anchor="middle">(11)</text>
+<rect x="655" y="72" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="683" y="96" class="t t-b t-s" text-anchor="middle">…</text>
+<rect x="20" y="150" width="150" height="74" rx="12" class="caja c-enl"/>
+<text x="95" y="184" class="t t-b" text-anchor="middle">ℤ₍₂₎</text>
+<text x="95" y="206" class="t t-s t-m" text-anchor="middle">se invierten los impares</text>
+<rect x="187" y="168" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="215" y="192" class="t t-b t-s" text-anchor="middle">(0)</text>
+<rect x="265" y="168" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="293" y="192" class="t t-b t-s" text-anchor="middle">(2)</text>
+<rect x="343" y="168" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="371" y="192" class="t t-s t-m" text-anchor="middle">(3)</text>
+<path d="M347 172 L395 202" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="421" y="168" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="449" y="192" class="t t-s t-m" text-anchor="middle">(5)</text>
+<path d="M425 172 L473 202" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="499" y="168" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="527" y="192" class="t t-s t-m" text-anchor="middle">(7)</text>
+<path d="M503 172 L551 202" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="577" y="168" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="605" y="192" class="t t-s t-m" text-anchor="middle">(11)</text>
+<path d="M581 172 L629 202" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="655" y="168" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="683" y="192" class="t t-s t-m" text-anchor="middle">…</text>
+<path d="M659 172 L707 202" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="20" y="246" width="150" height="74" rx="12" class="caja c-red"/>
+<text x="95" y="280" class="t t-b" text-anchor="middle">ℚ</text>
+<text x="95" y="302" class="t t-s t-m" text-anchor="middle">se invierte todo ≠ 0</text>
+<rect x="187" y="264" width="56" height="38" rx="19" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="215" y="288" class="t t-b t-s" text-anchor="middle">(0)</text>
+<rect x="265" y="264" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="293" y="288" class="t t-s t-m" text-anchor="middle">(2)</text>
+<path d="M269 268 L317 298" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="343" y="264" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="371" y="288" class="t t-s t-m" text-anchor="middle">(3)</text>
+<path d="M347 268 L395 298" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="421" y="264" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="449" y="288" class="t t-s t-m" text-anchor="middle">(5)</text>
+<path d="M425 268 L473 298" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="499" y="264" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="527" y="288" class="t t-s t-m" text-anchor="middle">(7)</text>
+<path d="M503 268 L551 298" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="577" y="264" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="605" y="288" class="t t-s t-m" text-anchor="middle">(11)</text>
+<path d="M581 268 L629 298" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="655" y="264" width="56" height="38" rx="19" class="caja" style="opacity:.45;stroke-dasharray:3 3"/>
+<text x="683" y="288" class="t t-s t-m" text-anchor="middle">…</text>
+<path d="M659 268 L707 298" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="20" y="330" width="720" height="54" rx="12" class="caja"/>
+<text x="380" y="354" class="t t-s t-b" text-anchor="middle">3/5 ∈ ℤ₍₂₎ pero 3/5 ∉ ℤ        1/2 ∈ ℚ pero 1/2 ∉ ℤ₍₂₎</text>
+<text x="380" y="372" class="t t-s t-m" text-anchor="middle">cada primo que se invierte desaparece del anillo</text>
+</svg></div><figcaption><b>Invertir más, tener menos ideales primos.</b> Tres filas de ideales primos de arriba a abajo. <span class="math">\mathbb Z</span>: <span class="math">(0),(2),(3),(5),(7),\dots</span> todos de pie. <span class="math">\mathbb Z_{(2)}</span> (se invierten los impares): quedan <span class="math">(0)</span> y <span class="math">(2)</span>; los demás, tachados. <span class="math">\mathbb Q</span> (se invierte todo): solo queda <span class="math">(0)</span>. A la izquierda de cada fila, la cadena de anillos <span class="math">\mathbb Z\subset\mathbb Z_{(2)}\subset\mathbb Q</span> con una fracción de ejemplo: <span class="math">\frac12</span> está en <span class="math">\mathbb Q</span> y no en <span class="math">\mathbb Z_{(2)}</span>; <span class="math">\frac35</span> está en <span class="math">\mathbb Z_{(2)}</span> y no en <span class="math">\mathbb Z</span>.</figcaption></figure><div class="prose"><p>La propiedad universal también tiene su versión para <span class="math">S</span>: es la misma demostración, y no necesita que <span class="math">f</span> sea inyectiva, sino que mande <span class="math">S</span> a unidades.</p></div><div class="enunciado enunciado-proposicion" id="c07-universal-localizacion"><p class="enunciado-t"><b>Proposición 7.13</b> <span class="nombre">(propiedad universal de la localización)</span></p><p>Si <span class="math">f\colon D\to E</span> es un homomorfismo a un anillo conmutativo <span class="math">E</span> y <span class="math">f(s)</span> es una unidad de <span class="math">E</span> para todo <span class="math">s\in S</span>, existe un único homomorfismo <span class="math">F\colon S^{-1}D\to E</span> con <span class="math">F(a/1)=f(a)</span>, y <span class="math">F(\frac as)=f(a)f(s)^{-1}</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">\mathbb Z\to\mathbb Z/2\mathbb Z</span> manda los impares a <span class="math">1</span>, que es unidad, así que se extiende a <span class="math">\mathbb Z_{(2)}\to\mathbb Z/2\mathbb Z</span>, <span class="math">\frac ab\mapsto a\cdot b^{-1}\bmod2</span>, el homomorfismo del teorema anterior. En cambio <span class="math">\mathbb Z\to\mathbb Z/2\mathbb Z</span> no se extiende a todo <span class="math">\mathbb Q</span>, porque <span class="math">2\mapsto0</span> no es unidad. Y <a class="ref" href="#c07-universal">Teorema 7.5</a> es el caso <span class="math">S=D\setminus\{0\}</span>.</p></div><div class="lab" id="07-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Localizar: invierte solo los impares de Z y mira qué fracciones aparecen y cuáles quedan fuera</h3></div><p class="hint">Elige qué se invierte: los impares (<span class="math">\mathbb Z_{(2)}</span>), los no múltiplos de 3 (<span class="math">\mathbb Z_{(3)}</span>), las potencias de 10 o todo (<span class="math">\mathbb Q</span>). La cuadrícula muestra las fracciones <span class="math">\frac pq</span> con <span class="math">q\le12</span> y las pinta según estén o no en el anillo. Escribe una fracción para ver su forma irreducible, si pertenece al anillo y si es una unidad; suma dos y mira que el resultado no se sale.</p><style>
+[id="07-lab-5"] .aa7e-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+[id="07-lab-5"] .aa7e-f input[type=number]{width:4.4em;font:600 .95rem var(--f-mono);padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="07-lab-5"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Qué se invierte (conjunto S de denominadores permitidos)
+    <select id="aa7e-s"><option value="odd" selected>Los impares → ℤ₍₂₎</option><option value="n3">Los no múltiplos de 3 → ℤ₍₃₎</option><option value="ten">Las potencias de 10 → ℤ[1/10]</option><option value="all">Todo lo distinto de 0 → ℚ</option></select></label>
+</div>
+<div class="aa7e-f">
+  <span>x = <input type="number" id="aa7e-a" value="4" step="1">/<input type="number" id="aa7e-b" value="6" step="1"></span>
+  <span>y = <input type="number" id="aa7e-c" value="1" step="1">/<input type="number" id="aa7e-d" value="3" step="1"></span>
+</div>
+<canvas id="aa7e-cv" role="img" aria-label="Cuadrícula de fracciones con denominador hasta 12: las que están en el anillo localizado van en verde y las que no, en gris; las dos fracciones elegidas van marcadas"></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>pertenece al anillo</span><span><i style="background:var(--muted)"></i>no pertenece</span><span><i style="background:var(--accent)"></i>x</span><span><i style="background:var(--c-apl)"></i>y</span></div>
+<p class="hint">Cada punto es una fracción p/q (q en el eje horizontal, p en el vertical); un punto pertenece al anillo si su forma irreducible tiene el denominador permitido. Los puntos de una misma recta por el origen son la misma fracción.</p>
+<div class="readout texto" id="aa7e-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Aritmética racional exacta.</b> Las fracciones de enteros son el ejemplo diario de este capítulo. El módulo <code>fractions</code> de Python guarda cada número como numerador y denominador, siempre en forma irreducible, y GMP (la biblioteca de aritmética de precisión arbitraria) ofrece el tipo <code>mpq</code> para lo mismo; en ambos se calcula con <span class="math">\frac13</span> sin redondear. Con fracciones de polinomios, SymPy usa <code>cancel</code> para pasar al representante simplificado, el de <a class="ref" href="#c07-forma-irreducible">Proposición 7.8</a>, y <code>together</code> para combinar sumas en una sola fracción, sin simplificar. Los sistemas de álgebra computacional trabajan siempre con un representante de cada clase, y el costo de calcular <span class="math">\operatorname{mcd}</span> de polinomios es lo que hace lento simplificar fracciones enormes.</p></div><figure class="fig fig-esquema" id="07-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Línea de tiempo con cuatro hitos. En 1871, Dedekind introduce la palabra cuerpo, Körper. En 1910, Steinitz sistematiza la teoría abstracta de cuerpos. En 1931, Øystein Ore estudia las fracciones en anillos no conmutativos. Hacia 1960, con los esquemas de Grothendieck, la localización en ideales primos se vuelve una herramienta central de la geometría algebraica.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CUATRO MOMENTOS DE LAS FRACCIONES</text>
+<path d="M40 170 L720 170" class="ln" style="stroke:var(--muted);stroke-width:2"/>
+<circle cx="110.0" cy="170" r="7" style="fill:var(--accent)"/>
+<path d="M110.0 170 L110.0 150" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="20.0" y="50" width="180" height="100" rx="10" class="caja c-red"/>
+<text x="110.0" y="76" class="t t-b" text-anchor="middle">1871</text>
+<text x="110.0" y="94" class="t t-b t-s" text-anchor="middle">Dedekind</text>
+<text x="110.0" y="114" class="t t-s" text-anchor="middle">introduce la palabra</text>
+<text x="110.0" y="128" class="t t-s" text-anchor="middle">«cuerpo» (Körper)</text>
+<circle cx="346.6292134831461" cy="170" r="7" style="fill:var(--accent)"/>
+<path d="M346.6292134831461 170 L346.6292134831461 214" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="256.6292134831461" y="214" width="180" height="100" rx="10" class="caja c-enl"/>
+<text x="346.6292134831461" y="240" class="t t-b" text-anchor="middle">1910</text>
+<text x="346.6292134831461" y="258" class="t t-b t-s" text-anchor="middle">Steinitz</text>
+<text x="346.6292134831461" y="278" class="t t-s" text-anchor="middle">sistematiza la teoría</text>
+<text x="346.6292134831461" y="292" class="t t-s" text-anchor="middle">abstracta de cuerpos</text>
+<circle cx="474.0449438202247" cy="170" r="7" style="fill:var(--accent)"/>
+<path d="M474.0449438202247 170 L474.0449438202247 150" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="384.0449438202247" y="50" width="180" height="100" rx="10" class="caja c-fis"/>
+<text x="474.0449438202247" y="76" class="t t-b" text-anchor="middle">1931</text>
+<text x="474.0449438202247" y="94" class="t t-b t-s" text-anchor="middle">Ore</text>
+<text x="474.0449438202247" y="114" class="t t-s" text-anchor="middle">fracciones en anillos no</text>
+<text x="474.0449438202247" y="128" class="t t-s" text-anchor="middle">conmutativos</text>
+<circle cx="650.0" cy="170" r="7" style="fill:var(--accent)"/>
+<path d="M650.0 170 L650.0 214" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="560.0" y="214" width="180" height="100" rx="10" class="caja c-apl"/>
+<text x="650.0" y="240" class="t t-b" text-anchor="middle">~1960</text>
+<text x="650.0" y="258" class="t t-b t-s" text-anchor="middle">Grothendieck</text>
+<text x="650.0" y="278" class="t t-s" text-anchor="middle">esquemas: la localización</text>
+<text x="650.0" y="292" class="t t-s" text-anchor="middle">en primos, herramienta de</text>
+<text x="650.0" y="306" class="t t-s" text-anchor="middle">la geometría algebraica</text>
+</svg></div><figcaption><b>Cuatro momentos de las fracciones.</b> Una línea de tiempo con cuatro hitos: en 1871, Dedekind introduce la palabra «cuerpo» (<i>Körper</i>); en 1910, Steinitz sistematiza la teoría abstracta de cuerpos; en 1931, Øystein Ore estudia las fracciones en anillos no conmutativos; hacia 1960, con los esquemas de Grothendieck, la localización en ideales primos se vuelve una herramienta central de la geometría algebraica.</figcaption></figure></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c07-ejr-1"><p class="enunciado-t"><b>Ejercicio 7.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe en forma irreducible, con denominador mónico, <span class="math">\dfrac{x^3-x}{x^2+x}</span> y <span class="math">\dfrac{4x^2-4}{6x-6}</span> en <span class="math">\mathbb Q(x)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Factoriza numerador y denominador y cancela los factores comunes.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\dfrac{x^3-x}{x^2+x}=\dfrac{x(x-1)(x+1)}{x(x+1)}=x-1</span>. Y <span class="math">\dfrac{4x^2-4}{6x-6}=\dfrac{4(x-1)(x+1)}{6(x-1)}=\dfrac{2(x+1)}{3}=\dfrac{\tfrac23x+\tfrac23}{1}</span>, con denominador <span class="math">1</span> (mónico).</p></details><div class="ejercicio" id="c07-ejr-2"><p class="enunciado-t"><b>Ejercicio 7.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Son iguales <span class="math">\frac{x^2-1}{x-1}</span> y <span class="math">x+1</span> en <span class="math">\mathbb Q(x)</span>? ¿Y como funciones de <span class="math">\mathbb R</span> en <span class="math">\mathbb R</span>?</p></div><details class="solucion"><summary>Solución</summary><p>En <span class="math">\mathbb Q(x)</span> sí: <span class="math">(x^2-1)\cdot1=(x-1)(x+1)</span>. Como funciones no son iguales: la primera no está definida en <span class="math">x=1</span> y la segunda sí. Los elementos de <span class="math">K(x)</span> no son funciones.</p></details><div class="ejercicio" id="c07-ejr-3"><p class="enunciado-t"><b>Ejercicio 7.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Comprueba en <span class="math">\mathbb Z/6\mathbb Z</span> que <span class="math">(2,1)\sim(0,3)</span> y <span class="math">(0,3)\sim(4,1)</span> pero <span class="math">(2,1)\not\sim(4,1)</span>, y explica qué hipótesis del teorema <a class="ref" href="#c07-bien-definido">Teorema 7.3</a> falla.</p></div><details class="solucion"><summary>Solución</summary><p><span class="math">(2,1)\sim(0,3)</span>: <span class="math">2\cdot3=6=0</span> y <span class="math">1\cdot0=0</span>. <span class="math">(0,3)\sim(4,1)</span>: <span class="math">0\cdot1=0</span> y <span class="math">3\cdot4=12=0</span>. <span class="math">(2,1)\sim(4,1)</span> pediría <span class="math">2\cdot1=1\cdot4</span>, es decir, <span class="math">2=4</span>, falso. Falla que <span class="math">\mathbb Z/6\mathbb Z</span> no es un dominio: en la prueba de transitividad se cancela <span class="math">d=3</span> de <span class="math">d(af-be)=0</span>, y <span class="math">3</span> es un divisor de cero.</p></details><div class="ejercicio" id="c07-ejr-4"><p class="enunciado-t"><b>Ejercicio 7.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula en <span class="math">\mathbb Q(x)</span> la suma <span class="math">\dfrac1x+\dfrac1{x+1}-\dfrac2{x^2+x}</span> con el mínimo denominador común.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x^2+x=x(x+1)</span> ya es un múltiplo común de <span class="math">x</span> y <span class="math">x+1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con denominador <span class="math">x^2+x</span>: <span class="math">\dfrac{(x+1)+x-2}{x^2+x}=\dfrac{2x-1}{x(x+1)}</span>. Como <span class="math">2x-1</span> no comparte factores con <span class="math">x(x+1)</span> (sus raíces son <span class="math">\tfrac12</span> y <span class="math">0,-1</span>), ya es irreducible.</p></details><div class="ejercicio" id="c07-ejr-5"><p class="enunciado-t"><b>Ejercicio 7.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Decide cuáles de estos números están en <span class="math">\mathbb Z_{(2)}</span> y cuáles son unidades: <span class="math">\frac35</span>, <span class="math">\frac46</span>, <span class="math">\frac58</span>, <span class="math">0</span>, <span class="math">\frac{-7}{9}</span>, <span class="math">\frac{10}{12}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Primero lleva cada fracción a su forma irreducible: el denominador de <b>esa</b> forma es el que cuenta.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac35</span>: sí; unidad (numerador impar). <span class="math">\frac46=\frac23</span>: sí; no es unidad (numerador par). <span class="math">\frac58</span>: no. <span class="math">0</span>: sí; no es unidad. <span class="math">\frac{-7}9</span>: sí; unidad. <span class="math">\frac{10}{12}=\frac56</span>: no, el denominador <span class="math">6</span> es par. Es una trampa: <span class="math">\frac46</span> parece tener denominador par y no lo tiene.</p></details><div class="ejercicio" id="c07-ejr-6"><p class="enunciado-t"><b>Ejercicio 7.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\operatorname{Frac}(\mathbb Z[i])=\{a+bi:a,b\in\mathbb Q\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">\subseteq</span>, multiplica numerador y denominador por el conjugado del denominador. Para <span class="math">\supseteq</span>, lleva <span class="math">a+bi</span> a un denominador común.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\subseteq</span>: <span class="math">\dfrac{a+bi}{c+di}=\dfrac{(a+bi)(c-di)}{c^2+d^2}</span> con <span class="math">c^2+d^2</span> entero distinto de 0, así que parte real e imaginaria son racionales. <span class="math">\supseteq</span>: <span class="math">\frac mn+\frac pq\,i=\dfrac{mq+np\,i}{nq}</span>, un cociente de enteros de Gauss. Con el <a class="ref" href="#c07-minimo">Corolario 7.6</a>: es el menor subcuerpo de <span class="math">\mathbb C</span> que contiene a <span class="math">\mathbb Z[i]</span>.</p></details><div class="ejercicio" id="c07-ejr-7"><p class="enunciado-t"><b>Ejercicio 7.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que existe a lo más un homomorfismo de anillos de <span class="math">\mathbb Q</span> a un cuerpo <span class="math">K</span>, y que existe exactamente uno si y solo si <span class="math">K</span> tiene característica <span class="math">0</span> (es decir, <span class="math">n\cdot1\ne0</span> para todo <span class="math">n\ne0</span>).</p></div><details class="pista"><summary>Pista</summary><p>Un homomorfismo debe mandar <span class="math">n\mapsto n\cdot1_K</span> y luego usa <a class="ref" href="#c07-universal">Teorema 7.5</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Un homomorfismo <span class="math">g\colon\mathbb Q\to K</span> cumple <span class="math">g(n)=n\cdot1_K</span> (suma repetida de <span class="math">g(1)=1</span>) y, por ser un homomorfismo de un cuerpo, es inyectivo (<a class="ref" href="06-anillos-e-ideales.html#c06-cuerpo-inyectivo">Proposición 6.17</a>), así que <span class="math">n\cdot1_K\ne0</span> para <span class="math">n\ne0</span>. Por la unicidad de <a class="ref" href="#c07-universal">Teorema 7.5</a>, <span class="math">g(\frac ab)=(a\cdot1)(b\cdot1)^{-1}</span>: hay a lo más uno. Si la característica es <span class="math">0</span>, <span class="math">\mathbb Z\to K</span> es inyectivo y el teorema da la extensión.</p></details><div class="ejercicio" id="c07-ejr-8"><p class="enunciado-t"><b>Ejercicio 7.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">\mathbb Z_{(3)}=\{\frac ab:3\nmid b\}</span>. Demuestra que sus unidades son las fracciones con numerador y denominador no múltiplos de <span class="math">3</span>, que <span class="math">3\mathbb Z_{(3)}</span> es su único ideal maximal y que <span class="math">\mathbb Z_{(3)}/3\mathbb Z_{(3)}\cong\mathbb Z/3\mathbb Z</span>.</p></div><details class="pista"><summary>Pista</summary><p>Imita la demostración de <a class="ref" href="#c07-local">Teorema 7.12</a>: ¿qué cambia al pasar de «impar» a «no múltiplo de 3»? Para el cociente usa <span class="math">\frac ab\mapsto ab^{-1}\bmod3</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">3\nmid a</span> y <span class="math">3\nmid b</span>, <span class="math">\frac ba\in\mathbb Z_{(3)}</span> es el inverso. Si <span class="math">3\mid a</span> y <span class="math">\frac ab\cdot\frac cd=1</span>, <span class="math">ac=bd</span> con <span class="math">3\mid ac</span> y <span class="math">3\nmid bd</span>: imposible. Los no unidades son <span class="math">3\mathbb Z_{(3)}</span>, un ideal, y todo ideal propio queda dentro de él, así que es el único maximal. El homomorfismo <span class="math">\frac ab\mapsto ab^{-1}\bmod3</span> (que existe por <a class="ref" href="#c07-universal-localizacion">Proposición 7.13</a> porque <span class="math">\mathbb Z\to\mathbb F_3</span> manda <span class="math">S</span> a unidades) es sobreyectivo con núcleo <span class="math">3\mathbb Z_{(3)}</span>, y <a class="ref" href="06-anillos-e-ideales.html#c06-iso-anillos">Teorema 6.16</a> da el cociente.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Cocientes por construir</h3></div><div class="code-copia"><pre><code>Dame tres dominios de integridad (que no sean $\mathbb Z$ ni $K[x]$) y pídeme que describa su cuerpo de fracciones, justificándolo con la propiedad universal. Después dame un anillo con un divisor de cero y pídeme que explique, con una tripleta concreta de pares, por qué la construcción no funciona. Revisa mis respuestas con contraejemplos, no con la solución.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Localizar a mano</h3></div><div class="code-copia"><pre><code>Elige un dominio y un conjunto multiplicativo $S$ y pídeme que decida cuáles de seis fracciones están en $S^{-1}D$, cuáles son unidades y cuál es el ideal de los elementos que no son unidades. Cuando me equivoque, no me des la respuesta: pídeme una fracción concreta que contradiga lo que dije.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Se puede dividir en un dominio de integridad si se pasa a su cuerpo de fracciones, y es el menor cuerpo que lo contiene.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué propiedad de <span class="math">\mathbb Z</span> usa la construcción de <span class="math">\mathbb Q</span> y que debe tener cualquier <span class="math">D</span>?</summary><p>Que un producto cero obligue a un factor cero: ser dominio de integridad.</p></details><details><summary>¿Cuándo son iguales dos fracciones <span class="math">\frac ab</span> y <span class="math">\frac cd</span> de <span class="math">\operatorname{Frac}(D)</span>?</summary><p>Cuando <span class="math">ad=bc</span>.</p></details><details><summary>¿Qué dice la propiedad universal de <span class="math">\operatorname{Frac}(D)</span>?</summary><p>Todo homomorfismo inyectivo <span class="math">D\to K</span> con <span class="math">K</span> cuerpo se extiende, de una sola forma, a <span class="math">\operatorname{Frac}(D)\to K</span>.</p></details><details><summary>¿Por qué se pide que <span class="math">f</span> sea inyectivo?</summary><p>Para que <span class="math">f(b)\ne0</span> si <span class="math">b\ne0</span> y se pueda dividir; sin eso, <span class="math">\mathbb Z\to\mathbb F_7</span> no se extiende a <span class="math">\frac17</span>.</p></details><details><summary>¿Qué es <span class="math">K(x)</span> y cómo se simplifica una fracción en él?</summary><p><span class="math">\operatorname{Frac}(K[x])</span>; se divide numerador y denominador entre su <span class="math">\operatorname{mcd}</span>.</p></details><details><summary>¿Qué fracciones están en <span class="math">\mathbb Z_{(2)}</span>?</summary><p>Las que tienen una forma irreducible con denominador impar.</p></details><details><summary>¿Cuál es el ideal maximal de <span class="math">\mathbb Z_{(2)}</span>?</summary><p><span class="math">2\mathbb Z_{(2)}</span>, el de las fracciones con numerador par; es el único.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los números <span class="math">p</span>-ádicos y cómo se relacionan con <span class="math">\mathbb Z_{(p)}</span>?<small>Pista: busca «p-adic numbers localization Z_(p)».</small></li><li>¿Qué es la localización <span class="math">R_P</span> de un anillo en un ideal primo <span class="math">P</span> cualquiera, y por qué el resultado es siempre un anillo local?<small>Pista: busca «localization at a prime ideal local ring».</small></li><li>¿Cómo se fabrican fracciones en un anillo no conmutativo, y qué es la condición de Ore?<small>Pista: busca «Ore condition noncommutative localization».</small></li><li>¿Qué es el cuerpo de series de Laurent <span class="math">K((x))</span> y en qué se parece y se distingue de <span class="math">K(x)</span>?<small>Pista: busca «Laurent series field Frac K[[x]]».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Field_of_fractions" target="_blank" rel="noopener">Field of fractions <small>construcción, propiedad universal y ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Localization_(commutative_algebra)" target="_blank" rel="noopener">Localization (commutative algebra) <small>localización en un conjunto multiplicativo y en un primo, en inglés</small></a><a class="vid" href="https://docs.python.org/es/3/library/fractions.html" target="_blank" rel="noopener">Módulo fractions de Python <small>documentación de <code>Fraction</code>, en español</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/polys/reference.html" target="_blank" rel="noopener">SymPy: cancel y together <small>funciones racionales en SymPy, en inglés</small></a><a class="vid" href="https://gmplib.org/manual/Rational-Number-Functions.html" target="_blank" rel="noopener">Rational Number Functions de GMP <small>el tipo <code>mpq</code>, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Integral_domain" target="_blank" rel="noopener">Integral domain <small>dominios de integridad y su cuerpo de fracciones, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const SUP=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>n===1?'':String(n).split('').map(c=>SUP[+c]).join('');
+  // Polinomios con coeficientes racionales: arreglo de Fr, índice = grado
+  const P={
+    trim(a){a=a.slice();while(a.length&&a[a.length-1].z())a.pop();return a;},
+    add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r.push((a[i]||fr(0)).add(b[i]||fr(0)));return P.trim(r);},
+    neg(a){return a.map(c=>fr(0).sub(c));},
+    sub(a,b){return P.add(a,P.neg(b));},
+    mul(a,b){if(!a.length||!b.length)return [];const r=Array.from({length:a.length+b.length-1},()=>fr(0));
+      a.forEach((x,i)=>b.forEach((y,j)=>{r[i+j]=r[i+j].add(x.mul(y));}));return P.trim(r);},
+    pow(a,k){let r=[fr(1)];for(let i=0;i<k;i++)r=P.mul(r,a);return r;},
+    deg(a){return a.length-1;},
+    lead(a){return a[a.length-1];},
+    scal(c,a){return P.trim(a.map(x=>x.mul(c)));},
+    divmod(a,b){let r=a.slice(),q=Array.from({length:Math.max(a.length-b.length+1,0)},()=>fr(0));
+      while(r.length>=b.length&&r.length){const c=P.lead(r).div(P.lead(b)),k=r.length-b.length;q[k]=c;
+        r=P.sub(r,P.mul([...Array(k).fill(fr(0)),c],b));}
+      return {q:P.trim(q),r:P.trim(r)};},
+    monic(a){return a.length?P.scal(fr(1).div(P.lead(a)),a):a;},
+    gcd(a,b){a=P.trim(a);b=P.trim(b);while(b.length){const r=P.divmod(a,b).r;a=b;b=r;}return P.monic(a);},
+    eq(a,b){a=P.trim(a);b=P.trim(b);return a.length===b.length&&a.every((x,i)=>x.n===b[i].n&&x.d===b[i].d);},
+    ev(a,x){let v=0;for(let i=a.length-1;i>=0;i--)v=v*x+a[i].v();return v;},
+    str(a){if(!a.length)return '0';const out=[];
+      for(let i=a.length-1;i>=0;i--){const c=a[i];if(c.z())continue;const neg=c.n<0,ab=new Fr(Math.abs(c.n),c.d);
+        let m;const un=ab.n===1&&ab.d===1;
+        if(i===0)m=ab.s();else{const cs=un?'':(ab.d===1?String(ab.n):'('+ab.s()+')');m=cs+'x'+sup(i);}
+        out.push((out.length?(neg?' − ':' + '):(neg?'−':''))+m);}
+      return out.join('');}
+  };
+  // Lee un polinomio: enteros, x, ^, +, -, *, paréntesis y producto por yuxtaposición
+  function parsePoly(txt){
+    const s=txt.replace(/\s+/g,'').replace(/−/g,'-').replace(/²/g,'^2').replace(/³/g,'^3');let i=0;
+    const cur=()=>s[i];
+    function expr(){let v=term();while(cur()==='+'||cur()==='-'){const o=s[i++];const w=term();v=o==='+'?P.add(v,w):P.sub(v,w);}return v;}
+    function term(){let neg=false;while(cur()==='-'||cur()==='+'){if(cur()==='-')neg=!neg;i++;}
+      let v=factor();while(i<s.length&&(cur()==='*'||cur()==='('||cur()==='x'||/\d/.test(cur()))){if(cur()==='*')i++;v=P.mul(v,factor());}
+      return neg?P.neg(v):v;}
+    function factor(){let b;
+      if(cur()==='('){i++;b=expr();if(cur()!==')')throw new Error('falta )');i++;}
+      else if(cur()==='x'){i++;b=[fr(0),fr(1)];}
+      else if(cur()!==undefined&&/\d/.test(cur())){const m=/^\d+/.exec(s.slice(i))[0];i+=m.length;b=m==='0'?[]:[fr(+m)];}
+      else throw new Error('no entiendo «'+(cur()||'el final')+'»');
+      if(cur()==='^'){i++;const m=/^\d+/.exec(s.slice(i));if(!m)throw new Error('falta el exponente');i+=m[0].length;b=P.pow(b,+m[0]);}
+      return b;}
+    if(!s.length)throw new Error('escribe un polinomio');
+    const v=expr();if(i<s.length)throw new Error('no entiendo «'+s[i]+'»');return v;}
+  // Fracción de polinomios: {n,d}; red() la lleva a la forma irreducible con denominador mónico
+  const RF={
+    red(n,d){n=P.trim(n);d=P.trim(d);const g=P.gcd(n,d);let nn=n,dd=d;
+      if(g.length>1||(g.length===1)){nn=P.divmod(n,g).q;dd=P.divmod(d,g).q;}
+      if(!nn.length)return {n:[],d:[fr(1)]};
+      const c=P.lead(dd);return {n:P.scal(fr(1).div(c),nn),d:P.scal(fr(1).div(c),dd)};},
+    add(x,y){return {n:P.add(P.mul(x.n,y.d),P.mul(y.n,x.d)),d:P.mul(x.d,y.d)};},
+    mul(x,y){return {n:P.mul(x.n,y.n),d:P.mul(x.d,y.d)};},
+    inv(x){return {n:x.d,d:x.n};},
+    eq(x,y){return P.eq(P.mul(x.n,y.d),P.mul(x.d,y.n));},
+    ev(x,t){return P.ev(x.n,t)/P.ev(x.d,t);},
+    str(x){const d=x.d;return (d.length===1&&d[0].n===1&&d[0].d===1)?P.str(x.n):'('+P.str(x.n)+') / ('+P.str(x.d)+')';}
+  };
+  // Raíces reales de un polinomio (racionales por el teorema de las raíces racionales y cambios de signo)
+  function raicesReales(a){a=P.trim(a);if(a.length<2)return [];const r=[];
+    const L=a.reduce((m,c)=>m*c.d/mg(m,c.d),1);const ent=a.map(c=>c.n*(L/c.d));
+    const divs=n=>{n=Math.abs(n);const o=[];for(let i=1;i<=Math.min(n,200);i++)if(n%i===0)o.push(i);return o;};
+    const c0=ent.find(x=>x!==0),k0=ent.findIndex(x=>x!==0),lc=ent[ent.length-1];
+    if(k0>0)r.push(0);
+    if(c0!==undefined)for(const p of divs(c0))for(const q of divs(lc))for(const sg of [1,-1]){const v=sg*p/q;if(Math.abs(v)<=60&&Math.abs(P.ev(a,v))<1e-9&&!r.some(t=>Math.abs(t-v)<1e-7))r.push(v);}
+    const N=2400,lo=-8,hi=8;let prev=P.ev(a,lo),xp=lo;
+    for(let i=1;i<=N;i++){const x=lo+(hi-lo)*i/N,y=P.ev(a,x);
+      if(prev*y<0){let u=xp,w=x;for(let j=0;j<50;j++){const m=(u+w)/2;(P.ev(a,u)*P.ev(a,m)<=0)?w=m:u=m;}const v=(u+w)/2;if(!r.some(t=>Math.abs(t-v)<1e-6))r.push(v);}
+      prev=y;xp=x;}
+    return r.sort((x,y)=>x-y);}
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const val=id=>$('#'+id).value;
+  const Zp={red:x=>{const g=mg(x.n,x.d)||1;let n=x.n/g,d=x.d/g;if(d<0){n=-n;d=-d;}return {n,d};},
+    add:(x,y)=>({n:x.n*y.d+y.n*x.d,d:x.d*y.d}),mul:(x,y)=>({n:x.n*y.n,d:x.d*y.d}),inv:x=>({n:x.d,d:x.n}),
+    eq:(x,y)=>x.n*y.d===x.d*y.n,str:x=>(x.n<0?'−':'')+Math.abs(x.n)+'/'+Math.abs(x.d)};
+  const sg=x=>x.n<0&&x.d>0?('−'+Math.abs(x.n)+'/'+x.d):(x.d<0?(x.n<0?Math.abs(x.n)+'/'+Math.abs(x.d):'−'+x.n+'/'+Math.abs(x.d)):x.n+'/'+x.d);
+  function columna(el,op,alt,X,Y,k,ops,fmt,red,eq0,es0){
+    const L=[];const X2=alt?k(X):X,Y2=Y;
+    L.push('<b>Pares:</b> '+fmt(X)+',  '+fmt(Y));
+    if(alt)L.push('<b>Otro representante de la primera:</b> '+fmt(X2));
+    if(op==='eq'){
+      const l=ops.mulCross(X,Y);
+      L.push('<b>Prueba cruzada</b> a·d = '+l[0]+'  y  b·c = '+l[1]);
+      L.push(ops.eqq(X,Y)?'<span class="ok">Iguales: la misma clase.</span>':'<span class="warn">Distintos: clases diferentes.</span>');
+    }else{
+      let r,r2;
+      if(op==='add'){r=ops.add(X,Y);r2=ops.add(X2,Y);L.push('<b>Suma</b> (ad+bc)/bd = '+fmt(r));}
+      if(op==='mul'){r=ops.mul(X,Y);r2=ops.mul(X2,Y);L.push('<b>Producto</b> ac/bd = '+fmt(r));}
+      if(op==='inv'){if(es0(X)){L.push('<span class="warn">La clase 0 no tiene inverso.</span>');el.innerHTML=L.join('');return;}r=ops.inv(X);r2=ops.inv(X2);L.push('<b>Inverso</b> b/a = '+fmt(r));}
+      L.push('<span class="big">Reducido: '+fmt(red(r))+'</span>');
+      if(alt){L.push('Con el otro representante: '+fmt(r2));L.push(eq0(red(r),red(r2))?'<span class="ok">Reducido igual: no depende del representante.</span>':'<span class="warn">¡Distinto!</span>');}
+    }
+    el.innerHTML=L.join('');}
+  function leer(){
+    const op=val('aa7b-op'),alt=val('aa7b-alt')==='1';
+    // columna de enteros
+    const a=+val('aa7b-a'),b=+val('aa7b-b'),c=+val('aa7b-c'),d=+val('aa7b-d'),kk=+val('aa7b-k');
+    const eL=$('#aa7b-L');
+    if(b===0||d===0)eL.innerHTML='<span class="warn">El segundo término no puede ser 0.</span>';
+    else if(alt&&kk===0)eL.innerHTML='<span class="warn">k no puede ser 0.</span>';
+    else columna(eL,op,alt,{n:a,d:b},{n:c,d:d},x=>({n:x.n*kk,d:x.d*kk}),
+      {add:Zp.add,mul:Zp.mul,inv:Zp.inv,eqq:Zp.eq,mulCross:(x,y)=>[x.n+'·'+y.d+' = '+x.n*y.d,x.d+'·'+y.n+' = '+x.d*y.n]},
+      x=>'('+x.n+', '+x.d+')',Zp.red,Zp.eq,x=>x.n===0);
+    // columna de polinomios
+    const eR=$('#aa7b-R');
+    let p,q,r,s,h;
+    try{p=parsePoly(val('aa7b-p'));q=parsePoly(val('aa7b-q'));r=parsePoly(val('aa7b-r'));s=parsePoly(val('aa7b-s'));h=parsePoly(val('aa7b-h'));}
+    catch(e){eR.innerHTML='<span class="warn">'+e.message+'</span>';return;}
+    if(!q.length||!s.length){eR.innerHTML='<span class="warn">El segundo término no puede ser 0.</span>';return;}
+    if(alt&&!h.length){eR.innerHTML='<span class="warn">h no puede ser 0.</span>';return;}
+    const fmtP=x=>'('+P.str(P.trim(x.n))+',  '+P.str(P.trim(x.d))+')';
+    columna(eR,op,alt,{n:p,d:q},{n:r,d:s},x=>({n:P.mul(x.n,h),d:P.mul(x.d,h)}),
+      {add:RF.add,mul:RF.mul,inv:RF.inv,eqq:RF.eq,mulCross:(x,y)=>['('+P.str(P.mul(x.n,y.d))+')','('+P.str(P.mul(x.d,y.n))+')']},
+      fmtP,x=>{const t=RF.red(x.n,x.d);return {n:t.n,d:t.d};},RF.eq,x=>!P.trim(x.n).length);
+  }
+  document.querySelectorAll('[id="07-lab-2"] input,[id="07-lab-2"] select').forEach(e=>e.addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,label,hexRgb}=window.Lab;
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const md=(a,p)=>((a%p)+p)%p;
+  const inv=(b,p)=>{b=md(b,p);for(let i=1;i<p;i++)if(b*i%p===1)return i;return null;};
+  const num=id=>Math.round(+$('#aa7c-'+id).value);
+  const F=(a,b,p)=>{if(p===0)return b===0?null:a/b;const i=inv(b,p);return i===null?null:md(a*i,p);};
+  const fm=(v,p)=>v===null?'sin imagen':(p===0?coma(Math.round(v*1e6)/1e6):String(v));
+  let S=null;
+  function leer(){
+    const p=+$('#aa7c-k').value,a=num('a'),b=num('b'),c=num('c'),d=num('d'),m=num('m');
+    const out=$('#aa7c-out');S=null;
+    if(b===0||d===0){out.innerHTML='<span class="warn">Un denominador no puede ser 0.</span>';dib();return;}
+    const L=[];
+    const fx=F(a,b,p),fy=F(c,d,p),fs=F(a*d+b*c,b*d,p),fx2=m!==0?F(a*m,b*m,p):fx,fp=F(a*c,b*d,p);
+    L.push('<span class="big">'+(p===0?'f: ℤ → ℝ, f(n) = n, inyectivo (núcleo {0}).':'f: ℤ → 𝔽'+p+', f(n) = n mod '+p+', no inyectivo: su núcleo es ('+p+').')+'</span>');
+    L.push('<span>F(x) = F('+a+'/'+b+') = f('+a+')·f('+b+')⁻¹ = <b>'+fm(fx,p)+'</b>'+(fx===null?' (f('+b+') = 0 no tiene inverso)':'')+'.</span>');
+    L.push('<span>Con el representante ('+a*m+', '+b*m+'): F = <b>'+fm(fx2,p)+'</b>. '+(m===0?'(m = 0: no es un representante.)':(fx===fx2&&fx!==null?'<span class="ok">Coincide: está bien definida.</span>':'<span class="warn">No coincide o no existe: con este K la fórmula no define una función de las clases.</span>'))+'</span>');
+    L.push('<span>F(y) = <b>'+fm(fy,p)+'</b>.  Suma: x + y = '+(a*d+b*c)+'/'+(b*d)+', F(x + y) = <b>'+fm(fs,p)+'</b>'+(fx!==null&&fy!==null&&fs!==null?(p===0?(Math.abs(fx+fy-fs)<1e-9?', y F(x) + F(y) da lo mismo.':'.'):', y F(x) + F(y) = '+md(fx+fy,p)+(md(fx+fy,p)===fs?': coinciden.':'.')):'.')+'</span>');
+    L.push('<span>Producto: F(xy) = '+fm(fp,p)+(fx!==null&&fy!==null&&fp!==null?(p===0?(Math.abs(fx*fy-fp)<1e-9?' = F(x)·F(y).':''):(md(fx*fy,p)===fp?' = F(x)·F(y) = '+md(fx*fy,p)+'.':'')):'.')+'</span>');
+    if(p>0&&(b%p===0||d%p===0))L.push('<span class="warn">Un denominador es múltiplo de '+p+': f('+(b%p===0?b:d)+') = 0 y no hay forma de dividir. Sin inyectividad, la extensión a ℚ no existe.</span>');
+    S={p,fx,fy,fs};out.innerHTML=L.join('');dib();}
+  const dib=canvasWidget($('#aa7c-cv'),w=>w<520?0.9:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!S)return;
+    if(S.p===0){
+      const x0=-2,x1=2,X=v=>30+(v-x0)/(x1-x0)*(w-60),y=h/2;
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(20,y);ctx.lineTo(w-20,y);ctx.stroke();
+      ctx.font='12px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+      for(let t=-2;t<=2;t++){ctx.beginPath();ctx.moveTo(X(t),y-5);ctx.lineTo(X(t),y+5);ctx.stroke();ctx.fillText(String(t).replace('-','−'),X(t),y+9);}
+      [[S.fy,'--c-apl',-26,6],[S.fx,'--accent',-44,6],[S.fs,'--good',26,9]].forEach(([v,c,dy,r])=>{if(v!==null&&Math.abs(v)<=2){dot(ctx,X(v),y,tok(c),r);}});
+      if(S.fs!==null&&Math.abs(S.fs)<=2){ctx.beginPath();ctx.arc(X(S.fs),y,10,0,7);ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.stroke();}
+    }else{
+      const p=S.p,cx=w/2,cy=h/2,r=Math.min(w,h)/2-30;
+      const pos=k=>[cx+r*Math.sin(2*Math.PI*k/p),cy-r*Math.cos(2*Math.PI*k/p)];
+      ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+      for(let k=0;k<p;k++){const [x,y]=pos(k);ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.strokeStyle=tok('--line');ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=tok('--muted');ctx.fillText(String(k),x,y);}
+      const mark=(v,c,rad)=>{if(v===null)return;const [x,y]=pos(v);ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.strokeStyle=tok(c);ctx.lineWidth=3;ctx.stroke();};
+      mark(S.fx,'--accent',17);mark(S.fy,'--c-apl',21);mark(S.fs,'--good',25);
+      if(S.fx===null||S.fy===null||S.fs===null){ctx.fillStyle=tok('--warm');ctx.font='600 13px '+tok('--f-body');ctx.fillText('alguna imagen no existe',cx,cy);}
+    }
+  });
+  document.querySelectorAll('[id="07-lab-3"] input,[id="07-lab-3"] select').forEach(e=>e.addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,label,bindOut}=window.Lab;
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const SUP=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>n===1?'':String(n).split('').map(c=>SUP[+c]).join('');
+  // Polinomios con coeficientes racionales: arreglo de Fr, índice = grado
+  const P={
+    trim(a){a=a.slice();while(a.length&&a[a.length-1].z())a.pop();return a;},
+    add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r.push((a[i]||fr(0)).add(b[i]||fr(0)));return P.trim(r);},
+    neg(a){return a.map(c=>fr(0).sub(c));},
+    sub(a,b){return P.add(a,P.neg(b));},
+    mul(a,b){if(!a.length||!b.length)return [];const r=Array.from({length:a.length+b.length-1},()=>fr(0));
+      a.forEach((x,i)=>b.forEach((y,j)=>{r[i+j]=r[i+j].add(x.mul(y));}));return P.trim(r);},
+    pow(a,k){let r=[fr(1)];for(let i=0;i<k;i++)r=P.mul(r,a);return r;},
+    deg(a){return a.length-1;},
+    lead(a){return a[a.length-1];},
+    scal(c,a){return P.trim(a.map(x=>x.mul(c)));},
+    divmod(a,b){let r=a.slice(),q=Array.from({length:Math.max(a.length-b.length+1,0)},()=>fr(0));
+      while(r.length>=b.length&&r.length){const c=P.lead(r).div(P.lead(b)),k=r.length-b.length;q[k]=c;
+        r=P.sub(r,P.mul([...Array(k).fill(fr(0)),c],b));}
+      return {q:P.trim(q),r:P.trim(r)};},
+    monic(a){return a.length?P.scal(fr(1).div(P.lead(a)),a):a;},
+    gcd(a,b){a=P.trim(a);b=P.trim(b);while(b.length){const r=P.divmod(a,b).r;a=b;b=r;}return P.monic(a);},
+    eq(a,b){a=P.trim(a);b=P.trim(b);return a.length===b.length&&a.every((x,i)=>x.n===b[i].n&&x.d===b[i].d);},
+    ev(a,x){let v=0;for(let i=a.length-1;i>=0;i--)v=v*x+a[i].v();return v;},
+    str(a){if(!a.length)return '0';const out=[];
+      for(let i=a.length-1;i>=0;i--){const c=a[i];if(c.z())continue;const neg=c.n<0,ab=new Fr(Math.abs(c.n),c.d);
+        let m;const un=ab.n===1&&ab.d===1;
+        if(i===0)m=ab.s();else{const cs=un?'':(ab.d===1?String(ab.n):'('+ab.s()+')');m=cs+'x'+sup(i);}
+        out.push((out.length?(neg?' − ':' + '):(neg?'−':''))+m);}
+      return out.join('');}
+  };
+  // Lee un polinomio: enteros, x, ^, +, -, *, paréntesis y producto por yuxtaposición
+  function parsePoly(txt){
+    const s=txt.replace(/\s+/g,'').replace(/−/g,'-').replace(/²/g,'^2').replace(/³/g,'^3');let i=0;
+    const cur=()=>s[i];
+    function expr(){let v=term();while(cur()==='+'||cur()==='-'){const o=s[i++];const w=term();v=o==='+'?P.add(v,w):P.sub(v,w);}return v;}
+    function term(){let neg=false;while(cur()==='-'||cur()==='+'){if(cur()==='-')neg=!neg;i++;}
+      let v=factor();while(i<s.length&&(cur()==='*'||cur()==='('||cur()==='x'||/\d/.test(cur()))){if(cur()==='*')i++;v=P.mul(v,factor());}
+      return neg?P.neg(v):v;}
+    function factor(){let b;
+      if(cur()==='('){i++;b=expr();if(cur()!==')')throw new Error('falta )');i++;}
+      else if(cur()==='x'){i++;b=[fr(0),fr(1)];}
+      else if(cur()!==undefined&&/\d/.test(cur())){const m=/^\d+/.exec(s.slice(i))[0];i+=m.length;b=m==='0'?[]:[fr(+m)];}
+      else throw new Error('no entiendo «'+(cur()||'el final')+'»');
+      if(cur()==='^'){i++;const m=/^\d+/.exec(s.slice(i));if(!m)throw new Error('falta el exponente');i+=m[0].length;b=P.pow(b,+m[0]);}
+      return b;}
+    if(!s.length)throw new Error('escribe un polinomio');
+    const v=expr();if(i<s.length)throw new Error('no entiendo «'+s[i]+'»');return v;}
+  // Fracción de polinomios: {n,d}; red() la lleva a la forma irreducible con denominador mónico
+  const RF={
+    red(n,d){n=P.trim(n);d=P.trim(d);const g=P.gcd(n,d);let nn=n,dd=d;
+      if(g.length>1||(g.length===1)){nn=P.divmod(n,g).q;dd=P.divmod(d,g).q;}
+      if(!nn.length)return {n:[],d:[fr(1)]};
+      const c=P.lead(dd);return {n:P.scal(fr(1).div(c),nn),d:P.scal(fr(1).div(c),dd)};},
+    add(x,y){return {n:P.add(P.mul(x.n,y.d),P.mul(y.n,x.d)),d:P.mul(x.d,y.d)};},
+    mul(x,y){return {n:P.mul(x.n,y.n),d:P.mul(x.d,y.d)};},
+    inv(x){return {n:x.d,d:x.n};},
+    eq(x,y){return P.eq(P.mul(x.n,y.d),P.mul(x.d,y.n));},
+    ev(x,t){return P.ev(x.n,t)/P.ev(x.d,t);},
+    str(x){const d=x.d;return (d.length===1&&d[0].n===1&&d[0].d===1)?P.str(x.n):'('+P.str(x.n)+') / ('+P.str(x.d)+')';}
+  };
+  // Raíces reales de un polinomio (racionales por el teorema de las raíces racionales y cambios de signo)
+  function raicesReales(a){a=P.trim(a);if(a.length<2)return [];const r=[];
+    const L=a.reduce((m,c)=>m*c.d/mg(m,c.d),1);const ent=a.map(c=>c.n*(L/c.d));
+    const divs=n=>{n=Math.abs(n);const o=[];for(let i=1;i<=Math.min(n,200);i++)if(n%i===0)o.push(i);return o;};
+    const c0=ent.find(x=>x!==0),k0=ent.findIndex(x=>x!==0),lc=ent[ent.length-1];
+    if(k0>0)r.push(0);
+    if(c0!==undefined)for(const p of divs(c0))for(const q of divs(lc))for(const sg of [1,-1]){const v=sg*p/q;if(Math.abs(v)<=60&&Math.abs(P.ev(a,v))<1e-9&&!r.some(t=>Math.abs(t-v)<1e-7))r.push(v);}
+    const N=2400,lo=-8,hi=8;let prev=P.ev(a,lo),xp=lo;
+    for(let i=1;i<=N;i++){const x=lo+(hi-lo)*i/N,y=P.ev(a,x);
+      if(prev*y<0){let u=xp,w=x;for(let j=0;j<50;j++){const m=(u+w)/2;(P.ev(a,u)*P.ev(a,m)<=0)?w=m:u=m;}const v=(u+w)/2;if(!r.some(t=>Math.abs(t-v)<1e-6))r.push(v);}
+      prev=y;xp=x;}
+    return r.sort((x,y)=>x-y);}
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  let E=null;
+  function leer(){
+    const out=$('#aa7d-out');E=null;let p1,q1,p2,q2;
+    try{p1=parsePoly($('#aa7d-p1').value);q1=parsePoly($('#aa7d-q1').value);p2=parsePoly($('#aa7d-p2').value);q2=parsePoly($('#aa7d-q2').value);}
+    catch(e){out.innerHTML='<span class="warn">'+e.message+'</span>';dib();return;}
+    if(!q1.length||!q2.length){out.innerHTML='<span class="warn">Un denominador no puede ser 0.</span>';dib();return;}
+    const g=P.gcd(q1,q2),m=P.divmod(P.mul(q1,q2),g).q,a1=P.divmod(q2,g).q,a2=P.divmod(q1,g).q;
+    const num=P.add(P.mul(p1,a1),P.mul(p2,a2)),r=RF.red(num,m);
+    const naive=RF.add({n:p1,d:q1},{n:p2,d:q2});
+    const L=[];
+    L.push('<span class="big">mcd(q₁, q₂) = '+P.str(g)+'</span>');
+    L.push('<span>Mínimo común múltiplo: q₁q₂/mcd = '+P.str(m)+' (grado '+P.deg(m)+'; el producto q₁q₂ tiene grado '+P.deg(P.mul(q1,q2))+').</span>');
+    L.push('<span>Con ese denominador: ('+P.str(p1)+')·('+P.str(a1)+') + ('+P.str(p2)+')·('+P.str(a2)+') = '+P.str(num)+'.</span>');
+    L.push('<span class="ok">Suma reducida: '+RF.str(r)+'</span>');
+    L.push('<span>Comprobación con el camino largo (denominador q₁q₂): da el mismo elemento de ℚ(x): '+(RF.eq(r,naive)?'sí, '+RF.str(RF.red(naive.n,naive.d)):'no')+'.</span>');
+    E={f1:{n:p1,d:q1},f2:{n:p2,d:q2},s:r};
+    out.innerHTML=L.join('');dib();}
+  const dib=canvasWidget($('#aa7d-cv'),Lab.wide,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!E)return;
+    const F=frame(ctx,w,h,{x0:-4,x1:4,y0:-5,y1:5,sx:1,sy:1,etiqueta:coma});
+    curve(ctx,F,x=>RF.ev(E.f1,x),tok('--c-apl'),2);curve(ctx,F,x=>RF.ev(E.f2,x),tok('--muted'),2);curve(ctx,F,x=>RF.ev(E.s,x),tok('--good'),3);
+    const x0=parseFloat($('#aa7d-x').value);
+    const y1=RF.ev(E.f1,x0),y2=RF.ev(E.f2,x0),ys=RF.ev(E.s,x0);
+    ctx.setLineDash([4,4]);ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(F.X(x0),F.Y(-5));ctx.lineTo(F.X(x0),F.Y(5));ctx.stroke();ctx.setLineDash([]);
+    [[y1,tok('--c-apl')],[y2,tok('--muted')],[ys,tok('--good')]].forEach(([y,c])=>{if(isFinite(y)&&Math.abs(y)<5)dot(ctx,F.X(x0),F.Y(y),c,6);});
+    const t=document.getElementById('aa7d-out');
+    if(isFinite(y1)&&isFinite(y2)&&isFinite(ys)){t.querySelectorAll('.pt').forEach(e=>e.remove());const s=document.createElement('span');s.className='pt';s.textContent='En x₀ = '+coma(x0)+': '+coma(Math.round(y1*1e4)/1e4)+' + '+coma(Math.round(y2*1e4)/1e4)+' = '+coma(Math.round((y1+y2)*1e4)/1e4)+', y la suma vale '+coma(Math.round(ys*1e4)/1e4)+'.';t.appendChild(s);}
+    else{t.querySelectorAll('.pt').forEach(e=>e.remove());const s=document.createElement('span');s.className='pt warn';s.textContent='En x₀ = '+coma(x0)+' alguna fracción no está definida: no hay valor que comparar.';t.appendChild(s);}
+  });
+  bindOut('#aa7d-x',v=>coma(v));
+  ['p1','q1','p2','q2'].forEach(k=>$('#aa7d-'+k).addEventListener('input',leer));
+  $('#aa7d-x').addEventListener('input',()=>{if(E)dib();});
+  [['el ejemplo','1','x^2-1','1','x^2+x'],['denominadores coprimos','1','x','1','x+1'],['mismo denominador','x','x^2-1','1','x^2-1'],['se simplifica','x','x-1','1','x-1']].forEach(([t,a,b,c,d])=>{
+    const bt=document.createElement('button');bt.type='button';bt.textContent=t;bt.addEventListener('click',()=>{$('#aa7d-p1').value=a;$('#aa7d-q1').value=b;$('#aa7d-p2').value=c;$('#aa7d-q2').value=d;leer();});$('#aa7d-bs').appendChild(bt);});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,ring,label,hexRgb}=window.Lab;
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const SUP=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>n===1?'':String(n).split('').map(c=>SUP[+c]).join('');
+  // Polinomios con coeficientes racionales: arreglo de Fr, índice = grado
+  const P={
+    trim(a){a=a.slice();while(a.length&&a[a.length-1].z())a.pop();return a;},
+    add(a,b){const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r.push((a[i]||fr(0)).add(b[i]||fr(0)));return P.trim(r);},
+    neg(a){return a.map(c=>fr(0).sub(c));},
+    sub(a,b){return P.add(a,P.neg(b));},
+    mul(a,b){if(!a.length||!b.length)return [];const r=Array.from({length:a.length+b.length-1},()=>fr(0));
+      a.forEach((x,i)=>b.forEach((y,j)=>{r[i+j]=r[i+j].add(x.mul(y));}));return P.trim(r);},
+    pow(a,k){let r=[fr(1)];for(let i=0;i<k;i++)r=P.mul(r,a);return r;},
+    deg(a){return a.length-1;},
+    lead(a){return a[a.length-1];},
+    scal(c,a){return P.trim(a.map(x=>x.mul(c)));},
+    divmod(a,b){let r=a.slice(),q=Array.from({length:Math.max(a.length-b.length+1,0)},()=>fr(0));
+      while(r.length>=b.length&&r.length){const c=P.lead(r).div(P.lead(b)),k=r.length-b.length;q[k]=c;
+        r=P.sub(r,P.mul([...Array(k).fill(fr(0)),c],b));}
+      return {q:P.trim(q),r:P.trim(r)};},
+    monic(a){return a.length?P.scal(fr(1).div(P.lead(a)),a):a;},
+    gcd(a,b){a=P.trim(a);b=P.trim(b);while(b.length){const r=P.divmod(a,b).r;a=b;b=r;}return P.monic(a);},
+    eq(a,b){a=P.trim(a);b=P.trim(b);return a.length===b.length&&a.every((x,i)=>x.n===b[i].n&&x.d===b[i].d);},
+    ev(a,x){let v=0;for(let i=a.length-1;i>=0;i--)v=v*x+a[i].v();return v;},
+    str(a){if(!a.length)return '0';const out=[];
+      for(let i=a.length-1;i>=0;i--){const c=a[i];if(c.z())continue;const neg=c.n<0,ab=new Fr(Math.abs(c.n),c.d);
+        let m;const un=ab.n===1&&ab.d===1;
+        if(i===0)m=ab.s();else{const cs=un?'':(ab.d===1?String(ab.n):'('+ab.s()+')');m=cs+'x'+sup(i);}
+        out.push((out.length?(neg?' − ':' + '):(neg?'−':''))+m);}
+      return out.join('');}
+  };
+  // Lee un polinomio: enteros, x, ^, +, -, *, paréntesis y producto por yuxtaposición
+  function parsePoly(txt){
+    const s=txt.replace(/\s+/g,'').replace(/−/g,'-').replace(/²/g,'^2').replace(/³/g,'^3');let i=0;
+    const cur=()=>s[i];
+    function expr(){let v=term();while(cur()==='+'||cur()==='-'){const o=s[i++];const w=term();v=o==='+'?P.add(v,w):P.sub(v,w);}return v;}
+    function term(){let neg=false;while(cur()==='-'||cur()==='+'){if(cur()==='-')neg=!neg;i++;}
+      let v=factor();while(i<s.length&&(cur()==='*'||cur()==='('||cur()==='x'||/\d/.test(cur()))){if(cur()==='*')i++;v=P.mul(v,factor());}
+      return neg?P.neg(v):v;}
+    function factor(){let b;
+      if(cur()==='('){i++;b=expr();if(cur()!==')')throw new Error('falta )');i++;}
+      else if(cur()==='x'){i++;b=[fr(0),fr(1)];}
+      else if(cur()!==undefined&&/\d/.test(cur())){const m=/^\d+/.exec(s.slice(i))[0];i+=m.length;b=m==='0'?[]:[fr(+m)];}
+      else throw new Error('no entiendo «'+(cur()||'el final')+'»');
+      if(cur()==='^'){i++;const m=/^\d+/.exec(s.slice(i));if(!m)throw new Error('falta el exponente');i+=m[0].length;b=P.pow(b,+m[0]);}
+      return b;}
+    if(!s.length)throw new Error('escribe un polinomio');
+    const v=expr();if(i<s.length)throw new Error('no entiendo «'+s[i]+'»');return v;}
+  // Fracción de polinomios: {n,d}; red() la lleva a la forma irreducible con denominador mónico
+  const RF={
+    red(n,d){n=P.trim(n);d=P.trim(d);const g=P.gcd(n,d);let nn=n,dd=d;
+      if(g.length>1||(g.length===1)){nn=P.divmod(n,g).q;dd=P.divmod(d,g).q;}
+      if(!nn.length)return {n:[],d:[fr(1)]};
+      const c=P.lead(dd);return {n:P.scal(fr(1).div(c),nn),d:P.scal(fr(1).div(c),dd)};},
+    add(x,y){return {n:P.add(P.mul(x.n,y.d),P.mul(y.n,x.d)),d:P.mul(x.d,y.d)};},
+    mul(x,y){return {n:P.mul(x.n,y.n),d:P.mul(x.d,y.d)};},
+    inv(x){return {n:x.d,d:x.n};},
+    eq(x,y){return P.eq(P.mul(x.n,y.d),P.mul(x.d,y.n));},
+    ev(x,t){return P.ev(x.n,t)/P.ev(x.d,t);},
+    str(x){const d=x.d;return (d.length===1&&d[0].n===1&&d[0].d===1)?P.str(x.n):'('+P.str(x.n)+') / ('+P.str(x.d)+')';}
+  };
+  // Raíces reales de un polinomio (racionales por el teorema de las raíces racionales y cambios de signo)
+  function raicesReales(a){a=P.trim(a);if(a.length<2)return [];const r=[];
+    const L=a.reduce((m,c)=>m*c.d/mg(m,c.d),1);const ent=a.map(c=>c.n*(L/c.d));
+    const divs=n=>{n=Math.abs(n);const o=[];for(let i=1;i<=Math.min(n,200);i++)if(n%i===0)o.push(i);return o;};
+    const c0=ent.find(x=>x!==0),k0=ent.findIndex(x=>x!==0),lc=ent[ent.length-1];
+    if(k0>0)r.push(0);
+    if(c0!==undefined)for(const p of divs(c0))for(const q of divs(lc))for(const sg of [1,-1]){const v=sg*p/q;if(Math.abs(v)<=60&&Math.abs(P.ev(a,v))<1e-9&&!r.some(t=>Math.abs(t-v)<1e-7))r.push(v);}
+    const N=2400,lo=-8,hi=8;let prev=P.ev(a,lo),xp=lo;
+    for(let i=1;i<=N;i++){const x=lo+(hi-lo)*i/N,y=P.ev(a,x);
+      if(prev*y<0){let u=xp,w=x;for(let j=0;j<50;j++){const m=(u+w)/2;(P.ev(a,u)*P.ev(a,m)<=0)?w=m:u=m;}const v=(u+w)/2;if(!r.some(t=>Math.abs(t-v)<1e-6))r.push(v);}
+      prev=y;xp=x;}
+    return r.sort((x,y)=>x-y);}
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  let estado=null;
+  function leer(){
+    const out=$('#aa7a-out');estado=null;
+    let p,q,h;
+    try{p=parsePoly($('#aa7a-p').value);q=parsePoly($('#aa7a-q').value);h=parsePoly($('#aa7a-h').value);}
+    catch(e){out.innerHTML='<span class="warn">'+e.message+'</span>';dib();return;}
+    if(!q.length){out.innerHTML='<span class="warn">El denominador no puede ser el polinomio cero: (p, 0) no es un par permitido.</span>';dib();return;}
+    if(!h.length){out.innerHTML='<span class="warn">h no puede ser 0: multiplicar por 0 destruiría el par.</span>';dib();return;}
+    const g=P.gcd(p,q),r=RF.red(p,q),ph=P.mul(p,h),qh=P.mul(q,h);
+    const L=[];
+    L.push('<span class="big">p/q = '+RF.str({n:p,d:q})+'</span>');
+    L.push('<span>Otro representante: (p·h)/(q·h) = ('+P.str(ph)+') / ('+P.str(qh)+').</span>');
+    const c1=P.mul(p,qh),c2=P.mul(q,ph);
+    L.push('<span class="ok">Prueba cruzada: p·(q·h) = '+P.str(c1)+' y q·(p·h) = '+P.str(c2)+(P.eq(c1,c2)?': iguales, es la misma clase.':'.')+'</span>');
+    L.push('<span>mcd(p, q) = '+(g.length?P.str(g):'1')+(g.length>1?' (grado '+P.deg(g)+'): se cancela.':': ya está simplificada.')+'</span>');
+    L.push('<span class="big">Forma irreducible: '+RF.str(r)+'  (denominador mónico)</span>');
+    const rg=raicesReales(g);
+    if(g.length>1)L.push('<span>'+(rg.length?'La función p/q no está definida en '+rg.map(coma).join(', ')+' (huecos si el denominador reducido no se anula allí); la forma irreducible sí queda definida donde el denominador reducido es distinto de cero.':'El factor común no tiene raíces reales: no hay huecos que dibujar.')+'</span>');
+    const ra=raicesReales(r.d);
+    if(ra.length)L.push('<span>La forma irreducible tiene asíntotas verticales en x = '+ra.map(coma).join(', ')+' (donde el denominador reducido se anula).</span>');
+    estado={r,rg,ra};
+    out.innerHTML=L.join('');dib();}
+  const dib=canvasWidget($('#aa7a-cv'),Lab.wide,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!estado)return;
+    const F=frame(ctx,w,h,{x0:-6,x1:6,y0:-6,y1:6,sx:2,sy:2,etiqueta:coma});
+    estado.ra.forEach(x0=>{ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(F.X(x0),F.p.t);ctx.lineTo(F.X(x0),F.p.t+F.ph);ctx.stroke();ctx.restore();label(ctx,'asíntota',F.X(x0)+5,F.p.t+10,tok('--muted'));});
+    curve(ctx,F,x=>RF.ev(estado.r,x),tok('--accent'),2.5);
+    estado.rg.forEach(x0=>{const dn=P.ev(estado.r.d,x0);if(Math.abs(dn)>1e-6){const y0=RF.ev(estado.r,x0);if(Math.abs(y0)<6.5){ring(ctx,F.X(x0),F.Y(y0),tok('--warm'),tok('--card'));const e=1e-3,pend=(RF.ev(estado.r,x0+e)-RF.ev(estado.r,x0-e))/(2*e),der=pend<=0;label(ctx,'hueco',F.X(x0)+(der?10:-10),F.Y(y0)-(Math.abs(pend)>2?4:16),tok('--warm'),der?'left':'right');}}});
+  });
+  ['p','q','h'].forEach(k=>$('#aa7a-'+k).addEventListener('input',leer));
+  [['hueco simple','(x-1)(x+1)','x^2+x','x+2'],['sin factor común','x+1','x^2+1','x-3'],['grado 3','x^3-x','x^2-x','2x+1'],['solo constantes','4x^2-4','6x-6','3']].forEach(([t,p,q,h])=>{
+    const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{$('#aa7a-p').value=p;$('#aa7a-q').value=q;$('#aa7a-h').value=h;leer();});$('#aa7a-bs').appendChild(b);});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,hexRgb}=window.Lab;
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const num=id=>Math.round(+$('#aa7e-'+id).value);
+  const red=(a,b)=>{const g=mg(a,b)||1;let n=a/g,d=b/g;if(d<0){n=-n;d=-d;}return [n,d];};
+  const ok={odd:q=>q%2!==0,n3:q=>q%3!==0,ten:q=>{while(q%2===0)q/=2;while(q%5===0)q/=5;return q===1;},all:q=>true};
+  const nom={odd:'ℤ₍₂₎',n3:'ℤ₍₃₎',ten:'ℤ[1/10]',all:'ℚ'};
+  const regla={odd:'denominador impar',n3:'denominador no múltiplo de 3',ten:'denominador de la forma 2ᵃ5ᵇ (potencia de 10 al simplificar)',all:'cualquier denominador'};
+  const fs=(n,d)=>(n<0?'−':'')+Math.abs(n)+(d===1?'':'/'+d);
+  let S=null;
+  const W=12,H=6;
+  function leer(){
+    const k=$('#aa7e-s').value,a=num('a'),b=num('b'),c=num('c'),d=num('d'),out=$('#aa7e-out');S=null;
+    if(b===0||d===0){out.innerHTML='<span class="warn">Un denominador no puede ser 0.</span>';dib();return;}
+    const [xn,xd]=red(a,b),[yn,yd]=red(c,d),[sn,sd]=red(a*d+b*c,b*d),[pn,pd]=red(a*c,b*d);
+    const inX=ok[k](xd),inY=ok[k](yd),inS=ok[k](sd),inP=ok[k](pd);
+    const unid=(n,dd)=>n!==0&&ok[k](dd)&&ok[k](Math.abs(n));
+    const L=[];
+    L.push('<span class="big">Anillo '+nom[k]+': las fracciones con '+regla[k]+' en su forma irreducible.</span>');
+    L.push('<span>x = '+a+'/'+b+' = '+fs(xn,xd)+': '+(inX?'<b class="ok">está</b>':'<b class="warn">no está</b>')+' en '+nom[k]+(inX&&unid(xn,xd)?' y es una unidad: su inverso '+fs(xd*Math.sign(xn),Math.abs(xn))+' también está.':(inX&&xn!==0?' y no es unidad: su inverso '+fs(xd*Math.sign(xn),Math.abs(xn))+' se sale.':'.'))+'</span>');
+    L.push('<span>y = '+c+'/'+d+' = '+fs(yn,yd)+': '+(inY?'<b class="ok">está</b>':'<b class="warn">no está</b>')+' en '+nom[k]+'.</span>');
+    L.push('<span>x + y = '+fs(sn,sd)+': '+(inS?'está':'no está')+'.  x·y = '+fs(pn,pd)+': '+(inP?'está':'no está')+'.'+(inX&&inY?(inS&&inP?' Con las dos dentro, la suma y el producto se quedan dentro: es un anillo.':' ¡Contradicción!'):' (Si x o y no están, la suma puede salirse o no.)')+'</span>');
+    S={k,pts:[[xn,xd,inX],[yn,yd,inY]],a,b,c,d};out.innerHTML=L.join('');dib();}
+  const dib=canvasWidget($('#aa7e-cv'),w=>w<520?0.9:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!S)return;
+    const l=34,t=10,pw=w-l-12,ph=h-t-26;
+    const X=q=>l+(q-0.5)/(W)*pw,Y=p=>t+ph/2-p/(H+0.5)*ph/2;
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let q=1;q<=W;q++)ctx.fillText(String(q),X(q),h-18);
+    ctx.textAlign='right';ctx.textBaseline='middle';for(let p=-H;p<=H;p+=2)ctx.fillText(String(p).replace('-','−'),l-6,Y(p));
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(l,Y(0));ctx.lineTo(l+pw,Y(0));ctx.stroke();
+    const r=Math.max(2.2,Math.min(pw/W,ph/(2*H+1))*0.28);
+    for(let q=1;q<=W;q++)for(let p=-H;p<=H;p++){const [n,d]=red(p,q);const dentro=ok[S.k](d);
+      dot(ctx,X(q),Y(p),dentro?tok('--good'):tok('--muted'),dentro?r:r*0.7);}
+    [['--accent',S.pts[0],0],['--c-apl',S.pts[1],1]].forEach(([c,pt,i])=>{
+      const [n,d]=pt,pp=i===0?[S.a,S.b]:[S.c,S.d];
+      const q=pp[1]<0?-pp[1]:pp[1],p=pp[1]<0?-pp[0]:pp[0];
+      if(q>=1&&q<=W&&Math.abs(p)<=H){ctx.beginPath();ctx.arc(X(q),Y(p),r*2,0,7);ctx.strokeStyle=tok(c);ctx.lineWidth=2.6;ctx.stroke();}
+    });
+  });
+  document.querySelectorAll('[id="07-lab-5"] input,[id="07-lab-5"] select').forEach(e=>e.addEventListener('input',leer));
+  leer();
+})();
+</script>
+</body>
+</html>

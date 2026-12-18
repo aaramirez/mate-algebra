@@ -1,0 +1,1500 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Varias variables · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="polinomios-en-varias-variables">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 14</span><h1>Polinomios en varias variables</h1><p class="lede">En $K[x]$ todo ideal es principal: la división de polinomios lo resuelve todo. Con dos variables la historia cambia, porque el ideal $(x,y)$ ya no tiene un solo generador, y aparecen tres preguntas: ¿se puede ordenar los términos?, ¿cualquier ideal se escribe con un número finito de generadores? y, si es así, ¿cómo se calcula con ellos? Este capítulo responde con los órdenes de monomios, el teorema de la base de Hilbert y las bases de Gröbner, que resuelven un sistema de ecuaciones polinomiales como la eliminación de Gauss resuelve uno lineal.</p><p class="descargas"><a href="10-polinomios-en-varias-variables.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Polinomios en varias variables y órdenes de monomios</h2><div class="prose"><p>En <span class="math">K[x]</span> cada polinomio tiene un primer término evidente, el de mayor grado, y de eso vive todo lo del <a href="09-anillo-de-polinomios.html">capítulo 9</a>: la división con resto, el algoritmo de Euclides y el hecho de que todo ideal es principal. Con dos variables ya no es evidente: ¿quién va primero, <span class="math">x^2</span> o <span class="math">y^3</span>? ¿Y <span class="math">xy^2</span> o <span class="math">x^2y</span>? Para dividir polinomios hay que <b>decidir</b> un orden, y la decisión importa.</p><p>La analogía es el diccionario. Para ordenar palabras se compara la primera letra, y solo si empatan se mira la segunda. Para ordenar monomios se compara el exponente de la primera variable y, si empatan, el de la segunda. Pero también se puede ordenar por «largo» primero, como en un crucigrama: primero las palabras cortas, luego las largas. Esas dos ideas dan los dos órdenes básicos.</p></div><div class="enunciado enunciado-definicion" id="c10-polinomio"><p class="enunciado-t"><b>Definición 10.1</b> <span class="nombre">(polinomio en varias variables)</span></p><p>Sea <span class="math">K</span> un cuerpo. Un <b>monomio</b> (<i>monomial</i>) en las variables <span class="math">x_1,\dots,x_n</span> es un producto <span class="math">x^\alpha=x_1^{\alpha_1}\cdots x_n^{\alpha_n}</span> con <span class="math">\alpha=(\alpha_1,\dots,\alpha_n)\in\mathbb N^n</span>; su <b>grado total</b> (<i>total degree</i>) es <span class="math">|\alpha|=\alpha_1+\cdots+\alpha_n</span>. Un <b>polinomio</b> es una combinación lineal finita <span class="math">f=\sum_\alpha c_\alpha x^\alpha</span> con <span class="math">c_\alpha\in K</span>. Estos polinomios forman el anillo <span class="math">K[x_1,\dots,x_n]</span>, que se construye paso a paso como <span class="math">K[x_1,\dots,x_{n-1}][x_n]</span>.</p></div><div class="prose"><p>Un polinomio es, entonces, una lista finita de monomios con coeficientes, y un monomio es un punto de la red <span class="math">\mathbb N^n</span> de exponentes. Ordenar monomios es ordenar los puntos de esa red.</p></div><div class="enunciado enunciado-definicion" id="c10-orden"><p class="enunciado-t"><b>Definición 10.2</b> <span class="nombre">(orden de monomios)</span></p><p>Un <b>orden de monomios</b> (<i>monomial order</i>) es un orden total <span class="math">&gt;</span> sobre los monomios de <span class="math">K[x_1,\dots,x_n]</span> tal que (i) respeta el producto: si <span class="math">x^\alpha&gt;x^\beta</span> entonces <span class="math">x^\alpha x^\gamma&gt;x^\beta x^\gamma</span> para todo monomio <span class="math">x^\gamma</span>, y (ii) es un buen orden: no hay cadenas infinitas decrecientes <span class="math">x^{\alpha_1}&gt;x^{\alpha_2}&gt;\cdots</span>. Con un orden fijado, el <b>término principal</b> (<i>leading term</i>) <span class="math">\operatorname{TP}(f)</span> de <span class="math">f\ne0</span> es el monomio mayor de <span class="math">f</span> con su coeficiente.</p></div><div class="prose"><p>Tres órdenes bastan para todo el capítulo. Se dan por los exponentes <span class="math">\alpha,\beta\in\mathbb N^n</span>:</p><ul><li><b>Lexicográfico</b> (<i>lex</i>): <span class="math">x^\alpha&gt;x^\beta</span> si la primera entrada no nula de <span class="math">\alpha-\beta</span> es positiva. Es el orden del diccionario, con <span class="math">x_1&gt;x_2&gt;\cdots&gt;x_n</span>.</li><li><b>Lexicográfico graduado</b> (<i>grlex</i>, <i>graded lex</i>): <span class="math">x^\alpha&gt;x^\beta</span> si <span class="math">|\alpha|&gt;|\beta|</span>, o si <span class="math">|\alpha|=|\beta|</span> y <span class="math">x^\alpha&gt;x^\beta</span> en lex. Primero el grado total, el diccionario solo desempata.</li><li><b>Lexicográfico graduado inverso</b> (<i>grevlex</i>, <i>graded reverse lex</i>): <span class="math">x^\alpha&gt;x^\beta</span> si <span class="math">|\alpha|&gt;|\beta|</span>, o si <span class="math">|\alpha|=|\beta|</span> y la <b>última</b> entrada no nula de <span class="math">\alpha-\beta</span> es <b>negativa</b>. Entre dos monomios del mismo grado gana el que tiene <b>menos</b> de la última variable.</li></ul></div><figure class="fig fig-comparacion" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="Tres maneras de ordenar los monomios. A la izquierda, el orden lexicográfico de x e y con los monomios de grado hasta 3 como puntos de la red de exponentes, numerados de menor a mayor: se recorre columna por columna, primero la columna sin x, luego la de x, y así. En el centro, el orden lexicográfico graduado: se recorre diagonal por diagonal, de menor grado total a mayor. A la derecha, con tres variables y grado 2, grlex ordena x cuadrado, x y, x z, y cuadrado, y z, z cuadrado, y grevlex ordena x cuadrado, x y, y cuadrado, x z, y z, z cuadrado: cambian de lugar x z y y cuadrado.">
+<defs></defs>
+<rect x="10" y="10" width="200" height="300" rx="8" class="caja"/>
+<text x="110" y="34" class="t t-b" text-anchor="middle">lex  (x &gt; y)</text>
+<path d="M44 250 L44 206 L44 162 L44 118 L88 250 L88 206 L88 162 L132 250 L132 206 L176 250" style="stroke:var(--accent);stroke-width:1.8;fill:none;stroke-dasharray:5 4;"/>
+<circle cx="44" cy="250" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="44" y="254.5" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="44" cy="206" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="44" y="210.5" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="44" cy="162" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="44" y="166.5" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="44" cy="118" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="44" y="122.5" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="88" cy="250" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="88" y="254.5" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="88" cy="206" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="88" y="210.5" class="t t-s t-b" text-anchor="middle">6</text>
+<circle cx="88" cy="162" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="88" y="166.5" class="t t-s t-b" text-anchor="middle">7</text>
+<circle cx="132" cy="250" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="132" y="254.5" class="t t-s t-b" text-anchor="middle">8</text>
+<circle cx="132" cy="206" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="132" y="210.5" class="t t-s t-b" text-anchor="middle">9</text>
+<circle cx="176" cy="250" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.8;"/>
+<text x="176" y="254.5" class="t t-s t-b" text-anchor="middle">10</text>
+<text x="44" y="284" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="88" y="284" class="t t-s t-m" text-anchor="middle">x</text>
+<text x="132" y="284" class="t t-s t-m" text-anchor="middle">x²</text>
+<text x="176" y="284" class="t t-s t-m" text-anchor="middle">x³</text>
+<text x="16" y="210" class="t t-s t-m" text-anchor="end">y</text>
+<text x="16" y="166" class="t t-s t-m" text-anchor="end">y²</text>
+<text x="16" y="122" class="t t-s t-m" text-anchor="end">y³</text>
+<text x="110" y="296" class="t t-s t-m" text-anchor="middle">columna por columna</text>
+<rect x="222" y="10" width="200" height="300" rx="8" class="caja"/>
+<text x="322" y="34" class="t t-b" text-anchor="middle">grlex  (x &gt; y)</text>
+<path d="M256 250 L256 206 L300 250 L256 162 L300 206 L344 250 L256 118 L300 162 L344 206 L388 250" style="stroke:var(--accent);stroke-width:1.8;fill:none;stroke-dasharray:5 4;"/>
+<circle cx="256" cy="250" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="256" y="254.5" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="256" cy="206" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="256" y="210.5" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="300" cy="250" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="300" y="254.5" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="256" cy="162" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="256" y="166.5" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="300" cy="206" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="300" y="210.5" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="344" cy="250" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="344" y="254.5" class="t t-s t-b" text-anchor="middle">6</text>
+<circle cx="256" cy="118" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="256" y="122.5" class="t t-s t-b" text-anchor="middle">7</text>
+<circle cx="300" cy="162" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="300" y="166.5" class="t t-s t-b" text-anchor="middle">8</text>
+<circle cx="344" cy="206" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="344" y="210.5" class="t t-s t-b" text-anchor="middle">9</text>
+<circle cx="388" cy="250" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.8;"/>
+<text x="388" y="254.5" class="t t-s t-b" text-anchor="middle">10</text>
+<text x="256" y="284" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="300" y="284" class="t t-s t-m" text-anchor="middle">x</text>
+<text x="344" y="284" class="t t-s t-m" text-anchor="middle">x²</text>
+<text x="388" y="284" class="t t-s t-m" text-anchor="middle">x³</text>
+<text x="228" y="210" class="t t-s t-m" text-anchor="end">y</text>
+<text x="228" y="166" class="t t-s t-m" text-anchor="end">y²</text>
+<text x="228" y="122" class="t t-s t-m" text-anchor="end">y³</text>
+<text x="322" y="296" class="t t-s t-m" text-anchor="middle">diagonal por diagonal</text>
+<rect x="434" y="10" width="196" height="300" rx="8" class="caja"/>
+<text x="532" y="34" class="t t-b" text-anchor="middle">3 variables, grado 2</text>
+<text x="484" y="62" class="t t-s t-b" text-anchor="middle">grlex</text>
+<text x="580" y="62" class="t t-s t-b" text-anchor="middle">grevlex</text>
+<rect x="446" y="72" width="76" height="28" rx="6" class="caja"/>
+<text x="484" y="91" class="t t-mono" text-anchor="middle">1.  x²</text>
+<rect x="542" y="72" width="76" height="28" rx="6" class="caja"/>
+<text x="580" y="91" class="t t-mono" text-anchor="middle">1.  x²</text>
+<rect x="446" y="108" width="76" height="28" rx="6" class="caja"/>
+<text x="484" y="127" class="t t-mono" text-anchor="middle">2.  xy</text>
+<rect x="542" y="108" width="76" height="28" rx="6" class="caja"/>
+<text x="580" y="127" class="t t-mono" text-anchor="middle">2.  xy</text>
+<rect x="446" y="144" width="76" height="28" rx="6" class="caja c-red"/>
+<text x="484" y="163" class="t t-mono" text-anchor="middle">3.  xz</text>
+<rect x="542" y="144" width="76" height="28" rx="6" class="caja c-red"/>
+<text x="580" y="163" class="t t-mono" text-anchor="middle">3.  y²</text>
+<rect x="446" y="180" width="76" height="28" rx="6" class="caja c-red"/>
+<text x="484" y="199" class="t t-mono" text-anchor="middle">4.  y²</text>
+<rect x="542" y="180" width="76" height="28" rx="6" class="caja c-red"/>
+<text x="580" y="199" class="t t-mono" text-anchor="middle">4.  xz</text>
+<rect x="446" y="216" width="76" height="28" rx="6" class="caja"/>
+<text x="484" y="235" class="t t-mono" text-anchor="middle">5.  yz</text>
+<rect x="542" y="216" width="76" height="28" rx="6" class="caja"/>
+<text x="580" y="235" class="t t-mono" text-anchor="middle">5.  yz</text>
+<rect x="446" y="252" width="76" height="28" rx="6" class="caja"/>
+<text x="484" y="271" class="t t-mono" text-anchor="middle">6.  z²</text>
+<rect x="542" y="252" width="76" height="28" rx="6" class="caja"/>
+<text x="580" y="271" class="t t-mono" text-anchor="middle">6.  z²</text>
+<text x="532" y="296" class="t t-s t-m" text-anchor="middle">mayor arriba; difieren en 3 y 4</text>
+</svg></div><figcaption><b>Tres maneras de ordenar los monomios de <span class="math">K[x,y]</span> de grado hasta 3.</b> Cada punto es un monomio <span class="math">x^ay^b</span> en la red de exponentes; la flecha va del menor al mayor. En lex se recorre columna por columna, en grlex capa por capa de grado total. Con dos variables grlex y grevlex dan el mismo orden; la diferencia aparece con tres.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c10-orden-bueno"><p class="enunciado-t"><b>Proposición 10.3</b> <span class="nombre">(lex, grlex y grevlex son órdenes de monomios)</span></p><p>Los tres órdenes son totales, respetan el producto y son buenos órdenes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-orden-bueno">Proposición 10.3</a></summary><p>Que son totales y que respetan el producto sale de que comparan <span class="math">\alpha</span> y <span class="math">\beta</span> mediante <span class="math">\alpha-\beta</span>, que no cambia al sumar <span class="math">\gamma</span> a ambos. Buen orden en lex: una cadena decreciente <span class="math">\alpha^{(1)}&gt;\alpha^{(2)}&gt;\cdots</span> tiene primeras entradas que no crecen, así que a partir de un lugar son constantes; entonces las segundas entradas no crecen y a partir de otro lugar son constantes, y así hasta la última: tras <span class="math">n</span> etapas la cadena es constante, contra la desigualdad estricta. Buen orden en grlex y grevlex: los grados totales no crecen y de un lugar en adelante son constantes, y en cada grado hay solo un número finito de monomios, así que la cadena no puede seguir bajando. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con tres variables los tres órdenes ya se separan. Tomemos <span class="math">f=3x^2+2xyz-y^3+z^2</span>, con los monomios <span class="math">x^2</span> (exponentes <span class="math">(2,0,0)</span>), <span class="math">xyz</span> (<span class="math">(1,1,1)</span>), <span class="math">y^3</span> (<span class="math">(0,3,0)</span>) y <span class="math">z^2</span> (<span class="math">(0,0,2)</span>):</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-ordenes"><p class="enunciado-t"><b>Ejemplo 10.4</b> <span class="nombre">(un polinomio, tres términos principales)</span></p><p>En <b>lex</b> gana el que tiene más <span class="math">x</span>: el orden es <span class="math">x^2&gt;xyz&gt;y^3&gt;z^2</span> y <span class="math">\operatorname{TP}(f)=3x^2</span>. En <b>grlex</b> pesa primero el grado: <span class="math">xyz</span> y <span class="math">y^3</span> tienen grado 3, y entre ellos gana <span class="math">xyz</span> (más <span class="math">x</span>), luego <span class="math">x^2</span> y <span class="math">z^2</span>, de grado 2: <span class="math">xyz&gt;y^3&gt;x^2&gt;z^2</span> y <span class="math">\operatorname{TP}(f)=2xyz</span>. En <b>grevlex</b> los dos de grado 3 se desempatan por la última variable: <span class="math">y^3</span> tiene <span class="math">z^0</span> y <span class="math">xyz</span> tiene <span class="math">z^1</span>, así que gana <span class="math">y^3</span>: <span class="math">y^3&gt;xyz&gt;x^2&gt;z^2</span> y <span class="math">\operatorname{TP}(f)=-y^3</span>. Tres órdenes, tres términos principales distintos.</p></div><figure class="fig fig-comparacion" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 310" role="img" aria-label="El polinomio f igual a 3 x cuadrado más 2 x y z menos y cubo más z cuadrado, con sus cuatro términos ordenados de mayor a menor en tres órdenes. En lex el orden es 3 x cuadrado, 2 x y z, menos y cubo, z cuadrado y el término principal es 3 x cuadrado. En grlex es 2 x y z, menos y cubo, 3 x cuadrado, z cuadrado y el principal es 2 x y z. En grevlex es menos y cubo, 2 x y z, 3 x cuadrado, z cuadrado y el principal es menos y cubo.">
+<defs></defs>
+<text x="320" y="24" class="t t-b t-mono" text-anchor="middle">f = 3x² + 2xyz − y³ + z²</text>
+<text x="114" y="56" class="t t-b" text-anchor="middle">lex</text>
+<rect x="24" y="68" width="180" height="34" rx="7" class="caja c-fis"/>
+<text x="114" y="91" class="t t-mono t-b" text-anchor="middle">3x²</text>
+<text x="196" y="90" class="t t-s t-b k-fis" text-anchor="end">TP</text>
+<rect x="24" y="110" width="180" height="34" rx="7" class="caja"/>
+<text x="114" y="133" class="t t-mono" text-anchor="middle">2xyz</text>
+<rect x="24" y="152" width="180" height="34" rx="7" class="caja"/>
+<text x="114" y="175" class="t t-mono" text-anchor="middle">−y³</text>
+<rect x="24" y="194" width="180" height="34" rx="7" class="caja"/>
+<text x="114" y="217" class="t t-mono" text-anchor="middle">z²</text>
+<text x="114" y="262" class="t t-mono t-b k-fis" text-anchor="middle">TP = 3x²</text>
+<text x="318" y="56" class="t t-b" text-anchor="middle">grlex</text>
+<rect x="228" y="68" width="180" height="34" rx="7" class="caja c-fis"/>
+<text x="318" y="91" class="t t-mono t-b" text-anchor="middle">2xyz</text>
+<text x="400" y="90" class="t t-s t-b k-fis" text-anchor="end">TP</text>
+<rect x="228" y="110" width="180" height="34" rx="7" class="caja"/>
+<text x="318" y="133" class="t t-mono" text-anchor="middle">−y³</text>
+<rect x="228" y="152" width="180" height="34" rx="7" class="caja"/>
+<text x="318" y="175" class="t t-mono" text-anchor="middle">3x²</text>
+<rect x="228" y="194" width="180" height="34" rx="7" class="caja"/>
+<text x="318" y="217" class="t t-mono" text-anchor="middle">z²</text>
+<text x="318" y="262" class="t t-mono t-b k-fis" text-anchor="middle">TP = 2xyz</text>
+<text x="522" y="56" class="t t-b" text-anchor="middle">grevlex</text>
+<rect x="432" y="68" width="180" height="34" rx="7" class="caja c-fis"/>
+<text x="522" y="91" class="t t-mono t-b" text-anchor="middle">−y³</text>
+<text x="604" y="90" class="t t-s t-b k-fis" text-anchor="end">TP</text>
+<rect x="432" y="110" width="180" height="34" rx="7" class="caja"/>
+<text x="522" y="133" class="t t-mono" text-anchor="middle">2xyz</text>
+<rect x="432" y="152" width="180" height="34" rx="7" class="caja"/>
+<text x="522" y="175" class="t t-mono" text-anchor="middle">3x²</text>
+<rect x="432" y="194" width="180" height="34" rx="7" class="caja"/>
+<text x="522" y="217" class="t t-mono" text-anchor="middle">z²</text>
+<text x="522" y="262" class="t t-mono t-b k-fis" text-anchor="middle">TP = −y³</text>
+<text x="320" y="292" class="t t-s t-m" text-anchor="middle">mayor arriba, menor abajo: tres órdenes, tres términos principales</text>
+</svg></div><figcaption><b>El mismo polinomio, tres órdenes.</b> Los términos de <span class="math">f=3x^2+2xyz-y^3+z^2</span> ordenados de mayor a menor en lex, grlex y grevlex. El término principal (arriba) cambia de <span class="math">x^2</span> a <span class="math">xyz</span> y a <span class="math">y^3</span>.</figcaption></figure><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Órdenes de monomios: ordena los términos de un polinomio en lex, grlex y grevlex y mira cambiar el término principal</h3></div><p class="hint">Escribe un polinomio en <span class="math">x</span>, <span class="math">y</span>, <span class="math">z</span> (por ejemplo <code>3x^2+2xyz-y^3+z^2</code>) o elige uno de los ejemplos. El laboratorio ordena sus términos en los tres órdenes y marca el término principal de cada uno; cada término es un punto en una hilera por orden, y las líneas muestran dónde cambia de lugar.</p><style>
+[id="10-lab-2"] .aa10b-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:6px 0}
+[id="10-lab-2"] .aa10b-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="10-lab-2"] .aa10b-fila input[type=text]{font:600 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:min(22em,100%);max-width:100%}
+[id="10-lab-2"] .aa10b-tabla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+[id="10-lab-2"] .aa10b-col{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);min-width:0}
+[id="10-lab-2"] .aa10b-col h4{margin:0 0 4px;font:700 .85rem var(--f-display);color:var(--muted)}
+[id="10-lab-2"] .aa10b-it{display:flex;align-items:center;gap:6px;font:600 .88rem var(--f-mono);padding:2px 4px;border-radius:5px;min-width:0;overflow-wrap:anywhere}
+[id="10-lab-2"] .aa10b-it i{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+[id="10-lab-2"] .aa10b-it.aa10b-tp{background:var(--accent-soft);outline:1.5px solid var(--accent)}
+[id="10-lab-2"] .aa10b-it small{margin-left:auto;font:600 .7rem var(--f-display);color:var(--accent)}
+[id="10-lab-2"] .readout .big{display:block}
+[id="10-lab-2"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Ejemplo
+    <select id="aa10b-pre"></select></label>
+</div>
+<div class="aa10b-fila">
+  <label>Polinomio en x, y, z <input type="text" id="aa10b-f" value="3x^2+2xyz-y^3+z^2" spellcheck="false" autocomplete="off" aria-label="Polinomio en x, y y z"></label>
+</div>
+<canvas id="aa10b-cv" role="img" aria-label="Tres hileras de puntos, una por orden de monomios: lex, grlex y grevlex. Cada término del polinomio es un punto de un color, colocado de menor (izquierda) a mayor (derecha) según el orden, y una línea del mismo color lo une entre las hileras. El término principal, el último de la derecha, lleva un anillo."></canvas>
+<p class="hint">Cada color es un término del polinomio. Si las líneas se cruzan entre dos hileras, esos órdenes comparan distinto. El punto con anillo (el de más a la derecha) es el término principal.</p>
+<div class="aa10b-tabla" id="aa10b-tb"></div>
+<div class="readout texto" id="aa10b-out" aria-live="polite"></div></div><div class="prose"><p>El término principal es multiplicativo, como el grado en <span class="math">K[x]</span>:</p></div><div class="enunciado enunciado-proposicion" id="c10-tp-producto"><p class="enunciado-t"><b>Proposición 10.5</b> <span class="nombre">(el término principal del producto)</span></p><p>Para <span class="math">f,g\ne0</span> y cualquier orden de monomios, <span class="math">\operatorname{TP}(fg)=\operatorname{TP}(f)\operatorname{TP}(g)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-tp-producto">Proposición 10.5</a></summary><p>Sean <span class="math">x^\alpha</span> y <span class="math">x^\beta</span> los monomios principales de <span class="math">f</span> y de <span class="math">g</span>. Un monomio <span class="math">x^{\alpha'}x^{\beta'}</span> con <span class="math">x^{\alpha'}</span> de <span class="math">f</span> y <span class="math">x^{\beta'}</span> de <span class="math">g</span> cumple <span class="math">x^{\alpha'}x^{\beta'}\le x^\alpha x^{\beta'}\le x^\alpha x^\beta</span> por respetar el producto, y la primera igualdad solo vale si <span class="math">x^{\alpha'}=x^\alpha</span> y la segunda solo si <span class="math">x^{\beta'}=x^\beta</span>. Luego <span class="math">x^{\alpha+\beta}</span> aparece en <span class="math">fg</span> una sola vez, con coeficiente <span class="math">c_\alpha d_\beta\ne0</span> (<span class="math">K</span> es cuerpo), y es el mayor. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>K[x, y] es de factorización única pero no de ideales principales</h2><div class="prose"><p>La cadena del <a href="08-factorizacion-unica.html">capítulo 8</a> era dominio euclídeo <span class="math">\Rightarrow</span> dominio de ideales principales (DIP) <span class="math">\Rightarrow</span> dominio de factorización única (DFU), y <span class="math">K[x]</span> estaba en lo más alto: es euclídeo (<a class="ref" href="09-anillo-de-polinomios.html#c09-euclideo">Teorema 9.1</a>). Ahora sube una variable. Lo bueno de <span class="math">K[x,y]=K[x][y]</span> es que sigue factorizando de manera única, porque eso lo hereda de <span class="math">K[x]</span>:</p></div><div class="enunciado enunciado-teorema" id="c10-dfu"><p class="enunciado-t"><b>Teorema 10.6</b> <span class="nombre">(Gauss: D[x] es DFU si D lo es)</span></p><p>Si <span class="math">D</span> es un dominio de factorización única, <span class="math">D[x]</span> también lo es. En consecuencia <span class="math">K[x_1,\dots,x_n]</span> es un DFU para todo cuerpo <span class="math">K</span> y todo <span class="math">n</span>.</p></div><div class="prose"><p>La idea es la del lema de Gauss (<a class="ref" href="09-anillo-de-polinomios.html#c09-gauss">Teorema 9.8</a>): un polinomio de <span class="math">D[x]</span> se escribe como contenido por parte primitiva. El contenido se factoriza en <span class="math">D</span> por hipótesis; la parte primitiva se factoriza en <span class="math">\operatorname{Frac}(D)[x]</span>, que es euclídeo, y el lema de Gauss baja esa factorización a <span class="math">D[x]</span>. La inducción sobre <span class="math">n</span> da <span class="math">K[x_1,\dots,x_n]=K[x_1,\dots,x_{n-1}][x_n]</span>. Lo que se pierde en el camino es otra cosa:</p></div><div class="enunciado enunciado-teorema" id="c10-no-dip"><p class="enunciado-t"><b>Teorema 10.7</b> <span class="nombre">(K[x, y] no es un dominio de ideales principales)</span></p><p>El ideal <span class="math">(x,y)</span> de <span class="math">K[x,y]</span> no es principal. Por tanto <span class="math">K[x,y]</span> es un DFU que no es un DIP.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-no-dip">Teorema 10.7</a></summary><p>Los elementos de <span class="math">(x,y)</span> son los polinomios <span class="math">xa+yb</span>, es decir, exactamente los de <b>término constante cero</b> (evaluar en <span class="math">(0,0)</span> da <span class="math">0</span>). Supón <span class="math">(x,y)=(g)</span>. Como <span class="math">x\in(g)</span> y <span class="math">y\in(g)</span>, <span class="math">g</span> divide a <span class="math">x</span> y a <span class="math">y</span>. Ahora <span class="math">x</span> es irreducible (su grado total es 1, y un producto de dos no constantes tiene grado total al menos 2), así que sus divisores son las constantes y los múltiplos <span class="math">cx</span> de <span class="math">x</span>; lo mismo con <span class="math">y</span>. Si <span class="math">g</span> no fuera constante tendría que ser a la vez <span class="math">cx</span> y <span class="math">c'y</span>, y eso es imposible porque <span class="math">x</span> e <span class="math">y</span> no son asociados. Entonces <span class="math">g=c\ne0</span> y <span class="math">(g)=K[x,y]</span>. Pero <span class="math">1\notin(x,y)</span>, porque <span class="math">1</span> tiene término constante distinto de cero. Contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos observaciones. Primera: <span class="math">x</span> y <span class="math">y</span> son coprimos, <span class="math">\operatorname{mcd}(x,y)=1</span>, y aun así <b>no</b> hay <span class="math">a,b</span> con <span class="math">ax+by=1</span>. En <span class="math">K[x]</span>, Bézout dice que el mcd siempre es combinación de los dos (<a class="ref" href="09-anillo-de-polinomios.html#c09-mcd">Definición 9.4</a>); aquí esa propiedad se rompe, y de eso se trata «no ser DIP». Segunda: evaluar en el origen es un homomorfismo sobreyectivo <span class="math">K[x,y]\to K</span> de núcleo <span class="math">(x,y)</span>, así que <span class="math">K[x,y]/(x,y)\cong K</span> es un cuerpo y <span class="math">(x,y)</span> es un <b>ideal maximal</b> (<i>maximal ideal</i>) (<a class="ref" href="06-anillos-e-ideales.html#c06-primo-maximal">Definición 6.18</a>) que necesita dos generadores. Lo mismo pasa con <span class="math">(2,x)</span> en <span class="math">\mathbb Z[x]</span>, el ejemplo del capítulo 8.</p></div><figure class="fig fig-mapa" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="Mapa de anillos por dentro: los cuerpos, como Q y los enteros módulo p, están dentro de los dominios euclídeos, como Z, Z[i] y K[x]; estos dentro de los dominios de ideales principales; estos dentro de los dominios de factorización única, donde K[x, y] y Z[x] son factorización única pero no ideales principales; todos dentro de los dominios de integridad, donde Z[raíz de menos 5] queda fuera de los de factorización única.">
+<defs></defs>
+<rect x="10" y="10" width="620" height="302" rx="14" class="caja"/>
+<text x="24" y="30" class="t t-b" text-anchor="start">Dominios de integridad</text>
+<text x="618" y="30" class="t t-s" text-anchor="end">Z[√−5]: no es DFU</text>
+<rect x="30" y="54" width="580" height="246" rx="14" class="caja c-enl"/>
+<text x="44" y="74" class="t t-b" text-anchor="start">DFU</text>
+<text x="598" y="74" class="t t-s t-b" text-anchor="end" style="fill:var(--warm);">K[x, y], Z[x]: DFU sin ser DIP</text>
+<rect x="50" y="98" width="540" height="190" rx="14" class="caja c-apl"/>
+<text x="64" y="118" class="t t-b" text-anchor="start">DIP</text>
+<text x="578" y="118" class="t t-s" text-anchor="end">Z[(1+√−19)/2]: DIP sin ser DE</text>
+<rect x="70" y="142" width="500" height="134" rx="14" class="caja c-fis"/>
+<text x="84" y="162" class="t t-b" text-anchor="start">Dominios euclídeos (DE)</text>
+<text x="558" y="162" class="t t-s" text-anchor="end">Z, Z[i], K[x]</text>
+<rect x="90" y="186" width="460" height="78" rx="14" class="caja c-red"/>
+<text x="104" y="206" class="t t-b" text-anchor="start">Cuerpos</text>
+<text x="538" y="206" class="t t-s" text-anchor="end">Q, R, C, F<tspan dy="3" font-size="80%">p</tspan></text>
+</svg></div><figcaption><b>Dónde queda <span class="math">K[x,y]</span>.</b> Cuerpos <span class="math">\subset</span> dominios euclídeos <span class="math">\subset</span> DIP <span class="math">\subset</span> DFU <span class="math">\subset</span> dominios de integridad, con un ejemplo en cada anillo: <span class="math">K</span>, <span class="math">K[x]</span> y <span class="math">\mathbb Z[i]</span>, <span class="math">\mathbb Z</span>, <span class="math">K[x,y]</span> y <span class="math">\mathbb Z[x]</span> en la corona de los DFU que no son DIP, y <span class="math">\mathbb Z[\sqrt{-5}]</span> fuera de los DFU.</figcaption></figure><figure class="fig fig-esquema" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 300" role="img" aria-label="El ideal x, y en la red de exponentes, en tres paneles. A la izquierda, todos los monomios menos el 1 están en el ideal. En el centro, los múltiplos de x: solo los monomios con x; el monomio y queda fuera. A la derecha, los múltiplos de y: solo los monomios con y; el monomio x queda fuera. Ningún generador solo cubre lo que cubren x e y juntos.">
+<defs></defs>
+<rect x="10" y="10" width="200" height="280" rx="8" class="caja"/>
+<text x="110" y="34" class="t t-b" text-anchor="middle">(x, y)</text>
+<circle cx="40" cy="215" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="40" cy="181" r="9" style="fill:var(--accent);"/>
+<circle cx="40" cy="147" r="9" style="fill:var(--accent);"/>
+<circle cx="40" cy="113" r="9" style="fill:var(--accent);"/>
+<circle cx="40" cy="79" r="9" style="fill:var(--accent);"/>
+<circle cx="74" cy="215" r="9" style="fill:var(--accent);"/>
+<circle cx="74" cy="181" r="9" style="fill:var(--accent);"/>
+<circle cx="74" cy="147" r="9" style="fill:var(--accent);"/>
+<circle cx="74" cy="113" r="9" style="fill:var(--accent);"/>
+<circle cx="74" cy="79" r="9" style="fill:var(--accent);"/>
+<circle cx="108" cy="215" r="9" style="fill:var(--accent);"/>
+<circle cx="108" cy="181" r="9" style="fill:var(--accent);"/>
+<circle cx="108" cy="147" r="9" style="fill:var(--accent);"/>
+<circle cx="108" cy="113" r="9" style="fill:var(--accent);"/>
+<circle cx="108" cy="79" r="9" style="fill:var(--accent);"/>
+<circle cx="142" cy="215" r="9" style="fill:var(--accent);"/>
+<circle cx="142" cy="181" r="9" style="fill:var(--accent);"/>
+<circle cx="142" cy="147" r="9" style="fill:var(--accent);"/>
+<circle cx="142" cy="113" r="9" style="fill:var(--accent);"/>
+<circle cx="142" cy="79" r="9" style="fill:var(--accent);"/>
+<circle cx="176" cy="215" r="9" style="fill:var(--accent);"/>
+<circle cx="176" cy="181" r="9" style="fill:var(--accent);"/>
+<circle cx="176" cy="147" r="9" style="fill:var(--accent);"/>
+<circle cx="176" cy="113" r="9" style="fill:var(--accent);"/>
+<circle cx="176" cy="79" r="9" style="fill:var(--accent);"/>
+<circle cx="40" cy="215" r="15" style="fill:none;stroke:var(--warm);stroke-width:2;"/>
+<text x="40" y="237" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="74" y="237" class="t t-s t-m" text-anchor="middle">x</text>
+<text x="108" y="237" class="t t-s t-m" text-anchor="middle">x²</text>
+<text x="142" y="237" class="t t-s t-m" text-anchor="middle">x³</text>
+<text x="176" y="237" class="t t-s t-m" text-anchor="middle">x⁴</text>
+<text x="24" y="185" class="t t-s t-m" text-anchor="end">y</text>
+<text x="24" y="151" class="t t-s t-m" text-anchor="end">y²</text>
+<text x="24" y="117" class="t t-s t-m" text-anchor="end">y³</text>
+<text x="24" y="83" class="t t-s t-m" text-anchor="end">y⁴</text>
+<text x="110" y="270" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">el anillo marca lo que falta: 1</text>
+<rect x="222" y="10" width="200" height="280" rx="8" class="caja"/>
+<text x="322" y="34" class="t t-b" text-anchor="middle">(x): múltiplos de x</text>
+<circle cx="252" cy="215" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="252" cy="181" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="252" cy="147" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="252" cy="113" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="252" cy="79" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="286" cy="215" r="9" style="fill:var(--c-apl);"/>
+<circle cx="286" cy="181" r="9" style="fill:var(--c-apl);"/>
+<circle cx="286" cy="147" r="9" style="fill:var(--c-apl);"/>
+<circle cx="286" cy="113" r="9" style="fill:var(--c-apl);"/>
+<circle cx="286" cy="79" r="9" style="fill:var(--c-apl);"/>
+<circle cx="320" cy="215" r="9" style="fill:var(--c-apl);"/>
+<circle cx="320" cy="181" r="9" style="fill:var(--c-apl);"/>
+<circle cx="320" cy="147" r="9" style="fill:var(--c-apl);"/>
+<circle cx="320" cy="113" r="9" style="fill:var(--c-apl);"/>
+<circle cx="320" cy="79" r="9" style="fill:var(--c-apl);"/>
+<circle cx="354" cy="215" r="9" style="fill:var(--c-apl);"/>
+<circle cx="354" cy="181" r="9" style="fill:var(--c-apl);"/>
+<circle cx="354" cy="147" r="9" style="fill:var(--c-apl);"/>
+<circle cx="354" cy="113" r="9" style="fill:var(--c-apl);"/>
+<circle cx="354" cy="79" r="9" style="fill:var(--c-apl);"/>
+<circle cx="388" cy="215" r="9" style="fill:var(--c-apl);"/>
+<circle cx="388" cy="181" r="9" style="fill:var(--c-apl);"/>
+<circle cx="388" cy="147" r="9" style="fill:var(--c-apl);"/>
+<circle cx="388" cy="113" r="9" style="fill:var(--c-apl);"/>
+<circle cx="388" cy="79" r="9" style="fill:var(--c-apl);"/>
+<circle cx="252" cy="181" r="15" style="fill:none;stroke:var(--warm);stroke-width:2;"/>
+<text x="252" y="237" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="286" y="237" class="t t-s t-m" text-anchor="middle">x</text>
+<text x="320" y="237" class="t t-s t-m" text-anchor="middle">x²</text>
+<text x="354" y="237" class="t t-s t-m" text-anchor="middle">x³</text>
+<text x="388" y="237" class="t t-s t-m" text-anchor="middle">x⁴</text>
+<text x="236" y="185" class="t t-s t-m" text-anchor="end">y</text>
+<text x="236" y="151" class="t t-s t-m" text-anchor="end">y²</text>
+<text x="236" y="117" class="t t-s t-m" text-anchor="end">y³</text>
+<text x="236" y="83" class="t t-s t-m" text-anchor="end">y⁴</text>
+<text x="322" y="270" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">el anillo marca lo que falta: y</text>
+<rect x="434" y="10" width="200" height="280" rx="8" class="caja"/>
+<text x="534" y="34" class="t t-b" text-anchor="middle">(y): múltiplos de y</text>
+<circle cx="464" cy="215" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="464" cy="181" r="9" style="fill:var(--c-apl);"/>
+<circle cx="464" cy="147" r="9" style="fill:var(--c-apl);"/>
+<circle cx="464" cy="113" r="9" style="fill:var(--c-apl);"/>
+<circle cx="464" cy="79" r="9" style="fill:var(--c-apl);"/>
+<circle cx="498" cy="215" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="498" cy="181" r="9" style="fill:var(--c-apl);"/>
+<circle cx="498" cy="147" r="9" style="fill:var(--c-apl);"/>
+<circle cx="498" cy="113" r="9" style="fill:var(--c-apl);"/>
+<circle cx="498" cy="79" r="9" style="fill:var(--c-apl);"/>
+<circle cx="532" cy="215" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="532" cy="181" r="9" style="fill:var(--c-apl);"/>
+<circle cx="532" cy="147" r="9" style="fill:var(--c-apl);"/>
+<circle cx="532" cy="113" r="9" style="fill:var(--c-apl);"/>
+<circle cx="532" cy="79" r="9" style="fill:var(--c-apl);"/>
+<circle cx="566" cy="215" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="566" cy="181" r="9" style="fill:var(--c-apl);"/>
+<circle cx="566" cy="147" r="9" style="fill:var(--c-apl);"/>
+<circle cx="566" cy="113" r="9" style="fill:var(--c-apl);"/>
+<circle cx="566" cy="79" r="9" style="fill:var(--c-apl);"/>
+<circle cx="600" cy="215" r="9" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;"/>
+<circle cx="600" cy="181" r="9" style="fill:var(--c-apl);"/>
+<circle cx="600" cy="147" r="9" style="fill:var(--c-apl);"/>
+<circle cx="600" cy="113" r="9" style="fill:var(--c-apl);"/>
+<circle cx="600" cy="79" r="9" style="fill:var(--c-apl);"/>
+<circle cx="498" cy="215" r="15" style="fill:none;stroke:var(--warm);stroke-width:2;"/>
+<text x="464" y="237" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="498" y="237" class="t t-s t-m" text-anchor="middle">x</text>
+<text x="532" y="237" class="t t-s t-m" text-anchor="middle">x²</text>
+<text x="566" y="237" class="t t-s t-m" text-anchor="middle">x³</text>
+<text x="600" y="237" class="t t-s t-m" text-anchor="middle">x⁴</text>
+<text x="448" y="185" class="t t-s t-m" text-anchor="end">y</text>
+<text x="448" y="151" class="t t-s t-m" text-anchor="end">y²</text>
+<text x="448" y="117" class="t t-s t-m" text-anchor="end">y³</text>
+<text x="448" y="83" class="t t-s t-m" text-anchor="end">y⁴</text>
+<text x="534" y="270" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">el anillo marca lo que falta: x</text>
+</svg></div><figcaption><b>El ideal <span class="math">(x,y)</span> en la red de exponentes.</b> Todos los monomios salvo <span class="math">1</span> están en él. Un solo generador <span class="math">g</span> solo alcanza los monomios que <span class="math">\operatorname{TP}(g)</span> divide: con <span class="math">g=x</span> falta <span class="math">y</span>, con <span class="math">g=y</span> falta <span class="math">x</span>.</figcaption></figure><div class="prose"><p>En la figura, los múltiplos de <span class="math">x</span> ocupan la columna de los monomios con <span class="math">x</span> y los de <span class="math">y</span> la fila de los que tienen <span class="math">y</span>; ninguna cubre a la otra.</p></div><div class="lab" id="10-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>(x, y) no es principal: propón un generador y mira qué elemento del ideal se queda fuera de sus múltiplos</h3></div><p class="hint">Escribe un polinomio <span class="math">g</span> (por ejemplo <code>x</code>, <code>x+y</code>, <code>x^2+y</code>). El laboratorio divide <span class="math">x</span> y <span class="math">y</span> entre <span class="math">g</span> y dice cuál de los dos no es múltiplo suyo; si <span class="math">g</span> ni siquiera está en <span class="math">(x,y)</span>, lo señala. Además dibuja en la red de exponentes qué monomios alcanza el término principal de <span class="math">g</span>.</p><style>
+[id="10-lab-3"] .aa10c-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:6px 0}
+[id="10-lab-3"] .aa10c-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="10-lab-3"] .aa10c-fila input[type=text]{font:600 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:min(16em,100%);max-width:100%}
+[id="10-lab-3"] .readout .big{display:block}
+[id="10-lab-3"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Generador propuesto
+    <select id="aa10c-pre"></select></label>
+</div>
+<div class="aa10c-fila">
+  <label>g(x, y), un solo generador <input type="text" id="aa10c-g" value="x+y" spellcheck="false" autocomplete="off" aria-label="Generador g en x e y"></label>
+</div>
+<canvas id="aa10c-cv" role="img" aria-label="Red de exponentes de los monomios x a la a por y a la b, de cero a seis. Los monomios del ideal (x, y), todos menos el uno, se dibujan como círculos; los que están en la lista de múltiplos del generador propuesto se rellenan, y los que se quedan fuera llevan un anillo de otro color. Los monomios x e y están rotulados."></canvas>
+<p class="hint">Cada círculo es un monomio x^a·y^b de (x, y). Relleno: lo alcanza el término principal de algún múltiplo de g. Con anillo: se queda fuera. Prueba con x, con y, con x+y y con una constante.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>alcanzado por los múltiplos de g</span><span><i style="background:var(--warm)"></i>se queda fuera</span><span><i style="background:var(--muted)"></i>no está en (x, y)</span></div>
+<div class="readout texto" id="aa10c-out" aria-live="polite"></div></div><div class="prose"><p>Un ideal de <span class="math">K[x,y]</span> puede necesitar más de dos generadores. Para <span class="math">k\ge1</span>, el ideal <span class="math">(x,y)^k=(x^k,x^{k-1}y,\dots,y^k)</span> de los polinomios cuyos términos tienen grado total al menos <span class="math">k</span> se genera con los <span class="math">k+1</span> monomios de grado <span class="math">k</span>, y ninguno de ellos divide a otro, así que ninguno sobra. La lista de generadores crece con <span class="math">k</span>. La pregunta natural es si algún ideal necesitaría <b>infinitos</b> generadores. La respuesta, que es una de las más importantes del álgebra, es que no.</p></div></section>
+<section><h2>El teorema de la base de Hilbert: enunciado e idea</h2><div class="prose"><p>La propiedad que falta tiene dos caras equivalentes. Una dice que los ideales son finitos de describir, la otra que no se puede escalar para siempre.</p></div><div class="enunciado enunciado-definicion" id="c10-noetheriano"><p class="enunciado-t"><b>Definición 10.8</b> <span class="nombre">(anillo noetheriano)</span></p><p>Un anillo conmutativo <span class="math">R</span> es <b>noetheriano</b> (<i>Noetherian</i>, por Emmy Noether) si toda cadena ascendente de ideales <span class="math">I_1\subseteq I_2\subseteq I_3\subseteq\cdots</span> se <b>estaciona</b>: existe <span class="math">m</span> con <span class="math">I_m=I_{m+1}=\cdots</span>.</p></div><div class="enunciado enunciado-proposicion" id="c10-cadenas"><p class="enunciado-t"><b>Proposición 10.9</b> <span class="nombre">(noetheriano equivale a ideales finitamente generados)</span></p><p>Un anillo conmutativo <span class="math">R</span> es noetheriano si y solo si todo ideal de <span class="math">R</span> está generado por un número finito de elementos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-cadenas">Proposición 10.9</a></summary><p>(<span class="math">\Leftarrow</span>) Dada una cadena <span class="math">I_1\subseteq I_2\subseteq\cdots</span>, la unión <span class="math">I=\bigcup I_k</span> es un ideal (dos elementos están en un mismo <span class="math">I_k</span>). Está generado por <span class="math">a_1,\dots,a_r</span>, y cada <span class="math">a_j</span> cae en algún <span class="math">I_{k_j}</span>; con <span class="math">m=\max k_j</span> todos están en <span class="math">I_m</span>, de modo que <span class="math">I\subseteq I_m\subseteq I_{m+1}\subseteq\cdots\subseteq I</span>. (<span class="math">\Rightarrow</span>) Si un ideal <span class="math">I</span> no fuera finitamente generado, se elige <span class="math">a_1\in I</span>, luego <span class="math">a_2\in I\setminus(a_1)</span>, luego <span class="math">a_3\in I\setminus(a_1,a_2)</span> y así siempre (nunca se agota <span class="math">I</span>, porque ningún conjunto finito lo genera). Resulta <span class="math">(a_1)\subsetneq(a_1,a_2)\subsetneq\cdots</span>, una cadena que no se estaciona. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los ejemplos más viejos ya lo eran: un cuerpo (sus únicos ideales son <span class="math">0</span> y <span class="math">K</span>), y todo DIP, porque cada ideal tiene un solo generador, como <span class="math">\mathbb Z</span> o <span class="math">K[x]</span>. No lo es el anillo <span class="math">K[x_1,x_2,x_3,\dots]</span> con infinitas variables: la cadena <span class="math">(x_1)\subsetneq(x_1,x_2)\subsetneq(x_1,x_2,x_3)\subsetneq\cdots</span> no se detiene. La pregunta es si agregar variables <b>finitas</b> rompe la propiedad.</p></div><div class="enunciado enunciado-teorema" id="c10-hilbert"><p class="enunciado-t"><b>Teorema 10.10</b> <span class="nombre">(base de Hilbert)</span></p><p>Si <span class="math">R</span> es un anillo noetheriano, también lo es <span class="math">R[x]</span>. En consecuencia <span class="math">K[x_1,\dots,x_n]</span> y <span class="math">\mathbb Z[x_1,\dots,x_n]</span> son noetherianos: todo ideal tiene un conjunto <b>finito</b> de generadores, una <b>base</b> (<i>basis</i>) del ideal.</p></div><div class="prose"><p><i>La idea.</i> David Hilbert demostró en 1890 este <b>teorema de la base de Hilbert</b> (<i>Hilbert's basis theorem</i>), al estudiar los invariantes de las formas algebraicas. Se mira un ideal <span class="math">I\subseteq R[x]</span> por «capas de grado». Los <b>coeficientes principales</b> de los polinomios de <span class="math">I</span> de grado <span class="math">\le d</span> forman un ideal <span class="math">L_d</span> de <span class="math">R</span>, y los <span class="math">L_0\subseteq L_1\subseteq L_2\subseteq\cdots</span> forman una cadena en <span class="math">R</span>, que se estaciona por hipótesis, digamos desde <span class="math">d=N</span>. Cada <span class="math">L_d</span> es finitamente generado, y por cada generador se elige un polinomio de <span class="math">I</span> con ese coeficiente principal. Esos polinomios finitos, de grado <span class="math">\le N</span>, generan <span class="math">I</span>: dado <span class="math">f\in I</span> de grado alto, se le resta una combinación de ellos que le cancela el coeficiente principal, y se repite hasta que baje de grado <span class="math">N</span>; los de grado <span class="math">\le N</span> se cubren capa por capa con los mismos polinomios. La demostración completa es de una página; lo esencial es convertir una cadena de ideales de <span class="math">R[x]</span> en otra de <span class="math">R</span>.</p></div><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 380" role="img" aria-label="La idea de la demostración de Hilbert en cinco pasos. Primero, un ideal I de R[x]. Segundo, se miran los coeficientes principales de los polinomios de I de grado hasta d, que forman un ideal L d de R. Tercero, los ideales L cero, L uno, L dos, y así forman una cadena ascendente en R. Cuarto, como R es noetheriano la cadena se estaciona y cada L d tiene un número finito de generadores. Quinto, los polinomios finitos de I con esos coeficientes principales generan todo I.">
+<defs><marker id="m10-d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20" y="14" width="600" height="56" rx="10" class="caja c-enl"/>
+<circle cx="52" cy="42" r="16" style="fill:var(--accent);"/>
+<text x="52" y="47" class="t t-b" text-anchor="middle" style="fill:var(--card);">1</text>
+<text x="82" y="38" class="t t-b" text-anchor="start">Un ideal I de R[x]</text>
+<text x="82" y="58" class="t t-s" text-anchor="start">cualquiera: se quiere ver que tiene generadores finitos</text>
+<path d="M320 71 L320 85" class="ln" style="stroke:var(--accent);stroke-width:2;" marker-end="url(#m10-d5-a)"/>
+<rect x="20" y="86" width="600" height="56" rx="10" class="caja c-enl"/>
+<circle cx="52" cy="114" r="16" style="fill:var(--accent);"/>
+<text x="52" y="119" class="t t-b" text-anchor="middle" style="fill:var(--card);">2</text>
+<text x="82" y="110" class="t t-b" text-anchor="start">Capas por grado</text>
+<text x="82" y="130" class="t t-s" text-anchor="start">L_d = coeficientes principales de los f de I con grado ≤ d  (L_d es un ideal de R)</text>
+<path d="M320 143 L320 157" class="ln" style="stroke:var(--accent);stroke-width:2;" marker-end="url(#m10-d5-a)"/>
+<rect x="20" y="158" width="600" height="56" rx="10" class="caja c-enl"/>
+<circle cx="52" cy="186" r="16" style="fill:var(--accent);"/>
+<text x="52" y="191" class="t t-b" text-anchor="middle" style="fill:var(--card);">3</text>
+<text x="82" y="182" class="t t-b" text-anchor="start">Una cadena en R</text>
+<text x="82" y="202" class="t t-s" text-anchor="start">L_0 ⊆ L_1 ⊆ L_2 ⊆ …  (sube porque x·f sigue en I)</text>
+<path d="M320 215 L320 229" class="ln" style="stroke:var(--accent);stroke-width:2;" marker-end="url(#m10-d5-a)"/>
+<rect x="20" y="230" width="600" height="56" rx="10" class="caja c-enl"/>
+<circle cx="52" cy="258" r="16" style="fill:var(--accent);"/>
+<text x="52" y="263" class="t t-b" text-anchor="middle" style="fill:var(--card);">4</text>
+<text x="82" y="254" class="t t-b" text-anchor="start">Hipótesis: R noetheriano</text>
+<text x="82" y="274" class="t t-s" text-anchor="start">la cadena se estaciona en L_N, y cada L_d tiene generadores finitos</text>
+<path d="M320 287 L320 301" class="ln" style="stroke:var(--accent);stroke-width:2;" marker-end="url(#m10-d5-a)"/>
+<rect x="20" y="302" width="600" height="56" rx="10" class="caja c-fis"/>
+<circle cx="52" cy="330" r="16" style="fill:var(--accent);"/>
+<text x="52" y="335" class="t t-b" text-anchor="middle" style="fill:var(--card);">5</text>
+<text x="82" y="326" class="t t-b" text-anchor="start">Conclusión</text>
+<text x="82" y="346" class="t t-s" text-anchor="start">finitos polinomios de I, uno por generador de cada L_d con d ≤ N, generan I</text>
+</svg></div><figcaption><b>La idea de Hilbert.</b> Ideal <span class="math">I\subseteq R[x]</span> <span class="math">\to</span> coeficientes principales por capas <span class="math">L_0\subseteq L_1\subseteq\cdots</span> <span class="math">\to</span> la cadena se estaciona en <span class="math">R</span> <span class="math">\to</span> un número finito de polinomios de <span class="math">I</span> basta para generar cada capa <span class="math">\to</span> generan todo <span class="math">I</span>.</figcaption></figure><div class="prose"><p>Para ver cadenas que se detienen sin la maquinaria completa, basta mirar los ideales que se escriben con monomios. Un <b>ideal monomial</b> (<i>monomial ideal</i>) es el generado por monomios; sus monomios forman una «escalera» en la red de exponentes: si <span class="math">x^ay^b</span> está, también están los que lo tienen como divisor. Que siempre bastan finitos generadores es el <b>lema de Dickson</b> (<i>Dickson's lemma</i>), aquí en dos variables.</p></div><div class="enunciado enunciado-proposicion" id="c10-dickson"><p class="enunciado-t"><b>Proposición 10.11</b> <span class="nombre">(Dickson, en dos variables)</span></p><p>Todo ideal monomial de <span class="math">K[x,y]</span> está generado por un número finito de monomios, y toda cadena ascendente de ideales monomiales se estaciona.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-dickson">Proposición 10.11</a></summary><p>Sea <span class="math">I</span> un ideal monomial y, para cada <span class="math">b\ge0</span>, sea <span class="math">m(b)</span> el menor <span class="math">a</span> tal que <span class="math">x^ay^b\in I</span> (o <span class="math">\infty</span> si ninguno). Como <span class="math">x^ay^b\in I</span> implica <span class="math">x^ay^{b+1}\in I</span>, la sucesión <span class="math">m(0)\ge m(1)\ge m(2)\ge\cdots</span> no crece. Una sucesión de naturales que no crece <b>se estaciona</b> (de lo contrario bajaría infinitas veces y llegaría a un número negativo): digamos <span class="math">m(b)=m(b_0)</span> para <span class="math">b\ge b_0</span>. Los monomios <span class="math">x^{m(b)}y^b</span> con <span class="math">b\le b_0</span> y finitos generan <span class="math">I</span>: son las esquinas de la escalera, y un monomio en <span class="math">I</span> está por encima de alguna de ellas. Para la cadena <span class="math">I_1\subseteq I_2\subseteq\cdots</span>, la unión es un ideal monomial finitamente generado y se aplica el argumento de la proposición anterior. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 640 250" role="img" aria-label="Cuatro ideales monomiales de K[x, y] dibujados como escaleras en la red de exponentes, de 0 a 4. El primero, generado por x cubo y y cubo, ocupa los puntos con exponente de x al menos 3 o de y al menos 3. El segundo agrega el generador x cuadrado y, y la escalera crece. El tercero agrega x y cuadrado y la escalera crece otra vez. El cuarto agrega x cubo y, que ya estaba dentro: la escalera no cambia y la cadena se detiene.">
+<defs></defs>
+<rect x="8" y="10" width="142" height="230" rx="8" class="caja"/>
+<text x="79" y="34" class="t t-s t-b t-mono" text-anchor="middle">I₁ = (x³, y³)</text>
+<circle cx="28" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="28" cy="146" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="28" cy="120" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="28" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="28" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="54" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="54" cy="146" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="54" cy="120" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="54" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="54" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="80" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="80" cy="146" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="80" cy="120" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="80" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="80" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="106" cy="172" r="8.5" style="fill:var(--accent);"/>
+<circle cx="106" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="106" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="106" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="106" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="132" cy="172" r="8.5" style="fill:var(--accent);"/>
+<circle cx="132" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="132" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="132" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="132" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="106" cy="172" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="28" cy="94" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<text x="79" y="222" class="t t-s t-m" text-anchor="middle">dos esquinas</text>
+<text x="79" y="205" class="t t-xs t-m" text-anchor="middle">círculo grande = generador</text>
+<text x="159" y="125" class="t t-b" text-anchor="middle">⊂</text>
+<rect x="168" y="10" width="142" height="230" rx="8" class="caja"/>
+<text x="239" y="34" class="t t-s t-b t-mono" text-anchor="middle">I₂ = I₁ + (x²y)</text>
+<circle cx="188" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="188" cy="146" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="188" cy="120" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="188" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="188" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="214" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="214" cy="146" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="214" cy="120" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="214" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="214" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="240" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="240" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="240" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="240" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="240" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="266" cy="172" r="8.5" style="fill:var(--accent);"/>
+<circle cx="266" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="266" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="266" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="266" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="292" cy="172" r="8.5" style="fill:var(--accent);"/>
+<circle cx="292" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="292" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="292" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="292" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="266" cy="172" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="188" cy="94" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="240" cy="146" r="13" style="fill:none;stroke:var(--warm);stroke-width:2.2;"/>
+<text x="239" y="222" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">crece</text>
+<text x="319" y="125" class="t t-b" text-anchor="middle">⊂</text>
+<rect x="328" y="10" width="142" height="230" rx="8" class="caja"/>
+<text x="399" y="34" class="t t-s t-b t-mono" text-anchor="middle">I₃ = I₂ + (xy²)</text>
+<circle cx="348" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="348" cy="146" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="348" cy="120" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="348" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="348" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="374" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="374" cy="146" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="374" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="374" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="374" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="400" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="400" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="400" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="400" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="400" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="426" cy="172" r="8.5" style="fill:var(--accent);"/>
+<circle cx="426" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="426" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="426" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="426" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="452" cy="172" r="8.5" style="fill:var(--accent);"/>
+<circle cx="452" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="452" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="452" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="452" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="426" cy="172" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="348" cy="94" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="400" cy="146" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="374" cy="120" r="13" style="fill:none;stroke:var(--warm);stroke-width:2.2;"/>
+<text x="399" y="222" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">crece</text>
+<text x="479" y="125" class="t t-b" text-anchor="middle">⊂</text>
+<rect x="488" y="10" width="142" height="230" rx="8" class="caja"/>
+<text x="559" y="34" class="t t-s t-b t-mono" text-anchor="middle">I₄ = I₃ + (x³y)</text>
+<circle cx="508" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="508" cy="146" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="508" cy="120" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="508" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="508" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="534" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="534" cy="146" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="534" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="534" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="534" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="560" cy="172" r="8.5" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="560" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="560" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="560" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="560" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="586" cy="172" r="8.5" style="fill:var(--accent);"/>
+<circle cx="586" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="586" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="586" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="586" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="612" cy="172" r="8.5" style="fill:var(--accent);"/>
+<circle cx="612" cy="146" r="8.5" style="fill:var(--accent);"/>
+<circle cx="612" cy="120" r="8.5" style="fill:var(--accent);"/>
+<circle cx="612" cy="94" r="8.5" style="fill:var(--accent);"/>
+<circle cx="612" cy="68" r="8.5" style="fill:var(--accent);"/>
+<circle cx="586" cy="172" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="508" cy="94" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="560" cy="146" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="534" cy="120" r="13" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;"/>
+<circle cx="586" cy="146" r="13" style="fill:none;stroke:var(--warm);stroke-width:2.2;"/>
+<text x="559" y="222" class="t t-s t-b" text-anchor="middle" style="fill:var(--good);">ya estaba: no cambia</text>
+</svg></div><figcaption><b>Una cadena que se detiene.</b> Cuatro ideales monomiales de <span class="math">K[x,y]</span> como escaleras en la red de exponentes: <span class="math">I_1=(x^3,y^3)</span>, <span class="math">I_2=I_1+(x^2y)</span> e <span class="math">I_3=I_2+(xy^2)</span> crecen; <span class="math">I_4=I_3+(x^3y)</span> no cambia nada, porque <span class="math">x^3y</span> ya estaba en <span class="math">(x^3)</span>. Los círculos grandes son los generadores.</figcaption></figure><div class="lab" id="10-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cadenas que se detienen: agrega generadores a un ideal y mira cómo, a partir de un momento, los nuevos ya estaban dentro</h3></div><p class="hint">Elige el exponente <span class="math">(a,b)</span> de un monomio y agrégalo como generador; la escalera de la red de exponentes crece o no. Un botón agrega generadores al azar y cuenta cuántas veces el ideal creció de verdad. Para contrastar, con infinitas variables cada generador nuevo hace crecer el ideal y la cadena nunca se detiene.</p><style>
+[id="10-lab-4"] .aa10d-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:6px 0}
+[id="10-lab-4"] .aa10d-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="10-lab-4"] .aa10d-par{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;align-items:start}
+@media (max-width:640px){[id="10-lab-4"] .aa10d-par{grid-template-columns:minmax(0,1fr)}}
+[id="10-lab-4"] .readout .big{display:block}
+[id="10-lab-4"] canvas{max-width:100%;min-width:0}
+[id="10-lab-4"] .aa10d-reg{max-height:9.5em;overflow:auto}
+</style>
+<div class="opciones">
+  <label>Anillo
+    <select id="aa10d-modo"><option value="0" selected>K[x, y]: dos variables</option><option value="1">K[x₁, x₂, x₃, …]: infinitas variables</option></select></label>
+</div>
+<div class="aa10d-fila" id="aa10d-ctl">
+  <label>Exponente a de x <input type="range" id="aa10d-a" min="0" max="7" step="1" value="3" aria-label="Exponente de x"> <output id="aa10d-a-o"></output></label>
+  <label>Exponente b de y <input type="range" id="aa10d-b" min="0" max="7" step="1" value="2" aria-label="Exponente de y"> <output id="aa10d-b-o"></output></label>
+</div>
+<div class="btns">
+  <button class="primary" type="button" id="aa10d-add">Agregar el generador x^a·y^b</button>
+  <button type="button" id="aa10d-r1">Agregar uno al azar</button>
+  <button type="button" id="aa10d-r8">Agregar ocho al azar</button>
+  <button type="button" id="aa10d-otra">Otra semilla</button>
+  <button type="button" id="aa10d-reset">Reiniciar</button>
+</div>
+<div class="aa10d-par">
+  <canvas id="aa10d-cv" role="img" aria-label="Red de exponentes de x a la a por y a la b, de cero a siete. Los puntos del ideal forman una escalera rellena; los generadores minimales, las esquinas de la escalera, llevan un anillo."></canvas>
+  <canvas id="aa10d-cg" role="img" aria-label="Gráfica de la cantidad de puntos de la ventana que están en el ideal después de cada generador agregado: sube mientras el ideal crece y se queda plana cuando los generadores nuevos ya estaban dentro."></canvas>
+</div>
+<p class="hint">La escalera de la izquierda es el ideal I_k. La gráfica cuenta cuántos monomios de la ventana están en él después de cada generador: sube mientras el ideal crece y se aplana cuando los nuevos ya estaban dentro. En el anillo de infinitas variables nunca se aplana.</p>
+<div class="readout texto" id="aa10d-out" aria-live="polite"></div>
+<div class="readout texto aa10d-reg" id="aa10d-reg" aria-label="Registro de pasos"></div></div><div class="prose"><p>Hilbert tiene un precio filosófico: demuestra que existe una base <b>finita</b> sin decir cómo hallarla. Eso lo repara la última sección, con las bases de Gröbner. Antes, la geometría: ¿qué ven los ideales?</p></div></section>
+<section><h2>Ideales y conjuntos de ceros: curvas y superficies algebraicas</h2><div class="prose"><p>Una ecuación <span class="math">f(x,y)=0</span> dibuja una curva; dos ecuaciones a la vez dibujan los puntos donde las curvas se cortan; en tres variables, una ecuación dibuja una superficie, y dos una curva en el espacio. La geometría algebraica empieza por una idea: <b>la geometría está en el ideal</b>, no en las ecuaciones que lo generan.</p></div><div class="enunciado enunciado-definicion" id="c10-ceros"><p class="enunciado-t"><b>Definición 10.12</b> <span class="nombre">(conjunto de ceros)</span></p><p>Sea <span class="math">S\subseteq K[x_1,\dots,x_n]</span>. Su <b>conjunto de ceros</b> (<i>zero set</i>, <i>algebraic set</i>) es <span class="math">V(S)=\{p\in K^n: f(p)=0\text{ para todo }f\in S\}</span>. Para <span class="math">f_1,\dots,f_k</span> se escribe <span class="math">V(f_1,\dots,f_k)</span>. Un conjunto de la forma <span class="math">V(S)</span> es una <b>variedad algebraica</b> (<i>algebraic variety</i>).</p></div><div class="prose"><p>Ejemplos con <span class="math">K=\mathbb R</span>: <span class="math">V(x^2+y^2-1)</span> es la circunferencia; <span class="math">V(xy)</span> son los dos ejes (un producto vale cero si un factor vale cero); <span class="math">V(x,y)</span> es el origen; <span class="math">V(x^2+y^2+z^2-1)</span> es la esfera en <span class="math">\mathbb R^3</span>, y <span class="math">V(y-x^2,\,z-x^3)</span>, intersección de dos superficies, es la cúbica alabeada <span class="math">(t,t^2,t^3)</span>. Pero cuidado con el cuerpo: <span class="math">V(x^2+1)</span> es vacío en <span class="math">\mathbb R</span> y tiene dos puntos, <span class="math">\pm i</span>, en <span class="math">\mathbb C</span>.</p></div><div class="enunciado enunciado-proposicion" id="c10-v-propiedades"><p class="enunciado-t"><b>Proposición 10.13</b> <span class="nombre">(V solo depende del ideal)</span></p><p>Sean <span class="math">S,T</span> subconjuntos de <span class="math">K[x_1,\dots,x_n]</span> e <span class="math">I,J</span> ideales. Entonces: (i) si <span class="math">S\subseteq T</span>, <span class="math">V(T)\subseteq V(S)</span>; (ii) <span class="math">V(S)=V\big((S)\big)</span>, donde <span class="math">(S)</span> es el ideal generado por <span class="math">S</span>; (iii) <span class="math">V(I)\cap V(J)=V(I+J)</span>; (iv) <span class="math">V(I)\cup V(J)=V(IJ)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-v-propiedades">Proposición 10.13</a></summary><p>(i) Más condiciones, menos puntos. (ii) Si <span class="math">f_1,\dots,f_k</span> se anulan en <span class="math">p</span>, también <span class="math">\sum h_if_i</span>. Y recíprocamente <span class="math">S\subseteq(S)</span> da la otra inclusión por (i). (iii) <span class="math">I+J</span> está generado por <span class="math">I\cup J</span>; se aplica (ii). (iv) Si <span class="math">p\in V(I)</span> y <span class="math">fg\in IJ</span> con <span class="math">f\in I</span>, entonces <span class="math">f(p)=0</span> y <span class="math">(fg)(p)=0</span>; igual si <span class="math">p\in V(J)</span>. Recíprocamente, si <span class="math">p\notin V(I)\cup V(J)</span> hay <span class="math">f\in I</span> con <span class="math">f(p)\ne0</span> y <span class="math">g\in J</span> con <span class="math">g(p)\ne0</span>, y <span class="math">fg\in IJ</span> no se anula en <span class="math">p</span> (es un producto en un cuerpo). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>De (ii) sale una libertad práctica: se puede <b>cambiar de generadores sin cambiar la figura</b>. Si <span class="math">f</span> y <span class="math">g</span> definen una pareja de curvas, <span class="math">f+tg</span> pasa por los mismos puntos de corte para todo <span class="math">t</span>, porque está en el ideal <span class="math">(f,g)</span>. El laboratorio de esta sección dibuja la familia <span class="math">f+tg</span> para verlo. Y, por el teorema de Hilbert, toda variedad, aun si se definió con infinitas ecuaciones, es el conjunto de ceros de <b>finitas</b>.</p><p>La flecha contraria también existe. Para un conjunto <span class="math">X\subseteq K^n</span>, <span class="math">I(X)</span> es el ideal de los polinomios que se anulan en todo <span class="math">X</span>. Siempre <span class="math">I\subseteq I(V(I))</span>, pero puede ser estricto: con <span class="math">I=(x^2)</span> en <span class="math">K[x]</span>, <span class="math">V(I)=\{0\}</span> y <span class="math">I(V(I))=(x)\supsetneq(x^2)</span>. Hilbert dio la medida exacta cuando <span class="math">K</span> es algebraicamente cerrado, como <span class="math">\mathbb C</span>:</p></div><div class="enunciado enunciado-teorema" id="c10-nulls"><p class="enunciado-t"><b>Teorema 10.14</b> <span class="nombre">(Nullstellensatz de Hilbert (enunciado))</span></p><p>Sea <span class="math">K</span> algebraicamente cerrado e <span class="math">I</span> un ideal de <span class="math">K[x_1,\dots,x_n]</span>. Entonces <span class="math">I\big(V(I)\big)=\sqrt I=\{f: f^m\in I\text{ para algún }m\ge1\}</span>. En particular <span class="math">V(I)=\varnothing</span> si y solo si <span class="math">1\in I</span>.</p></div><div class="prose"><p>(<i>Nullstellensatz</i> es «teorema de los ceros» en alemán, 1893.) Se enuncia sin demostrar: la prueba usa que <span class="math">K[x_1,\dots,x_n]/\mathfrak m</span> es una extensión finita de <span class="math">K</span> para todo maximal <span class="math">\mathfrak m</span>, el <i>lema de Zariski</i> (<i>Zariski's lemma</i>), que no se demuestra aquí. Su consecuencia es un diccionario entre dos mundos: variedades en <span class="math">\mathbb C^n</span> por un lado, ideales radicales (<i>radical ideals</i>, los que cumplen <span class="math">\sqrt I=I</span>) por el otro, con las inclusiones al revés.</p></div><figure class="fig fig-esquema" id="10-diagrama-7"><div class="lienzo"><svg viewBox="0 0 640 444" role="img" aria-label="El diccionario entre ideales y figuras. A la izquierda los ideales de K[x, y], a la derecha sus conjuntos de ceros. La flecha V lleva un ideal a su figura, y la flecha I vuelve de la figura al ideal de polinomios que la anulan. Si un ideal está contenido en otro, la figura del mayor está contenida en la del menor. La suma de ideales corresponde a la intersección de figuras y el producto a la unión. Abajo, la circunferencia x cuadrado más y cuadrado igual a 1 y la parábola y igual a x cuadrado se cortan en dos puntos reales.">
+<defs><marker id="m10-d7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="10" y="10" width="210" height="250" rx="8" class="caja c-enl"/>
+<rect x="420" y="10" width="210" height="250" rx="8" class="caja c-apl"/>
+<text x="115" y="34" class="t t-b" text-anchor="middle">Ideales</text>
+<text x="525" y="34" class="t t-s t-b" text-anchor="middle">Figuras (conjuntos de ceros)</text>
+<text x="115" y="74" class="t t-mono t-b" text-anchor="middle">I ⊆ J</text>
+<text x="525" y="74" class="t t-mono t-b" text-anchor="middle">V(J) ⊆ V(I)</text>
+<path d="M212 70 L428 70" class="ln" style="stroke:var(--accent);stroke-width:1.8;" marker-end="url(#m10-d7-a)"/>
+<text x="320" y="63" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent);">invierte</text>
+<text x="115" y="124" class="t t-mono t-b" text-anchor="middle">I + J</text>
+<text x="525" y="124" class="t t-mono t-b" text-anchor="middle">V(I) ∩ V(J)</text>
+<path d="M212 120 L428 120" class="ln" style="stroke:var(--accent);stroke-width:1.8;" marker-end="url(#m10-d7-a)"/>
+<text x="320" y="113" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent);">suma → intersección</text>
+<text x="115" y="174" class="t t-mono t-b" text-anchor="middle">I · J</text>
+<text x="525" y="174" class="t t-mono t-b" text-anchor="middle">V(I) ∪ V(J)</text>
+<path d="M212 170 L428 170" class="ln" style="stroke:var(--accent);stroke-width:1.8;" marker-end="url(#m10-d7-a)"/>
+<text x="320" y="163" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent);">producto → unión</text>
+<text x="115" y="224" class="t t-mono t-b" text-anchor="middle">(x², y²)  y  (x, y)</text>
+<text x="525" y="224" class="t t-mono t-b" text-anchor="middle">mismo V: el origen</text>
+<path d="M212 220 L428 220" class="ln" style="stroke:var(--accent);stroke-width:1.8;" marker-end="url(#m10-d7-a)"/>
+<text x="320" y="213" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent);">V no ve el exponente</text>
+<text x="320" y="276" class="t t-s t-m" text-anchor="middle">V: de ideales a figuras;  I: de figuras a ideales (con K = C e ideales radicales son inversas)</text>
+<rect x="10" y="290" width="620" height="144" rx="8" class="caja"/>
+<path d="M104 372 A46 46 0 1 0 196 372 A46 46 0 1 0 104 372" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M99.4 316.3 L104.0 326.0 L108.6 334.7 L113.2 342.6 L117.8 349.5 L122.4 355.4 L127.0 360.5 L131.6 364.6 L136.2 367.9 L140.8 370.2 L145.4 371.5 L150.0 372.0 L154.6 371.5 L159.2 370.2 L163.8 367.9 L168.4 364.6 L173.0 360.5 L177.6 355.4 L182.2 349.5 L186.8 342.6 L191.4 334.7 L196.0 326.0 L200.6 316.3" style="stroke:var(--c-apl);stroke-width:2.4;fill:none;"/>
+<circle cx="113.83703662315853" cy="343.57043651750485" r="6" style="fill:var(--warm);"/>
+<circle cx="186.16296337684147" cy="343.57043651750485" r="6" style="fill:var(--warm);"/>
+<path d="M80 372 L220 372" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<path d="M150 432 L150 310" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<text x="30" y="306" class="t t-s t-b" text-anchor="start">V(I)  y  V(J)</text>
+<text x="262" y="318" class="t t-s t-b" text-anchor="start" style="fill:var(--accent);">I = (x² + y² − 1): circunferencia</text>
+<text x="262" y="342" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl);">J = (y − x²): parábola</text>
+<text x="262" y="370" class="t t-s t-b t-mono" text-anchor="start">I + J = (x² + y² − 1, y − x²)</text>
+<text x="262" y="392" class="t t-s t-b" text-anchor="start" style="fill:var(--warm);">V(I + J): dos puntos reales (±0,79; 0,62)</text>
+<text x="262" y="414" class="t t-s t-m" text-anchor="start">y otros dos complejos, con y ≈ −1,62</text>
+</svg></div><figcaption><b>El diccionario ideales y figuras.</b> <span class="math">I\mapsto V(I)</span> invierte las inclusiones, suma de ideales corresponde a intersección de figuras y producto a unión; <span class="math">X\mapsto I(X)</span> viene de vuelta. Con <span class="math">K=\mathbb C</span> y <span class="math">I</span> radical, las dos flechas son inversas.</figcaption></figure><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ceros de un ideal: escribe dos polinomios en x e y y mira sus curvas y los puntos donde se cortan</h3></div><p class="hint">Escribe <span class="math">f</span> y <span class="math">g</span> (por ejemplo <code>x^2+y^2-1</code> y <code>y-x^2</code>). El laboratorio dibuja <span class="math">V(f)</span>, <span class="math">V(g)</span> y los puntos reales de <span class="math">V(f,g)</span>, con sus coordenadas, y puede dibujar también la curva <span class="math">f+tg</span> de la familia, que pasa por los mismos puntos. Si hay menos puntos reales de los que dice el grado, la lectura recuerda que faltan los complejos.</p><style>
+[id="10-lab-1"] .aa10a-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:6px 0}
+[id="10-lab-1"] .aa10a-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="10-lab-1"] .aa10a-fila input[type=text]{font:600 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:min(15em,100%);max-width:100%}
+[id="10-lab-1"] .aa10a-fila label.aa10a-ck{display:flex;align-items:center;gap:6px}
+[id="10-lab-1"] .readout .big{display:block}
+[id="10-lab-1"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Ejemplo
+    <select id="aa10a-pre"></select></label>
+</div>
+<div class="aa10a-fila">
+  <label>f(x, y) <input type="text" id="aa10a-f" value="x^2+y^2-1" spellcheck="false" autocomplete="off" aria-label="Polinomio f en x e y"></label>
+  <label>g(x, y) <input type="text" id="aa10a-g" value="y-x^2" spellcheck="false" autocomplete="off" aria-label="Polinomio g en x e y"></label>
+  <label class="aa10a-ck"><input type="checkbox" id="aa10a-fam"> dibujar también f + t·g</label>
+  <label>t <input type="range" id="aa10a-t" min="-3" max="3" step="0.1" value="1" aria-label="Valor de t"> <output id="aa10a-t-o"></output></label>
+</div>
+<canvas id="aa10a-cv" role="img" aria-label="Plano con la curva f igual a cero en azul, la curva g igual a cero en otro color y los puntos reales donde se cortan, marcados en verde. Con la casilla activada se dibuja además la curva f más t por g, que pasa por los mismos puntos."></canvas>
+<p class="hint">Escribe polinomios con x e y (potencias con ^, por ejemplo x^2+y^2-1; el producto es x*y). Los puntos verdes son V(f, g). Activa f + t·g y mueve t: la curva cambia, pero siempre pasa por esos puntos.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>V(f)</span><span><i style="background:var(--c-apl)"></i>V(g)</span><span><i style="background:var(--good)"></i>puntos de V(f, g)</span><span><i style="background:var(--warm)"></i>V(f + t·g)</span></div>
+<div class="readout texto" id="aa10a-out" aria-live="polite"></div></div></section>
+<section><h2>Bases de Gröbner para resolver sistemas polinomiales</h2><div class="prose"><p>Resolver <span class="math">f_1=\cdots=f_k=0</span> es calcular <span class="math">V(f_1,\dots,f_k)</span>, y por <a class="ref" href="#c10-v-propiedades">Proposición 10.13</a> solo importa el ideal <span class="math">I=(f_1,\dots,f_k)</span>. Con ecuaciones <b>lineales</b> el método es la eliminación de Gauss (<a href="https://aaramirez.github.io/mate-algebra-lineal/01-sistemas-lineales.html" target="_blank" rel="noopener">capítulo 1 de Álgebra lineal</a>): se ordenan las incógnitas, se usa la primera ecuación para eliminar la primera incógnita de las demás y se queda un sistema triangular que se resuelve de atrás hacia adelante. La idea de Bruno Buchberger (1965, en su tesis dirigida por Wolfgang Gröbner) fue hacer lo mismo con polinomios, con los términos principales en el papel de los pivotes.</p><p>La primera pieza es la división, ahora con varios divisores. El orden de monomios decide qué término «va primero» en cada paso.</p></div><div class="enunciado enunciado-teorema" id="c10-division"><p class="enunciado-t"><b>Teorema 10.15</b> <span class="nombre">(algoritmo de división en varias variables)</span></p><p>Fijado un orden de monomios, sean <span class="math">f_1,\dots,f_s</span> polinomios no nulos. Todo <span class="math">f\in K[x_1,\dots,x_n]</span> se escribe <span class="math">f=q_1f_1+\cdots+q_sf_s+r</span>, donde ningún término de <span class="math">r</span> es divisible por algún <span class="math">\operatorname{TP}(f_i)</span> y <span class="math">\operatorname{TP}(q_if_i)\le\operatorname{TP}(f)</span> cuando <span class="math">q_i\ne0</span>. Se llama <span class="math">r</span> el <b>resto</b>. El algoritmo: <span class="math">p:=f</span>, <span class="math">r:=0</span>; mientras <span class="math">p\ne0</span>: si <span class="math">\operatorname{TP}(f_i)</span> divide a <span class="math">\operatorname{TP}(p)</span> para algún <span class="math">i</span> (el primero), se hace <span class="math">p:=p-\dfrac{\operatorname{TP}(p)}{\operatorname{TP}(f_i)}f_i</span> y se suma ese cociente a <span class="math">q_i</span>; si ninguno lo divide, se pasa <span class="math">\operatorname{TP}(p)</span> a <span class="math">r</span> y se quita de <span class="math">p</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-division">Teorema 10.15</a></summary><p>En cada vuelta <span class="math">f=\sum q_if_i+p+r</span> se conserva. Cuando se resta, el término <span class="math">\operatorname{TP}(p)</span> se cancela y lo que se agrega es menor, de modo que <span class="math">\operatorname{TP}(p)</span> baja estrictamente; cuando se pasa a <span class="math">r</span>, <span class="math">p</span> pierde su término principal y baja también. Como el orden es un buen orden, los términos principales de <span class="math">p</span> no pueden bajar para siempre: el algoritmo termina con <span class="math">p=0</span>. Los cocientes cumplen la cota porque cada término agregado a <span class="math">q_i</span> es menor o igual que <span class="math">\operatorname{TP}(f)</span> (el <span class="math">\operatorname{TP}(p)</span> solo baja), y el resto cumple su condición por construcción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="10-diagrama-8"><div class="lienzo"><svg viewBox="0 0 640 470" role="img" aria-label="Diagrama de flujo del algoritmo de división con varios divisores. Se empieza con p igual a f y r igual a cero. Mientras p no sea cero: si el término principal de algún divisor divide al de p, se resta de p el múltiplo correspondiente del divisor y se suma el cociente a q; si ninguno lo divide, el término principal de p pasa al resto r. Cuando p es cero, el resto es r. A la derecha, la traza con f igual a x y cuadrado menos x y divisores x y más uno e y cuadrado menos uno: termina con resto menos x menos y.">
+<defs><marker id="m10-d8-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m10-d8-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="70" y="10" width="190" height="38" rx="8" class="caja c-enl"/>
+<text x="165" y="34" class="t t-mono" text-anchor="middle">p := f ;  r := 0</text>
+<path d="M165 48 L165 70" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d8-a)"/>
+<path d="M80.0 106 L165 74.0 L250.0 106 L165 138.0 Z" class="caja c-tra"/>
+<text x="165" y="111" class="t t-b" text-anchor="middle">¿p ≠ 0?</text>
+<path d="M250 106 L300 106" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d8-a)"/>
+<text x="275" y="98" class="t t-s t-b" text-anchor="middle">no</text>
+<rect x="300" y="86" width="64" height="40" rx="8" class="caja c-fis"/>
+<text x="332" y="103" class="t t-s t-b" text-anchor="middle">fin:</text>
+<text x="332" y="118" class="t t-s" text-anchor="middle">resto r</text>
+<path d="M165 138 L165 166" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d8-a)"/>
+<text x="178" y="156" class="t t-s t-b" text-anchor="start">sí</text>
+<path d="M40.0 208 L165 170.0 L290.0 208 L165 246.0 Z" class="caja c-tra"/>
+<text x="165" y="203" class="t t-s" text-anchor="middle">¿algún TP(fᵢ) divide</text>
+<text x="165" y="220" class="t t-s t-b" text-anchor="middle">a TP(p)?</text>
+<path d="M40 208 L40 262" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d8-a)"/>
+<text x="36" y="198" class="t t-s t-b" text-anchor="end">sí</text>
+<path d="M290 208 L290 262" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d8-a)"/>
+<text x="296" y="198" class="t t-s t-b" text-anchor="start">no</text>
+<rect x="6" y="262" width="160" height="92" rx="8" class="caja c-apl"/>
+<text x="86" y="284" class="t t-s t-b" text-anchor="middle">restar un múltiplo</text>
+<text x="86" y="304" class="t t-s t-mono" text-anchor="middle">p := p − (TP(p)/TP(fᵢ))·fᵢ</text>
+<text x="86" y="324" class="t t-s t-mono" text-anchor="middle">qᵢ := qᵢ + TP(p)/TP(fᵢ)</text>
+<text x="86" y="344" class="t t-s t-m" text-anchor="middle">(el TP de p se cancela)</text>
+<rect x="188" y="262" width="160" height="92" rx="8" class="caja c-red"/>
+<text x="268" y="284" class="t t-s t-b" text-anchor="middle">mandar al resto</text>
+<text x="268" y="308" class="t t-s t-mono" text-anchor="middle">r := r + TP(p)</text>
+<text x="268" y="328" class="t t-s t-mono" text-anchor="middle">p := p − TP(p)</text>
+<text x="268" y="346" class="t t-s t-m" text-anchor="middle">(se despega de p)</text>
+<path d="M86 354 L86 392 L10 392 L10 106 L80 106" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:6 4;" marker-end="url(#m10-d8-b)"/>
+<path d="M268 354 L268 392 L86 392" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:6 4;"/>
+<text x="180" y="414" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">siempre baja el TP de p: el orden es un buen orden y el ciclo termina</text>
+<rect x="380" y="10" width="252" height="450" rx="8" class="caja"/>
+<text x="506" y="34" class="t t-b" text-anchor="middle">Traza de un ejemplo (lex)</text>
+<text x="506" y="54" class="t t-s t-mono" text-anchor="middle">f = xy² − x ;  f₁ = xy + 1 ;  f₂ = y² − 1</text>
+<rect x="392" y="72" width="228" height="80" rx="8" class="caja"/>
+<text x="402" y="94" class="t t-b t-mono" text-anchor="start">p = xy² − x</text>
+<text x="402" y="116" class="t t-s" text-anchor="start">TP = xy² lo divide xy:</text>
+<text x="402" y="136" class="t t-s t-b t-mono" text-anchor="start">p := p − y·f₁ ;  q₁ = y</text>
+<rect x="392" y="164" width="228" height="80" rx="8" class="caja"/>
+<text x="402" y="186" class="t t-b t-mono" text-anchor="start">p = −x − y</text>
+<text x="402" y="208" class="t t-s" text-anchor="start">TP = −x: ni xy ni y² lo dividen</text>
+<text x="402" y="228" class="t t-s t-b t-mono" text-anchor="start">r := −x</text>
+<rect x="392" y="256" width="228" height="80" rx="8" class="caja"/>
+<text x="402" y="278" class="t t-b t-mono" text-anchor="start">p = −y</text>
+<text x="402" y="300" class="t t-s" text-anchor="start">TP = −y: no lo divide ninguno</text>
+<text x="402" y="320" class="t t-s t-b t-mono" text-anchor="start">r := −x − y</text>
+<rect x="392" y="348" width="228" height="80" rx="8" class="caja c-fis"/>
+<text x="402" y="370" class="t t-b t-mono" text-anchor="start">p = 0</text>
+<text x="402" y="392" class="t t-s" text-anchor="start">fin: q₁ = y, q₂ = 0</text>
+<text x="402" y="412" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--good);">resto  r = −x − y</text>
+<text x="506" y="448" class="t t-xs t-m" text-anchor="middle">con f₂ primero el resto sería 0</text>
+</svg></div><figcaption><b>La división con varios divisores.</b> El ciclo: tomar <span class="math">\operatorname{TP}(p)</span>; si algún <span class="math">\operatorname{TP}(f_i)</span> lo divide, restar un múltiplo de <span class="math">f_i</span>; si no, mandar el término al resto. El orden de monomios garantiza que el ciclo termina.</figcaption></figure><div class="prose"><p>En una variable, el resto es cero si y solo si <span class="math">f</span> es múltiplo del divisor. Con varios divisores eso falla, y el ejemplo siguiente es el obstáculo que Buchberger resolvió.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-division-falla"><p class="enunciado-t"><b>Ejemplo 10.16</b> <span class="nombre">(un polinomio del ideal con resto distinto de cero)</span></p><p>En lex con <span class="math">x&gt;y</span>, sea <span class="math">f=xy^2-x</span>, <span class="math">f_1=xy+1</span>, <span class="math">f_2=y^2-1</span>. Como <span class="math">f=x\,f_2</span>, <b>está</b> en el ideal <span class="math">(f_1,f_2)</span>. Si se divide primero por <span class="math">f_1</span> (el orden <span class="math">f_1,f_2</span>): <span class="math">\operatorname{TP}(f)=xy^2</span> es divisible por <span class="math">xy</span>, y <span class="math">f-y\,f_1=-x-y</span>; ahora <span class="math">-x</span> no es divisible por <span class="math">xy</span> ni por <span class="math">y^2</span>, pasa al resto, y <span class="math">-y</span> también. Resto <span class="math">-x-y\ne0</span>. Si se prueba primero <span class="math">f_2</span> (el orden <span class="math">f_2,f_1</span>): <span class="math">f-x\,f_2=0</span>, resto <span class="math">0</span>. El resto depende del orden de los divisores, y un resto distinto de cero no prueba que <span class="math">f\notin I</span>.</p></div><div class="prose"><p>La causa: <span class="math">f_1</span> y <span class="math">f_2</span> tienen una combinación, <span class="math">y\,f_1-x\,f_2=x+y</span>, cuyo término principal <span class="math">x</span> <b>no</b> es divisible por <span class="math">xy</span> ni por <span class="math">y^2</span>. Los términos principales del ideal no se ven en los de los generadores. Eso se corrige pidiendo una buena base.</p></div><div class="enunciado enunciado-definicion" id="c10-grobner"><p class="enunciado-t"><b>Definición 10.17</b> <span class="nombre">(base de Gröbner)</span></p><p>Sea <span class="math">I</span> un ideal no nulo. Sea <span class="math">\operatorname{TP}(I)</span> el ideal generado por los términos principales de <b>todos</b> los elementos de <span class="math">I</span>. Un conjunto finito <span class="math">G=\{g_1,\dots,g_t\}\subseteq I</span> es una <b>base de Gröbner</b> (<i>Gröbner basis</i>) de <span class="math">I</span> para el orden fijado si <span class="math">\big(\operatorname{TP}(g_1),\dots,\operatorname{TP}(g_t)\big)=\operatorname{TP}(I)</span>.</p></div><div class="enunciado enunciado-teorema" id="c10-grobner-existe"><p class="enunciado-t"><b>Teorema 10.18</b> <span class="nombre">(existencia y propiedades)</span></p><p>Todo ideal no nulo tiene una base de Gröbner, y toda base de Gröbner <span class="math">G</span> de <span class="math">I</span> genera <span class="math">I</span>. Dividido entre <span class="math">G</span>, cada <span class="math">f</span> tiene <b>un único resto</b>, y <span class="math">f\in I</span> si y solo si ese resto es <span class="math">0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-grobner-existe">Teorema 10.18</a></summary><p>Existencia: el ideal <span class="math">\operatorname{TP}(I)</span> es finitamente generado por <a class="ref" href="#c10-hilbert">Teorema 10.10</a>, y como está generado por el conjunto de los <span class="math">\operatorname{TP}(f)</span>, bastan finitos de ellos (cada generador es combinación de finitos de ese conjunto): <span class="math">\operatorname{TP}(g_1),\dots,\operatorname{TP}(g_t)</span> con <span class="math">g_i\in I</span>. Generación y resto: sea <span class="math">f\in I</span> y <span class="math">f=\sum q_ig_i+r</span> la división (<a class="ref" href="#c10-division">Teorema 10.15</a>). Entonces <span class="math">r=f-\sum q_ig_i\in I</span>. Si <span class="math">r\ne0</span>, <span class="math">\operatorname{TP}(r)\in\operatorname{TP}(I)=(\operatorname{TP}(g_i))</span>, y un monomio de un ideal generado por monomios es divisible por alguno de ellos: contradice que ningún término de <span class="math">r</span> sea divisible por un <span class="math">\operatorname{TP}(g_i)</span>. Luego <span class="math">r=0</span> y <span class="math">f=\sum q_ig_i\in(G)</span>. Unicidad: dos restos <span class="math">r,r'</span> de <span class="math">f</span> dan <span class="math">r-r'\in I</span> con ningún término divisible por los <span class="math">\operatorname{TP}(g_i)</span>; por el mismo argumento <span class="math">r-r'=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La existencia es un buen ejemplo de cómo Hilbert se usa; lo que falta es una receta para <b>construir</b> <span class="math">G</span>. Buchberger la dio con una pieza más: cancelar los términos principales de una pareja.</p></div><div class="enunciado enunciado-definicion" id="c10-spol"><p class="enunciado-t"><b>Definición 10.19</b> <span class="nombre">(polinomio S)</span></p><p>Para <span class="math">f,g\ne0</span>, sea <span class="math">L=\operatorname{mcm}\big(\operatorname{TP}(f),\operatorname{TP}(g)\big)</span>, tomado como monomio. El <b>polinomio S</b> (<i>S-polynomial</i>) es <span class="math">S(f,g)=\dfrac{L}{\operatorname{TP}(f)}\,f-\dfrac{L}{\operatorname{TP}(g)}\,g</span>: los dos términos principales se igualan en <span class="math">L</span> y se cancelan.</p></div><div class="enunciado enunciado-teorema" id="c10-buchberger"><p class="enunciado-t"><b>Teorema 10.20</b> <span class="nombre">(criterio y algoritmo de Buchberger)</span></p><p>Un conjunto finito <span class="math">G</span> que genera <span class="math">I</span> es una base de Gröbner si y solo si el resto de <span class="math">S(g,g')</span> al dividir entre <span class="math">G</span> es <span class="math">0</span> para todas las parejas <span class="math">g,g'\in G</span>. El <b>algoritmo de Buchberger</b> parte de los generadores y, mientras alguna pareja tenga un resto no nulo, lo agrega a <span class="math">G</span>; termina siempre y da una base de Gröbner.</p></div><div class="prose"><p><i>La idea.</i> Un elemento de <span class="math">I</span> es <span class="math">\sum h_ig_i</span>, y el único modo en que su término principal puede no estar entre los de los <span class="math">g_i</span> es que los términos principales de los sumandos más altos se cancelen. Esa cancelación es, para cada pareja, un múltiplo de <span class="math">S(g,g')</span>, y pedir que <span class="math">S</span> se reduzca a cero es pedir que la cancelación no cree términos principales nuevos. El algoritmo termina porque cada resto no nulo agrega a <span class="math">\operatorname{TP}(G)</span> un monomio que no estaba, la cadena de ideales <span class="math">\operatorname{TP}(G_1)\subsetneq\operatorname{TP}(G_2)\subsetneq\cdots</span> debe estacionarse por <a class="ref" href="#c10-hilbert">Teorema 10.10</a>. (La demostración completa del criterio se encuentra en cualquier texto de la bibliografía.)</p></div><figure class="fig fig-flujo" id="10-diagrama-9"><div class="lienzo"><svg viewBox="0 0 640 470" role="img" aria-label="Dos mitades. A la izquierda, el algoritmo de Buchberger: se parte del conjunto G de generadores, se toma una pareja, se calcula su polinomio S y se divide entre G; si el resto no es cero se agrega a G y se repite con las parejas nuevas; cuando todas las parejas se reducen a cero, G es una base de Gröbner. A la derecha, el resultado en orden lexicográfico para la circunferencia y la parábola: la base x cuadrado menos y, y cuadrado más y menos 1 es triangular, el último polinomio solo tiene y, se resuelve primero y y se sustituye hacia atrás en x cuadrado igual a y.">
+<defs><marker id="m10-d9-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m10-d9-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="10" width="300" height="448" rx="8" class="caja"/>
+<text x="160" y="32" class="t t-b" text-anchor="middle">Algoritmo de Buchberger</text>
+<rect x="40" y="48" width="240" height="38" rx="8" class="caja c-enl"/>
+<text x="160" y="72" class="t t-mono" text-anchor="middle">G := {f₁, …, fₛ}</text>
+<path d="M160 86 L160 106" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d9-a)"/>
+<rect x="40" y="106" width="240" height="40" rx="8" class="caja c-enl"/>
+<text x="160" y="123" class="t t-s" text-anchor="middle">tomar una pareja (g, g′)</text>
+<text x="160" y="138" class="t t-s t-m" text-anchor="middle">de G aún sin revisar</text>
+<path d="M160 146 L160 168" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d9-a)"/>
+<rect x="40" y="168" width="240" height="50" rx="8" class="caja c-apl"/>
+<text x="160" y="189" class="t t-s t-mono" text-anchor="middle">S := S(g, g′)  (cancela los TP)</text>
+<text x="160" y="208" class="t t-s t-mono" text-anchor="middle">r := resto de S entre G</text>
+<path d="M160 218 L160 240" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d9-a)"/>
+<path d="M75.0 272 L160 240.0 L245.0 272 L160 304.0 Z" class="caja c-tra"/>
+<text x="160" y="277" class="t t-b" text-anchor="middle">¿r ≠ 0?</text>
+<path d="M245 272 L270 272" class="ln" style="stroke:var(--accent);stroke-width:1.6;"/>
+<path d="M270 272 L270 310" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d9-a)"/>
+<text x="258" y="264" class="t t-s t-b" text-anchor="start">sí</text>
+<rect x="190" y="310" width="110" height="40" rx="8" class="caja c-red"/>
+<text x="245" y="327" class="t t-s t-mono" text-anchor="middle">G := G ∪ {r}</text>
+<text x="245" y="343" class="t t-s t-m" text-anchor="middle">(G crece)</text>
+<path d="M160 304 L160 360" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d9-a)"/>
+<text x="172" y="332" class="t t-s t-b" text-anchor="start">no</text>
+<rect x="40" y="360" width="240" height="36" rx="8" class="caja c-fis"/>
+<text x="160" y="383" class="t t-s" text-anchor="middle">¿quedan parejas por revisar?</text>
+<path d="M40 378 L22 378 L22 126 L40 126" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:6 4;" marker-end="url(#m10-d9-b)"/>
+<text x="32" y="252" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">sí</text>
+<path d="M245 350 L245 372" style="stroke:var(--accent);stroke-width:0;fill:none;"/>
+<path d="M160 396 L160 420" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d9-a)"/>
+<text x="172" y="413" class="t t-s t-b" text-anchor="start">no</text>
+<rect x="40" y="420" width="240" height="30" rx="8" class="caja c-fis" style="stroke:var(--good);stroke-width:2;"/>
+<text x="160" y="440" class="t t-s t-b" text-anchor="middle" style="fill:var(--good);">G es base de Gröbner</text>
+<path d="M245 350 L245 360" class="ln" style="stroke:var(--accent);stroke-width:1.6;"/>
+<rect x="322" y="10" width="308" height="448" rx="8" class="caja"/>
+<text x="476" y="32" class="t t-b" text-anchor="middle">El resultado, en lex con x &gt; y</text>
+<text x="476" y="62" class="t t-s t-mono" text-anchor="middle">x² + y² = 1   y   y = x²</text>
+<path d="M476 70 L476 90" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d9-a)"/>
+<rect x="346" y="92" width="260" height="76" rx="8" class="caja c-fis"/>
+<text x="476" y="116" class="t t-mono t-b" text-anchor="middle">G = { x² − y ,  y² + y − 1 }</text>
+<text x="476" y="138" class="t t-s" text-anchor="middle">sistema «escalonado»</text>
+<text x="476" y="156" class="t t-s t-m" text-anchor="middle">(triangular)</text>
+<rect x="346" y="186" width="260" height="46" rx="8" class="caja c-red"/>
+<text x="476" y="206" class="t t-s" text-anchor="middle">1. el último solo tiene y:</text>
+<text x="476" y="224" class="t t-s t-b t-mono" text-anchor="middle">y = (−1 ± √5)/2</text>
+<path d="M476 232 L476 252" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d9-a)"/>
+<rect x="346" y="252" width="260" height="46" rx="8" class="caja c-apl"/>
+<text x="476" y="272" class="t t-s" text-anchor="middle">2. sustituir en x² − y = 0:</text>
+<text x="476" y="290" class="t t-s t-b t-mono" text-anchor="middle">x² = y</text>
+<path d="M476 298 L476 318" class="ln" style="stroke:var(--accent);stroke-width:1.6;" marker-end="url(#m10-d9-a)"/>
+<rect x="346" y="318" width="260" height="70" rx="8" class="caja c-enl"/>
+<text x="476" y="340" class="t t-s t-b" text-anchor="middle">3. soluciones</text>
+<text x="476" y="360" class="t t-s" text-anchor="middle">y ≈ 0,618 → x ≈ ±0,786 (reales)</text>
+<text x="476" y="378" class="t t-s" text-anchor="middle">y ≈ −1,618 → x = ±1,272 i (complejas)</text>
+<text x="476" y="418" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm);">Con G = {1}: sin solución.</text>
+<text x="476" y="438" class="t t-xs t-m" text-anchor="middle">Con lex, como en Gauss: se elimina una variable por paso.</text>
+</svg></div><figcaption><b>Buchberger y eliminación.</b> A la izquierda, el algoritmo: tomar pareja, calcular <span class="math">S</span>, dividirla entre <span class="math">G</span>, agregar el resto si es no nulo. A la derecha, el resultado en lex: una base triangular en la que el último polinomio solo tiene la última variable.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c10-ej-circulo-parabola"><p class="enunciado-t"><b>Ejemplo 10.21</b> <span class="nombre">(la circunferencia y la parábola)</span></p><p>Resolver <span class="math">x^2+y^2-1=0</span> e <span class="math">y-x^2=0</span> en lex con <span class="math">x&gt;y</span>. Con <span class="math">f_1=x^2+y^2-1</span> y <span class="math">f_2=x^2-y</span> (los dos tienen término principal <span class="math">x^2</span>), <span class="math">S(f_1,f_2)=f_1-f_2=y^2+y-1</span>, cuyo término principal <span class="math">y^2</span> no es divisible por <span class="math">x^2</span>: es su propio resto y se agrega como <span class="math">f_3</span>. Las otras parejas tienen términos principales sin factores comunes (<span class="math">x^2</span> e <span class="math">y^2</span>) y se reducen a cero. Queda la base <b>reducida</b> (<span class="math">f_1=f_2+f_3</span> sobra; cada término principal es 1 y ningún otro término es divisible por un término principal de la base)</p><div class="math-display">G=\{x^2-y,\ y^2+y-1\}.</div><p>El último polinomio solo tiene <span class="math">y</span>: <span class="math">y=\tfrac{-1\pm\sqrt5}{2}</span>. Se sustituye en el primero, <span class="math">x^2=y</span>: con <span class="math">y=\frac{-1+\sqrt5}{2}\approx0{,}618</span> salen <span class="math">x=\pm0{,}786</span>; con <span class="math">y=\frac{-1-\sqrt5}{2}\approx-1{,}618</span> ningún <span class="math">x</span> real, solo dos complejos puros. Son cuatro soluciones en <span class="math">\mathbb C^2</span> y dos en <span class="math">\mathbb R^2</span>, que es lo que muestra el laboratorio 1 de la sección anterior: la circunferencia corta a la parábola en dos puntos reales.</p></div><div class="prose"><p>Eso es un caso general de una propiedad de lex que es la razón de todo esto:</p></div><div class="enunciado enunciado-teorema" id="c10-eliminacion"><p class="enunciado-t"><b>Teorema 10.22</b> <span class="nombre">(eliminación)</span></p><p>Sea <span class="math">G</span> una base de Gröbner de <span class="math">I\subseteq K[x_1,\dots,x_n]</span> para lex con <span class="math">x_1&gt;x_2&gt;\cdots&gt;x_n</span> y <span class="math">0\le k&lt;n</span>. Entonces <span class="math">G_k=G\cap K[x_{k+1},\dots,x_n]</span> es una base de Gröbner del <b>ideal de eliminación</b> (<i>elimination ideal</i>) <span class="math">I_k=I\cap K[x_{k+1},\dots,x_n]</span>. En particular <span class="math">G_k</span> genera <span class="math">I_k</span>: los polinomios de <span class="math">I</span> que ya no involucran <span class="math">x_1,\dots,x_k</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-eliminacion">Teorema 10.22</a></summary><p>Sea <span class="math">f\in I_k</span>, <span class="math">f\ne0</span>. Como <span class="math">G</span> es de Gröbner, <span class="math">\operatorname{TP}(f)</span> es divisible por algún <span class="math">\operatorname{TP}(g)</span>, <span class="math">g\in G</span>. Como <span class="math">\operatorname{TP}(f)</span> solo tiene <span class="math">x_{k+1},\dots,x_n</span>, también <span class="math">\operatorname{TP}(g)</span>. Si <span class="math">g</span> tuviera un término con alguna de <span class="math">x_1,\dots,x_k</span>, ese término sería <b>mayor</b> que <span class="math">\operatorname{TP}(g)</span> en lex (tiene un exponente positivo donde <span class="math">\operatorname{TP}(g)</span> tiene cero en las primeras entradas), contra la definición de término principal. Luego <span class="math">g\in K[x_{k+1},\dots,x_n]</span>, o sea <span class="math">g\in G_k</span>. Así los términos principales de <span class="math">I_k</span> están generados por los de <span class="math">G_k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con esto se resuelve un sistema como se resuelve uno lineal: la base de Gröbner en lex es el sistema «escalonado». El último polinomio solo tiene <span class="math">x_n</span> y se resuelve; se sustituye en el penúltimo, que solo tiene <span class="math">x_{n-1}</span> y <span class="math">x_n</span>; y así hacia atrás. Si resulta <span class="math">G=\{1\}</span>, el sistema no tiene solución (es el <span class="math">1\in I</span> del Nullstellensatz); un ejemplo es <span class="math">\{xy-1,\ x\}</span>.</p></div><div class="lab" id="10-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Gröbner paso a paso: elimina una variable de un sistema de dos ecuaciones y mira la base triangular que se resuelve por sustitución</h3></div><p class="hint">Elige un sistema (la circunferencia y la parábola, una circunferencia y una recta, uno sin solución) o escribe el tuyo. El laboratorio hace el algoritmo de Buchberger en lex con aritmética exacta, muestra cada pareja, su polinomio S y su resto, la base reducida y la resolución por sustitución hacia atrás.</p><style>
+[id="10-lab-5"] .aa10e-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:6px 0}
+[id="10-lab-5"] .aa10e-fila label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted);min-width:0}
+[id="10-lab-5"] .aa10e-fila input[type=text]{font:600 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:min(15em,100%);max-width:100%}
+[id="10-lab-5"] .aa10e-g{display:grid;gap:3px;margin:2px 0}
+[id="10-lab-5"] .aa10e-g code{display:block;font:600 .88rem var(--f-mono);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 8px;overflow-x:auto;white-space:nowrap}
+[id="10-lab-5"] .aa10e-g code.aa10e-nuevo{border-color:var(--warm);background:var(--warm-soft)}
+[id="10-lab-5"] .aa10e-g code.aa10e-fin{border-color:var(--good)}
+[id="10-lab-5"] .aa10e-sol{border-collapse:collapse;font:600 .85rem var(--f-mono)}
+[id="10-lab-5"] .aa10e-sol th,[id="10-lab-5"] .aa10e-sol td{padding:2px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+[id="10-lab-5"] .aa10e-sol th{color:var(--muted)}
+[id="10-lab-5"] .aa10e-scroll{overflow-x:auto;max-width:100%}
+[id="10-lab-5"] .readout .big{display:block}
+[id="10-lab-5"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Sistema
+    <select id="aa10e-pre"></select></label>
+</div>
+<div class="aa10e-fila">
+  <label>Ecuación 1: f₁ = 0 <input type="text" id="aa10e-f" value="x^2+y^2-1" spellcheck="false" autocomplete="off" aria-label="Primer polinomio"></label>
+  <label>Ecuación 2: f₂ = 0 <input type="text" id="aa10e-g" value="y-x^2" spellcheck="false" autocomplete="off" aria-label="Segundo polinomio"></label>
+</div>
+<div class="btns">
+  <button class="primary" type="button" id="aa10e-sig">Siguiente paso</button>
+  <button type="button" id="aa10e-ant">Paso anterior</button>
+  <button type="button" id="aa10e-todo">Hasta el final</button>
+  <button type="button" id="aa10e-ini">Desde el principio</button>
+</div>
+<div class="readout texto" id="aa10e-paso" aria-live="polite"></div>
+<div class="aa10e-g" id="aa10e-G"></div>
+<canvas id="aa10e-cv" role="img" aria-label="Plano con las dos curvas del sistema y, si ya terminó el algoritmo, los puntos reales de la solución en verde y rectas horizontales punteadas en los valores de y que da el último polinomio de la base de Gröbner."></canvas>
+<p class="hint">Orden lexicográfico con x &gt; y. Cada paso toma una pareja de polinomios, calcula su polinomio S y lo divide entre la base. Al final, el último polinomio solo tiene y: sus raíces dan las rectas horizontales punteadas, y x sale por sustitución.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>V(f₁)</span><span><i style="background:var(--c-apl)"></i>V(f₂)</span><span><i style="background:var(--good)"></i>soluciones reales</span><span><i style="background:var(--muted)"></i>y = raíz del último polinomio</span></div>
+<div class="readout texto" id="aa10e-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un sistema polinomial con sympy.groebner</h3></div><p>Vas a resolver la circunferencia y la parábola de este capítulo con una base de Gröbner y a comprobar que el último polinomio solo depende de <span class="math">y</span>. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>grobner.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Bases de Gröbner con SymPy: eliminar una variable.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python grobner.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import symbols, groebner, solve, reduced</span>
+<span class="ln"></span>
+<span class="ln">x, y = symbols("x y")</span>
+<span class="ln">sistema = [x**2 + y**2 - 1, y - x**2]</span>
+<span class="ln"></span>
+<span class="ln">G = groebner(sistema, x, y, order="lex")</span>
+<span class="ln">print("lex    :", list(G.exprs))</span>
+<span class="ln">otro = [x**2 + y**2 - 4, x*y - 1]</span>
+<span class="ln">print("otro, lex    :", list(groebner(otro, x, y, order="lex").exprs))</span>
+<span class="ln">print("otro, grevlex:", list(groebner(otro, x, y, order="grevlex").exprs))</span>
+<span class="ln"></span>
+<span class="ln"># El último polinomio de la base lex solo tiene y</span>
+<span class="ln">print("solo y:", [g for g in G.exprs if not g.has(x)])</span>
+<span class="ln">print("soluciones:", solve(sistema, [x, y]))</span>
+<span class="ln"></span>
+<span class="ln"># Un polinomio del ideal con resto cero, y la división que falla</span>
+<span class="ln">f, f1, f2 = x*y**2 - x, x*y + 1, y**2 - 1</span>
+<span class="ln">print("f / (f1, f2):", reduced(f, [f1, f2], x, y, order="lex")[1])</span>
+<span class="ln">print("f / (f2, f1):", reduced(f, [f2, f1], x, y, order="lex")[1])</span>
+<span class="ln">print("base de (f1, f2):", list(groebner([f1, f2], x, y, order="lex").exprs))</span>
+<span class="ln">print("resto de f con esa base:", groebner([f1, f2], x, y, order="lex").reduce(f)[1])</span>
+<span class="ln">print("sin solucion:", list(groebner([x*y - 1, x], x, y, order="lex").exprs))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python grobner.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 grobner.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue (el orden de las cuatro soluciones puede variar):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">lex    : [x**2 - y, y**2 + y - 1]</span>
+<span class="ln">otro, lex    : [x + y**3 - 4*y, y**4 - 4*y**2 + 1]</span>
+<span class="ln">otro, grevlex: [x + y**3 - 4*y, x**2 + y**2 - 4, x*y - 1]</span>
+<span class="ln">solo y: [y**2 + y - 1]</span>
+<span class="ln">soluciones: [(-sqrt(-1/2 + sqrt(5)/2), -1/2 + sqrt(5)/2), (sqrt(-1/2 + sqrt(5)/2), -1/2 + sqrt(5)/2), (-sqrt(-sqrt(5)/2 - 1/2), -sqrt(5)/2 - 1/2), (sqrt(-sqrt(5)/2 - 1/2), -sqrt(5)/2 - 1/2)]</span>
+<span class="ln">f / (f1, f2): -x - y</span>
+<span class="ln">f / (f2, f1): 0</span>
+<span class="ln">base de (f1, f2): [x + y, y**2 - 1]</span>
+<span class="ln">resto de f con esa base: 0</span>
+<span class="ln">sin solucion: [1]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la base lex de la circunferencia y la parábola tiene un polinomio que solo depende de <span class="math">y</span>, <span class="math">y^2+y-1</span>, igual que el que se calculó a mano, y el otro es <span class="math">x^2-y</span>; <code>solve</code> devuelve las cuatro soluciones, dos reales y dos con raíz de un número negativo. Para el segundo sistema, <span class="math">x^2+y^2=4</span> y <span class="math">xy=1</span>, la base lex es triangular (<span class="math">x+y^3-4y</span> y un polinomio de grado 4 en <span class="math">y</span>) y la grevlex es otra, con tres polinomios, aunque genera el mismo ideal. El resto de <span class="math">f=xy^2-x</span> cambia de <span class="math">-x-y</span> a <span class="math">0</span> según el orden de los divisores, y con la base de Gröbner es <span class="math">0</span> de las dos maneras. Y <span class="math">\{xy-1,\,x\}</span> da la base <span class="math">\{1\}</span>: sin solución.</p></div><div class="ml"><b>En la práctica</b><p><b>Brazos de robot y sistemas polinomiales.</b> Para decidir qué ángulos deben tener las articulaciones de un brazo robótico para que su mano llegue a un punto (la <b>cinemática inversa</b>, <i>inverse kinematics</i>), se escribe la posición con senos y cosenos de los ángulos y se agregan las relaciones <span class="math">c_i^2+s_i^2=1</span>: queda un sistema polinomial cuyas soluciones son las posturas posibles. Las bases de Gröbner lo triangulan y cuentan cuántas posturas hay. Los programas que lo hacen, como Singular y Macaulay2 (de código abierto) y los sistemas de álgebra computacional, usan variantes más rápidas del algoritmo de Buchberger, como F4 y F5 de Jean-Charles Faugère, y suelen calcular en grevlex, que es más barato, y convertir después a lex. El costo en el peor caso es enorme (doble exponencial en el número de variables), así que se usa para sistemas pequeños o muy estructurados; <code>sympy.groebner</code> es lo bastante bueno para aprender y para sistemas chicos.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c10-ejr-1"><p class="enunciado-t"><b>Ejercicio 10.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Ordena los monomios de <span class="math">g=xy^2+2x^2z-3y^3+z^3+4</span> en lex, grlex y grevlex (con <span class="math">x&gt;y&gt;z</span>) y da <span class="math">\operatorname{TP}(g)</span> en cada orden.</p></div><details class="pista"><summary>Pista</summary><p>Los cuatro primeros monomios tienen grado 3. En grevlex gana, entre los del mismo grado, el que tiene menos <span class="math">z</span>, y si empatan, menos <span class="math">y</span>.</p></details><details class="solucion"><summary>Solución</summary><p>En lex y en grlex: <span class="math">x^2z&gt;xy^2&gt;y^3&gt;z^3&gt;1</span>, con <span class="math">\operatorname{TP}=2x^2z</span>. En grevlex: <span class="math">xy^2&gt;y^3&gt;x^2z&gt;z^3&gt;1</span> (las dos primeras tienen <span class="math">z^0</span> y desempata <span class="math">y</span>; luego <span class="math">z^1</span>, luego <span class="math">z^3</span>), con <span class="math">\operatorname{TP}=xy^2</span>.</p></details><div class="ejercicio" id="c10-ejr-2"><p class="enunciado-t"><b>Ejercicio 10.2</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">K</span> un cuerpo de característica distinta de 2. Demuestra que <span class="math">(x+y,\,x-y)=(x,y)</span>. ¿Qué pasa si <span class="math">K=\mathbb F_2</span>?</p></div><details class="pista"><summary>Pista</summary><p>Despeja <span class="math">x</span> e <span class="math">y</span> de las dos sumas. En característica 2, <span class="math">x-y=x+y</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x=\tfrac12\big((x+y)+(x-y)\big)</span> y <span class="math">y=\tfrac12\big((x+y)-(x-y)\big)</span> están en <span class="math">(x+y,x-y)</span>, y recíprocamente <span class="math">x+y</span> y <span class="math">x-y</span> están en <span class="math">(x,y)</span>. En <span class="math">\mathbb F_2</span>, <span class="math">x-y=x+y</span>, de modo que <span class="math">(x+y,x-y)=(x+y)</span> es principal; no puede ser igual a <span class="math">(x,y)</span>, que no lo es por <a class="ref" href="#c10-no-dip">Teorema 10.7</a> (la demostración vale en cualquier cuerpo), y <span class="math">x\notin(x+y)</span>.</p></details><div class="ejercicio" id="c10-ejr-3"><p class="enunciado-t"><b>Ejercicio 10.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En lex con <span class="math">x&gt;y</span>, divide <span class="math">f=x^2y+xy^2+y^2</span> entre <span class="math">f_1=xy-1</span> y <span class="math">f_2=y^2-1</span> en ese orden y da cocientes y resto. Después divide en el orden <span class="math">f_2,f_1</span> y compara los restos. ¿Pertenece <span class="math">f</span> al ideal <span class="math">(f_1,f_2)</span>?</p></div><details class="pista"><summary>Pista</summary><p>La base de Gröbner de <span class="math">(f_1,f_2)</span> en lex es <span class="math">\{x-y,\ y^2-1\}</span> (se obtiene de <span class="math">S(f_1,f_2)=x-y</span>). Divide cada resto entre ella.</p></details><details class="solucion"><summary>Solución</summary><p>Orden <span class="math">f_1,f_2</span>: <span class="math">f=(x+y)f_1+1\cdot f_2+(x+y+1)</span>, resto <span class="math">x+y+1</span>. Orden <span class="math">f_2,f_1</span>: <span class="math">f=(x+1)f_2+x\,f_1+(2x+1)</span>, resto <span class="math">2x+1</span> (se verifica expandiendo). Los restos son distintos, y los dos se reducen a <span class="math">2y+1</span> al dividir entre <span class="math">\{x-y,y^2-1\}</span>, que es <span class="math">\ne0</span>: <span class="math">f\notin(f_1,f_2)</span>.</p></details><div class="ejercicio" id="c10-ejr-4"><p class="enunciado-t"><b>Ejercicio 10.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Describe <span class="math">V(xy,\ x^2+y^2-1)</span> en <span class="math">\mathbb R^2</span> y en <span class="math">\mathbb C^2</span>. ¿Cuántos puntos tiene? Verifica que <span class="math">V(xy)\cap V(x^2+y^2-1)=V\big((xy,\,x^2+y^2-1)\big)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">xy=0</span> significa <span class="math">x=0</span> o <span class="math">y=0</span>. Reemplaza cada caso en la circunferencia.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">x=0</span>, <span class="math">y^2=1</span>: <span class="math">(0,\pm1)</span>. Si <span class="math">y=0</span>, <span class="math">x^2=1</span>: <span class="math">(\pm1,0)</span>. Son cuatro puntos, todos reales, y son los mismos en <span class="math">\mathbb C^2</span> porque las ecuaciones resultantes (<span class="math">y^2=1</span>, <span class="math">x^2=1</span>) no tienen otras soluciones. La igualdad es <a class="ref" href="#c10-v-propiedades">Proposición 10.13</a> (iii) con los ideales <span class="math">(xy)</span> y <span class="math">(x^2+y^2-1)</span>.</p></details><div class="ejercicio" id="c10-ejr-5"><p class="enunciado-t"><b>Ejercicio 10.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">I=(x^2,xy,y^2)\subseteq\mathbb C[x,y]</span>. Calcula <span class="math">V(I)</span>, <span class="math">I\big(V(I)\big)</span> y <span class="math">\sqrt I</span>, y comprueba el Nullstellensatz.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">V(I)</span> es el origen. Un polinomio que se anula en el origen tiene término constante <span class="math">0</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">V(I)=\{(0,0)\}</span> e <span class="math">I(V(I))=(x,y)</span>, el ideal de los polinomios sin término constante. Además <span class="math">x^2\in I</span> y <span class="math">y^2\in I</span>, luego <span class="math">x,y\in\sqrt I</span> y <span class="math">\sqrt I\supseteq(x,y)</span>; recíprocamente <span class="math">\sqrt I\subseteq I(V(I))=(x,y)</span> porque <span class="math">f^m\in I</span> se anula en el origen. Así <span class="math">\sqrt I=(x,y)=I(V(I))</span>, como dice el teorema, y <span class="math">I\subsetneq(x,y)</span> (<span class="math">x\notin I</span>).</p></details><div class="ejercicio" id="c10-ejr-6"><p class="enunciado-t"><b>Ejercicio 10.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula a mano, en lex con <span class="math">x&gt;y</span>, una base de Gröbner reducida de <span class="math">I=(x^2-y,\ xy-1)</span> y resuelve el sistema en <span class="math">\mathbb C^2</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">S(x^2-y,\ xy-1)=y(x^2-y)-x(xy-1)</span>. Reduce el resultado.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">S=x-y^2</span>, con <span class="math">\operatorname{TP}=x</span>, que no es divisible por <span class="math">x^2</span> ni por <span class="math">xy</span>: se agrega. Ahora <span class="math">x^2-y</span> y <span class="math">xy-1</span> se reducen con <span class="math">x-y^2</span>: <span class="math">x^2-y\to y^4-y</span> y <span class="math">xy-1\to y^3-1</span>; como <span class="math">y^4-y=y(y^3-1)</span>, la base reducida es <span class="math">G=\{x-y^2,\ y^3-1\}</span>. Entonces <span class="math">y^3=1</span> y <span class="math">x=y^2</span>: tres soluciones <span class="math">(\zeta^2,\zeta)</span> con <span class="math">\zeta^3=1</span> (una real, <span class="math">(1,1)</span>).</p></details><div class="ejercicio" id="c10-ejr-7"><p class="enunciado-t"><b>Ejercicio 10.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p><b>Implicitización.</b> La curva con cúspide se parametriza por <span class="math">x=t^2</span>, <span class="math">y=t^3</span>. Elimina <span class="math">t</span> en el ideal <span class="math">(x-t^2,\ y-t^3)\subseteq K[t,x,y]</span> con lex y <span class="math">t&gt;x&gt;y</span> para hallar su ecuación en <span class="math">x,y</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#c10-eliminacion">Teorema 10.22</a> con <span class="math">k=1</span>: busca en la base el polinomio que no tiene <span class="math">t</span>. Comprueba con SymPy: <code>groebner([x-t**2, y-t**3], t, x, y, order='lex')</code>.</p></details><details class="solucion"><summary>Solución</summary><p>La base es <span class="math">\{t^2-x,\ ty-x^2,\ tx-y,\ y^2-x^3\}</span> y el único polinomio sin <span class="math">t</span> es <span class="math">y^2-x^3</span> (de <span class="math">y^2=t^6=x^3</span>): la curva es <span class="math">V(y^2-x^3)</span>, la cúspide.</p></details><div class="ejercicio" id="c10-ejr-8"><p class="enunciado-t"><b>Ejercicio 10.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">K[x_1,x_2,\dots]</span>, con infinitas variables, no es noetheriano. ¿Cuántas ecuaciones hacen falta para describir el origen de <span class="math">K^{\infty}</span> como conjunto de ceros?</p></div><details class="pista"><summary>Pista</summary><p>La cadena <span class="math">(x_1)\subsetneq(x_1,x_2)\subsetneq\cdots</span>; y el conjunto de ceros de infinitas ecuaciones.</p></details><details class="solucion"><summary>Solución</summary><p>La cadena <span class="math">(x_1)\subsetneq(x_1,x_2)\subsetneq\cdots</span> es estrictamente creciente porque <span class="math">x_{m+1}\notin(x_1,\dots,x_m)</span> (al evaluar <span class="math">x_1=\cdots=x_m=0</span> queda <span class="math">x_{m+1}</span>, que no es cero). No se estaciona, y por <a class="ref" href="#c10-cadenas">Proposición 10.9</a> el ideal <span class="math">(x_1,x_2,\dots)</span> no es finitamente generado. Para describir el origen hacen falta <b>infinitas</b> ecuaciones <span class="math">x_i=0</span>: ningún conjunto finito de polinomios lo define, algo que en un anillo noetheriano, por <a class="ref" href="#c10-hilbert">Teorema 10.10</a>, no puede pasar.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi demostración de que (x, y) no es principal</h3></div><div class="code-copia"><pre><code>Te pego mi demostración de que el ideal $(x,y)$ de $K[x,y]$ no es principal. No la reescribas: dime si justifico que $x$ es irreducible, si uso bien que los elementos del ideal son los de término constante cero y si cubro el caso de un generador de grado alto. Señala el paso más débil y pídeme que lo arregle yo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Gröbner con un sistema nuevo</h3></div><div class="code-copia"><pre><code>Dame un sistema de dos ecuaciones polinomiales en $x$ e $y$ con solución racional. Yo calculo a mano el polinomio $S$ y la base de Gröbner en lex; tú me dices si el resultado es correcto, sin darme la base antes, y si me equivoco me haces una pregunta que me ayude a encontrar el error.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Las bases de Gröbner hacen con sistemas polinomiales lo que la eliminación de Gauss hace con los lineales.</p><p>Un orden de monomios elige el término principal, el algoritmo de Buchberger agrega los polinomios <span class="math">S</span> necesarios y el resultado, en lex, es un sistema escalonado que se resuelve de atrás hacia adelante, con la garantía del teorema de Hilbert de que todo ideal tiene una base finita.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué con dos variables hace falta fijar un orden de monomios?</summary><p>Porque no hay un «mayor grado» natural: <span class="math">x^2</span> y <span class="math">y^3</span> no se comparan solos; el orden decide qué término es el principal en la división.</p></details><details><summary>¿En qué orden de monomios ganan los de mayor grado total y, si empatan, los que tienen menos de la última variable?</summary><p>En grevlex.</p></details><details><summary>¿Por qué <span class="math">(x,y)</span> no es principal en <span class="math">K[x,y]</span>?</summary><p>Un generador tendría que dividir a <span class="math">x</span> y a <span class="math">y</span>, así que sería una constante, pero <span class="math">1\notin(x,y)</span> (los elementos del ideal tienen término constante cero).</p></details><details><summary>¿Qué dice el teorema de la base de Hilbert?</summary><p>Que si <span class="math">R</span> es noetheriano también lo es <span class="math">R[x]</span>; en particular todo ideal de <span class="math">K[x_1,\dots,x_n]</span> tiene un conjunto finito de generadores.</p></details><details><summary>¿Cuál es <span class="math">V(x^2+1)</span> en <span class="math">\mathbb R</span> y en <span class="math">\mathbb C</span>?</summary><p>Vacío en <span class="math">\mathbb R</span>; <span class="math">\{i,-i\}</span> en <span class="math">\mathbb C</span>.</p></details><details><summary>¿Para qué sirve el polinomio <span class="math">S(f,g)</span> y qué dice el criterio de Buchberger?</summary><p>Cancela los términos principales de <span class="math">f</span> y <span class="math">g</span>; <span class="math">G</span> es base de Gröbner si y solo si todos los <span class="math">S(g,g')</span> se reducen a <span class="math">0</span> entre <span class="math">G</span>.</p></details><details><summary>¿Qué propiedad de la base de Gröbner en lex permite resolver un sistema por sustitución hacia atrás?</summary><p>Que <span class="math">G\cap K[x_{k+1},\dots,x_n]</span> genera el ideal de eliminación: hay un polinomio solo en la última variable, otro en las dos últimas, etc.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se demuestra el Nullstellensatz de Hilbert, y por qué falla sobre <span class="math">\mathbb R</span>?<small>Pista: busca «Zariski lemma proof Nullstellensatz» y «Rabinowitsch trick».</small></li><li>¿Qué son los algoritmos F4 y F5 y por qué calculan bases de Gröbner mucho más rápido que Buchberger?<small>Pista: busca «Faugère F4 F5 algorithm Gröbner basis linear algebra».</small></li><li>¿Qué es el algoritmo FGLM y por qué conviene calcular en grevlex y convertir a lex?<small>Pista: busca «FGLM change of ordering Gröbner».</small></li><li>¿Qué es el polinomio de Hilbert de un ideal y qué dice de la dimensión de una variedad?<small>Pista: busca «Hilbert function Hilbert polynomial dimension of variety».</small></li><li>¿Qué dice exactamente el teorema de Bézout sobre dos curvas planas de grados <span class="math">d</span> y <span class="math">e</span>, y por qué hay que contar puntos en el infinito y multiplicidades para que den <span class="math">de</span>?<small>Pista: busca «Bézout theorem plane curves intersection multiplicity projective».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Gr%C3%B6bner_basis" target="_blank" rel="noopener">Gröbner basis <small>definición, el algoritmo de Buchberger y la complejidad, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Hilbert%27s_basis_theorem" target="_blank" rel="noopener">Hilbert's basis theorem <small>enunciado y demostraciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Hilbert%27s_Nullstellensatz" target="_blank" rel="noopener">Hilbert's Nullstellensatz <small>el diccionario entre ideales y variedades, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/polys/reference.html#sympy.polys.polytools.groebner" target="_blank" rel="noopener"><code>sympy.groebner</code> <small>la función de la práctica, en inglés</small></a><a class="vid" href="https://www.singular.uni-kl.de/" target="_blank" rel="noopener">Singular <small>sistema de álgebra computacional para bases de Gröbner, en inglés</small></a><a class="vid" href="https://macaulay2.com/" target="_blank" rel="noopener">Macaulay2 <small>otro sistema de código abierto para álgebra conmutativa y geometría algebraica, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  const VARS=['x','y','z'];
+  const PRE=[
+    ['Tres órdenes, tres términos principales','3x^2+2xyz-y^3+z^2'],
+    ['Con dos variables grlex y grevlex coinciden','x^3+x^2y+xy^2+y^3+x'],
+    ['Solo grevlex cambia','x^2z+xy^2+y^3+z^3'],
+    ['Un grado alto en una sola variable','x^2y+y^4+xz^2+z^5'],
+    ['Seis términos de grado 2','xy+x^2+y^2+xz+yz+z^2']
+  ];
+  const sel=$('#aa10b-pre');PRE.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];sel.appendChild(o);});
+  const cmpLex=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;};
+  const tot=a=>a.reduce((s,x)=>s+x,0);
+  const ORD=[
+    ['lex',(a,b)=>cmpLex(a,b)],
+    ['grlex',(a,b)=>tot(a)-tot(b)||cmpLex(a,b)],
+    ['grevlex',(a,b)=>{const d=tot(a)-tot(b);if(d)return d;for(let i=a.length-1;i>=0;i--)if(a[i]!==b[i])return b[i]-a[i];return 0;}]
+  ];
+  const COL=['--accent','--c-apl','--good','--warm','--c-fis','--c-red','--c-tra','--c-enl'];
+  const S={P:null,err:'',orden:[]};
+  const dib=canvasWidget($('#aa10b-cv'),w=>w<520?0.8:0.4,(ctx,w,h)=>{
+    if(!S.P||!S.orden.length)return;
+    const n=S.P.length,x0=76,x1=w-26,ys=[h*0.18,h*0.5,h*0.82];
+    const px=r=>n===1?(x0+x1)/2:x0+(x1-x0)*r/(n-1);
+    ctx.font='700 12px '+tok('--f-display');ctx.textAlign='right';ctx.textBaseline='middle';
+    ORD.forEach((o,k)=>{ctx.fillStyle=tok('--muted');ctx.fillText(o[0],x0-14,ys[k]);ctx.strokeStyle=tok('--line');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x0-6,ys[k]);ctx.lineTo(x1+8,ys[k]);ctx.stroke();});
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-body');ctx.textAlign='left';ctx.fillText('menor',x0-6,h-6);ctx.textAlign='right';ctx.fillText('mayor',x1+8,h-6);
+    const pos=S.orden.map(l=>{const m=new Map();l.forEach((t,r)=>m.set(t,r));return m;});
+    S.P.forEach((t,i)=>{
+      ctx.strokeStyle=tok(COL[i%COL.length]);ctx.lineWidth=2;ctx.setLineDash([]);
+      for(let k=0;k<2;k++){ctx.beginPath();ctx.moveTo(px(pos[k].get(t)),ys[k]);ctx.lineTo(px(pos[k+1].get(t)),ys[k+1]);ctx.stroke();}
+    });
+    S.P.forEach((t,i)=>{
+      for(let k=0;k<3;k++){const r=pos[k].get(t),top=r===n-1;dot(ctx,px(r),ys[k],tok(COL[i%COL.length]),top?8:6);
+        if(top){ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.beginPath();ctx.arc(px(r),ys[k],11,0,7);ctx.stroke();}}
+    });
+  });
+  const tstr=t=>{const m=monoStr(t.e,VARS),a=t.c.sg()<0?t.c.neg():t.c;return (t.c.sg()<0?'−':'')+((a.one()&&m)?'':a.s())+m;};
+  function leer(){
+    const tb=$('#aa10b-tb'),out=$('#aa10b-out');
+    if(S.err){tb.innerHTML='';out.innerHTML='<span class="warn">'+S.err+'</span>';dib();return;}
+    S.orden=ORD.map(o=>S.P.slice().sort((a,b)=>o[1](a.e,b.e)));// de menor a mayor
+    tb.innerHTML=ORD.map((o,k)=>'<div class="aa10b-col"><h4>'+o[0]+' (de mayor a menor)</h4>'+S.orden[k].slice().reverse().map((t,r)=>{const i=S.P.indexOf(t);return '<div class="aa10b-it'+(r===0?' aa10b-tp':'')+'"><i style="background:var('+COL[i%COL.length]+')"></i>'+tstr(t)+(r===0?'<small>TP</small>':'')+'</div>';}).join('')+'</div>').join('');
+    const tps=S.orden.map(l=>l[l.length-1]),L=[];
+    L.push('<span class="big">TP en lex: '+tstr(tps[0])+';  en grlex: '+tstr(tps[1])+';  en grevlex: '+tstr(tps[2])+'</span>');
+    const distintos=new Set(tps.map(t=>t.e.join(','))).size;
+    L.push('<span class="'+(distintos>1?'ok':'warn')+'">'+(distintos===3?'Los tres órdenes dan un término principal distinto.':distintos===2?'Dos de los órdenes coinciden en el término principal y el tercero no.':'Los tres órdenes coinciden en el término principal de este polinomio.')+'</span>');
+    const e=S.P.every(t=>t.e[2]===0);
+    if(e)L.push('<span>Aquí z no aparece: con solo dos variables grlex y grevlex siempre dan el mismo orden.</span>');
+    L.push('<span>lex compara exponente a exponente (x primero); grlex mira primero el grado total y desempata como lex; grevlex mira primero el grado total y desempata dando la ventaja al monomio con menos de la última variable.</span>');
+    out.innerHTML=L.join('');dib();
+  }
+  function recalcular(){S.err='';try{S.P=parsePoly($('#aa10b-f').value,VARS);if(!S.P.length)throw new Error('El polinomio es cero: no tiene término principal.');if(S.P.length>8)throw new Error('Usa como máximo 8 términos.');}catch(e){S.err=e.message;}leer();}
+  sel.addEventListener('change',()=>{$('#aa10b-f').value=PRE[+sel.value][1];recalcular();});
+  $('#aa10b-f').addEventListener('input',recalcular);
+  recalcular();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  const VARS=['x','y'];
+  const lexc=(a,b)=>a[0]-b[0]||a[1]-b[1];
+  const sortP=P=>P.slice().sort((p,q)=>lexc(q.e,p.e));
+  const addP=(P,Q)=>{const m=new Map();[...P,...Q].forEach(t=>{const k=t.e.join(',');if(m.has(k))m.get(k).c=m.get(k).c.add(t.c);else m.set(k,{e:t.e.slice(),c:t.c});});return sortP([...m.values()].filter(t=>!t.c.z()));};
+  const mulM=(P,e,c)=>P.map(t=>({e:[t.e[0]+e[0],t.e[1]+e[1]],c:t.c.mul(c)}));
+  /* división entre un solo polinomio g (lex, x > y): devuelve cociente y resto */
+  function dividir(f,g){
+    g=sortP(g);let p=sortP(f),q=[],r=[],n=0;
+    while(p.length&&n++<500){const tp=p[0],tg=g[0];
+      if(tp.e[0]>=tg.e[0]&&tp.e[1]>=tg.e[1]){const e=[tp.e[0]-tg.e[0],tp.e[1]-tg.e[1]],c=tp.c.div(tg.c);q=addP(q,[{e,c}]);p=addP(p,mulM(g,e,c.neg()));}
+      else{r=addP(r,[tp]);p=p.slice(1);}}
+    return {q,r};
+  }
+  const PRE=[['x',' x'],['y','y'],['x+y','x+y'],['x^2+y','x^2+y'],['x*y','x*y'],['x+y+1','x+y+1'],['Una constante','3'],['x+y^2','x+y^2']];
+  const sel=$('#aa10c-pre');PRE.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];sel.appendChild(o);});
+  const S={g:null,err:'',res:null};
+  const N=7;
+  const dib=canvasWidget($('#aa10c-cv'),w=>w<520?1.0:0.52,(ctx,w,h)=>{
+    if(!S.g)return;
+    const m=34,sp=Math.min(44,(w-2*m-14)/(N-1),(h-2*m)/(N-1)),ox=(w-(N-1)*sp)/2+8,oy=h-m,rr=Math.min(13,sp*.3);
+    const tg=S.g.length?sortP(S.g)[0].e:null;
+    ctx.font='11px '+tok('--f-mono');ctx.textBaseline='middle';
+    for(let a=0;a<N;a++){ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(a?'x'+supn(a):'1',ox+a*sp,oy+22);}
+    for(let b=1;b<N;b++){ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText('y'+supn(b),ox-rr-7,oy-b*sp);}
+    for(let a=0;a<N;a++)for(let b=0;b<N;b++){
+      const X=ox+a*sp,Y=oy-b*sp,enI=a+b>0,cub=tg&&a>=tg[0]&&b>=tg[1];
+      ctx.beginPath();ctx.arc(X,Y,rr,0,7);
+      if(cub){ctx.fillStyle=tok('--c-apl');ctx.fill();}
+      else{ctx.fillStyle=tok('--card');ctx.fill();}
+      ctx.strokeStyle=enI?(cub?tok('--c-apl'):tok('--warm')):tok('--muted');ctx.lineWidth=enI&&!cub?2.4:1.4;ctx.stroke();
+      if(!enI&&cub){ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(X,Y,rr+4,0,7);ctx.stroke();}
+    }
+    const mk=(a,b,txt,ok)=>{const X=ox+a*sp,Y=oy-b*sp;ctx.font='700 13px '+tok('--f-display');ctx.fillStyle=ok?tok('--good'):tok('--warm');ctx.textAlign='right';ctx.fillText(txt+(ok?' ✓':' ✗'),ox-sp*(b===1?1.2:.6),Y);};
+    if(S.res){mk(1,0,'x',S.res.xs);mk(0,1,'y',S.res.ys);}
+  });
+  function leer(){
+    const out=$('#aa10c-out');
+    if(S.err){out.innerHTML='<span class="warn">'+S.err+'</span>';S.res=null;dib();return;}
+    const g=S.g,L=[];
+    if(!g.length){out.innerHTML='<span class="warn">g = 0 genera el ideal 0, que no contiene a x.</span>';S.res=null;dib();return;}
+    const X=[{e:[1,0],c:new Fr(1n)}],Y=[{e:[0,1],c:new Fr(1n)}];
+    const dx=dividir(X,g),dy=dividir(Y,g),xs=dx.r.length===0,ys=dy.r.length===0;
+    const enI=g.every(t=>t.e[0]+t.e[1]>0);
+    S.res={xs,ys};
+    L.push('<span class="big">g = '+polyStr(sortP(g),VARS)+',   TP(g) = '+termStr(sortP(g)[0],VARS,true)+'</span>');
+    L.push('<span>x ÷ g: cociente '+polyStr(dx.q,VARS)+', resto '+polyStr(dx.r,VARS)+'. '+(xs?'<b>x es múltiplo de g.</b>':'<b>x no es múltiplo de g.</b>')+'</span>');
+    L.push('<span>y ÷ g: cociente '+polyStr(dy.q,VARS)+', resto '+polyStr(dy.r,VARS)+'. '+(ys?'<b>y es múltiplo de g.</b>':'<b>y no es múltiplo de g.</b>')+'</span>');
+    L.push('<span>¿g está en (x, y)? '+(enI?'Sí: su término constante es 0.':'No: su término constante no es 0, y los elementos de (x, y) se anulan en el origen.')+'</span>');
+    if(!enI)L.push('<span class="warn">(g) ≠ (x, y): g mismo está en (g) pero no en (x, y).</span>');
+    else if(!xs||!ys)L.push('<span class="warn">(g) ≠ (x, y): '+(!xs&&!ys?'ni x ni y son múltiplos de g':!xs?'x está en (x, y) pero no en (g)':'y está en (x, y) pero no en (g)')+'. Un solo generador no alcanza.</span>');
+    L.push('<span>Ningún g cumple las dos cosas a la vez: eso es el teorema «(x, y) no es principal».</span>');
+    out.innerHTML=L.join('');dib();
+  }
+  function recalcular(){S.err='';try{S.g=parsePoly($('#aa10c-g').value,VARS);}catch(e){S.err=e.message;S.g=null;}leer();}
+  sel.addEventListener('change',()=>{$('#aa10c-g').value=PRE[+sel.value][1].trim();recalcular();});
+  $('#aa10c-g').addEventListener('input',recalcular);
+  sel.value='2';recalcular();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  const N=8;
+  let semilla=7,rnd=mulberry32(semilla);
+  const S={modo:0,gens:[],log:[]};
+  const enI=(a,b)=>S.gens.some(g=>a>=g[0]&&b>=g[1]);
+  const cuenta=()=>{let c=0;for(let a=0;a<N;a++)for(let b=0;b<N;b++)if(enI(a,b))c++;return c;};
+  const minimales=()=>S.gens.filter((g,i)=>!S.gens.some((h,j)=>j!==i&&g[0]>=h[0]&&g[1]>=h[1]&&(g[0]>h[0]||g[1]>h[1]||j<i)));
+  const nombre=g=>{const m=(g[0]?'x'+supn(g[0]):'')+(g[1]?'y'+supn(g[1]):'');return m||'1';};
+  const dibA=canvasWidget($('#aa10d-cv'),w=>w<520?1.0:0.9,(ctx,w,h)=>{
+    const m=28,ox=m+22,sp=Math.min(40,(w-ox-m)/(N-1),(h-2*m)/(N-1)),oy=h-m,rr=Math.min(11,sp*.3);
+    ctx.font='11px '+tok('--f-mono');ctx.textBaseline='middle';
+    if(S.modo===1){
+      const k=S.gens.length;ctx.fillStyle=tok('--ink');ctx.font='600 13px '+tok('--f-body');ctx.textAlign='left';
+      ctx.fillText('Ideal I = (x₁, …, x'+(k?sub(k):'₀')+')',10,24);
+      const n=Math.min(k+1,10);
+      for(let i=0;i<n;i++){const X=18+i*Math.min(50,(w-40)/10),Y=h/2;
+        const dentro=i<k;ctx.beginPath();ctx.arc(X+14,Y,14,0,7);ctx.fillStyle=dentro?tok('--accent'):tok('--card');ctx.fill();ctx.strokeStyle=dentro?tok('--accent'):tok('--warm');ctx.lineWidth=2;ctx.stroke();
+        ctx.fillStyle=dentro?tok('--card'):tok('--warm');ctx.font='700 11px '+tok('--f-mono');ctx.textAlign='center';ctx.fillText('x'+sub(i+1),X+14,Y);}
+      ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.textAlign='left';ctx.fillText('El siguiente, x'+sub(k+1)+', todavía no está dentro: nunca se agota.',10,h-14);
+      return;}
+    for(let a=0;a<N;a++){ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(a?'x'+supn(a):'1',ox+a*sp,oy+20);}
+    for(let b=1;b<N;b++){ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText('y'+supn(b),ox-rr-6,oy-b*sp);}
+    for(let a=0;a<N;a++)for(let b=0;b<N;b++){
+      const X=ox+a*sp,Y=oy-b*sp,d=enI(a,b);
+      ctx.beginPath();ctx.arc(X,Y,rr,0,7);ctx.fillStyle=d?tok('--accent'):tok('--card');ctx.fill();ctx.strokeStyle=d?tok('--accent'):tok('--muted');ctx.lineWidth=1.3;ctx.stroke();}
+    minimales().forEach(g=>{ctx.beginPath();ctx.arc(ox+g[0]*sp,oy-g[1]*sp,rr+4,0,7);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.4;ctx.stroke();});
+  });
+  const SUB=['₀','₁','₂','₃','₄','₅','₆','₇','₈','₉'];
+  const sub=n=>String(n).split('').map(c=>SUB[+c]).join('');
+  const dibB=canvasWidget($('#aa10d-cg'),w=>w<520?0.75:0.9,(ctx,w,h)=>{
+    const m=34,x0=m+6,x1=w-12,y0=h-m,y1=14,K=Math.max(S.log.length,6);
+    const ymax=S.modo===0?N*N:Math.max(K,6);
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textBaseline='middle';
+    const Y=v=>y0-(y0-y1)*v/ymax,X=k=>x0+(x1-x0)*k/K;
+    for(let i=0;i<=4;i++){const v=ymax*i/4;ctx.beginPath();ctx.moveTo(x0,Y(v));ctx.lineTo(x1,Y(v));ctx.stroke();ctx.textAlign='right';ctx.fillText(String(Math.round(v)),x0-5,Y(v));}
+    ctx.textAlign='center';for(let k=0;k<=K;k+=Math.max(1,Math.ceil(K/8))){ctx.fillText(String(k),X(k),y0+14);}
+    ctx.textAlign='left';ctx.fillText(S.modo===0?'monomios de la ventana en I_k':'generadores',x0,y1-4+6);ctx.textAlign='right';ctx.fillText('paso k',x1,y0+26);
+    if(!S.log.length)return;
+    ctx.beginPath();S.log.forEach((e,i)=>{const px=X(i+1),py=Y(e.cnt);i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.4;ctx.stroke();
+    S.log.forEach((e,i)=>{ctx.beginPath();ctx.arc(X(i+1),Y(e.cnt),e.crece?5:4,0,7);ctx.fillStyle=e.crece?tok('--accent'):tok('--card');ctx.fill();ctx.strokeStyle=e.crece?tok('--accent'):tok('--good');ctx.lineWidth=2;ctx.stroke();});
+  });
+  function agregar(g){
+    if(S.modo===1){S.gens.push([S.gens.length+1,0]);S.log.push({t:'x'+sub(S.gens.length)+' no estaba en el ideal: el ideal crece.',crece:true,cnt:S.gens.length});return;}
+    const ya=enI(g[0],g[1]);const antes=cuenta();S.gens.push(g);
+    S.log.push({t:'Se agrega '+nombre(g)+': '+(ya?'ya estaba en el ideal, no cambia.':'no estaba, el ideal crece ('+antes+' → '+cuenta()+' monomios en la ventana).'),crece:!ya,cnt:cuenta()});
+  }
+  function leer(){
+    const L=[],k=S.log.length,cr=S.log.filter(e=>e.crece).length;
+    if(S.modo===1){
+      L.push('<span class="big">Infinitas variables: tras '+k+' paso'+(k===1?'':'s')+', el ideal creció '+cr+' '+(cr===1?'vez':'veces')+' (todas).</span>');
+      L.push('<span class="warn">(x₁) ⊊ (x₁, x₂) ⊊ (x₁, x₂, x₃) ⊊ … nunca se detiene: este anillo no es noetheriano. Con un número finito de variables, sí.</span>');
+    }else{
+      L.push('<span class="big">Ideal actual: '+(S.gens.length?'('+minimales().sort((p,q)=>p[0]-q[0]).map(nombre).join(', ')+')':'(0)')+'  ·  '+k+' paso'+(k===1?'':'s')+', creció '+cr+' '+(cr===1?'vez':'veces')+'</span>');
+      const u=S.log.length?S.log[S.log.length-1]:null;
+      if(u)L.push('<span class="'+(u.crece?'ok':'warn')+'">Último paso: '+u.t+'</span>');
+      L.push('<span>Semilla del azar: '+semilla+' (el botón «Otra semilla» la cambia y reinicia).</span>');
+      L.push('<span>Una escalera en la red de exponentes tiene siempre un número finito de esquinas (Dickson): por mucho que se agregue, después de un número finito de crecimientos todo lo nuevo ya estaba dentro.</span>');
+    }
+    $('#aa10d-out').innerHTML=L.join('');
+    $('#aa10d-reg').innerHTML=S.log.length?S.log.map((e,i)=>'<span>'+(i+1)+'. '+e.t+'</span>').join(''):'<span>Todavía no hay pasos.</span>';
+    $('#aa10d-a-o').textContent=$('#aa10d-a').value;$('#aa10d-b-o').textContent=$('#aa10d-b').value;
+    $('#aa10d-ctl').style.display=S.modo===1?'none':'';
+    $('#aa10d-add').textContent=S.modo===1?'Agregar la variable siguiente':'Agregar el generador x^a·y^b';
+    ['r1','r8','otra'].forEach(i=>$('#aa10d-'+i).style.display=S.modo===1?'none':'');
+    dibA();dibB();
+  }
+  $('#aa10d-add').addEventListener('click',()=>{agregar([+$('#aa10d-a').value,+$('#aa10d-b').value]);leer();});
+  const alAzar=n=>{for(let i=0;i<n;i++){const g=[Math.floor(rnd()*N),Math.floor(rnd()*N)];if(g[0]+g[1]===0){i--;continue;}agregar(g);}leer();};
+  $('#aa10d-r1').addEventListener('click',()=>alAzar(1));
+  $('#aa10d-r8').addEventListener('click',()=>alAzar(8));
+  $('#aa10d-otra').addEventListener('click',()=>{semilla=(semilla*7+13)%1000;rnd=mulberry32(semilla);S.gens=[];S.log=[];leer();});
+  $('#aa10d-reset').addEventListener('click',()=>{S.gens=[];S.log=[];leer();});
+  $('#aa10d-modo').addEventListener('change',e=>{S.modo=+e.target.value;S.gens=[];S.log=[];leer();});
+  ['a','b'].forEach(k=>$('#aa10d-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  /* curva de nivel fn(x,y)=0 por cuadrados (marching squares) dentro del marco F */
+  function contour(ctx,F,fn,color,lw,dash){
+    const st=5,{p,pw,ph}=F,nx=Math.ceil(pw/st),ny=Math.ceil(ph/st);
+    const V=[];for(let j=0;j<=ny;j++){const row=new Float64Array(nx+1);for(let i=0;i<=nx;i++)row[i]=fn(F.IX(p.l+i*st),F.IY(p.t+j*st));V.push(row);}
+    ctx.save();F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();
+    const cr=(x0,y0,v0,x1,y1,v1)=>{if(!(isFinite(v0)&&isFinite(v1)))return null;if((v0>0)===(v1>0))return null;const t=v0/(v0-v1);return [x0+(x1-x0)*t,y0+(y1-y0)*t];};
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const x0=p.l+i*st,y0=p.t+j*st,x1=x0+st,y1=y0+st,a=V[j][i],b=V[j][i+1],c=V[j+1][i+1],d=V[j+1][i];
+      const E=[cr(x0,y0,a,x1,y0,b),cr(x1,y0,b,x1,y1,c),cr(x0,y1,d,x1,y1,c),cr(x0,y0,a,x0,y1,d)];
+      const P=E.filter(Boolean);
+      if(P.length===2){ctx.moveTo(P[0][0],P[0][1]);ctx.lineTo(P[1][0],P[1][1]);}
+      else if(P.length===4){const ce=fn(F.IX((x0+x1)/2),F.IY((y0+y1)/2));
+        if((ce>0)===(a>0)){ctx.moveTo(E[0][0],E[0][1]);ctx.lineTo(E[3][0],E[3][1]);ctx.moveTo(E[2][0],E[2][1]);ctx.lineTo(E[1][0],E[1][1]);}
+        else{ctx.moveTo(E[0][0],E[0][1]);ctx.lineTo(E[1][0],E[1][1]);ctx.moveTo(E[2][0],E[2][1]);ctx.lineTo(E[3][0],E[3][1]);}}
+    }
+    ctx.stroke();ctx.restore();ctx.setLineDash([]);
+  }
+  const dPoly=(P,k)=>P.filter(t=>t.e[k]>0).map(t=>{const e=t.e.slice();e[k]--;return {e,c:t.c.mul(new Fr(BigInt(t.e[k])))};});
+  /* intersección numérica de dos curvas planas: puntos de partida en una malla y Levenberg–Marquardt */
+  function cortes(f,g){
+    const vars=['x','y'],fx=dPoly(f,0),fy=dPoly(f,1),gx=dPoly(g,0),gy=dPoly(g,1);
+    const R=8,N=200,h=2*R/N,out=[];
+    const fv=(x,y)=>evalF(f,vars,[x,y]),gv=(x,y)=>evalF(g,vars,[x,y]);
+    const A=[],B=[];for(let j=0;j<=N;j++){const ra=new Float64Array(N+1),rb=new Float64Array(N+1);for(let i=0;i<=N;i++){ra[i]=fv(-R+i*h,-R+j*h);rb[i]=gv(-R+i*h,-R+j*h);}A.push(ra);B.push(rb);}
+    const mixto=(M,i,j)=>{const a=M[j][i]>0,b=M[j][i+1]>0,c=M[j+1][i]>0,d=M[j+1][i+1]>0;return !(a===b&&b===c&&c===d);};
+    let starts=0;
+    for(let j=0;j<N&&starts<3000;j++)for(let i=0;i<N&&starts<3000;i++){
+      if(!mixto(A,i,j)||!mixto(B,i,j))continue;starts++;
+      let x=-R+(i+.5)*h,y=-R+(j+.5)*h,lam=1e-3,r=1e9;
+      for(let it=0;it<90;it++){
+        const f0=fv(x,y),g0=gv(x,y);r=f0*f0+g0*g0;if(r<1e-26)break;
+        const a1=evalF(fx,vars,[x,y]),a2=evalF(fy,vars,[x,y]),b1=evalF(gx,vars,[x,y]),b2=evalF(gy,vars,[x,y]);
+        const a=a1*a1+b1*b1+lam,b=a1*a2+b1*b2,d=a2*a2+b2*b2+lam,e1=-(a1*f0+b1*g0),e2=-(a2*f0+b2*g0),det=a*d-b*b;
+        if(!isFinite(det)||det===0)break;
+        const dx=(e1*d-b*e2)/det,dy=(a*e2-b*e1)/det,nx=x+dx,ny=y+dy,f1=fv(nx,ny),g1=gv(nx,ny),r2=f1*f1+g1*g1;
+        if(r2<r){x=nx;y=ny;lam=Math.max(lam/3,1e-12);r=r2;}else lam*=4;
+      }
+      if(r<1e-13&&Math.abs(x)<R+1&&Math.abs(y)<R+1&&!out.some(q=>Math.hypot(q.x-x,q.y-y)<2e-3)){
+        const jac=evalF(fx,vars,[x,y])*evalF(gy,vars,[x,y])-evalF(fy,vars,[x,y])*evalF(gx,vars,[x,y]);
+        out.push({x,y,tang:Math.abs(jac)<1e-3});}
+    }
+    out.sort((p,q)=>p.x-q.x||p.y-q.y);
+    if(out.length>16)return {pts:[],muchos:true};
+    return {pts:out,muchos:starts>=3000};
+  }
+
+  const VARS=['x','y'];
+  const PRE=[
+    ['La circunferencia y la parábola','x^2+y^2-1','y-x^2','Dos puntos reales, (±0,786; 0,618). Los otros dos puntos de intersección tienen y = −1,618 y x imaginaria pura.'],
+    ['Una circunferencia y una recta','x^2+y^2-1','x+y-1','Dos puntos: (1, 0) y (0, 1).'],
+    ['Una recta tangente','x^2+y^2-1','x-1','Un solo punto, (1, 0), con multiplicidad 2: la recta es tangente.'],
+    ['Hipérbola y circunferencia','x*y-1','x^2+y^2-4','Cuatro puntos reales, simétricos respecto de y = x y de y = −x.'],
+    ['Los ejes y la circunferencia','x*y','x^2+y^2-1','Cuatro puntos: (±1, 0) y (0, ±1). V(xy) es la unión de los dos ejes.'],
+    ['Circunferencias concéntricas','x^2+y^2-1','x^2+y^2-4','V(f, g) es vacío, aun en C: f − g = 3 está en el ideal, así que 1 ∈ (f, g).'],
+    ['Sin puntos reales, con complejos','x^2+y^2+1','y','No hay puntos reales: x² = −1 obliga a x = ±i. V(f, g) tiene dos puntos en C².']
+  ];
+  const sel=$('#aa10a-pre');PRE.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];sel.appendChild(o);});
+  const S={f:null,g:null,err:'',nota:PRE[0][3],R:null,t:1,fam:false};
+  const num3=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const dib=canvasWidget($('#aa10a-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    if(!S.f||!S.g)return;
+    const F=frame(ctx,w,h,{x0:-3.5,x1:3.5,equal:true,etiqueta:coma});
+    contour(ctx,F,(x,y)=>evalF(S.f,VARS,[x,y]),tok('--accent'),2.6);
+    contour(ctx,F,(x,y)=>evalF(S.g,VARS,[x,y]),tok('--c-apl'),2.6);
+    if(S.fam)contour(ctx,F,(x,y)=>evalF(S.f,VARS,[x,y])+S.t*evalF(S.g,VARS,[x,y]),tok('--warm'),1.6,[6,4]);
+    if(S.R)S.R.pts.forEach(q=>{if(q.x>=F.x0&&q.x<=F.x1&&q.y>=F.y0&&q.y<=F.y1){dot(ctx,F.X(q.x),F.Y(q.y),tok('--good'),7);ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(F.X(q.x),F.Y(q.y),7,0,7);ctx.stroke();}});
+  });
+  const deg=P=>P.reduce((m,t)=>Math.max(m,t.e[0]+t.e[1]),0);
+  function leer(){
+    const L=[];
+    if(S.err){$('#aa10a-out').innerHTML='<span class="warn">'+S.err+'</span>';dib();return;}
+    const d1=deg(S.f),d2=deg(S.g);
+    L.push('<span class="big">f = '+polyStr(S.f,VARS)+',   g = '+polyStr(S.g,VARS)+'</span>');
+    const R=S.R,n=R.pts.length;
+    if(R.muchos)L.push('<span class="warn">Hay demasiados puntos de partida: f y g tal vez comparten una curva, y entonces V(f, g) es infinito.</span>');
+    else if(n===0)L.push('<span class="warn">V(f, g) no tiene puntos reales (en la ventana de búsqueda, de −8 a 8).</span>');
+    else L.push('<span class="ok">V(f, g) tiene '+n+' punto'+(n>1?'s':'')+' real'+(n>1?'es':'')+': '+R.pts.map(q=>'('+num3(q.x)+'; '+num3(q.y)+')'+(q.tang?' (tangencia)':'')).join(',  ')+'.</span>');
+    L.push('<span>Grados '+d1+' y '+d2+': dos curvas sin componente común se cortan en a lo sumo '+(d1*d2)+' puntos. Los que faltan hasta ese número son complejos, están en el infinito o son múltiples.</span>');
+    if(!R.muchos&&n>0){
+      const tt=S.t;let mx=0;R.pts.forEach(q=>{mx=Math.max(mx,Math.abs(evalF(S.f,VARS,[q.x,q.y])+tt*evalF(S.g,VARS,[q.x,q.y])));});
+      L.push('<span>Comprobación: (f + t·g) vale '+(mx<1e-6?'0':num3(mx))+' en todos esos puntos para t = '+num3(tt)+': pertenece al mismo ideal (f, g) y comparte sus ceros.</span>');}
+    if(S.nota)L.push('<span class="ok">'+S.nota+'</span>');
+    $('#aa10a-out').innerHTML=L.join('');
+    $('#aa10a-t-o').textContent=num3(S.t);
+    dib();
+  }
+  function recalcular(){
+    S.err='';
+    try{S.f=parsePoly($('#aa10a-f').value,VARS);S.g=parsePoly($('#aa10a-g').value,VARS);S.R=cortes(S.f,S.g);}
+    catch(e){S.err=e.message;}
+    leer();
+  }
+  sel.addEventListener('change',()=>{const p=PRE[+sel.value];$('#aa10a-f').value=p[1];$('#aa10a-g').value=p[2];S.nota=p[3];recalcular();});
+  ['f','g'].forEach(k=>$('#aa10a-'+k).addEventListener('input',()=>{S.nota='';recalcular();}));
+  $('#aa10a-fam').addEventListener('change',e=>{S.fam=e.target.checked;leer();});
+  $('#aa10a-t').addEventListener('input',e=>{S.t=parseFloat(e.target.value);leer();});
+  recalcular();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d;}const g=mg(n,d)||1n;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0n;}
+    one(){return this.n===1n&&this.d===1n;}
+    sg(){return this.n<0n?-1:this.n>0n?1:0;}
+    v(){return Number(this.n)/Number(this.d);}
+    s(){const t=this.d===1n?String(this.n<0n?-this.n:this.n):(this.n<0n?-this.n:this.n)+'/'+this.d;return (this.n<0n?'−':'')+t;}}
+  const frDec=str=>{str=str.replace(',','.');const q=str.split('.');if(q.length===1)return new Fr(BigInt(q[0]));return new Fr(BigInt(q[0]+q[1]),10n**BigInt(q[1].length));};
+  const SUPD=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const supn=n=>n===1?'':String(n).split('').map(c=>SUPD[+c]).join('');
+  /* polinomio: lista de {e:[exponentes], c:Fr}; se combinan los términos semejantes */
+  function parsePoly(src,vars){
+    let s=String(src).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·]/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+    if(!s)throw new Error('Escribe un polinomio.');
+    const ts=s.match(/[+-]?[^+-]+/g);
+    if(!ts||ts.join('')!==s)throw new Error('No entendí «'+src+'».');
+    const mp=new Map();
+    for(const t of ts){
+      const m=t.match(/^([+-]?)(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?)?((?:[A-Za-z](?:\^\d+)?)*)$/);
+      if(!m)throw new Error('No entendí el término «'+t+'».');
+      let c=new Fr(1n);
+      if(m[2]){const q=m[2].split('/');c=frDec(q[0]);if(q[1])c=c.div(frDec(q[1]));}
+      if(m[1]==='-')c=c.neg();
+      const e=vars.map(()=>0);
+      const re=/([A-Za-z])(?:\^(\d+))?/g;let mm;
+      while((mm=re.exec(m[3]))){const k=vars.indexOf(mm[1]);if(k<0)throw new Error('La variable «'+mm[1]+'» no está permitida: usa '+vars.join(', ')+'.');const p=mm[2]?+mm[2]:1;if(p>12)throw new Error('Exponente demasiado grande (máximo 12).');e[k]+=p;}
+      const key=e.join(',');
+      if(mp.has(key))mp.get(key).c=mp.get(key).c.add(c);else mp.set(key,{e,c});
+    }
+    return [...mp.values()].filter(t=>!t.c.z());
+  }
+  const monoStr=(e,vars)=>{let s='';e.forEach((p,i)=>{if(p>0)s+=vars[i]+supn(p);});return s;};
+  const termStr=(t,vars,first)=>{const m=monoStr(t.e,vars);const neg=t.c.sg()<0;const a=neg?t.c.neg():t.c;let cs=a.one()&&m?'':(a.d!==1n&&m?'('+a.s()+')':a.s());return (neg?(first?'−':' − '):(first?'':' + '))+cs+m;};
+  const polyStr=(P,vars)=>P.length?P.map((t,i)=>termStr(t,vars,i===0)).join(''):'0';
+  const evalF=(P,vars,pt)=>{let s=0;for(const t of P){let m=t.c.v();for(let i=0;i<vars.length;i++)m*=Math.pow(pt[i],t.e[i]);s+=m;}return s;};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  /* curva de nivel fn(x,y)=0 por cuadrados (marching squares) dentro del marco F */
+  function contour(ctx,F,fn,color,lw,dash){
+    const st=5,{p,pw,ph}=F,nx=Math.ceil(pw/st),ny=Math.ceil(ph/st);
+    const V=[];for(let j=0;j<=ny;j++){const row=new Float64Array(nx+1);for(let i=0;i<=nx;i++)row[i]=fn(F.IX(p.l+i*st),F.IY(p.t+j*st));V.push(row);}
+    ctx.save();F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();
+    const cr=(x0,y0,v0,x1,y1,v1)=>{if(!(isFinite(v0)&&isFinite(v1)))return null;if((v0>0)===(v1>0))return null;const t=v0/(v0-v1);return [x0+(x1-x0)*t,y0+(y1-y0)*t];};
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const x0=p.l+i*st,y0=p.t+j*st,x1=x0+st,y1=y0+st,a=V[j][i],b=V[j][i+1],c=V[j+1][i+1],d=V[j+1][i];
+      const E=[cr(x0,y0,a,x1,y0,b),cr(x1,y0,b,x1,y1,c),cr(x0,y1,d,x1,y1,c),cr(x0,y0,a,x0,y1,d)];
+      const P=E.filter(Boolean);
+      if(P.length===2){ctx.moveTo(P[0][0],P[0][1]);ctx.lineTo(P[1][0],P[1][1]);}
+      else if(P.length===4){const ce=fn(F.IX((x0+x1)/2),F.IY((y0+y1)/2));
+        if((ce>0)===(a>0)){ctx.moveTo(E[0][0],E[0][1]);ctx.lineTo(E[3][0],E[3][1]);ctx.moveTo(E[2][0],E[2][1]);ctx.lineTo(E[1][0],E[1][1]);}
+        else{ctx.moveTo(E[0][0],E[0][1]);ctx.lineTo(E[1][0],E[1][1]);ctx.moveTo(E[2][0],E[2][1]);ctx.lineTo(E[3][0],E[3][1]);}}
+    }
+    ctx.stroke();ctx.restore();ctx.setLineDash([]);
+  }
+  const dPoly=(P,k)=>P.filter(t=>t.e[k]>0).map(t=>{const e=t.e.slice();e[k]--;return {e,c:t.c.mul(new Fr(BigInt(t.e[k])))};});
+  /* intersección numérica de dos curvas planas: puntos de partida en una malla y Levenberg–Marquardt */
+  function cortes(f,g){
+    const vars=['x','y'],fx=dPoly(f,0),fy=dPoly(f,1),gx=dPoly(g,0),gy=dPoly(g,1);
+    const R=8,N=200,h=2*R/N,out=[];
+    const fv=(x,y)=>evalF(f,vars,[x,y]),gv=(x,y)=>evalF(g,vars,[x,y]);
+    const A=[],B=[];for(let j=0;j<=N;j++){const ra=new Float64Array(N+1),rb=new Float64Array(N+1);for(let i=0;i<=N;i++){ra[i]=fv(-R+i*h,-R+j*h);rb[i]=gv(-R+i*h,-R+j*h);}A.push(ra);B.push(rb);}
+    const mixto=(M,i,j)=>{const a=M[j][i]>0,b=M[j][i+1]>0,c=M[j+1][i]>0,d=M[j+1][i+1]>0;return !(a===b&&b===c&&c===d);};
+    let starts=0;
+    for(let j=0;j<N&&starts<3000;j++)for(let i=0;i<N&&starts<3000;i++){
+      if(!mixto(A,i,j)||!mixto(B,i,j))continue;starts++;
+      let x=-R+(i+.5)*h,y=-R+(j+.5)*h,lam=1e-3,r=1e9;
+      for(let it=0;it<90;it++){
+        const f0=fv(x,y),g0=gv(x,y);r=f0*f0+g0*g0;if(r<1e-26)break;
+        const a1=evalF(fx,vars,[x,y]),a2=evalF(fy,vars,[x,y]),b1=evalF(gx,vars,[x,y]),b2=evalF(gy,vars,[x,y]);
+        const a=a1*a1+b1*b1+lam,b=a1*a2+b1*b2,d=a2*a2+b2*b2+lam,e1=-(a1*f0+b1*g0),e2=-(a2*f0+b2*g0),det=a*d-b*b;
+        if(!isFinite(det)||det===0)break;
+        const dx=(e1*d-b*e2)/det,dy=(a*e2-b*e1)/det,nx=x+dx,ny=y+dy,f1=fv(nx,ny),g1=gv(nx,ny),r2=f1*f1+g1*g1;
+        if(r2<r){x=nx;y=ny;lam=Math.max(lam/3,1e-12);r=r2;}else lam*=4;
+      }
+      if(r<1e-13&&Math.abs(x)<R+1&&Math.abs(y)<R+1&&!out.some(q=>Math.hypot(q.x-x,q.y-y)<2e-3)){
+        const jac=evalF(fx,vars,[x,y])*evalF(gy,vars,[x,y])-evalF(fy,vars,[x,y])*evalF(gx,vars,[x,y]);
+        out.push({x,y,tang:Math.abs(jac)<1e-3});}
+    }
+    out.sort((p,q)=>p.x-q.x||p.y-q.y);
+    if(out.length>16)return {pts:[],muchos:true};
+    return {pts:out,muchos:starts>=3000};
+  }
+
+  const VARS=['x','y'];
+  const PRE=[
+    ['La circunferencia y la parábola (la del capítulo)','x^2+y^2-1','y-x^2'],
+    ['Una circunferencia y una recta','x^2+y^2-1','x+y-1'],
+    ['Hipérbola y circunferencia','x*y-1','x^2+y^2-4'],
+    ['La parábola y la hipérbola xy = 1','x^2-y','x*y-1'],
+    ['Sin solución: xy = 1 y x = 0','x*y-1','x'],
+    ['La división que fallaba: xy + 1 e y² − 1','x*y+1','y^2-1'],
+    ['Una raíz doble','x^2+y^2','x-y'],
+    ['Infinitas soluciones: la misma curva','x^2+y^2-1','2x^2+2y^2-2']
+  ];
+  const sel=$('#aa10e-pre');PRE.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];sel.appendChild(o);});
+  /* polinomios en lex (x > y), ordenados de mayor a menor */
+  const lexc=(a,b)=>a[0]-b[0]||a[1]-b[1];
+  const sortP=P=>P.slice().sort((p,q)=>lexc(q.e,p.e));
+  const addP=(P,Q)=>{const m=new Map();[...P,...Q].forEach(t=>{const k=t.e.join(',');if(m.has(k))m.get(k).c=m.get(k).c.add(t.c);else m.set(k,{e:t.e.slice(),c:t.c});});return sortP([...m.values()].filter(t=>!t.c.z()));};
+  const mulM=(P,e,c)=>P.map(t=>({e:[t.e[0]+e[0],t.e[1]+e[1]],c:t.c.mul(c)}));
+  const monic=P=>P.length?mulM(P,[0,0],new Fr(1n).div(P[0].c)):P;
+  const divTP=(tp,tg)=>tp.e[0]>=tg.e[0]&&tp.e[1]>=tg.e[1];
+  function resto(f,G){let p=sortP(f),r=[],n=0;
+    while(p.length&&n++<2000){const tp=p[0];let hecho=false;
+      for(const g of G){const tg=g[0];if(divTP(tp,tg)){const e=[tp.e[0]-tg.e[0],tp.e[1]-tg.e[1]],c=tp.c.div(tg.c);p=addP(p,mulM(g,e,c.neg()));hecho=true;break;}}
+      if(!hecho){r=addP(r,[tp]);p=p.slice(1);}}
+    return r;}
+  const spol=(f,g)=>{const e=[Math.max(f[0].e[0],g[0].e[0]),Math.max(f[0].e[1],g[0].e[1])];
+    return addP(mulM(f,[e[0]-f[0].e[0],e[1]-f[0].e[1]],new Fr(1n).div(f[0].c)),mulM(g,[e[0]-g[0].e[0],e[1]-g[0].e[1]],new Fr(-1n).div(g[0].c)));};
+  const coprimos=(f,g)=>Math.min(f[0].e[0],g[0].e[0])===0&&Math.min(f[0].e[1],g[0].e[1])===0;
+  const gs=g=>polyStr(g,VARS);
+  function buchberger(F0){
+    let G=F0.map(p=>monic(sortP(p))).filter(p=>p.length);
+    const log=[{t:'Se parte de las ecuaciones, con el coeficiente principal igual a 1.',G:G.map(g=>g),nuevo:-1}];
+    let pares=[];for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++)pares.push([i,j]);
+    let it=0,corte=false;
+    while(pares.length&&it++<60){
+      const [i,j]=pares.shift(),gi=G[i],gj=G[j];
+      const tag='f'+(i+1)+', f'+(j+1);
+      if(coprimos(gi,gj)){log.push({t:'Pareja ('+tag+'): los términos principales '+termStr(gi[0],VARS,true).replace(/^1$/,'1')+' y '+termStr(gj[0],VARS,true)+' no tienen factor común, así que S se reduce a 0 sin calcularla.',G:G.slice(),nuevo:-1});continue;}
+      const S=spol(gi,gj),r=resto(S,G);
+      if(!r.length){log.push({t:'Pareja ('+tag+'): S = '+gs(S)+' se divide entre la base y deja resto 0.',G:G.slice(),nuevo:-1});}
+      else{const rm=monic(r);G.push(rm);for(let k=0;k<G.length-1;k++)pares.push([k,G.length-1]);
+        log.push({t:'Pareja ('+tag+'): S = '+gs(S)+' deja resto '+gs(r)+' ≠ 0: se agrega como f'+G.length+'.',G:G.slice(),nuevo:G.length-1});}
+      if(G.length>12||G.some(g=>g.some(t=>t.c.d>1000000000000n||t.c.n>1000000000000n))){corte=true;break;}
+    }
+    if(pares.length&&!corte)corte=true;
+    // base reducida
+    let M=G.filter((g,i)=>!G.some((h,j)=>j!==i&&divTP(g[0],h[0])&&(!(divTP(h[0],g[0]))||j<i)));
+    M=M.map(g=>monic(resto(g,M.filter(h=>h!==g))));
+    const R=sortP2(M);
+    log.push({t:corte?'Se detuvo antes de terminar (el sistema es demasiado grande para este laboratorio).':'No quedan parejas: G es una base de Gröbner. Se quitan los polinomios cuyo término principal es múltiplo de otro y se reduce el resto: queda la base reducida.',G:R,nuevo:-2,fin:true,corte});
+    return log;
+  }
+  const sortP2=L=>L.slice().sort((p,q)=>lexc(q[0].e,p[0].e));
+  /* raíces complejas de un polinomio (coeficientes complejos [re,im], de grado alto a bajo) por Durand–Kerner */
+  const cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cadd=(a,b)=>[a[0]+b[0],a[1]+b[1]],csub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+  const cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];};
+  function raices(c){
+    while(c.length>1&&Math.hypot(c[0][0],c[0][1])<1e-12)c=c.slice(1);
+    const n=c.length-1;if(n<1)return [];
+    const l=c[0],a=c.map(z=>cdiv(z,l));
+    let r=Array.from({length:n},(_,k)=>{const t=2*Math.PI*k/n+.4,m=1+Math.max(...a.slice(1).map(z=>Math.hypot(z[0],z[1])));return [m*.7*Math.cos(t),m*.7*Math.sin(t)];});
+    const ev=z=>{let s=[0,0];a.forEach(k=>{s=cadd(cmul(s,z),k);});return s;};
+    for(let it=0;it<800;it++){let mx=0;
+      for(let i=0;i<n;i++){let d=[1,0];for(let j=0;j<n;j++)if(j!==i)d=cmul(d,csub(r[i],r[j]));const dz=cdiv(ev(r[i]),d);r[i]=csub(r[i],dz);mx=Math.max(mx,Math.hypot(dz[0],dz[1]));}
+      if(mx<1e-14)break;}
+    return r.map(z=>[Math.abs(z[0])<1e-9?0:z[0],Math.abs(z[1])<1e-9?0:z[1]]);
+  }
+  const cstr=z=>{const f=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)||r===0?0:Math.abs(r)).replace('.',',');};
+    const re=Math.round(z[0]*1000)/1000,im=Math.round(z[1]*1000)/1000;
+    if(im===0)return (re<0?'−':'')+f(re);
+    if(re===0)return (im<0?'−':'')+(Math.abs(im)===1?'':f(im))+'i';
+    return (re<0?'−':'')+f(re)+(im<0?' − ':' + ')+(Math.abs(im)===1?'':f(im))+'i';};
+  /* soluciones a partir de la base reducida */
+  function resolver(R,F0){
+    if(R.length===1&&R[0].length===1&&R[0][0].e[0]===0&&R[0][0].e[1]===0)return {tipo:'vacio'};
+    const solos=R.filter(g=>g.every(t=>t.e[0]===0));
+    if(!solos.length)return {tipo:'infinito'};
+    solos.sort((p,q)=>p[0].e[1]-q[0].e[1]);const py=solos[0];
+    const dy=py[0].e[1],cy=[];for(let k=dy;k>=0;k--){const t=py.find(t=>t.e[1]===k);cy.push([t?t.c.v():0,0]);}
+    const ys=raices(cy);
+    const conX=R.filter(g=>g[0].e[0]>0);
+    const sols=[];let libre=false;
+    ys.forEach(y0=>{
+      if(!conX.length){libre=true;sols.push({x:null,y:y0});return;}
+      let cand=null;
+      for(const g of conX){const d=g[0].e[0],cx=[];for(let k=d;k>=0;k--){let s=[0,0];g.filter(t=>t.e[0]===k).forEach(t=>{let p=[t.c.v(),0];for(let i=0;i<t.e[1];i++)p=cmul(p,y0);s=cadd(s,p);});cx.push(s);}
+        if(Math.hypot(cx[0][0],cx[0][1])>1e-9){cand=raices(cx);break;}}
+      if(!cand)cand=[];
+      cand.forEach(x0=>{const ok=F0.every(f=>{let s=[0,0];f.forEach(t=>{let p=[t.c.v(),0];for(let i=0;i<t.e[0];i++)p=cmul(p,x0);for(let i=0;i<t.e[1];i++)p=cmul(p,y0);s=cadd(s,p);});return Math.hypot(s[0],s[1])<1e-6;});
+        if(ok&&!sols.some(s=>s.x&&Math.hypot(s.x[0]-x0[0],s.x[1]-x0[1])<1e-6&&Math.hypot(s.y[0]-y0[0],s.y[1]-y0[1])<1e-6))sols.push({x:x0,y:y0});});
+    });
+    return {tipo:libre?'libre':'puntos',sols,ys,py};
+  }
+  const S={F:null,err:'',log:[],k:0,res:null};
+  const dib=canvasWidget($('#aa10e-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    if(!S.F)return;
+    const F=frame(ctx,w,h,{x0:-3.5,x1:3.5,equal:true,etiqueta:coma});
+    S.F.forEach((f,i)=>contour(ctx,F,(x,y)=>evalF(f,VARS,[x,y]),tok(i?'--c-apl':'--accent'),2.6));
+    const fin=S.log.length&&S.k===S.log.length-1&&S.res;
+    if(fin&&S.res.ys){ctx.save();F.clip();ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.setLineDash([5,5]);
+      S.res.ys.filter(z=>z[1]===0).forEach(z=>{ctx.beginPath();ctx.moveTo(F.p.l,F.Y(z[0]));ctx.lineTo(F.p.l+F.pw,F.Y(z[0]));ctx.stroke();});ctx.restore();ctx.setLineDash([]);}
+    if(fin&&S.res.sols)S.res.sols.filter(s=>s.x&&s.x[1]===0&&s.y[1]===0).forEach(s=>{dot(ctx,F.X(s.x[0]),F.Y(s.y[0]),tok('--good'),7);ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(F.X(s.x[0]),F.Y(s.y[0]),7,0,7);ctx.stroke();});
+  });
+  function leer(){
+    const pa=$('#aa10e-paso'),G=$('#aa10e-G'),out=$('#aa10e-out');
+    if(S.err){pa.innerHTML='<span class="warn">'+S.err+'</span>';G.innerHTML='';out.innerHTML='';dib();return;}
+    const e=S.log[S.k],fin=S.k===S.log.length-1;
+    pa.innerHTML='<span class="big">Paso '+S.k+' de '+(S.log.length-1)+(fin?': base reducida':'')+'</span><span>'+e.t+'</span>';
+    G.innerHTML=e.G.map((g,i)=>'<code class="'+(e.nuevo===i?'aa10e-nuevo':fin?'aa10e-fin':'')+'">'+(fin?'g'+(i+1):'f'+(i+1))+' = '+gs(g)+'</code>').join('');
+    const L=[];
+    if(fin){const r=S.res;
+      if(e.corte)L.push('<span class="warn">El cálculo se interrumpió; no se resuelve el sistema.</span>');
+      else if(r.tipo==='vacio')L.push('<span class="warn">La base reducida es {1}: 1 pertenece al ideal, así que el sistema no tiene solución ni siquiera en C.</span>');
+      else if(r.tipo==='infinito')L.push('<span class="warn">Ningún polinomio de la base tiene solo la variable y: el sistema tiene infinitas soluciones (V es una curva), no una lista finita.</span>');
+      else{
+        L.push('<span class="big">El polinomio que solo tiene y: '+gs(r.py)+' = 0.</span>');
+        L.push('<span>Raíces en y: '+r.ys.map(cstr).join(';  ')+'.'+(r.tipo==='libre'?' La base no restringe x: cada y admite todo x.':' Se sustituye en el resto de la base y se resuelve para x.')+'</span>');
+        const rep=r.ys.some((z,i)=>r.ys.some((w,j)=>j>i&&Math.hypot(z[0]-w[0],z[1]-w[1])<1e-6));
+        if(rep)L.push('<span class="warn">El polinomio en y tiene una raíz repetida: la solución cuenta con multiplicidad mayor que 1 (las curvas son tangentes ahí).</span>');
+        if(r.sols.length){L.push('<div class="aa10e-scroll"><table class="aa10e-sol"><tr><th>x</th><th>y</th><th>tipo</th></tr>'+r.sols.map(s=>'<tr><td>'+(s.x?cstr(s.x):'cualquiera')+'</td><td>'+cstr(s.y)+'</td><td>'+((!s.x||s.x[1]===0)&&s.y[1]===0?'real':'compleja')+'</td></tr>').join('')+'</table></div>');
+          const nr=r.sols.filter(s=>s.x&&s.x[1]===0&&s.y[1]===0).length;
+          L.push('<span class="ok">'+r.sols.length+' '+(r.sols.length===1?'solución':'soluciones')+' distinta'+(r.sols.length===1?'':'s')+' en C², '+nr+' real'+(nr===1?'':'es')+'. Comprobadas en las ecuaciones originales.</span>');}
+      }
+    }else L.push('<span>Sigue con «Siguiente paso» hasta el final: ahí se resuelve el sistema.</span>');
+    out.innerHTML=L.join('');dib();
+  }
+  function recalcular(){
+    S.err='';S.log=[];S.k=0;S.res=null;
+    try{const f=parsePoly($('#aa10e-f').value,VARS),g=parsePoly($('#aa10e-g').value,VARS);if(!f.length||!g.length)throw new Error('Ninguna ecuación puede ser 0 = 0.');
+      S.F=[f,g];S.log=buchberger([f,g]);const ult=S.log[S.log.length-1];S.res=ult.corte?null:resolver(ult.G,S.F);}
+    catch(e){S.err=e.message;}
+    leer();
+  }
+  const ir=k=>{S.k=Math.max(0,Math.min(S.log.length-1,k));leer();};
+  $('#aa10e-sig').addEventListener('click',()=>ir(S.k+1));
+  $('#aa10e-ant').addEventListener('click',()=>ir(S.k-1));
+  $('#aa10e-todo').addEventListener('click',()=>ir(S.log.length-1));
+  $('#aa10e-ini').addEventListener('click',()=>ir(0));
+  sel.addEventListener('change',()=>{const p=PRE[+sel.value];$('#aa10e-f').value=p[1];$('#aa10e-g').value=p[2];recalcular();});
+  ['f','g'].forEach(k=>$('#aa10e-'+k).addEventListener('input',recalcular));
+  recalcular();
+})();
+</script>
+</body>
+</html>

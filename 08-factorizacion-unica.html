@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factorización única · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="factorizacion-unica">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 14</span><h1>Dominios euclídeos, de ideales principales y de factorización única</h1><p class="lede">En los enteros, todo número se rompe en primos de una sola manera: 12 es 2·2·3 y nada más. Parece una ley de la naturaleza, y no lo es. Basta cambiar los números por a + b√−5 para que 6 se rompa de dos maneras distintas, sin que ninguna sea un error. Este capítulo busca qué tiene Z que lo protege: la división con resto, que da ideales con un solo generador, que a su vez da factorización única. Y muestra el anillo donde la cadena se corta.</p><p class="descargas"><a href="08-factorizacion-unica.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Elementos irreducibles y primos</h2><div class="prose"><p>En <span class="math">\mathbb Z</span> se usa la palabra «primo» para dos ideas que parecen la misma. Un número que <b>no se puede romper</b> (7 no es producto de dos números más chicos) y un número que, <b>si divide a un producto, divide a uno de los factores</b> (si 7 divide a <span class="math">a\cdot b</span>, divide a <span class="math">a</span> o a <span class="math">b</span>). En <span class="math">\mathbb Z</span> coinciden, y por eso nadie las distingue. En otros anillos se separan, y todo el capítulo gira en torno a esa separación. Trabajamos en un dominio de integridad <span class="math">D</span> (<a class="ref" href="06-anillos-e-ideales.html#c06-clases">Definición 6.3</a>), con sus unidades <span class="math">D^\times</span> (<a class="ref" href="06-anillos-e-ideales.html#c06-divisor-cero">Definición 6.4</a>).</p></div><div class="enunciado enunciado-definicion" id="c08-irreducible-primo"><p class="enunciado-t"><b>Definición 8.1</b> <span class="nombre">(asociados, irreducible y primo)</span></p><p>Dos elementos <span class="math">a,b\in D</span> son <b>asociados</b> (<i>associates</i>), <span class="math">a\sim b</span>, si <span class="math">a=ub</span> con <span class="math">u</span> una unidad. Un elemento <span class="math">p\ne0</span> que no es unidad es:</p><ul><li><b>irreducible</b> (<i>irreducible element</i>) si <span class="math">p=ab</span> obliga a que <span class="math">a</span> o <span class="math">b</span> sea una unidad;</li><li><b>primo</b> (<i>prime element</i>) si <span class="math">p\mid ab</span> obliga a que <span class="math">p\mid a</span> o <span class="math">p\mid b</span>.</li></ul></div><div class="prose"><p>En <span class="math">\mathbb Z</span> las unidades son <span class="math">\pm1</span> y los asociados de <span class="math">n</span> son <span class="math">n</span> y <span class="math">-n</span>: por eso <span class="math">-3</span> también es primo. Un número como 6 no es irreducible (<span class="math">6=2\cdot3</span> con ningún factor unidad) y tampoco primo (<span class="math">6\mid 2\cdot 3</span> pero <span class="math">6\nmid2</span> y <span class="math">6\nmid3</span>). Dos observaciones útiles: <span class="math">a\sim b</span> equivale a <span class="math">(a)=(b)</span>, es decir, asociados son elementos que generan el mismo ideal, y los asociados de un irreducible son irreducibles.</p><p>La mitad del puente se cruza en cualquier dominio.</p></div><div class="enunciado enunciado-teorema" id="c08-primo-irreducible"><p class="enunciado-t"><b>Teorema 8.2</b> <span class="nombre">(primo implica irreducible)</span></p><p>En un dominio de integridad, todo elemento primo es irreducible.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-primo-irreducible">Teorema 8.2</a></summary><p>Sea <span class="math">p</span> primo y <span class="math">p=ab</span>. Entonces <span class="math">p\mid ab</span>, así que <span class="math">p\mid a</span> o <span class="math">p\mid b</span>; digamos <span class="math">p\mid a</span>, con <span class="math">a=pc</span>. Sustituyendo, <span class="math">p=pcb</span>, y como <span class="math">p\ne0</span> y <span class="math">D</span> es dominio se puede cancelar: <span class="math">1=cb</span>. Luego <span class="math">b</span> es unidad. Si <span class="math">p\mid b</span>, el mismo argumento hace de <span class="math">a</span> una unidad.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El recíproco, «irreducible implica primo», es falso en general: lo veremos en el último apartado con <span class="math">6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})</span>. Que sea verdadero en <span class="math">\mathbb Z</span> es el lema de Euclides, que <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a> demuestra con Bézout. La pregunta del capítulo es <b>qué propiedad del anillo hace que valga</b>.</p></div><figure class="fig fig-esquema" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 390" role="img" aria-label="Irreducible y primo en un dominio de integridad. A la izquierda, el elemento irreducible: si p es igual a a por b, entonces a o b es una unidad. A la derecha, el elemento primo: si p divide a a por b, entonces p divide a a o p divide a b. Una flecha continua va de primo a irreducible: siempre vale. Una flecha punteada va de irreducible a primo: no siempre. Debajo, a la izquierda, el recíproco vale en los enteros, en los dominios de ideales principales y en los de factorización única; a la derecha, falla en Z[raíz de menos cinco], donde 2 divide a 6 que es uno más raíz de menos cinco por uno menos raíz de menos cinco, pero 2 no divide a ninguno de los dos factores.">
+<defs><marker id="m08-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08-d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">IRREDUCIBLE Y PRIMO: DOS IDEAS QUE SE SEPARAN</text>
+<rect x="30" y="60" width="280" height="100" rx="8" class="caja c-red"/>
+<text x="170" y="96" class="t t-s t-b k-red" text-anchor="middle">Irreducible</text>
+<text x="170" y="114" class="t t-s t-mono" text-anchor="middle">p = a·b  ⇒  a o b es unidad</text>
+<text x="170" y="132" class="t t-s t-m" text-anchor="middle">«no se puede romper»</text>
+<rect x="450" y="60" width="280" height="100" rx="8" class="caja c-enl"/>
+<text x="590" y="96" class="t t-s t-b k-enl" text-anchor="middle">Primo</text>
+<text x="590" y="114" class="t t-s t-mono" text-anchor="middle">p | a·b  ⇒  p | a  o  p | b</text>
+<text x="590" y="132" class="t t-s t-m" text-anchor="middle">«divide a un factor»</text>
+<path d="M446 94 L314 94" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m08-d1-accent)"/>
+<text x="380" y="82" class="t t-s t-b" text-anchor="middle">siempre</text>
+<path d="M314 130 L446 130" class="ln" style="stroke:var(--warm);stroke-width:2.2" stroke-dasharray="5 4" marker-end="url(#m08-d1-warm)"/>
+<text x="380" y="154" class="t t-s t-b" text-anchor="middle">no siempre</text>
+<rect x="30" y="200" width="330" height="120" rx="8" class="caja c-enl"/>
+<text x="195" y="237" class="t t-s t-b" text-anchor="middle">El recíproco vale en</text>
+<text x="195" y="255" class="t t-s t-mono" text-anchor="middle">Z, en todo DIP</text>
+<text x="195" y="273" class="t t-s t-mono" text-anchor="middle">y en todo DFU</text>
+<text x="195" y="291" class="t t-s t-m" text-anchor="middle">(irreducible ⇔ primo)</text>
+<rect x="400" y="200" width="330" height="120" rx="8" class="caja c-apl"/>
+<text x="565" y="237" class="t t-s t-b" text-anchor="middle">El recíproco falla en Z[√−5]</text>
+<text x="565" y="255" class="t t-s t-mono" text-anchor="middle">2 | 6 = (1+√−5)(1−√−5)</text>
+<text x="565" y="273" class="t t-s t-mono" text-anchor="middle">pero 2 ∤ (1 ± √−5)</text>
+<text x="565" y="291" class="t t-s t-m" text-anchor="middle">2 es irreducible y no es primo</text>
+<path d="M170 164 L170 196" class="ln" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<path d="M565 164 L565 196" class="ln" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<text x="380" y="360" class="t t-s t-b" text-anchor="middle">La pregunta del capítulo: ¿qué propiedad del anillo hace que valga el recíproco?</text>
+</svg></div><figcaption><b>Irreducible y primo.</b> Primo implica irreducible en cualquier dominio (flecha continua). El recíproco (punteada) depende del anillo: vale en <span class="math">\mathbb Z</span> y en los dominios de ideales principales, y falla en <span class="math">\mathbb Z[\sqrt{-5}]</span>.</figcaption></figure></section>
+<section><h2>Dominios euclídeos: división con resto</h2><div class="prose"><p>El algoritmo de la división de <span class="math">\mathbb Z</span> es lo que hace funcionar a Euclides: dividir, quedarse con el resto, repetir, y el resto <b>se achica</b> hasta llegar a cero. Lo único que necesita es una manera de medir «achicarse». Se la damos al anillo como parte de la definición.</p></div><div class="enunciado enunciado-definicion" id="c08-euclideo"><p class="enunciado-t"><b>Definición 8.3</b> <span class="nombre">(dominio euclídeo)</span></p><p>Un <b>dominio euclídeo</b> (DE, <i>Euclidean domain</i>) es un dominio de integridad <span class="math">D</span> con una función <span class="math">N\colon D\setminus\{0\}\to\{0,1,2,\dots\}</span> (la <b>norma</b>, <i>norm</i>, o tamaño) tal que, para cualesquiera <span class="math">a,b\in D</span> con <span class="math">b\ne0</span>, existen <span class="math">q,r\in D</span> con</p><div class="math-display">a=bq+r,\qquad r=0\ \text{ o }\ N(r)&lt;N(b).</div></div><div class="prose"><p>Los tres ejemplos que recorren el capítulo son <span class="math">\mathbb Z</span> con <span class="math">N(n)=\lvert n\rvert</span>, el anillo <span class="math">K[x]</span> de polinomios sobre un cuerpo con <span class="math">N(f)=\deg f</span> (el <a href="09-anillo-de-polinomios.html">capítulo 9</a> lo demuestra, <a class="ref" href="09-anillo-de-polinomios.html#c09-euclideo">Teorema 9.1</a>) y los enteros de Gauss de la sección siguiente. Un cuerpo es un DE trivial: se divide sin resto. Fíjate en lo que <b>no</b> se pide: ni unicidad del cociente ni del resto. En <span class="math">\mathbb Z</span>, <span class="math">7=2\cdot3+1=2\cdot4-1</span> es legal con <span class="math">N=\lvert\cdot\rvert</span>.</p><p>Como <span class="math">N(r)</span> es un entero no negativo que baja en cada paso, el algoritmo de Euclides (dividir <span class="math">a</span> entre <span class="math">b</span>, luego <span class="math">b</span> entre el resto, y así) <b>termina</b> en cualquier DE, y el último resto no nulo es un máximo común divisor. Eso es lo que hace útil la definición, y es lo que no se puede dar por hecho en un anillo cualquiera.</p></div></section>
+<section><h2>Los enteros de Gauss</h2><div class="prose"><p>Gauss los introdujo en 1832 para enunciar bien la ley de reciprocidad bicuadrática (<i>biquadratic reciprocity</i>, la de las cuartas potencias), y desde entonces son el primer ejemplo, después de <span class="math">\mathbb Z</span>, de una aritmética completa.</p></div><div class="enunciado enunciado-definicion" id="c08-gauss"><p class="enunciado-t"><b>Definición 8.4</b> <span class="nombre">(enteros de Gauss y su norma)</span></p><p>Los <b>enteros de Gauss</b> (<i>Gaussian integers</i>) son <span class="math">\mathbb Z[i]=\{a+bi: a,b\in\mathbb Z\}</span>, los puntos de coordenadas enteras del plano complejo. Su <b>norma</b> es <span class="math">N(a+bi)=a^2+b^2=\lvert a+bi\rvert^2</span>.</p></div><div class="prose"><p>Es un subanillo de <span class="math">\mathbb C</span>, así que es dominio. La norma es multiplicativa, <span class="math">N(\alpha\beta)=N(\alpha)N(\beta)</span>, porque el módulo lo es. De ahí salen las unidades: <span class="math">\alpha</span> es unidad si y solo si <span class="math">N(\alpha)=1</span> (si <span class="math">\alpha\beta=1</span> entonces <span class="math">N(\alpha)N(\beta)=1</span> con enteros positivos; y si <span class="math">N(\alpha)=1</span>, el inverso es <span class="math">\bar\alpha=a-bi\in\mathbb Z[i]</span>). Las soluciones de <span class="math">a^2+b^2=1</span> son <span class="math">\pm1,\pm i</span>: <b>cuatro unidades</b>, los giros de 90° del plano.</p></div><div class="enunciado enunciado-teorema" id="c08-gauss-de"><p class="enunciado-t"><b>Teorema 8.5</b> <span class="nombre">(<span class="math">\mathbb Z[i]</span> es euclídeo)</span></p><p><span class="math">\mathbb Z[i]</span> es un dominio euclídeo con la norma <span class="math">N(a+bi)=a^2+b^2</span>.</p></div><div class="prose"><p>La idea es geométrica: los múltiplos de <span class="math">\beta</span> forman una cuadrícula de cuadrados (girada y escalada), y cualquier <span class="math">\alpha</span> cae dentro de uno de ellos; el múltiplo más cercano sobra por menos de la mitad de la diagonal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-gauss-de">Teorema 8.5</a></summary><p>Sean <span class="math">\alpha,\beta\in\mathbb Z[i]</span>, <span class="math">\beta\ne0</span>. En <span class="math">\mathbb C</span>, <span class="math">\alpha/\beta=x+yi</span> con <span class="math">x,y\in\mathbb Q</span> (basta multiplicar por <span class="math">\bar\beta/N(\beta)</span>). Se eligen enteros <span class="math">m,n</span> con <span class="math">\lvert x-m\rvert\le\tfrac12</span> y <span class="math">\lvert y-n\rvert\le\tfrac12</span>, y se pone <span class="math">q=m+ni\in\mathbb Z[i]</span> y <span class="math">r=\alpha-\beta q\in\mathbb Z[i]</span>. Entonces</p><div class="math-display">N(r)=N(\beta)\,\Bigl\lvert\tfrac\alpha\beta-q\Bigr\rvert^2=N(\beta)\bigl((x-m)^2+(y-n)^2\bigr)\le N(\beta)\Bigl(\tfrac14+\tfrac14\Bigr)=\tfrac12N(\beta)&lt;N(\beta).\qquad\blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c08-ej-division"><p class="enunciado-t"><b>Ejemplo 8.6</b> <span class="nombre">(dividir 10 + 7i entre 2 + 3i)</span></p><p><span class="math">\dfrac{10+7i}{2+3i}=\dfrac{(10+7i)(2-3i)}{13}=\dfrac{41-16i}{13}\approx3{,}15-1{,}23i</span>, que se redondea a <span class="math">q=3-i</span>. Entonces <span class="math">\beta q=(2+3i)(3-i)=9+7i</span> y <span class="math">r=1</span>, con <span class="math">N(r)=1&lt;13=N(\beta)</span>.</p></div><div class="prose"><p>El resto <b>no es único</b>: dividir <span class="math">3+3i</span> entre <span class="math">2</span> da <span class="math">\alpha/\beta=1{,}5+1{,}5i</span>, que está a igual distancia de cuatro puntos de la cuadrícula, y los cuatro restos (<span class="math">\pm1\pm i</span> en total) tienen norma <span class="math">2=N(\beta)/2</span>. En el laboratorio se ve la cuadrícula y los cuatro vecinos.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Enteros de Gauss: divide en el plano complejo y mira la cuadrícula y el resto más corto</h3></div><p class="hint">Elige <span class="math">\alpha</span> y <span class="math">\beta</span> (con las casillas o arrastrando <span class="math">\alpha</span> sobre los puntos enteros). Se dibuja la cuadrícula de los múltiplos de <span class="math">\beta</span>, el cociente exacto <span class="math">\alpha/\beta</span>, los cuatro múltiplos vecinos con la norma del resto de cada uno y el resto más corto.</p><style>
+[id="08-lab-1"] .aa8a-fila{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:4px 0}
+[id="08-lab-1"] .aa8a-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="08-lab-1"] .aa8a-fila input[type=number]{width:4.2em;font:600 .95rem var(--f-mono);padding:4px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-1"] .aa8a-fila label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="08-lab-1"] .readout .big{display:block}
+[id="08-lab-1"] canvas{max-width:100%}
+</style>
+<div class="aa8a-fila">
+  <b>α =</b>
+  <label>parte real <input type="number" id="aa8a-a" min="-12" max="12" step="1" value="10"></label>
+  <label>parte imaginaria <input type="number" id="aa8a-b" min="-12" max="12" step="1" value="7"></label>
+  <b>β =</b>
+  <label>parte real <input type="number" id="aa8a-c" min="-6" max="6" step="1" value="2"></label>
+  <label>parte imaginaria <input type="number" id="aa8a-d" min="-6" max="6" step="1" value="3"></label>
+</div>
+<div class="opciones">
+  <label>Un ejemplo
+    <select id="aa8a-pre">
+      <option value="10,7,2,3">10 + 7i entre 2 + 3i</option>
+      <option value="3,3,2,0">3 + 3i entre 2 (cuatro restos empatados)</option>
+      <option value="7,3,2,1">7 + 3i entre 2 + i</option>
+      <option value="1,3,4,7">1 + 3i entre 4 + 7i</option>
+      <option value="11,4,1,2">11 + 4i entre 1 + 2i</option>
+    </select></label>
+  <label><span><input type="checkbox" id="aa8a-zoom"> acercar a α</span></label>
+</div>
+<canvas id="aa8a-cv" role="img" aria-label="Plano de los enteros de Gauss con los puntos enteros, la cuadrícula de los múltiplos de beta, el punto alfa, los cuatro múltiplos de beta más cercanos al cociente exacto y el resto más corto como un segmento."></canvas>
+<p class="hint">Arrastra el punto naranja (α) sobre los puntos enteros (la vista se centra en α al soltar), o cambia las casillas. Los puntos azules son los múltiplos de β; el cuadrado azul une los cuatro más cercanos al cociente exacto α/β.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>α (lo que arrastras)</span><span><i style="background:var(--accent)"></i>múltiplos de β y su cuadrado vecino</span><span><i style="background:var(--good)"></i>el mejor múltiplo y el resto r</span><span><i style="background:var(--muted)"></i>los otros vecinos</span></div>
+<div class="readout texto" id="aa8a-out" aria-live="polite"></div></div><figure class="fig fig-mapa" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="La división en los enteros de Gauss con alfa igual a 10 más 7i y beta igual a 2 más 3i. Los múltiplos de beta forman una cuadrícula de cuadrados girada. El punto alfa cae dentro del cuadrado de vértices 9 más 7i, 12 más 5i, 14 más 8i y 11 más 10i. El múltiplo más cercano es beta por 3 menos i, igual a 9 más 7i, a distancia uno. El resto es alfa menos 9 más 7i, igual a 1, de norma 1, menor que la norma de beta que es 13. A la derecha, las normas de los restos para los cuatro vecinos: 1, 8, 10 y 17.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DIVIDIR 10 + 7i ENTRE 2 + 3i EN Z[i]</text>
+<rect x="30" y="44" width="350" height="330" rx="8" class="caja"/>
+<circle cx="40" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="40" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="40" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="40" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="40" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="40" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="40" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="40" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="40" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="40" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="74" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="108" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="142" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="176" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="210" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="244" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="278" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="312" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="360" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="326" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="292" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="258" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="224" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="190" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="156" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="122" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="88" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<circle cx="346" cy="54" r="1.8" style="fill:var(--line);stroke:var(--line);stroke-width:1.5"/>
+<path d="M74 326 L142 224" class="ln" style="stroke:var(--line);stroke-width:1" stroke-dasharray="5 4"/>
+<path d="M346 360 L244 292" class="ln" style="stroke:var(--line);stroke-width:1" stroke-dasharray="5 4"/>
+<path d="M244 292 L312 190" class="ln" style="stroke:var(--line);stroke-width:1" stroke-dasharray="5 4"/>
+<path d="M244 292 L142 224" class="ln" style="stroke:var(--line);stroke-width:1" stroke-dasharray="5 4"/>
+<path d="M142 224 L210 122" class="ln" style="stroke:var(--line);stroke-width:1" stroke-dasharray="5 4"/>
+<path d="M142 224 L40 156" class="ln" style="stroke:var(--line);stroke-width:1" stroke-dasharray="5 4"/>
+<path d="M40 156 L108 54" class="ln" style="stroke:var(--line);stroke-width:1" stroke-dasharray="5 4"/>
+<path d="M312 190 L210 122" class="ln" style="stroke:var(--line);stroke-width:1" stroke-dasharray="5 4"/>
+<path d="M210 122 L108 54" class="ln" style="stroke:var(--line);stroke-width:1" stroke-dasharray="5 4"/>
+<path d="M142.0 224.0 L244.0 292.0 L312.0 190.0 L210.0 122.0 Z" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<circle cx="74" cy="326" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="346" cy="360" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="244" cy="292" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="142" cy="224" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="40" cy="156" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="312" cy="190" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="210" cy="122" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="108" cy="54" r="4.5" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<path d="M142 224 L176 224" class="ln" style="stroke:var(--good);stroke-width:3.2"/>
+<circle cx="176" cy="224" r="6.5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5"/>
+<rect x="182" y="234" width="75.1" height="16" rx="4" style="fill:var(--card);fill-opacity:.88"/>
+<text x="186" y="246" class="t t-s t-b k-apl" text-anchor="start">α = 10 + 7i</text>
+<rect x="26.3" y="234" width="111.7" height="16" rx="4" style="fill:var(--card);fill-opacity:.88"/>
+<text x="134" y="246" class="t t-s" text-anchor="end">β(3 − i) = 9 + 7i</text>
+<rect x="139.8" y="200" width="38.5" height="16" rx="4" style="fill:var(--card);fill-opacity:.88"/>
+<text x="159" y="212" class="t t-s t-b k-enl" text-anchor="middle">r = 1</text>
+<rect x="248" y="296" width="52.8" height="16" rx="4" style="fill:var(--card);fill-opacity:.88"/>
+<text x="252" y="308" class="t t-xs t-m" text-anchor="start">12 + 5i</text>
+<rect x="316" y="182" width="52.8" height="16" rx="4" style="fill:var(--card);fill-opacity:.88"/>
+<text x="320" y="194" class="t t-xs t-m" text-anchor="start">14 + 8i</text>
+<rect x="146.8" y="104" width="59.2" height="16" rx="4" style="fill:var(--card);fill-opacity:.88"/>
+<text x="202" y="116" class="t t-xs t-m" text-anchor="end">11 + 10i</text>
+<text x="205" y="392" class="t t-xs t-m" text-anchor="middle">los puntos grandes son los múltiplos de β = 2 + 3i</text>
+<rect x="410" y="52" width="330" height="52" rx="8" class="caja c-red"/>
+<text x="575" y="82" class="t t-s t-mono" text-anchor="middle">1 · α/β = (41 − 16i)/13 ≈ 3,15 − 1,23i</text>
+<rect x="410" y="112" width="330" height="52" rx="8" class="caja c-red"/>
+<text x="575" y="142" class="t t-s t-mono" text-anchor="middle">2 · q = 3 − i  (redondear cada parte)</text>
+<rect x="410" y="172" width="330" height="52" rx="8" class="caja c-enl"/>
+<text x="575" y="193" class="t t-s t-mono" text-anchor="middle">3 · r = α − βq = 1</text>
+<text x="575" y="211" class="t t-s t-mono" text-anchor="middle">N(r) = 1 &lt; 13 = N(β)</text>
+<text x="575" y="252" class="t t-s t-b" text-anchor="middle">Los cuatro vecinos de α/β</text>
+<rect x="410" y="266" width="330" height="26" rx="6" class="caja c-enl"/>
+<text x="420" y="283" class="t t-s t-mono" text-anchor="start">q = 3 − i</text>
+<text x="530" y="283" class="t t-s t-mono" text-anchor="start">r = 1</text>
+<text x="730" y="283" class="t t-s t-mono t-b" text-anchor="end">N = 1</text>
+<rect x="410" y="296" width="330" height="26" rx="6" class="caja"/>
+<text x="420" y="313" class="t t-s t-mono" text-anchor="start">q = 3 − 2i</text>
+<text x="530" y="313" class="t t-s t-mono" text-anchor="start">r = −2 + 2i</text>
+<text x="730" y="313" class="t t-s t-mono t-b" text-anchor="end">N = 8</text>
+<rect x="410" y="326" width="330" height="26" rx="6" class="caja"/>
+<text x="420" y="343" class="t t-s t-mono" text-anchor="start">q = 4 − i</text>
+<text x="530" y="343" class="t t-s t-mono" text-anchor="start">r = −1 − 3i</text>
+<text x="730" y="343" class="t t-s t-mono t-b" text-anchor="end">N = 10</text>
+<rect x="410" y="356" width="330" height="26" rx="6" class="caja"/>
+<text x="420" y="373" class="t t-s t-mono" text-anchor="start">q = 4 − 2i</text>
+<text x="530" y="373" class="t t-s t-mono" text-anchor="start">r = −4 − i</text>
+<text x="730" y="373" class="t t-s t-mono t-b" text-anchor="end">N = 17</text>
+<text x="575" y="398" class="t t-xs t-m" text-anchor="middle">se elige el de menor norma</text>
+</svg></div><figcaption><b>La división en <span class="math">\mathbb Z[i]</span>.</b> Para <span class="math">\alpha=10+7i</span> y <span class="math">\beta=2+3i</span> los múltiplos <span class="math">\beta q</span> forman una cuadrícula girada. El punto <span class="math">\alpha</span> queda cerca de <span class="math">\beta(3-i)=9+7i</span>, y el resto <span class="math">r=1</span> es el segmento que los separa.</figcaption></figure><div class="prose"><p>¿Cómo se factorizan los números de siempre aquí? El tamaño de la norma lo decide casi todo.</p></div><div class="enunciado enunciado-proposicion" id="c08-primos-gauss"><p class="enunciado-t"><b>Proposición 8.7</b> <span class="nombre">(números primos dentro de <span class="math">\mathbb Z[i]</span>)</span></p><p>Sea <span class="math">p</span> un primo de <span class="math">\mathbb Z</span>.</p><ol class="steps"><li><span>Si <span class="math">N(\alpha)</span> es un número primo, <span class="math">\alpha</span> es irreducible en <span class="math">\mathbb Z[i]</span>.</span></li><li><span>Si <span class="math">p\equiv3\pmod4</span>, <span class="math">p</span> sigue siendo irreducible en <span class="math">\mathbb Z[i]</span>.</span></li><li><span><span class="math">2=-i(1+i)^2</span>.</span></li><li><span>Si <span class="math">p\equiv1\pmod4</span>, <span class="math">p=(a+bi)(a-bi)</span> con <span class="math">a^2+b^2=p</span>, y los dos factores son irreducibles y no asociados. (Es el teorema de Fermat de las dos sumas de cuadrados; su demostración es de teoría de números y aquí se enuncia.)</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-primos-gauss">Proposición 8.7</a></summary><p>(1) Si <span class="math">\alpha=\beta\gamma</span>, entonces <span class="math">N(\beta)N(\gamma)</span> es primo y uno de los dos factores vale 1: ese es unidad. (2) Si <span class="math">p=\beta\gamma</span> con ambos no unidades, <span class="math">N(\beta)N(\gamma)=p^2</span> obliga a <span class="math">N(\beta)=p</span>, es decir <span class="math">a^2+b^2=p\equiv3\pmod 4</span>. Pero un cuadrado vale 0 o 1 módulo 4, así que <span class="math">a^2+b^2</span> vale 0, 1 o 2: contradicción. (3) <span class="math">(1+i)^2=2i</span>, y <span class="math">-i\cdot2i=2</span>. (4) Los factores tienen norma <span class="math">p</span>, primo, y se aplica (1). No son asociados porque <span class="math">\frac{a+bi}{a-bi}</span> no es una unidad (para <span class="math">p=5</span>, <span class="math">\frac{2+i}{2-i}=\frac{3+4i}5</span>).</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así <span class="math">5=(2+i)(2-i)</span>, <span class="math">13=(3+2i)(3-2i)</span> y <span class="math">2=-i(1+i)^2</span> se rompen, mientras <span class="math">3</span> y <span class="math">7</span> quedan enteros: justo el patrón de la figura, que se ve mejor con un primo a la vez. Y de rebote: un número es suma de dos cuadrados cuando su norma encaja, por eso <span class="math">5=1^2+2^2</span> y <span class="math">13=2^2+3^2</span> pero <span class="math">3</span> y <span class="math">7</span> no son suma de dos cuadrados.</p></div><figure class="fig fig-comparacion" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Qué le pasa a un primo de Z dentro de Z[i]. Una fila de primos coloreados: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. Tres columnas. Primer caso, el 2 se ramifica: 2 es menos i por uno más i al cuadrado. Segundo caso, los primos que dejan resto 1 al dividir entre 4 como 5, 13, 17 y 29 se parten en dos factores conjugados: 5 es 2 más i por 2 menos i, 13 es 3 más 2i por 3 menos 2i, y se escriben como suma de dos cuadrados. Tercer caso, los primos que dejan resto 3 como 3, 7, 11, 19 y 23 siguen siendo primos, porque un cuadrado vale 0 o 1 módulo 4 y no puede sumar 3.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CÓMO SE PARTE UN PRIMO DE Z EN Z[i]</text>
+<rect x="38" y="48" width="48" height="34" rx="17" class="caja c-apl"/>
+<text x="62" y="71" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="108.5" y="48" width="48" height="34" rx="17" class="caja c-red"/>
+<text x="132.5" y="71" class="t t-b t-mono" text-anchor="middle">3</text>
+<rect x="179" y="48" width="48" height="34" rx="17" class="caja c-enl"/>
+<text x="203" y="71" class="t t-b t-mono" text-anchor="middle">5</text>
+<rect x="249.5" y="48" width="48" height="34" rx="17" class="caja c-red"/>
+<text x="273.5" y="71" class="t t-b t-mono" text-anchor="middle">7</text>
+<rect x="320" y="48" width="48" height="34" rx="17" class="caja c-red"/>
+<text x="344" y="71" class="t t-b t-mono" text-anchor="middle">11</text>
+<rect x="390.5" y="48" width="48" height="34" rx="17" class="caja c-enl"/>
+<text x="414.5" y="71" class="t t-b t-mono" text-anchor="middle">13</text>
+<rect x="461" y="48" width="48" height="34" rx="17" class="caja c-enl"/>
+<text x="485" y="71" class="t t-b t-mono" text-anchor="middle">17</text>
+<rect x="531.5" y="48" width="48" height="34" rx="17" class="caja c-red"/>
+<text x="555.5" y="71" class="t t-b t-mono" text-anchor="middle">19</text>
+<rect x="602" y="48" width="48" height="34" rx="17" class="caja c-red"/>
+<text x="626" y="71" class="t t-b t-mono" text-anchor="middle">23</text>
+<rect x="672.5" y="48" width="48" height="34" rx="17" class="caja c-enl"/>
+<text x="696.5" y="71" class="t t-b t-mono" text-anchor="middle">29</text>
+<rect x="20" y="110" width="220" height="270" rx="10" class="caja c-apl"/>
+<text x="130" y="138" class="t t-b" text-anchor="middle">p = 2</text>
+<text x="130" y="160" class="t t-s t-b k-apl" text-anchor="middle">se ramifica</text>
+<text x="130" y="196" class="t t-s t-mono" text-anchor="middle">2 = −i (1 + i)²</text>
+<text x="130" y="226" class="t t-s t-mono" text-anchor="middle">N(1 + i) = 2</text>
+<text x="130" y="286" class="t t-s t-mono" text-anchor="middle">un solo factor,</text>
+<text x="130" y="316" class="t t-s t-mono" text-anchor="middle">repetido dos veces</text>
+<rect x="270" y="110" width="220" height="270" rx="10" class="caja c-enl"/>
+<text x="380" y="138" class="t t-b" text-anchor="middle">p ≡ 1 (mód 4)</text>
+<text x="380" y="160" class="t t-s t-b k-enl" text-anchor="middle">se parte en dos</text>
+<text x="380" y="196" class="t t-s t-mono" text-anchor="middle">5 = (2 + i)(2 − i)</text>
+<text x="380" y="226" class="t t-s t-mono" text-anchor="middle">13 = (3 + 2i)(3 − 2i)</text>
+<text x="380" y="256" class="t t-s t-mono" text-anchor="middle">29 = (5 + 2i)(5 − 2i)</text>
+<text x="380" y="316" class="t t-s t-mono" text-anchor="middle">p = a² + b²</text>
+<rect x="520" y="110" width="220" height="270" rx="10" class="caja c-red"/>
+<text x="630" y="138" class="t t-b" text-anchor="middle">p ≡ 3 (mód 4)</text>
+<text x="630" y="160" class="t t-s t-b k-red" text-anchor="middle">sigue primo</text>
+<text x="630" y="196" class="t t-s t-mono" text-anchor="middle">3, 7, 11, 19, 23…</text>
+<text x="630" y="226" class="t t-s t-mono" text-anchor="middle">no se rompen</text>
+<text x="630" y="286" class="t t-s t-mono" text-anchor="middle">a² + b² nunca da 3</text>
+<text x="630" y="316" class="t t-s t-mono" text-anchor="middle">(un cuadrado es 0 o 1 mód 4)</text>
+<text x="380" y="410" class="t t-s t-b" text-anchor="middle">Los dos factores de un primo que se parte son conjugados: a + bi y a − bi.</text>
+<text x="380" y="430" class="t t-xs t-m" text-anchor="middle">Los colores de arriba son los de las columnas.</text>
+</svg></div><figcaption><b>Qué le pasa a un primo de <span class="math">\mathbb Z</span> dentro de <span class="math">\mathbb Z[i]</span>.</b> El 2 se parte en un factor repetido, los primos que dan resto 1 al dividir entre 4 se parten en dos factores conjugados, y los que dan resto 3 se quedan enteros.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Factorizar en los enteros de Gauss con SymPy</h3></div><p>Vas a factorizar números de <span class="math">\mathbb Z</span> y a ver qué les pasa dentro de <span class="math">\mathbb Z[i]</span> con <code>sympy.factorint</code>, <code>sympy.ntheory</code> y <code>ZZ_I</code>. Nota: <code>factor(5, gaussian=True)</code> devuelve <code>5</code>, porque SymPy aplica <code>gaussian=True</code> a polinomios y no factoriza enteros de Gauss sueltos; por eso hacemos la factorización con el máximo común divisor de <span class="math">\mathbb Z[i]</span>, que es el algoritmo de Euclides de este capítulo. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>gauss.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Factorización de enteros ordinarios en enteros de Gauss con SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python gauss.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import I, expand, factorint, factor, symbols</span>
+<span class="ln">from sympy.ntheory import sqrt_mod</span>
+<span class="ln">from sympy.polys.domains import ZZ_I</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def a_sympy(g):</span>
+<span class="ln">    return g.x + g.y * I</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def primos_de_gauss(p):</span>
+<span class="ln">    """Los primos de Gauss (salvo unidades) que dividen al primo p de Z."""</span>
+<span class="ln">    if p == 2:</span>
+<span class="ln">        return [ZZ_I(1, 1)]</span>
+<span class="ln">    if p % 4 == 3:</span>
+<span class="ln">        return [ZZ_I(p, 0)]</span>
+<span class="ln">    t = sqrt_mod(-1, p)  # t^2 = -1 (mod p), así que p divide a (t + i)(t - i)</span>
+<span class="ln">    g = ZZ_I.gcd(ZZ_I(p, 0), ZZ_I(t, 1))</span>
+<span class="ln">    return [g, ZZ_I(g.x, -g.y)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def factoriza(n):</span>
+<span class="ln">    factores = []</span>
+<span class="ln">    for p, e in factorint(n).items():</span>
+<span class="ln">        for g in primos_de_gauss(p):</span>
+<span class="ln">            mult = 2 * e if p == 2 else e</span>
+<span class="ln">            factores.append((a_sympy(g), mult))</span>
+<span class="ln">    prod = 1</span>
+<span class="ln">    for g, e in factores:</span>
+<span class="ln">        prod = expand(prod * g**e)</span>
+<span class="ln">    unidad = expand(n / prod)</span>
+<span class="ln">    return unidad, factores</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("En Z:", factorint(60))</span>
+<span class="ln">for n in (5, 13, 3, 60):</span>
+<span class="ln">    u, f = factoriza(n)</span>
+<span class="ln">    print(n, "=", u, "*", " * ".join(f"({g})^{e}" for g, e in f))</span>
+<span class="ln"></span>
+<span class="ln">print("x**2 + 25 =", factor(x**2 + 25, gaussian=True))</span>
+<span class="ln">print("mcd(5, 2+i) en Z[i]:", ZZ_I.gcd(ZZ_I(5, 0), ZZ_I(2, 1)))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 46 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python gauss.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 gauss.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">En Z: {2: 2, 3: 1, 5: 1}</span>
+<span class="ln">5 = 1 * (2 + I)^1 * (2 - I)^1</span>
+<span class="ln">13 = 1 * (2 + 3*I)^1 * (2 - 3*I)^1</span>
+<span class="ln">3 = 1 * (3)^1</span>
+<span class="ln">60 = -1 * (1 + I)^4 * (3)^1 * (2 + I)^1 * (2 - I)^1</span>
+<span class="ln">x**2 + 25 = (x - 5*I)*(x + 5*I)</span>
+<span class="ln">mcd(5, 2+i) en Z[i]: 2 + I</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <span class="math">5=(2+i)(2-i)</span> deja de ser primo, y <span class="math">13=(2+3i)(2-3i)</span> también (<span class="math">2+3i</span> y <span class="math">3+2i</span> son asociados: <span class="math">3+2i=i(2-3i)</span>), mientras <span class="math">3</span> sigue entero. En el 60, el factor <span class="math">2^2</span> se vuelve <span class="math">(1+i)^4</span> y sobra la unidad <span class="math">-1</span> (porque <span class="math">(1+i)^4=-4</span>). El máximo común divisor de <span class="math">5</span> y <span class="math">2+i</span> es <span class="math">2+i</span>: lo divide, porque <span class="math">5</span> es múltiplo suyo. Y la última línea de <code>factor</code> descompone un <b>polinomio</b> con coeficientes en <span class="math">\mathbb Z[i]</span>, no un número: <span class="math">x^2+25=(x-5i)(x+5i)</span>.</p></div></section>
+<section><h2>Dominios de ideales principales</h2><div class="prose"><p>Hay otra manera de ver que <span class="math">\mathbb Z</span> es especial. En el <a href="06-anillos-e-ideales.html">capítulo 6</a> vimos que cada ideal de <span class="math">\mathbb Z</span> se genera con un solo número, <span class="math">(12,18)=(6)</span>, y que eso era Bézout con otro disfraz. Esa propiedad tiene nombre.</p></div><div class="enunciado enunciado-definicion" id="c08-dip"><p class="enunciado-t"><b>Definición 8.8</b> <span class="nombre">(dominio de ideales principales)</span></p><p>Un <b>dominio de ideales principales</b> (DIP, <i>principal ideal domain</i>, PID) es un dominio de integridad en el que todo ideal es <b>principal</b>, esto es, de la forma <span class="math">(a)=aD</span> (<a class="ref" href="06-anillos-e-ideales.html#c06-ideal">Definición 6.9</a>).</p></div><div class="prose"><p>Los cuerpos lo son (sus únicos ideales son <span class="math">(0)</span> y <span class="math">(1)</span>). El contraejemplo canónico está en el anillo de polinomios con coeficientes enteros.</p></div><div class="enunciado enunciado-proposicion" id="c08-no-dip"><p class="enunciado-t"><b>Proposición 8.9</b> <span class="nombre">(<span class="math">(2,x)</span> no es principal en <span class="math">\mathbb Z[x]</span>)</span></p><p>En <span class="math">\mathbb Z[x]</span>, el ideal <span class="math">I=(2,x)</span>, formado por los polinomios de término constante par, no es principal. Luego <span class="math">\mathbb Z[x]</span> no es DIP.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-no-dip">Proposición 8.9</a></summary><p>Supongamos <span class="math">I=(g)</span>. Como <span class="math">2\in I</span>, <span class="math">g\mid2</span>: <span class="math">2=gh</span> y, comparando grados, <span class="math">g</span> y <span class="math">h</span> son constantes, así que <span class="math">g\in\{\pm1,\pm2\}</span>. Si <span class="math">g=\pm1</span>, <span class="math">I=\mathbb Z[x]</span>, pero <span class="math">1\notin I</span> (su término constante es impar). Si <span class="math">g=\pm2</span>, entonces <span class="math">x\in I</span> obligaría a <span class="math">x=\pm2h</span> con <span class="math">h\in\mathbb Z[x]</span>, y <span class="math">x/2\notin\mathbb Z[x]</span>. Contradicción en ambos casos.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es un ideal que <b>necesita dos generadores</b>: con uno solo, o sobra o falta. En el laboratorio se prueba con cualquier generador que se te ocurra.</p></div><div class="lab" id="08-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un ideal que no es principal: en Z[x], propón un generador para (2, x) y mira qué elemento del ideal no alcanza</h3></div><p class="hint">Escribe un polinomio <span class="math">g=c_0+c_1x+c_2x^2</span>. Se dibujan los polinomios <span class="math">a+bx</span> del ideal <span class="math">(2,x)</span> (los de <span class="math">a</span> par), los que son múltiplos de <span class="math">g</span> y los que <b>no</b> lo son: cada intento deja al descubierto un elemento del ideal que <span class="math">g</span> no genera.</p><style>
+[id="08-lab-4"] .aa8d-fila{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:4px 0}
+[id="08-lab-4"] .aa8d-fila input[type=number]{width:4.2em;font:600 .95rem var(--f-mono);padding:4px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-4"] .aa8d-fila label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="08-lab-4"] .readout .big{display:block}
+[id="08-lab-4"] canvas{max-width:100%}
+</style>
+<div class="aa8d-fila">
+  <b style="font:700 .85rem var(--f-display);color:var(--muted)">Tu generador g =</b>
+  <label>término constante <input type="number" id="aa8d-c0" min="-6" max="6" step="1" value="2"></label>
+  <label>coeficiente de x <input type="number" id="aa8d-c1" min="-6" max="6" step="1" value="0"></label>
+  <label>coeficiente de x² <input type="number" id="aa8d-c2" min="-6" max="6" step="1" value="0"></label>
+</div>
+<div class="btns" id="aa8d-pre"></div>
+<canvas id="aa8d-cv" role="img" aria-label="Cuadrícula de los polinomios a más b x. Los puntos de las columnas con a par forman el ideal de dos y x. Los que son múltiplos del generador propuesto se pintan de verde y los que el generador no alcanza, de naranja."></canvas>
+<p class="hint">Cada punto es el polinomio a + bx (a en el eje horizontal, b en el vertical). El ideal (2, x) son los de a par (columnas marcadas). Prueba generadores: siempre queda un punto naranja (del ideal pero no múltiplo de g), o g no pertenece al ideal.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>del ideal y múltiplo de g</span><span><i style="background:var(--warm)"></i>del ideal pero g no lo alcanza</span><span><i style="background:var(--line)"></i>fuera del ideal (a impar)</span><span><i style="background:var(--accent)"></i>g mismo, si cabe en la ventana</span></div>
+<div class="readout texto" id="aa8d-out" aria-live="polite"></div></div><div class="prose"><p>Los DIP son los anillos donde «máximo común divisor» siempre existe y siempre sale de Bézout: si <span class="math">(a,b)=(d)</span>, entonces <span class="math">d=ua+vb</span> divide a ambos y todo divisor común de <span class="math">a</span> y <span class="math">b</span> divide a <span class="math">d</span>. Y aquí aparece lo que buscábamos.</p></div><div class="enunciado enunciado-teorema" id="c08-dip-primo"><p class="enunciado-t"><b>Teorema 8.10</b> <span class="nombre">(en un DIP, irreducible equivale a primo)</span></p><p>Sea <span class="math">D</span> un DIP y <span class="math">p\in D</span> no nulo ni unidad. Entonces <span class="math">p</span> es irreducible si y solo si es primo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-dip-primo">Teorema 8.10</a></summary><p>Primo implica irreducible por <a class="ref" href="#c08-primo-irreducible">Teorema 8.2</a>. Recíprocamente, sea <span class="math">p</span> irreducible y <span class="math">p\mid ab</span> con <span class="math">p\nmid a</span>. El ideal <span class="math">(p,a)=(d)</span> es principal, y <span class="math">d\mid p</span>: <span class="math">p=de</span>. Como <span class="math">p</span> es irreducible, <span class="math">d</span> o <span class="math">e</span> es unidad. Si <span class="math">e</span> lo fuera, <span class="math">d\sim p</span> y <span class="math">p\mid a</span> (porque <span class="math">a\in(d)</span>), contra la hipótesis. Entonces <span class="math">d</span> es unidad, <span class="math">(p,a)=D</span> y <span class="math">1=px+ay</span>. Multiplicando por <span class="math">b</span>, <span class="math">b=pbx+aby</span>, y <span class="math">p</span> divide a los dos sumandos (<span class="math">p\mid ab</span>): <span class="math">p\mid b</span>.</p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>Dominios de factorización única</h2><div class="prose"><p>Falta la propiedad que da nombre al capítulo.</p></div><div class="enunciado enunciado-definicion" id="c08-dfu"><p class="enunciado-t"><b>Definición 8.11</b> <span class="nombre">(dominio de factorización única)</span></p><p>Un <b>dominio de factorización única</b> (DFU, <i>unique factorization domain</i>, UFD) es un dominio de integridad donde todo elemento no nulo y no unidad se escribe como producto de irreducibles, y esa escritura es única salvo el orden y los asociados: si <span class="math">p_1\cdots p_r=q_1\cdots q_s</span> con todos irreducibles, entonces <span class="math">r=s</span> y, tras reordenar, <span class="math">p_i\sim q_i</span>.</p></div><div class="prose"><p>Son DFU <span class="math">\mathbb Z</span> (el teorema fundamental de la aritmética, de <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a>), <span class="math">\mathbb Z[i]</span> y <span class="math">K[x]</span> (por lo que demostraremos enseguida), y también <span class="math">\mathbb Z[x]</span>, <span class="math">K[x,y]</span> y en general <span class="math">D[x]</span> cuando <span class="math">D</span> lo es: es el teorema de Gauss, cuyo corazón es el lema de Gauss del <a href="09-anillo-de-polinomios.html">capítulo 9</a> (<a class="ref" href="09-anillo-de-polinomios.html#c09-gauss">Teorema 9.8</a>) y cuya consecuencia, <span class="math">K[x,y]</span> DFU pero no DIP, es el tema del <a href="10-polinomios-en-varias-variables.html">capítulo 10</a> (<a class="ref" href="10-polinomios-en-varias-variables.html#c10-no-dip">Teorema 10.7</a>). Así, <span class="math">\mathbb Z[x]</span> es DFU (por el capítulo 9) y no DIP (<a class="ref" href="#c08-no-dip">Proposición 8.9</a>): la cadena <b>no se puede invertir</b>.</p></div><div class="enunciado enunciado-proposicion" id="c08-dfu-primo"><p class="enunciado-t"><b>Proposición 8.12</b> <span class="nombre">(en un DFU, irreducible implica primo)</span></p><p>En un DFU todo irreducible es primo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-dfu-primo">Proposición 8.12</a></summary><p>Sea <span class="math">p</span> irreducible con <span class="math">p\mid ab</span>, <span class="math">ab=pc</span>. Se factorizan <span class="math">a</span>, <span class="math">b</span> y <span class="math">c</span> en irreducibles (si alguno es unidad o cero el caso es inmediato). Entonces <span class="math">pc</span> y <span class="math">ab</span> son dos factorizaciones del mismo elemento. Por la unicidad, <span class="math">p</span> es asociado a un irreducible de la de <span class="math">a</span> o de la de <span class="math">b</span>, y por eso <span class="math">p\mid a</span> o <span class="math">p\mid b</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>De modo que en un DFU las dos nociones coinciden: lo que falló en <span class="math">\mathbb Z[\sqrt{-5}]</span> es exactamente la unicidad. El mapa completo: la factorización en irreducibles <b>existe</b> en un DIP y es <b>única</b> cuando irreducible implica primo.</p></div></section>
+<section><h2>Euclídeo ⇒ ideales principales ⇒ factorización única, con demostraciones</h2><div class="enunciado enunciado-teorema" id="c08-de-dip"><p class="enunciado-t"><b>Teorema 8.13</b> <span class="nombre">(euclídeo implica ideales principales)</span></p><p>Todo dominio euclídeo es un DIP.</p></div><div class="prose"><p>La idea: el elemento más «chico» del ideal lo genera, porque si algo no fuera múltiplo suyo, el resto de dividirlo sería todavía más chico.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-de-dip">Teorema 8.13</a></summary><p>Sea <span class="math">I</span> un ideal de un DE <span class="math">D</span>. Si <span class="math">I=(0)</span> ya es principal. Si no, se elige <span class="math">b\in I</span>, <span class="math">b\ne0</span>, con <span class="math">N(b)</span> mínima. Para <span class="math">a\in I</span>, se divide: <span class="math">a=bq+r</span> con <span class="math">r=0</span> o <span class="math">N(r)&lt;N(b)</span>. Pero <span class="math">r=a-bq\in I</span>, así que <span class="math">N(r)&lt;N(b)</span> contradiría la minimalidad. Entonces <span class="math">r=0</span>, <span class="math">a=bq\in(b)</span> y <span class="math">I=(b)</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 496" role="img" aria-label="Por qué un dominio euclídeo es un dominio de ideales principales, en seis pasos. Uno: sea I un ideal distinto de cero. Dos: se elige b en I distinto de cero con norma mínima. Tres: se toma a cualquiera en I y se divide, a igual a b por q más r. Cuatro: r es a menos b por q, así que r está en I. Cinco: si r no es cero su norma es menor que la de b, lo que contradice la minimalidad. Seis: entonces r es cero, a es múltiplo de b e I es el ideal generado por b.">
+<defs><marker id="m08-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EUCLÍDEO ⇒ IDEALES PRINCIPALES</text>
+<rect x="130" y="50" width="500" height="50" rx="10" class="caja c-red"/>
+<text x="158" y="81" class="t t-b" text-anchor="middle">1</text>
+<text x="396" y="81" class="t t-s" text-anchor="middle">Sea I un ideal de D, I ≠ (0)</text>
+<path d="M380 101 L380 124" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d4-accent)"/>
+<rect x="130" y="126" width="500" height="50" rx="10" class="caja c-red"/>
+<text x="158" y="157" class="t t-b" text-anchor="middle">2</text>
+<text x="396" y="157" class="t t-s" text-anchor="middle">Se elige b ∈ I, b ≠ 0, con N(b) mínima</text>
+<path d="M380 177 L380 200" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d4-accent)"/>
+<rect x="130" y="202" width="500" height="50" rx="10" class="caja c-enl"/>
+<text x="158" y="233" class="t t-b" text-anchor="middle">3</text>
+<text x="396" y="233" class="t t-s" text-anchor="middle">Se toma a ∈ I y se divide: a = bq + r</text>
+<path d="M380 253 L380 276" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d4-accent)"/>
+<rect x="130" y="278" width="500" height="50" rx="10" class="caja c-enl"/>
+<text x="158" y="309" class="t t-b" text-anchor="middle">4</text>
+<text x="396" y="309" class="t t-s" text-anchor="middle">r = a − bq ∈ I  (I es ideal)</text>
+<path d="M380 329 L380 352" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d4-accent)"/>
+<rect x="130" y="354" width="500" height="50" rx="10" class="caja c-apl"/>
+<text x="158" y="385" class="t t-b" text-anchor="middle">5</text>
+<text x="396" y="385" class="t t-s" text-anchor="middle">Si r ≠ 0, N(r) &lt; N(b): contradice la minimalidad</text>
+<path d="M380 405 L380 428" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d4-accent)"/>
+<rect x="130" y="430" width="500" height="50" rx="10" class="caja c-fis"/>
+<text x="158" y="461" class="t t-b" text-anchor="middle">6</text>
+<text x="396" y="461" class="t t-s" text-anchor="middle">Entonces r = 0, a ∈ (b) y I = (b)</text>
+<text x="650" y="410" class="t t-xs t-m" text-anchor="start">la norma</text>
+<text x="650" y="424" class="t t-xs t-m" text-anchor="start">no puede bajar</text>
+<text x="650" y="438" class="t t-xs t-m" text-anchor="start">más que el mínimo</text>
+<path d="M636 322 L648 322 L648 388 L636 388" class="ln" style="stroke:var(--warm);stroke-width:1.4;fill:none"/>
+</svg></div><figcaption><b>Por qué euclídeo implica ideales principales.</b> Se toma el elemento no nulo de menor norma del ideal y se muestra que todos los demás son sus múltiplos.</figcaption></figure><div class="prose"><p>Antes del segundo teorema, un lema que dice que las cadenas de ideales no pueden crecer para siempre. Es la propiedad que Emmy Noether puso en el centro del álgebra, y volverá en el <a href="10-polinomios-en-varias-variables.html">capítulo 10</a> (<a class="ref" href="10-polinomios-en-varias-variables.html#c10-noetheriano">Definición 10.8</a>).</p></div><div class="enunciado enunciado-lema" id="c08-cadenas"><p class="enunciado-t"><b>Lema 8.14</b> <span class="nombre">(las cadenas ascendentes se detienen)</span></p><p>En un DIP no existe una cadena infinita estrictamente creciente de ideales <span class="math">(a_1)\subsetneq(a_2)\subsetneq(a_3)\subsetneq\cdots</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-cadenas">Lema 8.14</a></summary><p>La unión <span class="math">I=\bigcup_k(a_k)</span> es un ideal: dados dos elementos, ambos están en un mismo <span class="math">(a_n)</span> de la cadena, y su suma también. Como <span class="math">D</span> es DIP, <span class="math">I=(c)</span>, y <span class="math">c\in(a_n)</span> para algún <span class="math">n</span>. Entonces <span class="math">(c)\subseteq(a_n)\subseteq(a_{n+1})\subseteq I=(c)</span>, de modo que <span class="math">(a_n)=(a_{n+1})</span>, contra la hipótesis de que la inclusión es estricta.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c08-dip-dfu"><p class="enunciado-t"><b>Teorema 8.15</b> <span class="nombre">(ideales principales implica factorización única)</span></p><p>Todo DIP es un DFU.</p></div><div class="prose"><p>La demostración tiene dos mitades. Para la <b>existencia</b>, si un elemento no se pudiera descomponer, lo rompemos una y otra vez y fabricamos una cadena infinita de ideales. Para la <b>unicidad</b>, usamos que los irreducibles son primos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-dip-dfu">Teorema 8.15</a></summary><p><i>Existencia.</i> Supongamos que <span class="math">a</span> (no nulo ni unidad) no es producto de irreducibles. Entonces <span class="math">a</span> no es irreducible, así que <span class="math">a=bc</span> con <span class="math">b,c</span> no unidades; alguno de los dos, digamos <span class="math">b</span>, tampoco es producto de irreducibles (si ambos lo fueran, <span class="math">a</span> lo sería). Además <span class="math">(a)\subsetneq(b)</span>: como <span class="math">a=bc</span>, <span class="math">(a)\subseteq(b)</span>, y si fueran iguales, <span class="math">b=ad</span> para algún <span class="math">d</span>, de donde <span class="math">a=adc</span>, <span class="math">dc=1</span> y <span class="math">c</span> sería unidad. Repitiendo con <span class="math">b</span> se obtiene una cadena <span class="math">(a)\subsetneq(b)\subsetneq(b')\subsetneq\cdots</span> infinita, que el lema <a class="ref" href="#c08-cadenas">Lema 8.14</a> prohíbe.</p><p><i>Unicidad.</i> Sea <span class="math">p_1\cdots p_r=q_1\cdots q_s</span> con todos los factores irreducibles; se procede por inducción sobre <span class="math">r</span>. Si <span class="math">r=0</span>, el producto vale 1 y como los irreducibles no son unidades, <span class="math">s=0</span>. Si <span class="math">r\ge1</span>: primero, <span class="math">s\ge1</span>, porque con <span class="math">s=0</span> el producto <span class="math">p_1\cdots p_r</span> valdría 1 y <span class="math">p_1</span> sería unidad. Por <a class="ref" href="#c08-dip-primo">Teorema 8.10</a> <span class="math">p_1</span> es primo y divide a <span class="math">q_1\cdots q_s</span>, así que divide a algún <span class="math">q_j</span>; reordenamos para que sea <span class="math">q_1=up_1</span>, con <span class="math">u</span> unidad (porque <span class="math">q_1</span> es irreducible y <span class="math">p_1</span> no es unidad). Cancelando <span class="math">p_1</span> queda <span class="math">p_2\cdots p_r=u\,q_2\cdots q_s</span>. Si <span class="math">s=1</span>, el lado derecho es la unidad <span class="math">u</span>, y entonces <span class="math">r=1</span>: de lo contrario <span class="math">p_2</span> dividiría a una unidad y sería unidad. Si <span class="math">s\ge2</span>, se escribe el lado derecho como <span class="math">(uq_2)q_3\cdots q_s</span>, donde <span class="math">uq_2</span> sigue siendo irreducible y asociado a <span class="math">q_2</span>, y por inducción <span class="math">r-1=s-1</span> y los restantes son asociados dos a dos.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Las dos mitades de ideales principales implica factorización única. A la izquierda, la existencia: si a no tiene factorización, a es b por c con b sin factorización, y el ideal de a está contenido estrictamente en el de b; repitiendo se obtiene una cadena infinita estrictamente creciente de ideales, que es imposible porque su unión es un ideal principal que ya está en un término. A la derecha, la unicidad: dadas dos factorizaciones p1 hasta pr igual a q1 hasta qs, en un DIP el irreducible p1 es primo, así que divide a algún qj, que es asociado de p1; se cancela y se repite hasta ver que r es s y los factores son asociados.">
+<defs><marker id="m08-d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">IDEALES PRINCIPALES ⇒ FACTORIZACIÓN ÚNICA</text>
+<text x="190" y="56" class="t t-b k-red" text-anchor="middle">Existencia</text>
+<text x="570" y="56" class="t t-b k-enl" text-anchor="middle">Unicidad</text>
+<rect x="20" y="72" width="340" height="52" rx="10" class="caja c-red"/>
+<text x="190" y="104" class="t t-s" text-anchor="middle">a no tiene factorización</text>
+<rect x="400" y="72" width="340" height="52" rx="10" class="caja c-enl"/>
+<text x="570" y="104" class="t t-s" text-anchor="middle">p₁⋯pᵣ = q₁⋯qₛ</text>
+<path d="M190 125 L190 146" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d5-accent)"/>
+<path d="M570 125 L570 146" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d5-accent)"/>
+<rect x="20" y="148" width="340" height="52" rx="10" class="caja c-red"/>
+<text x="190" y="180" class="t t-s" text-anchor="middle">a = b·c, b tampoco la tiene</text>
+<rect x="400" y="148" width="340" height="52" rx="10" class="caja c-enl"/>
+<text x="570" y="180" class="t t-s" text-anchor="middle">p₁ irreducible ⇒ primo (DIP)</text>
+<path d="M190 201 L190 222" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d5-accent)"/>
+<path d="M570 201 L570 222" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d5-accent)"/>
+<rect x="20" y="224" width="340" height="52" rx="10" class="caja c-red"/>
+<text x="190" y="256" class="t t-s" text-anchor="middle">(a) ⊊ (b)  (c no es unidad)</text>
+<rect x="400" y="224" width="340" height="52" rx="10" class="caja c-enl"/>
+<text x="570" y="256" class="t t-s" text-anchor="middle">p₁ | algún qⱼ, y qⱼ = u·p₁</text>
+<path d="M190 277 L190 298" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d5-accent)"/>
+<path d="M570 277 L570 298" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d5-accent)"/>
+<rect x="20" y="300" width="340" height="52" rx="10" class="caja c-red"/>
+<text x="190" y="332" class="t t-s" text-anchor="middle">se repite con b, b′, …</text>
+<rect x="400" y="300" width="340" height="52" rx="10" class="caja c-enl"/>
+<text x="570" y="332" class="t t-s" text-anchor="middle">se cancela p₁ y se repite</text>
+<path d="M190 353 L190 374" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d5-accent)"/>
+<path d="M570 353 L570 374" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m08-d5-accent)"/>
+<rect x="20" y="376" width="340" height="52" rx="10" class="caja c-apl"/>
+<text x="190" y="408" class="t t-s" text-anchor="middle">cadena infinita: imposible</text>
+<rect x="400" y="376" width="340" height="52" rx="10" class="caja c-fis"/>
+<text x="570" y="408" class="t t-s" text-anchor="middle">r = s y pᵢ ~ qᵢ</text>
+<text x="190" y="462" class="t t-xs t-m" text-anchor="middle">las cadenas de ideales de un DIP se detienen</text>
+<text x="570" y="462" class="t t-xs t-m" text-anchor="middle">se usa que irreducible y primo coinciden</text>
+</svg></div><figcaption><b>Las dos mitades de «ideales principales implica factorización única».</b> Sin factorización se fabrica una cadena infinita de ideales (existencia); con factorización, los irreducibles son primos y se cancelan uno a uno (unicidad).</figcaption></figure><div class="prose"><p>De los dos teoremas sale la cadena de implicaciones que da título al capítulo, y los ejemplos que la separan.</p></div><div class="enunciado enunciado-corolario" id="c08-cadena"><p class="enunciado-t"><b>Corolario 8.16</b> <span class="nombre">(la cadena)</span></p><p>Para un dominio de integridad: cuerpo ⇒ DE ⇒ DIP ⇒ DFU. Ninguna flecha se puede invertir: <span class="math">\mathbb Z[x]</span> y <span class="math">K[x,y]</span> son DFU y no DIP, <span class="math">\mathbb Z\bigl[\tfrac{1+\sqrt{-19}}2\bigr]</span> es DIP y no DE (Motzkin, 1949; solo se cita) y <span class="math">\mathbb Z[\sqrt{-5}]</span> no es DFU.</p></div><div class="prose"><p>En particular <span class="math">\mathbb Z[i]</span> y <span class="math">K[x]</span> son DFU <b>sin trabajo extra</b>: la división con resto ya lo pagó todo. Así los factores <span class="math">2+i</span> y <span class="math">2-i</span> de <span class="math">5</span> son únicos salvo unidades y orden, y los primos de <span class="math">\mathbb Z[i]</span> son, salvo unidades, <span class="math">1+i</span>, los <span class="math">a+bi</span> con <span class="math">a^2+b^2=p\equiv1\pmod 4</span> (con sus conjugados) y los <span class="math">p\equiv3\pmod4</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="La cadena de clases de dominios, anidadas: los dominios de integridad contienen a los de factorización única, que contienen a los de ideales principales, que contienen a los euclídeos, que contienen a los cuerpos. A la derecha, un ejemplo de cada región: fuera de los de factorización única, Z[raíz de menos cinco] y Z[raíz de menos tres]; en los de factorización única pero no de ideales principales, Z[x] y K[x,y]; en los de ideales principales pero no euclídeos, Z[(1+raíz de menos 19)/2]; en los euclídeos, Z, Z[i] y K[x]; en los cuerpos, Q, R, C y Fp.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA CADENA DE CLASES DE DOMINIOS</text>
+<rect x="20" y="48" width="400" height="372" rx="12" class="caja c-fis"/>
+<text x="32" y="68" class="t t-s t-b k-fis" text-anchor="start">Dominios de integridad</text>
+<rect x="44" y="84" width="360" height="312" rx="12" class="caja c-tra"/>
+<text x="56" y="104" class="t t-s t-b k-tra" text-anchor="start">DFU: factorización única</text>
+<rect x="68" y="120" width="320" height="252" rx="12" class="caja c-red"/>
+<text x="80" y="140" class="t t-s t-b k-red" text-anchor="start">DIP: ideales principales</text>
+<rect x="92" y="156" width="280" height="192" rx="12" class="caja c-enl"/>
+<text x="104" y="176" class="t t-s t-b k-enl" text-anchor="start">DE: euclídeos</text>
+<rect x="116" y="192" width="240" height="132" rx="12" class="caja c-apl"/>
+<text x="128" y="212" class="t t-s t-b k-apl" text-anchor="start">Cuerpos</text>
+<rect x="450" y="52" width="290" height="58" rx="10" class="caja c-fis"/>
+<text x="595" y="76" class="t t-s t-b k-fis" text-anchor="middle">fuera de los DFU</text>
+<text x="595" y="96" class="t t-s t-mono" text-anchor="middle">Z[√−5], Z[√−3]</text>
+<rect x="450" y="124" width="290" height="58" rx="10" class="caja c-tra"/>
+<text x="595" y="148" class="t t-s t-b k-tra" text-anchor="middle">DFU y no DIP</text>
+<text x="595" y="168" class="t t-s t-mono" text-anchor="middle">Z[x], K[x, y]</text>
+<rect x="450" y="196" width="290" height="58" rx="10" class="caja c-red"/>
+<text x="595" y="220" class="t t-s t-b k-red" text-anchor="middle">DIP y no DE</text>
+<text x="595" y="240" class="t t-s t-mono" text-anchor="middle">Z[(1+√−19)/2]</text>
+<rect x="450" y="268" width="290" height="58" rx="10" class="caja c-enl"/>
+<text x="595" y="292" class="t t-s t-b k-enl" text-anchor="middle">DE</text>
+<text x="595" y="312" class="t t-s t-mono" text-anchor="middle">Z, Z[i], K[x]</text>
+<rect x="450" y="340" width="290" height="58" rx="10" class="caja c-apl"/>
+<text x="595" y="364" class="t t-s t-b k-apl" text-anchor="middle">cuerpos</text>
+<text x="595" y="384" class="t t-s t-mono" text-anchor="middle">Q, R, C, Fₚ</text>
+<text x="450" y="412" class="t t-xs t-m" text-anchor="start">ejemplos, de afuera hacia adentro</text>
+</svg></div><figcaption><b>La cadena de clases de dominios.</b> Cuerpos, dominios euclídeos, de ideales principales y de factorización única, anidados, con un ejemplo de cada región y el anillo que se cae de la cadena.</figcaption></figure><div class="lab" id="08-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La cadena de implicaciones: elige Z, Z[i], K[x], Z[x] o Z[√−5] y mira en qué casillas cae: euclídeo, de ideales principales, de factorización única</h3></div><p class="hint">Elige un anillo. Se marcan las tres casillas con una razón por cada una (un elemento de norma mínima, un ideal con dos generadores, una factorización doble) y el anillo se ubica en la figura de clases anidadas.</p><style>
+[id="08-lab-5"] .aa8e-cas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+[id="08-lab-5"] .aa8e-cas div{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card)}
+[id="08-lab-5"] .aa8e-cas div b{display:block;font:700 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="08-lab-5"] .aa8e-cas div span{font:700 1.1rem var(--f-display)}
+[id="08-lab-5"] .aa8e-cas .si{border-color:var(--good);background:var(--good-soft)}
+[id="08-lab-5"] .aa8e-cas .no{border-color:var(--warm);background:var(--warm-soft)}
+[id="08-lab-5"] .readout .big{display:block}
+[id="08-lab-5"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Anillo
+    <select id="aa8e-r"></select></label>
+</div>
+<div class="aa8e-cas" aria-live="polite">
+  <div id="aa8e-de"><b>Euclídeo (DE)</b><span></span></div>
+  <div id="aa8e-dip"><b>Ideales principales (DIP)</b><span></span></div>
+  <div id="aa8e-dfu"><b>Factorización única (DFU)</b><span></span></div>
+</div>
+<canvas id="aa8e-cv" role="img" aria-label="Clases de dominios anidadas: dominios de integridad, dominios de factorización única, de ideales principales y euclídeos. Un punto marca en qué región cae el anillo elegido."></canvas>
+<p class="hint">Cambia de anillo con la lista. Las cuatro regiones están anidadas: lo que cae en una casilla cae en todas las de afuera (DE ⇒ DIP ⇒ DFU). Los dos últimos anillos de la lista son datos citados, no demostrados en el capítulo.</p>
+<div class="readout texto" id="aa8e-out" aria-live="polite"></div></div></section>
+<section><h2>Un contraejemplo: 6 = 2·3 = (1 + √−5)(1 − √−5)</h2><div class="prose"><p>Ahora el anillo donde la cadena se corta. <span class="math">\mathbb Z[\sqrt{-5}]=\{a+b\sqrt{-5}: a,b\in\mathbb Z\}</span> es un subanillo de <span class="math">\mathbb C</span>, con <b>norma</b> <span class="math">N(a+b\sqrt{-5})=a^2+5b^2=\lvert a+b\sqrt{-5}\rvert^2</span>, multiplicativa como la de Gauss. Sus unidades son los de norma 1: <span class="math">a^2+5b^2=1</span> solo si <span class="math">b=0</span>, <span class="math">a=\pm1</span>.</p></div><div class="enunciado enunciado-teorema" id="c08-contraejemplo"><p class="enunciado-t"><b>Teorema 8.17</b> <span class="nombre">(<span class="math">\mathbb Z[\sqrt{-5}]</span> no es DFU)</span></p><p>En <span class="math">\mathbb Z[\sqrt{-5}]</span>, el número <span class="math">6</span> tiene dos factorizaciones en irreducibles que no se corresponden:</p><div class="math-display">6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}).</div><p>Los cuatro factores son irreducibles, y <span class="math">2</span> no es primo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-contraejemplo">Teorema 8.17</a></summary><p>Las normas son <span class="math">N(2)=4</span>, <span class="math">N(3)=9</span> y <span class="math">N(1\pm\sqrt{-5})=1+5=6</span>. <i>Ningún elemento tiene norma 2 ni 3</i>: <span class="math">a^2+5b^2=2</span> o <span class="math">3</span> exige <span class="math">b=0</span> (si <span class="math">b\ne0</span> ya vale <span class="math">\ge5</span>), y entonces <span class="math">a^2=2</span> o <span class="math">3</span>, imposible. Si <span class="math">2=\alpha\beta</span> con ambos no unidades, <span class="math">N(\alpha)N(\beta)=4</span> con <span class="math">N(\alpha),N(\beta)&gt;1</span> forzaría <span class="math">N(\alpha)=2</span>: no existe. Igual con <span class="math">3</span> (se necesitaría norma 3) y con <span class="math">1\pm\sqrt{-5}</span> (norma 6 se partiría en <span class="math">2\cdot3</span>). Los cuatro son irreducibles. No son asociados, porque las únicas unidades son <span class="math">\pm1</span> y <span class="math">2\ne\pm(1\pm\sqrt{-5})</span>: son factorizaciones distintas. Por último, <span class="math">2\mid6=(1+\sqrt{-5})(1-\sqrt{-5})</span>, pero <span class="math">2</span> no divide a <span class="math">1+\sqrt{-5}</span>: el cociente <span class="math">\tfrac{1}{2}+\tfrac12\sqrt{-5}</span> no tiene coordenadas enteras, e igual con <span class="math">1-\sqrt{-5}</span>. Entonces <span class="math">2</span> es irreducible sin ser primo.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="08-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Dos maneras de romper el número 6. En los enteros solo hay una: 6 es 2 por 3, con normas 4 y 9. En Z[raíz de menos cinco] hay dos: 6 es 2 por 3, o 6 es uno más raíz de menos cinco por uno menos raíz de menos cinco. Los cuatro factores son irreducibles porque sus normas, 4, 9, 6 y 6, no se pueden repartir en normas 2 o 3, que no existen. Los factores no son asociados porque las únicas unidades son más uno y menos uno.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL NÚMERO 6 EN Z Y EN Z[√−5]</text>
+<rect x="15" y="44" width="200" height="330" rx="10" class="caja"/>
+<text x="115" y="68" class="t t-b" text-anchor="middle">En Z</text>
+<rect x="75" y="90" width="80" height="40" rx="8" class="caja c-red"/>
+<text x="115" y="114" class="t t-s t-b t-mono" text-anchor="middle">6</text>
+<path d="M100 132 L70 190" class="ln" style="stroke:var(--muted);stroke-width:1.5"/>
+<path d="M130 132 L160 190" class="ln" style="stroke:var(--muted);stroke-width:1.5"/>
+<rect x="30" y="192" width="70" height="50" rx="8" class="caja c-enl"/>
+<text x="65" y="212" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="65" y="230" class="t t-s t-m" text-anchor="middle">N = 4</text>
+<rect x="130" y="192" width="70" height="50" rx="8" class="caja c-enl"/>
+<text x="165" y="212" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<text x="165" y="230" class="t t-s t-m" text-anchor="middle">N = 9</text>
+<text x="115" y="280" class="t t-s t-b k-enl" text-anchor="middle">una sola</text>
+<text x="115" y="298" class="t t-s t-b k-enl" text-anchor="middle">factorización</text>
+<rect x="235" y="44" width="510" height="330" rx="10" class="caja"/>
+<text x="490" y="68" class="t t-b" text-anchor="middle">En Z[√−5]</text>
+<rect x="450" y="86" width="80" height="40" rx="8" class="caja c-red"/>
+<text x="490" y="110" class="t t-s t-b t-mono" text-anchor="middle">6</text>
+<path d="M470 128 L345 160" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M510 128 L615 160" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<circle cx="345" cy="160" r="5" style="fill:var(--muted);stroke:var(--muted);stroke-width:1.5"/>
+<circle cx="615" cy="160" r="5" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5"/>
+<text x="318" y="156" class="t t-s t-b" text-anchor="end">A</text>
+<text x="642" y="156" class="t t-s t-b k-apl" text-anchor="start">B</text>
+<rect x="250" y="196" width="90" height="54" rx="8" class="caja c-enl"/>
+<text x="295" y="218" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="295" y="236" class="t t-s t-m" text-anchor="middle">N = 4</text>
+<rect x="350" y="196" width="90" height="54" rx="8" class="caja c-enl"/>
+<text x="395" y="218" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<text x="395" y="236" class="t t-s t-m" text-anchor="middle">N = 9</text>
+<rect x="520" y="196" width="100" height="54" rx="8" class="caja c-apl"/>
+<text x="570" y="218" class="t t-s t-b t-mono" text-anchor="middle">1 + √−5</text>
+<text x="570" y="236" class="t t-s t-m" text-anchor="middle">N = 6</text>
+<rect x="630" y="196" width="100" height="54" rx="8" class="caja c-apl"/>
+<text x="680" y="218" class="t t-s t-b t-mono" text-anchor="middle">1 − √−5</text>
+<text x="680" y="236" class="t t-s t-m" text-anchor="middle">N = 6</text>
+<path d="M345 165 L295 194" class="ln" style="stroke:var(--muted);stroke-width:1.5"/>
+<path d="M345 165 L395 194" class="ln" style="stroke:var(--muted);stroke-width:1.5"/>
+<path d="M615 165 L570 194" class="ln" style="stroke:var(--warm);stroke-width:1.5"/>
+<path d="M615 165 L680 194" class="ln" style="stroke:var(--warm);stroke-width:1.5"/>
+<text x="345" y="272" class="t t-b t-mono" text-anchor="middle">6 = 2 · 3</text>
+<text x="625" y="272" class="t t-b t-mono" text-anchor="middle">6 = (1 + √−5)(1 − √−5)</text>
+<text x="490" y="308" class="t t-s t-b" text-anchor="middle">cuatro irreducibles, ninguno asociado a otro</text>
+<text x="490" y="330" class="t t-s t-m" text-anchor="middle">no hay normas 2 ni 3 para repartir 4 = 2·2, 9 = 3·3 ni 6 = 2·3</text>
+<text x="490" y="352" class="t t-s t-b k-apl" text-anchor="middle">por eso Z[√−5] no es DFU</text>
+<text x="380" y="404" class="t t-s" text-anchor="middle">Las normas son multiplicativas: N(2)·N(3) = 36 = N(1+√−5)·N(1−√−5)</text>
+</svg></div><figcaption><b>Dos maneras de romper el 6.</b> En <span class="math">\mathbb Z</span> solo hay una, <span class="math">2\cdot3</span>. En <span class="math">\mathbb Z[\sqrt{-5}]</span> hay dos, y los cuatro factores son irreducibles porque sus normas <span class="math">4,9,6,6</span> no se pueden repartir en normas <span class="math">2</span> o <span class="math">3</span>.</figcaption></figure><figure class="fig fig-mapa" id="08-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Los valores de la norma a al cuadrado más 5 b al cuadrado en Z[raíz de menos cinco]. Una tabla con a de 0 a 5 y b de 0 a 2. Fila b igual 0: 0, 1, 4, 9, 16, 25. Fila b igual 1: 5, 6, 9, 14, 21, 30. Fila b igual 2: 20, 21, 24, 29, 36, 45. Debajo, una recta con los números del 0 al 10: aparecen 0, 1, 4, 5, 6 y 9; no aparecen 2, 3, 7, 8 ni 10. Los números 2 y 3 nunca son norma.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">QUÉ VALORES TOMA a² + 5b²</text>
+<text x="175" y="68" class="t t-s t-m" text-anchor="middle">a = 0</text>
+<text x="265" y="68" class="t t-s t-m" text-anchor="middle">a = 1</text>
+<text x="355" y="68" class="t t-s t-m" text-anchor="middle">a = 2</text>
+<text x="445" y="68" class="t t-s t-m" text-anchor="middle">a = 3</text>
+<text x="535" y="68" class="t t-s t-m" text-anchor="middle">a = 4</text>
+<text x="625" y="68" class="t t-s t-m" text-anchor="middle">a = 5</text>
+<text x="118" y="106" class="t t-s t-m" text-anchor="end">b = 0</text>
+<rect x="133" y="81" width="84" height="38" rx="6" class="caja"/>
+<text x="175" y="107" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="223" y="81" width="84" height="38" rx="6" class="caja c-enl"/>
+<text x="265" y="107" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="313" y="81" width="84" height="38" rx="6" class="caja c-red"/>
+<text x="355" y="107" class="t t-mono t-b" text-anchor="middle">4</text>
+<rect x="403" y="81" width="84" height="38" rx="6" class="caja c-red"/>
+<text x="445" y="107" class="t t-mono t-b" text-anchor="middle">9</text>
+<rect x="493" y="81" width="84" height="38" rx="6" class="caja"/>
+<text x="535" y="107" class="t t-mono t-b" text-anchor="middle">16</text>
+<rect x="583" y="81" width="84" height="38" rx="6" class="caja"/>
+<text x="625" y="107" class="t t-mono t-b" text-anchor="middle">25</text>
+<text x="118" y="150" class="t t-s t-m" text-anchor="end">b = 1</text>
+<rect x="133" y="125" width="84" height="38" rx="6" class="caja"/>
+<text x="175" y="151" class="t t-mono t-b" text-anchor="middle">5</text>
+<rect x="223" y="125" width="84" height="38" rx="6" class="caja c-apl"/>
+<text x="265" y="151" class="t t-mono t-b" text-anchor="middle">6</text>
+<rect x="313" y="125" width="84" height="38" rx="6" class="caja c-red"/>
+<text x="355" y="151" class="t t-mono t-b" text-anchor="middle">9</text>
+<rect x="403" y="125" width="84" height="38" rx="6" class="caja"/>
+<text x="445" y="151" class="t t-mono t-b" text-anchor="middle">14</text>
+<rect x="493" y="125" width="84" height="38" rx="6" class="caja"/>
+<text x="535" y="151" class="t t-mono t-b" text-anchor="middle">21</text>
+<rect x="583" y="125" width="84" height="38" rx="6" class="caja"/>
+<text x="625" y="151" class="t t-mono t-b" text-anchor="middle">30</text>
+<text x="118" y="194" class="t t-s t-m" text-anchor="end">b = 2</text>
+<rect x="133" y="169" width="84" height="38" rx="6" class="caja"/>
+<text x="175" y="195" class="t t-mono t-b" text-anchor="middle">20</text>
+<rect x="223" y="169" width="84" height="38" rx="6" class="caja"/>
+<text x="265" y="195" class="t t-mono t-b" text-anchor="middle">21</text>
+<rect x="313" y="169" width="84" height="38" rx="6" class="caja"/>
+<text x="355" y="195" class="t t-mono t-b" text-anchor="middle">24</text>
+<rect x="403" y="169" width="84" height="38" rx="6" class="caja"/>
+<text x="445" y="195" class="t t-mono t-b" text-anchor="middle">29</text>
+<rect x="493" y="169" width="84" height="38" rx="6" class="caja"/>
+<text x="535" y="195" class="t t-mono t-b" text-anchor="middle">36</text>
+<rect x="583" y="169" width="84" height="38" rx="6" class="caja"/>
+<text x="625" y="195" class="t t-mono t-b" text-anchor="middle">45</text>
+<text x="380" y="236" class="t t-s t-b" text-anchor="middle">Valores posibles de la norma entre 0 y 10</text>
+<circle cx="90" cy="276" r="16" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<text x="90" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--card)">0</text>
+<circle cx="148" cy="276" r="16" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<text x="148" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<circle cx="206" cy="276" r="16" style="fill:none;stroke:var(--warm);stroke-width:2" stroke-dasharray="3 3"/>
+<text x="206" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<circle cx="264" cy="276" r="16" style="fill:none;stroke:var(--warm);stroke-width:2" stroke-dasharray="3 3"/>
+<text x="264" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<circle cx="322" cy="276" r="16" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<text x="322" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<circle cx="380" cy="276" r="16" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<text x="380" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--card)">5</text>
+<circle cx="438" cy="276" r="16" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<text x="438" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--card)">6</text>
+<circle cx="496" cy="276" r="16" style="fill:none;stroke:var(--muted);stroke-width:1.2" stroke-dasharray="3 3"/>
+<text x="496" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--muted)">7</text>
+<circle cx="554" cy="276" r="16" style="fill:none;stroke:var(--muted);stroke-width:1.2" stroke-dasharray="3 3"/>
+<text x="554" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--muted)">8</text>
+<circle cx="612" cy="276" r="16" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<text x="612" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--card)">9</text>
+<circle cx="670" cy="276" r="16" style="fill:none;stroke:var(--muted);stroke-width:1.2" stroke-dasharray="3 3"/>
+<text x="670" y="281" class="t t-mono t-b" text-anchor="middle" style="fill:var(--muted)">10</text>
+<text x="380" y="326" class="t t-s t-m" text-anchor="middle">círculo lleno: sí es una norma · punteado: nunca lo es</text>
+<text x="380" y="352" class="t t-s t-b k-apl" text-anchor="middle">2 y 3 faltan: por eso 2, 3 y 1 ± √−5 no se pueden romper</text>
+<text x="380" y="374" class="t t-xs t-m" text-anchor="middle">N = 4, 9 y 6 solo se descomponen como 2·2, 3·3 y 2·3</text>
+</svg></div><figcaption><b>Por qué faltan las normas 2 y 3.</b> Los valores de <span class="math">a^2+5b^2</span> para <span class="math">b=0,1,2</span>: el 2 y el 3 nunca aparecen, y de ahí sale la irreducibilidad de <span class="math">2</span>, <span class="math">3</span> y <span class="math">1\pm\sqrt{-5}</span>.</figcaption></figure><div class="prose"><p>¿Qué se rompió? Como <span class="math">\mathbb Z[\sqrt{-5}]</span> no es DFU, por <a class="ref" href="#c08-dip-dfu">Teorema 8.15</a> tampoco es DIP, y de hecho el ideal <span class="math">P=(2,1+\sqrt{-5})</span> no es principal: un generador <span class="math">g</span> dividiría a <span class="math">2</span> y a <span class="math">1+\sqrt{-5}</span>, así que <span class="math">N(g)</span> dividiría a <span class="math">4</span> y a <span class="math">6</span>, o sea <span class="math">N(g)\in\{1,2\}</span>; la norma 2 no existe, y la norma 1 daría <span class="math">P=\mathbb Z[\sqrt{-5}]</span>, falso porque los elementos de <span class="math">P</span> son los <span class="math">a+b\sqrt{-5}</span> con <span class="math">a+b</span> par. Kummer ya había mostrado que en los <b>enteros ciclotómicos</b> (<i>cyclotomic integers</i>) la factorización única puede fallar, lo que dejó sin base la «demostración» del <b>último teorema de Fermat</b> (<i>Fermat's Last Theorem</i>) que Lamé presentó en 1847, y propuso repararla con «números ideales». Dedekind los convirtió en 1871 en lo que hoy se llaman <b>ideales</b>: en <span class="math">\mathbb Z[\sqrt{-5}]</span> el ideal <span class="math">(6)</span> <b>sí</b> se factoriza de una sola manera en ideales primos, <span class="math">(6)=P^2\,Q\,Q'</span> con <span class="math">Q=(3,1+\sqrt{-5})</span> y <span class="math">Q'=(3,1-\sqrt{-5})</span> (se enuncia sin demostrar), y cada elemento irreducible de arriba se reparte entre ellos: <span class="math">(2)=P^2</span>, <span class="math">(1+\sqrt{-5})=PQ</span>, <span class="math">(1-\sqrt{-5})=PQ'</span>. La factorización única no desapareció: se mudó de los elementos a los ideales.</p></div><figure class="fig fig-mapa" id="08-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Línea de tiempo de la factorización, no está a escala. Hacia el año 300 antes de nuestra era, Euclides: el algoritmo de la división y el lema de Euclides en los Elementos. En 1832, Gauss introduce los enteros de Gauss. En 1847, Lamé presenta una demostración del último teorema de Fermat que falla por la factorización única, y Kummer propone los números ideales. En 1871, Dedekind define los ideales. En 1921, Emmy Noether estudia los anillos con cadenas ascendentes de ideales que se detienen.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CINCO ETAPAS DE LA FACTORIZACIÓN ÚNICA (SIN ESCALA)</text>
+<path d="M40 214 L720 214" class="ln" style="stroke:var(--muted);stroke-width:2.5"/>
+<circle cx="85" cy="214" r="9" style="fill:var(--c-enl);stroke:var(--c-enl);stroke-width:1.5"/>
+<path d="M85 204 L85 166" class="ln" style="stroke:var(--c-enl);stroke-width:1.8"/>
+<rect x="15" y="56" width="140" height="110" rx="10" class="caja c-enl"/>
+<text x="85" y="80" class="t t-s t-b k-enl" text-anchor="middle">hacia 300 a. C.</text>
+<text x="85" y="102" class="t t-s t-b" text-anchor="middle">Euclides</text>
+<text x="85" y="126" class="t t-xs" text-anchor="middle">división con resto</text>
+<text x="85" y="144" class="t t-xs" text-anchor="middle">y lema de Euclides</text>
+<circle cx="232.5" cy="214" r="9" style="fill:var(--c-red);stroke:var(--c-red);stroke-width:1.5"/>
+<path d="M232.5 224 L232.5 262" class="ln" style="stroke:var(--c-red);stroke-width:1.8"/>
+<rect x="162.5" y="262" width="140" height="110" rx="10" class="caja c-red"/>
+<text x="232.5" y="286" class="t t-s t-b k-red" text-anchor="middle">1832</text>
+<text x="232.5" y="308" class="t t-s t-b" text-anchor="middle">Gauss</text>
+<text x="232.5" y="332" class="t t-xs" text-anchor="middle">los enteros</text>
+<text x="232.5" y="350" class="t t-xs" text-anchor="middle">de Gauss</text>
+<circle cx="380" cy="214" r="9" style="fill:var(--c-apl);stroke:var(--c-apl);stroke-width:1.5"/>
+<path d="M380 204 L380 166" class="ln" style="stroke:var(--c-apl);stroke-width:1.8"/>
+<rect x="310" y="56" width="140" height="110" rx="10" class="caja c-apl"/>
+<text x="380" y="80" class="t t-s t-b k-apl" text-anchor="middle">1847</text>
+<text x="380" y="102" class="t t-s t-b" text-anchor="middle">Lamé y Kummer</text>
+<text x="380" y="126" class="t t-xs" text-anchor="middle">la unicidad falla;</text>
+<text x="380" y="144" class="t t-xs" text-anchor="middle">números ideales</text>
+<circle cx="527.5" cy="214" r="9" style="fill:var(--c-tra);stroke:var(--c-tra);stroke-width:1.5"/>
+<path d="M527.5 224 L527.5 262" class="ln" style="stroke:var(--c-tra);stroke-width:1.8"/>
+<rect x="457.5" y="262" width="140" height="110" rx="10" class="caja c-tra"/>
+<text x="527.5" y="286" class="t t-s t-b k-tra" text-anchor="middle">1871</text>
+<text x="527.5" y="308" class="t t-s t-b" text-anchor="middle">Dedekind</text>
+<text x="527.5" y="332" class="t t-xs" text-anchor="middle">los ideales</text>
+<text x="527.5" y="350" class="t t-xs" text-anchor="middle">toman su lugar</text>
+<circle cx="675" cy="214" r="9" style="fill:var(--c-fis);stroke:var(--c-fis);stroke-width:1.5"/>
+<path d="M675 204 L675 166" class="ln" style="stroke:var(--c-fis);stroke-width:1.8"/>
+<rect x="605" y="56" width="140" height="110" rx="10" class="caja c-fis"/>
+<text x="675" y="80" class="t t-s t-b k-fis" text-anchor="middle">1921</text>
+<text x="675" y="102" class="t t-s t-b" text-anchor="middle">Noether</text>
+<text x="675" y="126" class="t t-xs" text-anchor="middle">cadenas de ideales</text>
+<text x="675" y="144" class="t t-xs" text-anchor="middle">que se detienen</text>
+</svg></div><figcaption><b>Una línea de tiempo de la factorización.</b> Del algoritmo de Euclides a los enteros de Gauss, la crisis de los «números ideales» de 1847, los ideales de Dedekind y las cadenas de ideales de Noether.</figcaption></figure><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dos factorizaciones: en Z[√−5] busca factorizaciones de un número y compara las normas</h3></div><p class="hint">Elige un entero <span class="math">n</span>. El laboratorio busca <b>todas</b> las factorizaciones de <span class="math">n</span> en irreducibles de <span class="math">\mathbb Z[\sqrt{-5}]</span> (salvo signo y orden), las pinta en el plano y muestra las normas de cada factor. Con <span class="math">n=6</span> aparecen las dos del teorema.</p><style>
+[id="08-lab-2"] .aa8b-fila{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:4px 0}
+[id="08-lab-2"] .aa8b-fila input[type=number]{width:4.6em;font:600 .95rem var(--f-mono);padding:4px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-2"] .aa8b-fila label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="08-lab-2"] .aa8b-fs{display:flex;flex-wrap:wrap;gap:8px}
+[id="08-lab-2"] .aa8b-fs button{font:600 .88rem var(--f-mono);padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+[id="08-lab-2"] .aa8b-fs button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+[id="08-lab-2"] .aa8b-fs small{display:block;font:500 .74rem var(--f-display);color:var(--muted)}
+[id="08-lab-2"] .readout .big{display:block}
+[id="08-lab-2"] canvas{max-width:100%}
+</style>
+<div class="aa8b-fila">
+  <label>Número n (de 2 a 60) <input type="number" id="aa8b-n" min="2" max="60" step="1" value="6"></label>
+</div>
+<div class="btns" id="aa8b-pre"></div>
+<div class="aa8b-fs" id="aa8b-fs" role="group" aria-label="Factorizaciones de n en irreducibles"></div>
+<canvas id="aa8b-cv" role="img" aria-label="Plano con los puntos a más b raíz de cinco en el eje vertical, donde se marcan los factores irreducibles de la factorización elegida y el número n sobre el eje real."></canvas>
+<p class="hint">Cada punto es un elemento a + b√−5, dibujado en (a, b·√5). Elige una factorización: sus factores se pintan y se escribe su norma. El producto de las normas es siempre N(n) = n².</p>
+<div class="legend"><span><i style="background:var(--good)"></i>el número n</span><span><i style="background:var(--accent)"></i>primer factor</span><span><i style="background:var(--c-apl)"></i>segundo factor</span><span><i style="background:var(--warm)"></i>tercer factor o más</span></div>
+<div class="readout texto" id="aa8b-out" aria-live="polite"></div></div><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Primo frente a irreducible: en Z[√−5], toca un elemento y mira si es irreducible y si es primo, con el producto que lo delata</h3></div><p class="hint">Elige <span class="math">\alpha=a+b\sqrt{-5}</span> (con las casillas o tocando el plano). Se decide, con cálculo exacto, si es irreducible y si es primo, y cuando es irreducible pero no primo aparece el producto <span class="math">\beta\gamma</span> que <span class="math">\alpha</span> divide sin dividir a ninguno de los factores.</p><style>
+[id="08-lab-3"] .aa8c-fila{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:4px 0}
+[id="08-lab-3"] .aa8c-fila input[type=number]{width:4.2em;font:600 .95rem var(--f-mono);padding:4px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-3"] .aa8c-fila label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="08-lab-3"] .aa8c-ver{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+[id="08-lab-3"] .aa8c-ver div{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card)}
+[id="08-lab-3"] .aa8c-ver div b{display:block;font:700 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="08-lab-3"] .aa8c-ver div span{font:700 1.05rem var(--f-display)}
+[id="08-lab-3"] .aa8c-ver .si{border-color:var(--good);background:var(--good-soft)}
+[id="08-lab-3"] .aa8c-ver .no{border-color:var(--warm);background:var(--warm-soft)}
+[id="08-lab-3"] .readout .big{display:block}
+[id="08-lab-3"] canvas{max-width:100%}
+</style>
+<div class="aa8c-fila">
+  <label>α = a <input type="number" id="aa8c-a" min="-8" max="8" step="1" value="2"></label>
+  <label>+ b√−5, con b = <input type="number" id="aa8c-b" min="-4" max="4" step="1" value="0"></label>
+</div>
+<div class="btns" id="aa8c-pre"></div>
+<div class="aa8c-ver" aria-live="polite">
+  <div id="aa8c-vi"><b>¿Irreducible?</b><span></span></div>
+  <div id="aa8c-vp"><b>¿Primo?</b><span></span></div>
+</div>
+<canvas id="aa8c-cv" role="img" aria-label="Plano de Z con raíz de menos cinco: los puntos a más b raíz de cinco, el elemento elegido, los múltiplos de ese elemento y, si no es primo, los dos factores beta y gamma cuyo producto es múltiplo del elemento."></canvas>
+<p class="hint">Toca un punto del plano (o usa las casillas o los botones) para elegir α. El eje horizontal es a y el vertical es b·√5, la parte imaginaria (no b). Los puntos azules son los múltiplos de α, es decir, el ideal (α). Si α es irreducible y no primo, verás β y γ fuera del ideal y su producto βγ dentro.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>α (lo que eliges)</span><span><i style="background:var(--accent)"></i>los múltiplos de α</span><span><i style="background:var(--c-apl)"></i>β y γ</span><span><i style="background:var(--good)"></i>el producto βγ</span></div>
+<div class="readout texto" id="aa8c-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Factorizar enteros grandes.</b> En febrero de 2020 se factorizó el número RSA-250, de 250 cifras decimales (829 bits), con el programa CADO-NFS: es un récord público del reto RSA. Esos programas usan la <b>criba del cuerpo de números</b> (<i>number field sieve</i>), que trabaja dentro de anillos como <span class="math">\mathbb Z[\alpha]</span>, con <span class="math">\alpha</span> raíz de un polinomio escogido a propósito. Allí la factorización única puede fallar, justo como en <span class="math">\mathbb Z[\sqrt{-5}]</span>, y el algoritmo no se detiene: en vez de elementos usa <b>ideales primos</b> (los de grado 1), que sí se factorizan de manera única. El problema de este capítulo es, literalmente, parte del algoritmo con el que se mide qué tan seguro es RSA (la versión de uso del cifrado está en <a href="https://aaramirez.github.io/criptografia/07-rsa.html" target="_blank" rel="noopener">Criptografía</a>).</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c08-ejr-1"><p class="enunciado-t"><b>Ejercicio 8.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Divide <span class="math">10+7i</span> entre <span class="math">2+3i</span> y comprueba <span class="math">N(r)&lt;N(\beta)</span>; después divide <span class="math">4+7i</span> entre <span class="math">1+3i</span> y calcula <span class="math">\operatorname{mcd}(1+3i,4+7i)</span> con el algoritmo de Euclides en <span class="math">\mathbb Z[i]</span>.</p></div><details class="pista"><summary>Pista</summary><p>Multiplica numerador y denominador por el conjugado del denominador y redondea cada coordenada.</p></details><details class="solucion"><summary>Solución</summary><p>Primero: <span class="math">q=3-i</span>, <span class="math">r=1</span>, <span class="math">N(r)=1&lt;13</span>. Segundo: <span class="math">\frac{4+7i}{1+3i}=\frac{25-5i}{10}=2{,}5-0{,}5i</span>; con <span class="math">q=2</span> el resto es <span class="math">4+7i-2(1+3i)=2+i</span>. Luego <span class="math">\frac{1+3i}{2+i}=\frac{5+5i}{5}=1+i</span> exacto, resto <span class="math">0</span>. El mcd es <span class="math">2+i</span> (salvo unidades).</p></details><div class="ejercicio" id="c08-ejr-2"><p class="enunciado-t"><b>Ejercicio 8.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Factoriza en <span class="math">\mathbb Z[i]</span> los números <span class="math">10</span> y <span class="math">65</span>. ¿Por qué <span class="math">65</span> es suma de dos cuadrados de dos maneras?</p></div><details class="pista"><summary>Pista</summary><p>Primero factoriza en <span class="math">\mathbb Z</span> y después parte cada primo <span class="math">p\equiv1\pmod4</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">10=2\cdot5=-i(1+i)^2(2+i)(2-i)</span> y <span class="math">65=5\cdot13=(2+i)(2-i)(3+2i)(3-2i)</span>. Agrupando los factores de dos maneras, <span class="math">(2+i)(3+2i)=4+7i</span> y <span class="math">(2+i)(3-2i)=8-i</span>, y las normas dan <span class="math">65=4^2+7^2=8^2+1^2</span>.</p></details><div class="ejercicio" id="c08-ejr-3"><p class="enunciado-t"><b>Ejercicio 8.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que <span class="math">\alpha\in\mathbb Z[i]</span> es unidad si y solo si <span class="math">N(\alpha)=1</span>, y que <span class="math">1+i</span> es irreducible.</p></div><details class="pista"><summary>Pista</summary><p>Usa que <span class="math">N</span> es multiplicativa; para el segundo caso calcula <span class="math">N(1+i)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">\alpha\beta=1</span>, <span class="math">N(\alpha)N(\beta)=1</span> y los dos son enteros positivos, luego <span class="math">N(\alpha)=1</span>. Si <span class="math">N(\alpha)=1</span>, <span class="math">\alpha\bar\alpha=1</span> con <span class="math">\bar\alpha\in\mathbb Z[i]</span>. Como <span class="math">N(1+i)=2</span> es primo, por <a class="ref" href="#c08-primos-gauss">Proposición 8.7</a>(1) es irreducible.</p></details><div class="ejercicio" id="c08-ejr-4"><p class="enunciado-t"><b>Ejercicio 8.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathbb Z[\sqrt{-5}]</span> demuestra que <span class="math">9=3\cdot3=(2+\sqrt{-5})(2-\sqrt{-5})</span> son dos factorizaciones distintas en irreducibles.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">N(3)</span> y <span class="math">N(2\pm\sqrt{-5})</span> y recuerda que no hay normas 2 ni 3.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">N(3)=9</span> y <span class="math">N(2\pm\sqrt{-5})=4+5=9</span>. Un factor propio tendría norma 3, que no existe: los cuatro son irreducibles. Los asociados de <span class="math">3</span> son <span class="math">\pm3</span>, distintos de <span class="math">2\pm\sqrt{-5}</span>. Son factorizaciones esencialmente distintas, así que el <span class="math">9</span> tampoco se factoriza de manera única.</p></details><div class="ejercicio" id="c08-ejr-5"><p class="enunciado-t"><b>Ejercicio 8.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\mathbb Z[\sqrt{-3}]</span> no es DFU: <span class="math">4=2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3})</span>. ¿Qué falla si se agrega <span class="math">\tfrac{1+\sqrt{-3}}2</span>?</p></div><details class="pista"><summary>Pista</summary><p>Es la misma idea que con <span class="math">6</span>: la norma es <span class="math">a^2+3b^2</span>. Mira si existen elementos de norma <span class="math">2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">N(2)=4</span> y <span class="math">N(1\pm\sqrt{-3})=4</span>. No hay norma 2 (<span class="math">a^2+3b^2=2</span> no tiene solución), así que los cuatro son irreducibles; las unidades son <span class="math">\pm1</span> y los factores no son asociados. Agregando <span class="math">\omega=\frac{1+\sqrt{-3}}2</span> (que cumple <span class="math">\omega^2=\omega-1</span>), <span class="math">1+\sqrt{-3}=2\omega</span> y las dos factorizaciones coinciden: <span class="math">\mathbb Z[\omega]</span> (los <b>enteros de Eisenstein</b>, <i>Eisenstein integers</i>) es euclídeo.</p></details><div class="ejercicio" id="c08-ejr-6"><p class="enunciado-t"><b>Ejercicio 8.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">D</span> un DIP y <span class="math">p</span> irreducible. Demuestra que <span class="math">D/(p)</span> es un cuerpo.</p></div><details class="pista"><summary>Pista</summary><p>Usa que <span class="math">(p)</span> es maximal entre los ideales principales y que en un DIP todos son principales; apóyate en <a class="ref" href="06-anillos-e-ideales.html#c06-cociente-primo-maximal">Teorema 6.19</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">(p)\subseteq(a)</span>, <span class="math">p=ab</span> y como <span class="math">p</span> es irreducible, <span class="math">a</span> o <span class="math">b</span> es unidad: <span class="math">(a)=D</span> o <span class="math">(a)=(p)</span>. Como todo ideal es principal, <span class="math">(p)</span> es maximal y <span class="math">D/(p)</span> es un cuerpo por <a class="ref" href="06-anillos-e-ideales.html#c06-cociente-primo-maximal">Teorema 6.19</a>.</p></details><div class="ejercicio" id="c08-ejr-7"><p class="enunciado-t"><b>Ejercicio 8.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">P=(2,1+\sqrt{-5})</span> no es principal en <span class="math">\mathbb Z[\sqrt{-5}]</span> y que <span class="math">2\in P</span> es irreducible pero no primo.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">P=(g)</span>, <span class="math">g</span> divide a <span class="math">2</span> y a <span class="math">1+\sqrt{-5}</span>; mira las normas. Para <span class="math">2\in P</span> usa el teorema de este capítulo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">N(g)\mid4</span> y <span class="math">N(g)\mid6</span>, luego <span class="math">N(g)\in\{1,2\}</span>. La norma <span class="math">2</span> no existe y con norma <span class="math">1</span>, <span class="math">g</span> sería unidad y <span class="math">P</span> el anillo entero, pero <span class="math">1\notin P</span> (los elementos de <span class="math">P</span> tienen <span class="math">a+b</span> par). Contradicción. Que <span class="math">2</span> sea irreducible y no primo es <a class="ref" href="#c08-contraejemplo">Teorema 8.17</a>.</p></details><div class="ejercicio" id="c08-ejr-8"><p class="enunciado-t"><b>Ejercicio 8.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">D</span> un dominio euclídeo cuya norma cumple <span class="math">N(a)\le N(ab)</span> para todo <span class="math">a,b\ne0</span>. Demuestra que <span class="math">u\ne0</span> es unidad si y solo si <span class="math">N(u)=N(1)</span>. Úsalo en <span class="math">\mathbb Z[i]</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la vuelta, divide <span class="math">1</span> entre <span class="math">u</span> y usa <span class="math">N(1)\le N(1\cdot r)</span> para el resto <span class="math">r</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">u</span> es unidad, <span class="math">N(u)\le N(uu^{-1})=N(1)</span> y <span class="math">N(1)\le N(1\cdot u)=N(u)</span>. Recíprocamente, sea <span class="math">N(u)=N(1)</span> y <span class="math">1=uq+r</span>. Si <span class="math">r\ne0</span>, <span class="math">N(r)&lt;N(u)=N(1)</span>, pero <span class="math">N(1)\le N(1\cdot r)=N(r)</span>: contradicción. Así <span class="math">r=0</span> y <span class="math">uq=1</span>. En <span class="math">\mathbb Z[i]</span> las unidades son los <span class="math">a+bi</span> con <span class="math">a^2+b^2=N(1)=1</span>: <span class="math">\pm1,\pm i</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Factoriza en los enteros de Gauss</h3></div><div class="code-copia"><pre><code>Dame cinco enteros ordinarios entre 30 y 200, uno por vez. Yo los factorizo en $\mathbb Z[i]$ explicando cuáles primos se parten y cuáles no, y tú revisas mi razonamiento sin darme la respuesta. Al final comprueba cada resultado con SymPy (`ZZ_I.gcd`) y señala en qué paso me equivoqué si hay un error.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Otro anillo sin factorización única</h3></div><div class="code-copia"><pre><code>Voy a darte un anillo de la forma $\mathbb Z[\sqrt{-d}]$ con $d=3,6,7$ o $10$. Ayúdame a decidir con normas si el número que te indico tiene dos factorizaciones en irreducibles, sin darme el ejemplo directamente: pídeme primero que escriba la norma, que busque elementos de norma pequeña y que justifique cada irreducibilidad.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La división con resto da ideales principales, y los ideales principales dan factorización única.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre un elemento irreducible y uno primo?</summary><p>Irreducible: no se rompe en dos factores no unidades. Primo: si divide a un producto, divide a un factor. Primo implica irreducible; el recíproco falla en <span class="math">\mathbb Z[\sqrt{-5}]</span>.</p></details><details><summary>¿Qué pide la definición de dominio euclídeo?</summary><p>Una norma <span class="math">N</span> y una división con resto <span class="math">a=bq+r</span> con <span class="math">r=0</span> o <span class="math">N(r)&lt;N(b)</span>, para todo <span class="math">b\ne0</span>.</p></details><details><summary>¿Cuáles son las unidades de <span class="math">\mathbb Z[i]</span>?</summary><p><span class="math">\pm1</span> y <span class="math">\pm i</span>: los de norma <span class="math">1</span>.</p></details><details><summary>¿Qué primos de <span class="math">\mathbb Z</span> se parten en <span class="math">\mathbb Z[i]</span>?</summary><p>El <span class="math">2</span> y los <span class="math">p\equiv1\pmod4</span>; los <span class="math">p\equiv3\pmod4</span> siguen primos.</p></details><details><summary>¿Por qué <span class="math">(2,x)</span> no es principal en <span class="math">\mathbb Z[x]</span>?</summary><p>Un generador dividiría a <span class="math">2</span> y a <span class="math">x</span>: serían <span class="math">\pm1</span> o <span class="math">\pm2</span>, y ninguno genera el ideal.</p></details><details><summary>¿Cómo se demuestra que un dominio euclídeo es un DIP?</summary><p>El elemento no nulo de menor norma del ideal lo genera, porque el resto de dividir cualquier otro entre él sería menor y estaría en el ideal.</p></details><details><summary>¿Por qué falla la factorización única en <span class="math">\mathbb Z[\sqrt{-5}]</span>?</summary><p><span class="math">6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})</span> con cuatro irreducibles (las normas <span class="math">4,9,6,6</span> no se parten en <span class="math">2</span> o <span class="math">3</span>), y <span class="math">2</span> no es primo.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el número de clases (<i>class number</i>) de un cuerpo de números y por qué mide cuánto falla la factorización única?<small>Pista: busca «class number ideal class group».</small></li><li>¿Cuáles son los nueve enteros <span class="math">d&gt;0</span> para los que <span class="math">\mathbb Q(\sqrt{-d})</span> tiene factorización única?<small>Pista: busca «Heegner numbers Stark Baker».</small></li><li>¿Cómo se define la norma de un ideal, <span class="math">N(I)=\lvert R/I\rvert</span>, y por qué es multiplicativa como la norma de un elemento?<small>Pista: busca «ideal norm index ring of integers multiplicative».</small></li><li>¿Qué es un dominio de Dedekind (<i>Dedekind domain</i>) y por qué ahí los ideales sí se factorizan de manera única?<small>Pista: busca «Dedekind domain unique factorization of ideals».</small></li><li>¿Cuántas unidades tiene <span class="math">\mathbb Z[\sqrt2]</span> y qué relación tiene con la ecuación de Pell?<small>Pista: busca «unit group Z[sqrt 2] Pell equation fundamental unit».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Unique_factorization_domain" target="_blank" rel="noopener">Unique factorization domain <small>definiciones, ejemplos y la cadena de clases de dominios, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Euclidean_domain" target="_blank" rel="noopener">Euclidean domain <small>normas, ejemplos y el caso de los enteros de Gauss, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Gaussian_integer" target="_blank" rel="noopener">Gaussian integer <small>primos, unidades y la división con resto, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Ideal_class_group" target="_blank" rel="noopener">Ideal class group <small>cómo se mide cuánto falla la factorización única, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/RSA_numbers" target="_blank" rel="noopener">RSA numbers <small>los retos de factorización, incluido RSA-250, en inglés</small></a><a class="vid" href="https://cado-nfs.gitlabpages.inria.fr/" target="_blank" rel="noopener">CADO-NFS <small>el programa libre de criba del cuerpo de números, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Principal_ideal_domain" target="_blank" rel="noopener">Principal ideal domain, en Wikipedia <small>los dominios de ideales principales y sus relaciones con los euclídeos y los de factorización única, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const sg=n=>n<0?'−'+(-n):String(n);
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const frac=(n,d)=>{if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;n/=g;d/=g;return d===1?sg(n):sg(n)+'/'+d;};
+  const gs=(a,b)=>{ // a+bi como texto
+    if(b===0)return sg(a);
+    const t=(b===1?'':b===-1?'':Math.abs(b))+'i';
+    if(a===0)return (b<0?'−':'')+t;
+    return sg(a)+(b<0?' − ':' + ')+t;};
+  const N=(a,b)=>a*a+b*b;
+  let A=[10,7],B=[2,3];
+  const el=id=>$('#aa8a-'+id);
+  let datos=null;
+  function calcula(){
+    const [a,b]=A,[c,d]=B,nb=N(c,d);
+    if(nb===0)return null;
+    // α/β = α·conj(β)/N(β)
+    const re=a*c+b*d,im=b*c-a*d;
+    const xs=re/nb,ys=im/nb;
+    const m0=Math.floor(xs),n0=Math.floor(ys);
+    const cand=[];
+    const ms=re%nb===0?[re/nb]:[m0,m0+1],ns=im%nb===0?[im/nb]:[n0,n0+1];
+    ms.forEach(m=>ns.forEach(n=>{
+      const bq=[c*m-d*n,c*n+d*m],r=[a-bq[0],b-bq[1]];
+      cand.push({q:[m,n],bq,r,nr:N(r[0],r[1])});}));
+    const mn=Math.min.apply(null,cand.map(k=>k.nr));
+    cand.forEach(k=>k.best=k.nr===mn);
+    return {re,im,nb,xs,ys,cand,mn};
+  }
+  let zoom=false,arr=false,centro=[10,7];
+  let F=null;
+  const dib=canvasWidget(el('cv'),w=>w<520?1.0:0.78,(ctx,w,h)=>{
+    if(!datos){ctx.clearRect(0,0,w,h);return;}
+    const [a,b]=A,[c,d]=B,nb=N(c,d);
+    if(!arr)centro=[a,b];
+    const [cx,cy]=centro,half=zoom?Math.max(3.6,1.7*Math.sqrt(nb)):Math.max(6.5,2.6*Math.sqrt(nb));
+    const paso=half>9?2:1;
+    F=frame(ctx,w,h,{x0:cx-half,x1:cx+half,y0:0,y1:1,equal:true,cy:cy,sx:paso,sy:paso,etiqueta:coma});
+    const inV=(x,y)=>x>=F.x0-.5&&x<=F.x1+.5&&y>=F.y0-.5&&y<=F.y1+.5;
+    ctx.save();ctx.beginPath();ctx.rect(F.p.l,F.p.t,F.pw,F.ph);ctx.clip();
+    // puntos enteros
+    const x0=Math.ceil(F.x0),x1=Math.floor(F.x1),y0=Math.ceil(F.y0),y1=Math.floor(F.y1);
+    const rr=zoom?2.4:1.6;
+    for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)dot(ctx,F.X(x),F.Y(y),tok('--line'),rr);
+    // múltiplos de β
+    const R=60;
+    const pts=[];
+    for(let m=-R;m<=R;m++)for(let n=-R;n<=R;n++){const px=c*m-d*n,py=c*n+d*m;if(inV(px,py))pts.push([m,n,px,py]);}
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    pts.forEach(([m,n,px,py])=>{[[1,0],[0,1]].forEach(([dm,dn])=>{const qx=c*(m+dm)-d*(n+dn),qy=c*(n+dn)+d*(m+dm);if(inV(qx,qy)){ctx.beginPath();ctx.moveTo(F.X(px),F.Y(py));ctx.lineTo(F.X(qx),F.Y(qy));ctx.stroke();}});});
+    ctx.setLineDash([]);
+    pts.forEach(([m,n,px,py])=>dot(ctx,F.X(px),F.Y(py),tok('--accent'),zoom?5:3.6));
+    // cuadrado vecino
+    const cs=datos.cand;
+    if(cs.length===4){const ord=[cs[0],cs[1],cs[3],cs[2]];ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.beginPath();ord.forEach((k,i)=>{const X=F.X(k.bq[0]),Y=F.Y(k.bq[1]);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.closePath();ctx.stroke();}
+    // vecinos y resto
+    cs.forEach(k=>{if(!k.best)dot(ctx,F.X(k.bq[0]),F.Y(k.bq[1]),tok('--muted'),6);});
+    const best=cs.find(k=>k.best);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(F.X(best.bq[0]),F.Y(best.bq[1]));ctx.lineTo(F.X(a),F.Y(b));ctx.stroke();
+    dot(ctx,F.X(best.bq[0]),F.Y(best.bq[1]),tok('--good'),7);
+    dot(ctx,F.X(a),F.Y(b),tok('--warm'),zoom?7:8);
+    ctx.restore();
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';
+    cs.forEach(k=>{ctx.fillStyle=k.best?tok('--good'):tok('--muted');ctx.textAlign='left';ctx.fillText('N='+k.nr,F.X(k.bq[0])+9,F.Y(k.bq[1])-9);});
+    ctx.fillStyle=tok('--warm');ctx.textAlign='left';ctx.fillText('α',F.X(a)+10,F.Y(b)+11);
+  });
+  function leer(){
+    datos=calcula();
+    ['a','b','c','d'].forEach((k,i)=>{const v=i<2?A[i]:B[i-2];if(document.activeElement!==el(k))el(k).value=v;});
+    const o=el('out');
+    if(!datos){o.innerHTML='<span class="warn">β = 0: no se puede dividir entre cero. Elige una β distinta de cero.</span>';dib();return;}
+    const {re,im,nb,xs,ys,cand,mn}=datos,[a,b]=A,[c,d]=B;
+    const best=cand.filter(k=>k.best);
+    const L=[];
+    L.push('<span class="big">α = '+gs(a,b)+',  β = '+gs(c,d)+',  N(β) = '+nb+'</span>');
+    L.push('<span>α/β = α·β̄ / N(β) = ('+gs(re,im)+') / '+nb+' = '+frac(re,nb)+(im<0?' − ':' + ')+frac(Math.abs(im),nb)+' i ≈ '+dec(xs,2)+(im<0?' − ':' + ')+dec(Math.abs(ys),2)+' i</span>');
+    const k=best[0];
+    L.push('<span>Redondeando cada parte: q = '+gs(k.q[0],k.q[1])+'.  βq = '+gs(k.bq[0],k.bq[1])+'  y  r = α − βq = '+gs(k.r[0],k.r[1])+'.</span>');
+    if(k.nr===0)L.push('<span class="ok">r = 0: β divide a α exactamente (α = β · ('+gs(k.q[0],k.q[1])+')).</span>');
+    else L.push('<span class="ok">N(r) = '+k.nr+' < '+nb+' = N(β) ✓ (siempre N(r) ≤ N(β)/2 = '+dec(nb/2,1)+').</span>');
+    L.push('<span>Los '+cand.length+' vecino'+(cand.length>1?'s':'')+' del cociente exacto, con la norma del resto de cada uno: '+cand.map(k=>'q = '+gs(k.q[0],k.q[1])+' → N(r) = '+k.nr).join(';  ')+'.</span>');
+    if(best.length>1)L.push('<span class="warn">Hay '+best.length+' restos empatados con norma '+mn+': el resto en Z[i] no es único (en Z pasa lo mismo con 7 = 2·3+1 = 2·4−1).</span>');
+    o.innerHTML=L.join('');
+    dib();
+  }
+  const lim=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(v)));
+  [['a',0,-12,12],['b',1,-12,12]].forEach(([k,i,lo,hi])=>el(k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(Number.isFinite(v)){A[i]=lim(v,lo,hi);leer();}}));
+  [['c',0,-6,6],['d',1,-6,6]].forEach(([k,i,lo,hi])=>el(k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(Number.isFinite(v)){B[i]=lim(v,lo,hi);leer();}}));
+  el('pre').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);A=[p[0],p[1]];B=[p[2],p[3]];['a','b','c','d'].forEach((k,i)=>el(k).value=p[i]);leer();});
+  el('zoom').addEventListener('change',e=>{zoom=e.target.checked;leer();});
+  // arrastrar α
+  const cv=el('cv');cv.style.touchAction='none';
+  const pos=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;const [x,y]=pos(ev);if(Math.hypot(x-F.X(A[0]),y-F.Y(A[1]))<28){arr=true;cv.setPointerCapture(ev.pointerId);}});
+  cv.addEventListener('pointermove',ev=>{if(!arr||!F)return;const [x,y]=pos(ev);A=[lim(F.IX(x),-12,12),lim(F.IY(y),-12,12)];leer();});
+  const fin=()=>{if(arr){arr=false;leer();}};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const el=id=>$('#aa8d-'+id);
+  const sg=n=>n<0?'−'+(-n):String(n);
+  const SUP=['⁰','¹','²'];
+  const pol=c=>{ // c = [c0,c1,c2]
+    const t=[];
+    for(let k=2;k>=0;k--){const a=c[k];if(a===0)continue;
+      const m=k===0?String(Math.abs(a)):(Math.abs(a)===1?'':String(Math.abs(a)))+'x'+(k===1?'':SUP[k]);
+      t.push({neg:a<0,m});}
+    if(!t.length)return '0';
+    return t.map((u,i)=>(i===0?(u.neg?'−':''):(u.neg?' − ':' + '))+u.m).join('');};
+  const deg=c=>{for(let k=c.length-1;k>=0;k--)if(c[k]!==0)return k;return -1;};
+  // división exacta en Z[x]: devuelve el cociente (array) o null
+  function divZ(f,g){
+    const dg=deg(g);if(dg<0)return null;
+    let r=f.slice(),q=Array(Math.max(1,f.length)).fill(0);
+    while(deg(r)>=dg&&deg(r)>=0){
+      const dr=deg(r);if(r[dr]%g[dg]!==0)return null;
+      const t=r[dr]/g[dg],s=dr-dg;q[s]=t;
+      for(let k=0;k<=dg;k++)r[k+s]-=t*g[k];}
+    return deg(r)<0?q:null;}
+  let g=[2,0,0];
+  const A=6,B=5;
+  function estado(){
+    const gg=g.slice(),r={};
+    r.cero=deg(gg)<0;
+    r.enIdeal=!r.cero&&(gg[0]%2===0);
+    r.q2=r.cero?null:divZ([2,0,0],gg);
+    r.qx=r.cero?null:divZ([0,1,0],gg);
+    // ventana
+    r.pts=[];let faltan=0,total=0;
+    for(let a=-A;a<=A;a++)for(let b=-B;b<=B;b++){
+      const en=(a%2===0);const mult=!r.cero&&divZ([a,b,0],gg)!==null;
+      r.pts.push({a,b,en,mult});if(en){total++;if(!mult)faltan++;}}
+    r.faltan=faltan;r.total=total;
+    // ¿el ideal que genera g coincide con (2,x)?
+    r.igual=r.enIdeal&&r.q2!==null&&r.qx!==null;
+    return r;}
+  let est=estado();
+  const dib=canvasWidget(el('cv'),w=>w<520?0.95:0.62,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-A-.7,x1:A+.7,y0:0,y1:1,equal:true,cy:0,sx:2,sy:2,etiqueta:Lab.short});
+    ctx.save();ctx.beginPath();ctx.rect(F.p.l,F.p.t,F.pw,F.ph);ctx.clip();
+    // columnas del ideal
+    ctx.fillStyle=tok('--accent-soft');
+    for(let a=-A;a<=A;a+=1){if(a%2===0){const x=F.X(a-.5),x2=F.X(a+.5);ctx.fillRect(x,F.p.t,x2-x,F.ph);}}
+    est.pts.forEach(p=>{
+      const X=F.X(p.a),Y=F.Y(p.b);
+      if(!p.en)dot(ctx,X,Y,tok('--line'),3);
+      else dot(ctx,X,Y,p.mult?tok('--good'):tok('--warm'),p.mult?5.5:7);});
+    const dgx=deg(g);
+    if(dgx<=1&&dgx>=0&&Math.abs(g[0])<=A&&Math.abs(g[1])<=B){ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(F.X(g[0]),F.Y(g[1]),9,0,2*Math.PI);ctx.stroke();}
+    ctx.restore();
+  });
+  function leer(){
+    const gg=g,o=el('out'),L=[];
+    est=estado();
+    L.push('<span class="big">g = '+pol(gg)+'</span>');
+    if(est.cero){L.push('<span class="warn">g = 0 genera solo {0}, que no contiene a 2. Elige otro.</span>');o.innerHTML=L.join('');dib();return;}
+    L.push('<span>¿g está en (2, x)? '+(est.enIdeal?'sí (su término constante '+sg(gg[0])+' es par).':'<b>no</b>: su término constante '+sg(gg[0])+' es impar, así que (g) ni siquiera cabe dentro de (2, x).')+'</span>');
+    L.push('<span>¿g divide a 2? '+(est.q2?'sí: 2 = ('+pol(gg)+')·('+pol(est.q2)+').':'<b>no</b>: 2 no es múltiplo de g en Z[x].')+'</span>');
+    L.push('<span>¿g divide a x? '+(est.qx?'sí: x = ('+pol(gg)+')·('+pol(est.qx)+').':'<b>no</b>: x no es múltiplo de g en Z[x].')+'</span>');
+    if(est.igual)L.push('<span class="ok">¡g genera (2, x)! Pero esto no puede ocurrir: g divide a 2 y a x, luego g = ±1 (un divisor común de 2 y x tiene grado 0 y divide a 2), y ±1 no está en (2, x).</span>');
+    else{
+      const f=[];
+      if(!est.enIdeal)f.push('g ∉ (2, x), de modo que (g) se sale del ideal');
+      if(!est.q2)f.push('el elemento 2 del ideal no es múltiplo de g');
+      if(!est.qx)f.push('el elemento x del ideal no es múltiplo de g');
+      L.push('<span class="warn">g no genera el ideal: '+f.join('; ')+'.</span>');}
+    L.push('<span>En la ventana hay '+est.total+' polinomios a + bx del ideal; g alcanza '+(est.total-est.faltan)+' y deja '+est.faltan+' sin alcanzar (puntos naranja).</span>');
+    L.push('<span>Por qué ninguno sirve: un generador g tendría que dividir a 2 y a x. Los divisores de 2 son ±1 y ±2; ±1 no están en el ideal, y ±2 no divide a x. Por eso (2, x) necesita dos generadores.</span>');
+    o.innerHTML=L.join('');dib();
+  }
+  const lim=v=>Math.max(-6,Math.min(6,Math.round(v)));
+  ['c0','c1','c2'].forEach((k,i)=>el(k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(Number.isFinite(v)){g[i]=lim(v);leer();}}));
+  [['1',[1,0,0]],['2',[2,0,0]],['x',[0,1,0]],['x + 2',[2,1,0]],['2x',[0,2,0]],['x² + 2',[2,0,1]],['0',[0,0,0]]].forEach(([t,v])=>{const b=document.createElement('button');b.type='button';b.textContent='g = '+t;b.addEventListener('click',()=>{g=v.slice();['c0','c1','c2'].forEach((k,i)=>el(k).value=g[i]);leer();});el('pre').appendChild(b);});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const el=id=>$('#aa8e-'+id);
+  const R=[
+    {n:'ℤ',de:[1,'con la norma |n| (división con resto de toda la vida)'],dip:[1,'euclídeo ⇒ ideales principales: (a, b) = (mcd(a, b))'],dfu:[1,'ideales principales ⇒ factorización única (teorema fundamental de la aritmética)'],reg:3},
+    {n:'ℤ[i]',de:[1,'con la norma a² + b²: al dividir α entre β se redondea α/β al entero de Gauss más cercano y N(r) ≤ N(β)/2'],dip:[1,'euclídeo ⇒ ideales principales'],dfu:[1,'ideales principales ⇒ factorización única: 5 = (2 + i)(2 − i), única salvo unidades y orden'],reg:3},
+    {n:'K[x] (K un cuerpo)',de:[1,'con el grado: f = gq + r con r = 0 o grado de r < grado de g'],dip:[1,'euclídeo ⇒ ideales principales: (f, g) = (mcd(f, g))'],dfu:[1,'ideales principales ⇒ factorización única en irreducibles mónicos'],reg:3},
+    {n:'ℤ[x]',de:[0,'no puede serlo: un DE es DIP y ℤ[x] no lo es'],dip:[0,'el ideal (2, x) no es principal: un generador dividiría a 2 y a x'],dfu:[1,'teorema de Gauss: si D es DFU, D[x] es DFU (lema de Gauss del capítulo 9)'],reg:2},
+    {n:'ℤ[√−5]',de:[0,'no puede serlo: un DE es DIP, y este anillo ni siquiera es DFU'],dip:[0,'no es DFU, y DIP ⇒ DFU; el ideal (2, 1 + √−5) no es principal'],dfu:[0,'6 = 2·3 = (1 + √−5)(1 − √−5): cuatro irreducibles, y 2 no es primo'],reg:1},
+    {n:'K[x, y] (dato del capítulo 10)',de:[0,'no es DIP, así que no es DE'],dip:[0,'el ideal (x, y) no es principal'],dfu:[1,'teorema de Gauss aplicado dos veces: K[x] es DFU, luego K[x][y]'],reg:2},
+    {n:'ℤ[(1 + √−19)/2] (dato citado)',de:[0,'no es euclídeo para ninguna función (Motzkin, 1949; solo se cita)'],dip:[1,'es un DIP (número de clases 1; solo se cita)'],dfu:[1,'ideales principales ⇒ factorización única'],reg:2.5},
+    {n:'ℤ[√−3] (dato citado)',de:[0,'no puede serlo: un DE es DIP, y este anillo ni siquiera es DFU'],dip:[0,'no es DFU, y DIP ⇒ DFU'],dfu:[0,'4 = 2·2 = (1 + √−3)(1 − √−3): cuatro irreducibles (no hay norma 2 en a² + 3b²)'],reg:1},
+  ];
+  let k=0;
+  R.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.n;el('r').appendChild(o);});
+  const NOM=['Dominios de integridad','DFU: factorización única','DIP: ideales principales','DE: euclídeos'];
+  const PX=[0.5,0.5,0.5,0.5];
+  const dib=canvasWidget(el('cv'),w=>w<520?0.95:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const col=[tok('--c-fis'),tok('--c-tra'),tok('--c-red'),tok('--c-enl')],soft=[tok('--c-fis-s'),tok('--c-tra-s'),tok('--c-red-s'),tok('--c-enl-s')];
+    const r=R[k],padx=Math.min(26,w*0.045),pady=Math.max(26,h*0.1);
+    ctx.font='600 '+(w<520?11:13)+'px '+tok('--f-display');ctx.textBaseline='middle';
+    for(let i=0;i<4;i++){
+      const x=6+i*padx,y=6+i*pady,ww=w-12-2*i*padx,hh=h-12-2*i*pady;
+      ctx.beginPath();ctx.roundRect(x,y,ww,hh,10);ctx.fillStyle=soft[i];ctx.fill();ctx.lineWidth=1.8;ctx.strokeStyle=col[i];ctx.stroke();
+      ctx.fillStyle=col[i];ctx.textAlign='left';ctx.fillText(NOM[i],x+10,y+pady*0.5+1);}
+    // punto del anillo: reg = 1 (solo dominio), 2 (DFU), 2.5 (DIP), 3 (DE)
+    const reg=r.reg,idx=reg===1?0:reg===2?1:reg===2.5?2:3;
+    let cx,cy;
+    if(idx<3){const j=idx+1,xj=6+j*padx,yj=6+j*pady,wj=w-12-2*j*padx,hj=h-12-2*j*pady;cx=xj+wj*0.5;cy=yj+hj+pady*0.5;}
+    else{const xj=6+3*padx,yj=6+3*pady,wj=w-12-6*padx,hj=h-12-6*pady;cx=xj+wj*0.5;cy=yj+pady*0.5+(hj-pady*0.5)*0.5;}
+    ctx.fillStyle=tok('--warm');ctx.beginPath();ctx.arc(cx,cy,8,0,2*Math.PI);ctx.fill();
+    ctx.fillStyle=tok('--ink');ctx.font='700 '+(w<520?12:14)+'px '+tok('--f-body');ctx.textAlign='left';ctx.fillText(r.n.replace(/ \(.*/,''),cx+14,cy+1);
+  });
+  const mark=(c,v)=>{c.className=v?'si':'no';c.querySelector('span').textContent=v?'sí':'no';};
+  function leer(){
+    const r=R[k],L=[];
+    mark(el('de'),r.de[0]);mark(el('dip'),r.dip[0]);mark(el('dfu'),r.dfu[0]);
+    L.push('<span class="big">'+r.n+'</span>');
+    L.push('<span><b>DE:</b> '+(r.de[0]?'sí':'no')+'. '+r.de[1]+'.</span>');
+    L.push('<span><b>DIP:</b> '+(r.dip[0]?'sí':'no')+'. '+r.dip[1]+'.</span>');
+    L.push('<span><b>DFU:</b> '+(r.dfu[0]?'sí':'no')+'. '+r.dfu[1]+'.</span>');
+    const t=(r.de[0]?'cae en las tres casillas: la cadena DE ⇒ DIP ⇒ DFU se cumple completa.':r.dip[0]?'es DIP y no DE: la primera flecha no se puede invertir.':r.dfu[0]?'es DFU y no DIP: la segunda flecha no se puede invertir.':'no es ni DFU: la cadena se corta antes de empezar.');
+    L.push('<span class="ok">'+r.n.replace(/ \(.*/,'')+' '+t+'</span>');
+    el('out').innerHTML=L.join('');dib();
+  }
+  el('r').addEventListener('change',e=>{k=+e.target.value;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const el=id=>$('#aa8b-'+id);
+  const sg=n=>n<0?'−'+(-n):String(n);
+  const fmt=([a,b])=>{ // a + b√−5
+    if(b===0)return sg(a);
+    const t=(Math.abs(b)===1?'':Math.abs(b))+'√−5';
+    if(a===0)return (b<0?'−':'')+t;
+    return sg(a)+(b<0?' − ':' + ')+t;};
+  const nrm=([a,b])=>a*a+5*b*b;
+  const mul=([a,b],[c,d])=>[a*c-5*b*d,a*d+b*c];
+  // divide x entre y si es exacto: devuelve null si no
+  const div=(x,y)=>{const n=nrm(y),re=x[0]*y[0]+5*x[1]*y[1],im=x[1]*y[0]-x[0]*y[1];if(re%n!==0||im%n!==0)return null;return [re/n,im/n];};
+  const canon=([a,b])=>(a<0||(a===0&&b<0))?[-a,-b]:[a,b]; // un representante por pareja ±
+  const key=z=>z[0]+','+z[1];
+  let n=6,irr=[],facs=[],sel=0;
+  const esIrr=z=>{const N=nrm(z);if(N<=1)return false;
+    const r=Math.floor(Math.sqrt(N));
+    for(let a=-r;a<=r;a++)for(let b=0;a*a+5*b*b<N;b++){ // b>=0 basta (± por conjugado)
+      const bt=[a,b],M=nrm(bt);if(M>1&&M<N&&N%M===0&&div(z,bt)!==null)return false;}
+    return true;};
+  function calcula(){
+    n=Math.max(2,Math.min(60,Math.round(n)||2));
+    const divs=[],n2=n*n;
+    const bmax=Math.floor(Math.sqrt(n2/5));
+    for(let a=-n;a<=n;a++)for(let b=-bmax;b<=bmax;b++){
+      const z=[a,b],N=nrm(z);if(N<=1||n2%N!==0)continue;
+      if(div([n,0],z)===null)continue;
+      const c=canon(z);if(c[0]===a&&c[1]===b)divs.push(z);}
+    irr=divs.filter(esIrr).sort((x,y)=>nrm(x)-nrm(y)||x[0]-y[0]||x[1]-y[1]);
+    facs=[];
+    const rec=(m,start,acc)=>{
+      if(nrm(m)===1){facs.push(acc.slice());return;}
+      for(let i=start;i<irr.length;i++){const q=div(m,irr[i]);if(q!==null){acc.push(irr[i]);rec(q,i,acc);acc.pop();}}
+    };
+    rec([n,0],0,[]);
+    if(sel>=facs.length)sel=0;
+  }
+  const cols=()=>[tok('--accent'),tok('--c-apl'),tok('--warm'),tok('--muted')];
+  const dib=canvasWidget(el('cv'),w=>w<520?1.0:0.72,(ctx,w,h)=>{
+    if(!facs.length){ctx.clearRect(0,0,w,h);return;}
+    const R=n*1.12,s5=Math.sqrt(5);
+    const F=frame(ctx,w,h,{x0:-R,x1:R,y0:0,y1:1,equal:true,cy:0,sx:n>20?10:(n>9?5:2),sy:n>20?10:(n>9?5:2),etiqueta:Lab.short});
+    ctx.save();ctx.beginPath();ctx.rect(F.p.l,F.p.t,F.pw,F.ph);ctx.clip();
+    // retícula de Z[√−5]
+    const rr=2;
+    for(let a=Math.ceil(F.x0);a<=F.x1;a++)for(let b=Math.ceil(F.y0/s5);b*s5<=F.y1;b++)dot(ctx,F.X(a),F.Y(b*s5),tok('--line'),rr);
+    // circunferencia de radio n y n
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1.2;ctx.setLineDash([5,5]);
+    ctx.beginPath();ctx.arc(F.X(0),F.Y(0),n*(F.X(1)-F.X(0)),0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
+    const f=facs[sel],C=cols();
+    f.forEach((z,i)=>{const col=C[Math.min(i,2)];
+      ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));ctx.lineTo(F.X(z[0]),F.Y(z[1]*s5));ctx.stroke();
+      dot(ctx,F.X(z[0]),F.Y(z[1]*s5),col,7);});
+    dot(ctx,F.X(n),F.Y(0),tok('--good'),8);
+    ctx.restore();
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';ctx.textAlign='left';
+    f.forEach((z,i)=>{ctx.fillStyle=cols()[Math.min(i,2)];ctx.fillText(fmt(z)+'  N='+nrm(z),F.X(z[0])+10,F.Y(z[1]*s5)+(i%2?16:-12));});
+    ctx.fillStyle=tok('--good');ctx.fillText('n = '+n,F.X(n)-(n>6?60:-8),F.Y(0)+14);
+  });
+  function pintaBotones(){
+    const c=el('fs');c.innerHTML='';
+    facs.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===sel?'true':'false');
+      b.innerHTML=f.map(fmt).map(t=>t.indexOf(' ')>0?'('+t+')':t).join(' · ')+'<small>normas '+f.map(nrm).join(', ')+'</small>';
+      b.addEventListener('click',()=>{sel=i;pintaBotones();leer();});c.appendChild(b);});
+  }
+  function leer(){
+    const L=[];
+    L.push('<span class="big">n = '+n+':  '+facs.length+' '+(facs.length===1?'factorización':'factorizaciones')+' en irreducibles de Z[√−5] (salvo signo y orden).</span>');
+    L.push('<span>Irreducibles que dividen a n (salvo signo): '+irr.map(z=>fmt(z)+' (N='+nrm(z)+')').join(',  ')+'.</span>');
+    const f=facs[sel];
+    L.push('<span>Elegida: n = ± '+f.map(fmt).map(t=>t.indexOf(' ')>0?'('+t+')':t).join(' · ')+'. Producto de las normas: '+f.map(nrm).join(' · ')+' = '+f.reduce((s,z)=>s*nrm(z),1)+' = N(n) = '+(n*n)+'.</span>');
+    if(facs.length>1)L.push('<span class="warn">Hay '+facs.length+' factorizaciones con factores que no son asociados entre sí: la factorización en irreducibles <b>no</b> es única para n = '+n+'.</span>');
+    else L.push('<span class="ok">Una sola factorización (con este n no se ve el problema; prueba con 6, 9, 14, 21, 30 o 49).</span>');
+    if(irr.some(z=>{const q=nrm(z);return q===4&&z[0]===2&&z[1]===0;})&&n%2===0&&n%3===0)L.push('<span>Con n = '+n+' aparece 2 como factor irreducible: 2 divide a (1 + √−5)(1 − √−5) = 6 sin dividir a ninguno de los dos: es irreducible pero no primo.</span>');
+    el('out').innerHTML=L.join('');dib();
+  }
+  function todo(){calcula();pintaBotones();leer();}
+  [2,3,6,7,9,10,14,15,21,30,49].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=String(v);b.addEventListener('click',()=>{n=v;sel=0;el('n').value=v;todo();});el('pre').appendChild(b);});
+  el('n').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(Number.isFinite(v)){n=v;sel=0;todo();}});
+  todo();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,label}=window.Lab;
+  const el=id=>$('#aa8c-'+id);
+  const sg=n=>n<0?'−'+(-n):String(n);
+  const fmt=([a,b])=>{if(b===0)return sg(a);const t=(Math.abs(b)===1?'':Math.abs(b))+'√−5';if(a===0)return (b<0?'−':'')+t;return sg(a)+(b<0?' − ':' + ')+t;};
+  const par=z=>(z[1]!==0&&z[0]!==0)?'('+fmt(z)+')':fmt(z);
+  const nrm=([a,b])=>a*a+5*b*b;
+  const mul=([a,b],[c,d])=>[a*c-5*b*d,a*d+b*c];
+  const dvd=(x,y)=>{const n=nrm(y);if(n===0)return false;const re=x[0]*y[0]+5*x[1]*y[1],im=x[1]*y[0]-x[0]*y[1];return re%n===0&&im%n===0;};
+  const dq=(x,y)=>{const n=nrm(y),re=x[0]*y[0]+5*x[1]*y[1],im=x[1]*y[0]-x[0]*y[1];return [re/n,im/n];};
+  let A=[2,0],info=null;
+  // factor propio (norma entre 1 y N, exclusive) por búsqueda
+  function factorPropio(z){const N=nrm(z);const r=Math.floor(Math.sqrt(N));
+    for(let a=-r;a<=r;a++)for(let b=0;a*a+5*b*b<N;b++){const bt=[a,b],M=nrm(bt);if(M>1&&M<N&&N%M===0&&dvd(z,bt))return bt;}
+    return null;}
+  // clases de R/(α) por forma normal de Hermite de la retícula (α)
+  function clases(z){
+    let u=[z[0],z[1]],v=[-5*z[1],z[0]];
+    while(v[0]!==0){const q=Math.trunc(u[0]/v[0]);u=[u[0]-q*v[0],u[1]-q*v[1]];const t=u;u=v;v=t;}
+    if(u[0]<0)u=[-u[0],-u[1]];
+    const d=u[0],e=u[1],f=Math.abs(v[1]);
+    const red=([x,y])=>{const k=Math.floor(x/d);x-=k*d;y-=k*e;y=((y%f)+f)%f;return [x,y];};
+    const reps=[];for(let x=0;x<d;x++)for(let y=0;y<f;y++)reps.push([x,y]);
+    return {red,reps,d,f};}
+  function analiza(){
+    const z=A,N=nrm(z);const o={z,N};
+    if(N===0){o.cero=true;return o;}
+    o.unidad=N===1;
+    if(o.unidad)return o;
+    const fp=factorPropio(z);o.irr=fp===null;
+    if(fp){o.fp=[fp,dq(z,fp)];}
+    // ¿primo? R/(α) dominio
+    const C=clases(z);const k0=C.red([0,0]);const esCero=u=>{const r=C.red(u);return r[0]===0&&r[1]===0;};
+    const nz=C.reps.filter(u=>!esCero(u));
+    let w=null;
+    outer:for(let i=0;i<nz.length;i++)for(let j=i;j<nz.length;j++){if(esCero(mul(nz[i],nz[j]))){w=[nz[i],nz[j]];break outer;}}
+    o.primo=w===null;o.tam=C.reps.length;
+    if(w){
+      // testigo con representantes pequeños: buscar en una caja
+      let best=null;
+      for(let a1=-6;a1<=6;a1++)for(let b1=-3;b1<=3;b1++)for(let a2=a1;a2<=6;a2++)for(let b2=-3;b2<=3;b2++){
+        const p=[a1,b1],q=[a2,b2];if(nrm(p)<=1&&nrm(q)<=1)continue;
+        const pr=mul(p,q);if(dvd(pr,z)&&!dvd(p,z)&&!dvd(q,z)){const s=nrm(p)+nrm(q)+(Math.abs(pr[0])>16||Math.abs(pr[1])>7?1000:0)+(p[0]===q[0]&&p[1]===q[1]?5:0)+(p[0]<0?.1:0)+(q[0]<0?.1:0);if(!best||s<best.s)best={s,p,q,pr};}}
+      if(!best){const p=w[0],q=w[1];best={p,q,pr:mul(p,q)};}
+      o.testigo=best;}
+    return o;}
+  const dib=canvasWidget(el('cv'),w=>w<520?1.0:0.5,(ctx,w,h)=>{
+    if(!info||info.cero){ctx.clearRect(0,0,w,h);return;}
+    const s5=Math.sqrt(5),R=16;
+    const F=frame(ctx,w,h,{x0:-R,x1:R,y0:0,y1:1,equal:true,cy:0,sx:4,sy:4,etiqueta:Lab.short});
+    ctx.save();ctx.beginPath();ctx.rect(F.p.l,F.p.t,F.pw,F.ph);ctx.clip();
+    for(let a=-R;a<=R;a++)for(let b=-8;b<=8;b++)dot(ctx,F.X(a),F.Y(b*s5),tok('--line'),2);
+    const z=A;
+    // múltiplos de α
+    for(let a=-R;a<=R;a++)for(let b=-8;b<=8;b++){if(dvd([a,b],z))dot(ctx,F.X(a),F.Y(b*s5),tok('--accent'),4);}
+    if(info.testigo){const t=info.testigo;
+      [t.p,t.q].forEach(p=>dot(ctx,F.X(p[0]),F.Y(p[1]*s5),tok('--c-apl'),7));
+      dot(ctx,F.X(t.pr[0]),F.Y(t.pr[1]*s5),tok('--good'),8);}
+    dot(ctx,F.X(z[0]),F.Y(z[1]*s5),tok('--warm'),8);
+    ctx.restore();
+    label(ctx,'a',F.p.l+F.pw-4,F.Y(0)-10,tok('--muted'),'right');label(ctx,'b·√5',F.X(0)+8,F.p.t+10,tok('--muted'));
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';ctx.textAlign='left';
+    const rot=(p,col,t,dy)=>{if(Math.abs(p[0])<=R&&Math.abs(p[1])<=7){ctx.fillStyle=col;ctx.fillText(t,F.X(p[0])+10,F.Y(p[1]*s5)+dy);}};
+    rot(z,tok('--warm'),'α',-12);
+    if(info.testigo){const t=info.testigo;rot(t.p,tok('--c-apl'),'β',-12);rot(t.q,tok('--c-apl'),'γ',12);rot(t.pr,tok('--good'),'βγ',-12);}
+  });
+  const cv=el('cv');
+  function leer(){
+    info=analiza();
+    el('a').value=A[0];el('b').value=A[1];
+    const vi=el('vi'),vp=el('vp'),o=el('out');
+    const z=A,L=[];
+    vi.className='';vp.className='';
+    if(info.cero){vi.querySelector('span').textContent='—';vp.querySelector('span').textContent='—';
+      o.innerHTML='<span class="warn">α = 0 no es irreducible ni primo (los dos se definen para elementos distintos de cero y no unidades). Elige otro.</span>';dib();return;}
+    L.push('<span class="big">α = '+fmt(z)+',  N(α) = '+info.N+'</span>');
+    if(info.unidad){vi.querySelector('span').textContent='unidad';vp.querySelector('span').textContent='unidad';
+      L.push('<span>N(α) = 1: α es una unidad (±1), y las unidades no son ni irreducibles ni primos.</span>');o.innerHTML=L.join('');dib();return;}
+    vi.className=info.irr?'si':'no';vi.querySelector('span').textContent=info.irr?'sí':'no';
+    vp.className=info.primo?'si':'no';vp.querySelector('span').textContent=info.primo?'sí':'no';
+    if(info.irr)L.push('<span>Irreducible: ningún elemento β con 1 < N(β) < '+info.N+' divide a α (se revisaron todos los de norma menor).</span>');
+    else L.push('<span>No es irreducible: α = '+par(info.fp[0])+' · '+par(info.fp[1])+', con normas '+nrm(info.fp[0])+' y '+nrm(info.fp[1])+'.</span>');
+    if(info.primo)L.push('<span class="ok">Primo: el anillo cociente Z[√−5]/(α) tiene '+info.tam+' elementos y ningún divisor de cero (se revisaron todos los productos de clases no nulas): es un dominio finito, luego un cuerpo.</span>');
+    else{const t=info.testigo;
+      L.push('<span class="warn">No es primo: α divide al producto β·γ = '+par(t.p)+' · '+par(t.q)+' = '+fmt(t.pr)+', pero α no divide a β ni a γ (son clases no nulas de Z[√−5]/(α) con producto cero).</span>');}
+    if(info.irr&&!info.primo)L.push('<span class="big" style="color:var(--warm)">Irreducible pero no primo: justo lo que falla en este anillo.</span>');
+    else if(!info.irr&&info.primo)L.push('<span>(No puede ser: primo implica irreducible.)</span>');
+    o.innerHTML=L.join('');
+    dib();
+  }
+  [[2,0],[3,0],[7,0],[1,1],[0,1],[5,0],[3,1],[1,2],[11,0],[3,2]].forEach(([a,b])=>{const bt=document.createElement('button');bt.type='button';bt.textContent=fmt([a,b]);bt.addEventListener('click',()=>{A=[a,b];leer();});el('pre').appendChild(bt);});
+  [['a',0,-8,8],['b',1,-4,4]].forEach(([k,i,lo,hi])=>el(k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(Number.isFinite(v)){A[i]=Math.max(lo,Math.min(hi,Math.round(v)));leer();}}));
+  // tocar el plano
+  cv.style.touchAction='manipulation';
+  cv.addEventListener('click',ev=>{
+    const r=cv.getBoundingClientRect(),w=r.width,h=r.height;
+    const p={l:34,r:10,t:10,b:22},pw=w-p.l-p.r,ph=h-p.t-p.b,s5=Math.sqrt(5),R=16;
+    const half=R,s=(2*half)/pw,cy=0;
+    const px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const x=-half+(px-p.l)*s,y=(p.t+ph/2-py)*s; // y centrado en 0
+    const a=Math.round(x),b=Math.round(y/s5);
+    if(Math.abs(a)<=8&&Math.abs(b)<=4){A=[a,b];leer();}
+  });
+  leer();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acciones de grupos · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="acciones-de-grupos">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 14</span><h1>Acciones de grupos y conteo</h1><p class="lede">Hasta aquí un grupo era una tabla. Ahora es algo que mueve cosas: las simetrías del cuadrado mueven sus vértices, los giros de un cubo mueven sus caras, las rotaciones del plano mueven los puntos. Esa mirada, la acción de un grupo, da dos herramientas de conteo sorprendentes: el teorema órbita-estabilizador y el lema de Burnside, que cuenta los collares distintos sin listar ninguno. Con la misma idea salen la ecuación de clases, el hecho de que un grupo de orden potencia de primo nunca es «sin centro» y los teoremas de Sylow.</p><p class="descargas"><a href="05-acciones-de-grupos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Acciones de un grupo sobre un conjunto</h2><div class="prose"><p>En el <a href="01-grupos.html">capítulo 1</a> las ocho simetrías del cuadrado eran movimientos: girar, reflejar, componer. Pero un movimiento mueve <i>algo</i>: el cuadrado entero, sus cuatro vértices, sus dos diagonales. Hasta ahora estudiamos el grupo por dentro, con su tabla. Este capítulo lo estudia por lo que hace por fuera, sobre un conjunto. Con esa mirada se cuenta mucho más rápido.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un grupo que actúa es como un reglamento de baile: cada paso del reglamento (el elemento del grupo) reubica a los bailarines (los puntos del conjunto), dos pasos seguidos equivalen a un solo paso del reglamento y el paso «quedarse quieto» no mueve a nadie.</p></div><div class="enunciado enunciado-definicion" id="c05-accion"><p class="enunciado-t"><b>Definición 5.1</b> <span class="nombre">(acción de un grupo)</span></p><p>Una <b>acción</b> (<i>group action</i>) de un grupo <span class="math">G</span> sobre un conjunto <span class="math">X</span> es una función <span class="math">G\times X\to X</span>, <span class="math">(g,x)\mapsto g\cdot x</span>, con dos propiedades: <span class="math">e\cdot x=x</span> para todo <span class="math">x</span>, y <span class="math">g\cdot(h\cdot x)=(gh)\cdot x</span> para todo <span class="math">g,h\in G</span> y <span class="math">x\in X</span>. Se dice que <span class="math">G</span> <b>actúa</b> sobre <span class="math">X</span>.</p></div><div class="prose"><p>El ejemplo guía es <span class="math">D_4</span> actuando sobre los vértices <span class="math">1,2,3,4</span> del cuadrado: <span class="math">g\cdot v</span> es el vértice adonde <span class="math">g</span> lleva a <span class="math">v</span>. La segunda propiedad es justo la regla de composición de derecha a izquierda del curso: <span class="math">h</span> primero y <span class="math">g</span> después. Por ejemplo, <span class="math">r\cdot1=2</span>, <span class="math">s\cdot1=4</span> y <span class="math">(rs)\cdot1=r\cdot(s\cdot1)=r\cdot4=1</span>, que coincide con <span class="math">rs=(2\ 4)</span>, la permutación que deja fijo el vértice <span class="math">1</span>.</p></div><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="El grupo D cuatro actúa sobre los cuatro vértices del cuadrado. A la izquierda, el cuadrado con los vértices numerados en sentido antihorario: uno arriba a la derecha, dos arriba a la izquierda, tres abajo a la izquierda y cuatro abajo a la derecha, con una banderita para ver los reflejos; el giro r lleva cada vértice al siguiente y el reflejo r s intercambia los vértices dos y cuatro y deja fijos el uno y el tres. A la derecha, una tabla con las ocho simetrías, su permutación de los vértices y los vértices que deja fijos: la identidad fija cuatro, los reflejos por las diagonales fijan dos cada uno y las demás ninguno.">
+<defs><marker id="m05-d1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">D₄ ACTÚA SOBRE LOS VÉRTICES DEL CUADRADO</text>
+<path d="M260 110 L80 110 L80 290 L260 290Z" style="stroke:var(--accent);stroke-width:2;fill:var(--accent-soft);"/>
+<line x1="125" y1="240" x2="125" y2="160" style="stroke:var(--ink);stroke-width:2.2;fill:none;"/>
+<path d="M125 160 L160 172 L125 184Z" style="stroke:var(--warm);stroke-width:1.5;fill:var(--warm-soft);"/>
+<line x1="282" y1="88" x2="58" y2="312" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:6 5;"/>
+<text x="298" y="88" class="t t-xs t-b k-warm" text-anchor="start">eje de rs</text>
+<circle cx="260" cy="110" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="260" y="115" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="80" cy="110" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="80" y="115" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="80" cy="290" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="80" y="295" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="260" cy="290" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="260" y="295" class="t t-b t-mono" text-anchor="middle">4</text>
+<path d="M240 110 Q170 84 100 110" style="stroke:var(--good);stroke-width:1.8;fill:none;" marker-end="url(#m05-d1-good)"/>
+<path d="M80 130 Q54 200 80 270" style="stroke:var(--good);stroke-width:1.8;fill:none;" marker-end="url(#m05-d1-good)"/>
+<path d="M100 290 Q170 316 240 290" style="stroke:var(--good);stroke-width:1.8;fill:none;" marker-end="url(#m05-d1-good)"/>
+<path d="M260 270 Q286 200 260 130" style="stroke:var(--good);stroke-width:1.8;fill:none;" marker-end="url(#m05-d1-good)"/>
+<text x="170" y="338" class="t t-s t-b k-enl" text-anchor="middle">r gira: 1→2→3→4→1</text>
+<text x="170" y="360" class="t t-s t-b k-warm" text-anchor="middle">rs intercambia 2 y 4 y deja fijos 1 y 3</text>
+<text x="580" y="56" class="t t-b" text-anchor="middle">g · v para las ocho simetrías</text>
+<text x="455" y="82" class="t t-xs t-b t-m" text-anchor="middle">g</text>
+<text x="585" y="82" class="t t-xs t-b t-m" text-anchor="middle">permutación de 1, 2, 3, 4</text>
+<text x="720" y="82" class="t t-xs t-b t-m" text-anchor="middle">|Fix(g)|</text>
+<rect x="420" y="92" width="330" height="29" rx="6" style="fill:var(--good-soft);"/>
+<text x="455" y="112" class="t t-b t-mono" text-anchor="middle">e</text>
+<text x="585" y="112" class="t t-mono" text-anchor="middle">id</text>
+<text x="720" y="112" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="455" y="145" class="t t-b t-mono" text-anchor="middle">r</text>
+<text x="585" y="145" class="t t-mono" text-anchor="middle">(1 2 3 4)</text>
+<text x="720" y="145" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="420" y="158" width="330" height="29" rx="6" style="fill:var(--accent-soft);"/>
+<text x="455" y="178" class="t t-b t-mono" text-anchor="middle">r²</text>
+<text x="585" y="178" class="t t-mono" text-anchor="middle">(1 3)(2 4)</text>
+<text x="720" y="178" class="t t-b t-mono" text-anchor="middle">0</text>
+<text x="455" y="211" class="t t-b t-mono" text-anchor="middle">r³</text>
+<text x="585" y="211" class="t t-mono" text-anchor="middle">(1 4 3 2)</text>
+<text x="720" y="211" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="420" y="224" width="330" height="29" rx="6" style="fill:var(--accent-soft);"/>
+<text x="455" y="244" class="t t-b t-mono" text-anchor="middle">s</text>
+<text x="585" y="244" class="t t-mono" text-anchor="middle">(1 4)(2 3)</text>
+<text x="720" y="244" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="420" y="257" width="330" height="29" rx="6" style="fill:var(--good-soft);"/>
+<text x="455" y="277" class="t t-b t-mono" text-anchor="middle">rs</text>
+<text x="585" y="277" class="t t-mono" text-anchor="middle">(2 4)</text>
+<text x="720" y="277" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="420" y="290" width="330" height="29" rx="6" style="fill:var(--accent-soft);"/>
+<text x="455" y="310" class="t t-b t-mono" text-anchor="middle">r²s</text>
+<text x="585" y="310" class="t t-mono" text-anchor="middle">(1 2)(3 4)</text>
+<text x="720" y="310" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="420" y="323" width="330" height="29" rx="6" style="fill:var(--good-soft);"/>
+<text x="455" y="343" class="t t-b t-mono" text-anchor="middle">r³s</text>
+<text x="585" y="343" class="t t-mono" text-anchor="middle">(1 3)</text>
+<text x="720" y="343" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="420" y="362" width="330" height="30" rx="8" class="caja c-red"/>
+<text x="585" y="382" class="t t-s t-b" text-anchor="middle">4 + 2 + 2 = 8 puntos fijos en total</text>
+</svg></div><figcaption><b>El cuadrado como conjunto sobre el que actúa <span class="math">D_4</span>.</b> Cada simetría lleva cada vértice a otro; el reflejo <span class="math">rs</span> deja fijos los vértices 1 y 3 y cambia el 2 con el 4.</figcaption></figure><div class="prose"><p>No toda fórmula plausible es una acción. En <span class="math">S_3</span>, la regla <span class="math">g\cdot x=xg</span> (multiplicar a la derecha) falla: <span class="math">g\cdot(h\cdot x)=xhg</span>, pero <span class="math">(gh)\cdot x=xgh</span>, y esos productos difieren si <span class="math">g</span> y <span class="math">h</span> no conmutan. Arreglarla cuesta un inverso: <span class="math">g\cdot x=xg^{-1}</span> sí es una acción.</p></div><div class="enunciado enunciado-proposicion" id="c05-accion-hom"><p class="enunciado-t"><b>Proposición 5.2</b> <span class="nombre">(una acción es un homomorfismo a las permutaciones)</span></p><p>Si <span class="math">G</span> actúa sobre <span class="math">X</span>, cada <span class="math">\rho_g\colon x\mapsto g\cdot x</span> es una biyección de <span class="math">X</span> y <span class="math">\rho\colon G\to\operatorname{Sym}(X)</span>, <span class="math">g\mapsto\rho_g</span>, es un homomorfismo (<a class="ref" href="03-homomorfismos.html#c03-homomorfismo">Definición 3.1</a>), donde <span class="math">\operatorname{Sym}(X)</span> es el grupo de las biyecciones de <span class="math">X</span> (es <span class="math">S_n</span> si <span class="math">X=\{1,\dots,n\}</span>, <a class="ref" href="04-grupo-simetrico.html#c04-permutacion">Definición 4.1</a>). Recíprocamente, todo homomorfismo <span class="math">\rho\colon G\to\operatorname{Sym}(X)</span> define una acción con <span class="math">g\cdot x=\rho(g)(x)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-accion-hom">Proposición 5.2</a></summary><p>Por la segunda propiedad de <a class="ref" href="#c05-accion">Definición 5.1</a>, <span class="math">\rho_g\circ\rho_h=\rho_{gh}</span> y <span class="math">\rho_e=\mathrm{id}</span>. Entonces <span class="math">\rho_g\circ\rho_{g^{-1}}=\rho_e=\mathrm{id}</span> y <span class="math">\rho_{g^{-1}}\circ\rho_g=\mathrm{id}</span>: cada <span class="math">\rho_g</span> es biyectiva, con inversa <span class="math">\rho_{g^{-1}}</span>, y <span class="math">\rho</span> respeta el producto. Para el recíproco, que <span class="math">\rho</span> sea homomorfismo da <span class="math">\rho(e)=\mathrm{id}</span> y <span class="math">\rho(gh)=\rho(g)\circ\rho(h)</span>, que son las dos propiedades. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, actuar es lo mismo que «representar <span class="math">G</span> como permutaciones de <span class="math">X</span>». El núcleo de <span class="math">\rho</span> son los elementos que no mueven nada; la acción es <b>fiel</b> (<i>faithful</i>) si ese núcleo es <span class="math">\{e\}</span>. El teorema de Cayley (<a class="ref" href="04-grupo-simetrico.html#c04-cayley">Teorema 4.12</a>) es el caso en que <span class="math">G</span> actúa sobre sí mismo.</p></div><figure class="fig fig-comparacion" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Tabla de cinco acciones de grupos, todas con el grupo D cuatro de orden ocho. Primera: sobre los cuatro vértices del cuadrado, una sola órbita, núcleo solo la identidad. Segunda: sobre las dos diagonales, una sola órbita, núcleo de cuatro elementos: identidad, r al cuadrado y los reflejos r s y r al cubo s. Tercera: sobre sí mismo por traslación g por x, una sola órbita, núcleo trivial; es el teorema de Cayley. Cuarta: sobre sí mismo por conjugación, cinco órbitas que son las clases de conjugación de tamaños uno, uno, dos, dos y dos, y núcleo el centro, identidad y r al cuadrado. Quinta: sobre las cuatro clases laterales de H igual al subgrupo generado por s, una sola órbita y núcleo trivial.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CINCO ACCIONES DE D₄ (ORDEN 8)</text>
+<text x="30" y="56" class="t t-xs t-b t-m" text-anchor="start">acción</text>
+<text x="255" y="56" class="t t-xs t-b t-m" text-anchor="start">conjunto</text>
+<text x="430" y="56" class="t t-xs t-b t-m" text-anchor="start">órbitas</text>
+<text x="575" y="56" class="t t-xs t-b t-m" text-anchor="start">núcleo de G → Sym(X)</text>
+<rect x="15" y="66" width="730" height="60" rx="8" style="fill:var(--accent-soft);"/>
+<text x="30" y="102" class="t t-b" text-anchor="start">Sobre los vértices</text>
+<text x="255" y="102" class="t" text-anchor="start">4 vértices</text>
+<text x="430" y="102" class="t t-mono t-s" text-anchor="start">1 (transitiva)</text>
+<text x="575" y="102" class="t t-mono t-s" text-anchor="start">{e}</text>
+<rect x="15" y="134" width="730" height="60" rx="8" style="fill:var(--grid);"/>
+<text x="30" y="170" class="t t-b" text-anchor="start">Sobre las diagonales</text>
+<text x="255" y="170" class="t" text-anchor="start">2 diagonales</text>
+<text x="430" y="170" class="t t-mono t-s" text-anchor="start">1 (transitiva)</text>
+<text x="575" y="170" class="t t-mono t-s" text-anchor="start">{e, r², rs, r³s}</text>
+<rect x="15" y="202" width="730" height="60" rx="8" style="fill:var(--accent-soft);"/>
+<text x="30" y="238" class="t t-b" text-anchor="start">Traslación: g·x = gx</text>
+<text x="255" y="238" class="t" text-anchor="start">los 8 elementos</text>
+<text x="430" y="238" class="t t-mono t-s" text-anchor="start">1 (transitiva)</text>
+<text x="575" y="238" class="t t-mono t-s" text-anchor="start">{e} (Cayley)</text>
+<rect x="15" y="270" width="730" height="60" rx="8" style="fill:var(--grid);"/>
+<text x="30" y="306" class="t t-b" text-anchor="start">Conjugación: g·x = gxg⁻¹</text>
+<text x="255" y="306" class="t" text-anchor="start">los 8 elementos</text>
+<text x="430" y="306" class="t t-mono t-s" text-anchor="start">5 clases: 1+1+2+2+2</text>
+<text x="575" y="306" class="t t-mono t-s" text-anchor="start">Z(G) = {e, r²}</text>
+<rect x="15" y="338" width="730" height="60" rx="8" style="fill:var(--accent-soft);"/>
+<text x="30" y="374" class="t t-b" text-anchor="start">Sobre G/H, H = ⟨s⟩</text>
+<text x="255" y="374" class="t" text-anchor="start">4 clases laterales</text>
+<text x="430" y="374" class="t t-mono t-s" text-anchor="start">1 (transitiva)</text>
+<text x="575" y="374" class="t t-mono t-s" text-anchor="start">{e}</text>
+<text x="20" y="414" class="t t-s t-m" text-anchor="start">Una acción es un homomorfismo G → Sym(X): el núcleo son los elementos que no mueven nada.</text>
+</svg></div><figcaption><b>Cinco acciones, un mismo marco.</b> Para cada acción: quién actúa, sobre qué, cuántas órbitas deja y qué elementos no mueven nada (el núcleo del homomorfismo a las permutaciones).</figcaption></figure><div class="prose"><p>Tres de esas acciones son fundamentales. Por <b>traslación</b>, <span class="math">G</span> actúa sobre sí mismo con <span class="math">g\cdot x=gx</span>. Por <b>conjugación</b> (<a class="ref" href="03-homomorfismos.html#c03-conjugacion">Definición 3.16</a>), con <span class="math">g\cdot x=gxg^{-1}</span>: es una acción porque <span class="math">g(hxh^{-1})g^{-1}=(gh)x(gh)^{-1}</span>. Y sobre las clases laterales (<a class="ref" href="02-lagrange-y-cocientes.html#c02-clase">Definición 2.1</a>) de un subgrupo <span class="math">H</span>, con <span class="math">g\cdot(xH)=(gx)H</span>.</p></div></section>
+<section><h2>Órbitas y estabilizadores</h2><div class="enunciado enunciado-definicion" id="c05-orbita"><p class="enunciado-t"><b>Definición 5.3</b> <span class="nombre">(órbita, estabilizador y puntos fijos)</span></p><p>Sea <span class="math">G</span> actuando sobre <span class="math">X</span> y <span class="math">x\in X</span>. La <b>órbita</b> (<i>orbit</i>) de <span class="math">x</span> es <span class="math">G\cdot x=\{g\cdot x: g\in G\}</span>, el conjunto de los lugares adonde <span class="math">G</span> puede llevarlo. El <b>estabilizador</b> (<i>stabilizer</i>) de <span class="math">x</span> es <span class="math">G_x=\{g\in G: g\cdot x=x\}</span>. Para <span class="math">g\in G</span>, <span class="math">\operatorname{Fix}(g)=\{x\in X: g\cdot x=x\}</span> es el conjunto de <b>puntos fijos</b> (<i>fixed points</i>) de <span class="math">g</span>. El conjunto de órbitas se escribe <span class="math">X/G</span> y su tamaño, <span class="math">|X/G|</span>. La acción es <b>transitiva</b> (<i>transitive</i>) si hay una sola órbita.</p></div><div class="enunciado enunciado-proposicion" id="c05-particion"><p class="enunciado-t"><b>Proposición 5.4</b> <span class="nombre">(las órbitas parten el conjunto)</span></p><p>Las órbitas son las clases de la relación de equivalencia <span class="math">x\sim y\iff y=g\cdot x</span> para algún <span class="math">g</span> (ver <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">relaciones de equivalencia</a>), así que <span class="math">X</span> es unión disjunta de sus órbitas. Además cada <span class="math">G_x</span> es un subgrupo de <span class="math">G</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-particion">Proposición 5.4</a></summary><p>Reflexiva: <span class="math">x=e\cdot x</span>. Simétrica: si <span class="math">y=g\cdot x</span>, entonces <span class="math">g^{-1}\cdot y=(g^{-1}g)\cdot x=x</span>. Transitiva: si <span class="math">y=g\cdot x</span> y <span class="math">z=h\cdot y</span>, entonces <span class="math">z=(hg)\cdot x</span>. Sobre <span class="math">G_x</span>: <span class="math">e\in G_x</span>; si <span class="math">g,h\in G_x</span>, <span class="math">(gh)\cdot x=g\cdot(h\cdot x)=x</span>; y <span class="math">g^{-1}\cdot x=g^{-1}\cdot(g\cdot x)=x</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">D_4</span> sobre los vértices hay una sola órbita, <span class="math">G\cdot1=\{1,2,3,4\}</span>, y <span class="math">G_1=\{e,rs\}</span>, porque <span class="math">rs=(2\ 4)</span> deja fijo el <span class="math">1</span>. Los puntos fijos de las ocho simetrías son: <span class="math">4</span> para <span class="math">e</span>, <span class="math">2</span> para <span class="math">rs</span> y para <span class="math">r^3s</span> (los vértices <span class="math">\{1,3\}</span> y <span class="math">\{2,4\}</span>), y ninguno para los otros cinco. Las cuentas <span class="math">4+2+2=8</span> y <span class="math">8/8=1</span> órbita volverán en la sección de Burnside.</p><p>Un ejemplo con órbitas más variadas: <span class="math">D_4</span> (o solo los giros <span class="math">\langle r\rangle</span>) actúa sobre las <span class="math">16</span> maneras de pintar los vértices de blanco o negro, rotando la pintura. Las órbitas son las pinturas «iguales salvo girar»: seis en total.</p></div><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Las dieciséis maneras de pintar de blanco o negro los cuatro vértices de un cuadrado, repartidas en seis órbitas por los giros del grupo generado por r. Dos órbitas de tamaño uno: todos blancos y todos negros. Tres órbitas de tamaño cuatro: un vértice negro, tres vértices negros y dos vértices negros adyacentes. Una órbita de tamaño dos: dos vértices negros opuestos. En total uno más uno más cuatro más cuatro más cuatro más dos son dieciséis.">
+<defs><marker id="m05-d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">16 PINTURAS, 6 ÓRBITAS BAJO LOS GIROS ⟨r⟩</text>
+<rect x="20" y="48" width="350" height="118" rx="10" class="caja"/>
+<text x="34" y="72" class="t t-b t-s" text-anchor="start">Órbita tamaño 1: todos blancos</text>
+<path d="M82 109 L48 109 L48 143 L82 143Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="82" cy="109" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="48" cy="109" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="48" cy="143" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="82" cy="143" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<rect x="390" y="48" width="350" height="118" rx="10" class="caja"/>
+<text x="404" y="72" class="t t-b t-s" text-anchor="start">Órbita tamaño 1: todos negros</text>
+<path d="M452 109 L418 109 L418 143 L452 143Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="452" cy="109" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="418" cy="109" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="418" cy="143" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="452" cy="143" r="7" style="fill:var(--accent);stroke:none"/>
+<rect x="20" y="178" width="350" height="118" rx="10" class="caja"/>
+<text x="34" y="202" class="t t-b t-s" text-anchor="start">Órbita tamaño 4: un vértice negro</text>
+<path d="M82 239 L48 239 L48 273 L82 273Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="82" cy="239" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="48" cy="239" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="48" cy="273" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="82" cy="273" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<path d="M91 256 L117 256" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="104" y="248" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M162 239 L128 239 L128 273 L162 273Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="162" cy="239" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="128" cy="239" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="128" cy="273" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="162" cy="273" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<path d="M171 256 L197 256" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="184" y="248" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M242 239 L208 239 L208 273 L242 273Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="242" cy="239" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="208" cy="239" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="208" cy="273" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="242" cy="273" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<path d="M251 256 L277 256" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="264" y="248" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M322 239 L288 239 L288 273 L322 273Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="322" cy="239" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="288" cy="239" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="288" cy="273" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="322" cy="273" r="7" style="fill:var(--accent);stroke:none"/>
+<rect x="390" y="178" width="350" height="118" rx="10" class="caja"/>
+<text x="404" y="202" class="t t-b t-s" text-anchor="start">Órbita tamaño 4: tres vértices negros</text>
+<path d="M452 239 L418 239 L418 273 L452 273Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="452" cy="239" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="418" cy="239" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="418" cy="273" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="452" cy="273" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<path d="M461 256 L487 256" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="474" y="248" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M532 239 L498 239 L498 273 L532 273Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="532" cy="239" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="498" cy="239" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="498" cy="273" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="532" cy="273" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M541 256 L567 256" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="554" y="248" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M612 239 L578 239 L578 273 L612 273Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="612" cy="239" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="578" cy="239" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="578" cy="273" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="612" cy="273" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M621 256 L647 256" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="634" y="248" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M692 239 L658 239 L658 273 L692 273Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="692" cy="239" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="658" cy="239" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="658" cy="273" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="692" cy="273" r="7" style="fill:var(--accent);stroke:none"/>
+<rect x="20" y="308" width="350" height="118" rx="10" class="caja"/>
+<text x="34" y="332" class="t t-b t-s" text-anchor="start">Órbita tamaño 4: dos negros adyacentes</text>
+<path d="M82 369 L48 369 L48 403 L82 403Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="82" cy="369" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="48" cy="369" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="48" cy="403" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="82" cy="403" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<path d="M91 386 L117 386" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="104" y="378" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M162 369 L128 369 L128 403 L162 403Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="162" cy="369" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="128" cy="369" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="128" cy="403" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="162" cy="403" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<path d="M171 386 L197 386" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="184" y="378" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M242 369 L208 369 L208 403 L242 403Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="242" cy="369" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="208" cy="369" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="208" cy="403" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="242" cy="403" r="7" style="fill:var(--accent);stroke:none"/>
+<path d="M251 386 L277 386" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="264" y="378" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M322 369 L288 369 L288 403 L322 403Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="322" cy="369" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="288" cy="369" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="288" cy="403" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="322" cy="403" r="7" style="fill:var(--accent);stroke:none"/>
+<rect x="390" y="308" width="350" height="118" rx="10" class="caja"/>
+<text x="404" y="332" class="t t-b t-s" text-anchor="start">Órbita tamaño 2: dos negros opuestos</text>
+<path d="M452 369 L418 369 L418 403 L452 403Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="452" cy="369" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="418" cy="369" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="418" cy="403" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="452" cy="403" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<path d="M461 386 L487 386" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m05-d3-muted)"/>
+<text x="474" y="378" class="t t-xs t-m" text-anchor="middle">r</text>
+<path d="M532 369 L498 369 L498 403 L532 403Z" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="532" cy="369" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="498" cy="369" r="7" style="fill:var(--accent);stroke:none"/>
+<circle cx="498" cy="403" r="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4;"/>
+<circle cx="532" cy="403" r="7" style="fill:var(--accent);stroke:none"/>
+<rect x="20" y="438" width="720" height="28" rx="8" class="caja c-red"/>
+<text x="380" y="457" class="t t-s t-b" text-anchor="middle">1 + 1 + 4 + 4 + 4 + 2 = 16 pinturas  ·  6 órbitas  ·  Burnside: (16 + 2 + 4 + 2) / 4 = 6</text>
+</svg></div><figcaption><b>Dieciséis pinturas, seis órbitas.</b> Los giros de <span class="math">\langle r\rangle</span> reparten las pinturas de cuatro vértices en seis familias de tamaños <span class="math">1,1,4,4,4,2</span>; cada una es una órbita y suman <span class="math">16</span>.</figcaption></figure><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una acción en vivo: las rotaciones del plano actúan sobre los puntos; mira las órbitas como círculos y el origen como punto fijo</h3></div><p class="hint">Arrastra el punto <span class="math">P</span> y elige qué rotaciones forman el grupo (todas, o solo los múltiplos de un ángulo). Se dibuja la órbita de <span class="math">P</span>, el punto <span class="math">g\cdot P</span> para el giro <span class="math">g</span> elegido y se leen la órbita, el estabilizador y los puntos fijos de <span class="math">g</span>.</p><style>
+[id="05-lab-2"] canvas{max-width:100%;touch-action:none}
+[id="05-lab-2"] .aa5b-fila{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+[id="05-lab-2"] .aa5b-fila label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="05-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grupo que actúa
+    <select id="aa5b-g">
+      <option value="0" selected>Todas las rotaciones del plano (infinitas)</option>
+      <option value="2">Solo el giro de 180° (2 elementos)</option>
+      <option value="3">Múltiplos de 120° (3 elementos)</option>
+      <option value="4">Múltiplos de 90° (4 elementos)</option>
+      <option value="6">Múltiplos de 60° (6 elementos)</option>
+      <option value="8">Múltiplos de 45° (8 elementos)</option>
+      <option value="12">Múltiplos de 30° (12 elementos)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="aa5b-t" id="aa5b-tl">Giro g: ángulo</label><output id="aa5b-t-o"></output><input type="range" id="aa5b-t" min="0" max="360" step="1" value="60"></div>
+  <div class="ctl"><label for="aa5b-px">Punto P, coordenada x</label><output id="aa5b-px-o"></output><input type="range" id="aa5b-px" min="-4" max="4" step="0.1" value="2"></div>
+  <div class="ctl"><label for="aa5b-py">Punto P, coordenada y</label><output id="aa5b-py-o"></output><input type="range" id="aa5b-py" min="-4" max="4" step="0.1" value="1"></div>
+</div>
+<div class="aa5b-fila">
+  <label><input type="checkbox" id="aa5b-m" checked> mostrar varias órbitas (todas las circunferencias)</label>
+  <div class="btns"><button type="button" id="aa5b-o">Llevar P al origen</button><button type="button" id="aa5b-r">P en (2; 1)</button></div>
+</div>
+<canvas id="aa5b-cv" role="img" aria-label="El plano con el origen y el punto P. La órbita de P bajo el grupo de rotaciones es una circunferencia centrada en el origen, o solo unos puntos de ella si el grupo es finito. Se marca también la imagen g por P del punto bajo el giro elegido."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>P (arrástralo)</span><span><i style="background:var(--accent)"></i>órbita de P</span><span><i style="background:var(--good)"></i>g · P</span></div>
+<p class="hint">Arrastra el punto P por el plano, o usa los deslizadores. Las órbitas son circunferencias con centro en el origen; el origen es la única órbita de un solo punto.</p>
+<div class="readout texto" id="aa5b-out" aria-live="polite"></div></div></section>
+<section><h2>El teorema órbita-estabilizador</h2><div class="prose"><p>La órbita de <span class="math">x</span> y su estabilizador no son independientes: cuanto más grande es uno, más chico es el otro. El producto de sus tamaños es siempre el mismo, y eso es el <b>teorema órbita-estabilizador</b> (<i>orbit-stabilizer theorem</i>).</p></div><div class="enunciado enunciado-teorema" id="c05-orbita-estabilizador"><p class="enunciado-t"><b>Teorema 5.5</b> <span class="nombre">(órbita-estabilizador)</span></p><p>Sea <span class="math">G</span> actuando sobre <span class="math">X</span> y <span class="math">x\in X</span>. La función <span class="math">\beta\colon G/G_x\to G\cdot x</span>, <span class="math">gG_x\mapsto g\cdot x</span> es una biyección entre las clases laterales de <span class="math">G_x</span> y la órbita de <span class="math">x</span>. Por tanto <span class="math">|G\cdot x|=[G:G_x]</span>, y si <span class="math">G</span> es finito,</p><div class="math-display" id="eq:c05-oe">|G|=|G\cdot x|\,|G_x|.\tag{5.1}</div></div><div class="prose"><p>La idea: dos elementos mandan <span class="math">x</span> al mismo lugar si y solo si «difieren» por un elemento que deja fijo <span class="math">x</span>, y eso es estar en la misma clase lateral.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-orbita-estabilizador">Teorema 5.5</a></summary><p><span class="math">gG_x=hG_x\iff h^{-1}g\in G_x\iff(h^{-1}g)\cdot x=x\iff g\cdot x=h\cdot x</span>. La implicación hacia la derecha dice que <span class="math">\beta</span> está bien definida; hacia la izquierda, que es inyectiva. Es sobreyectiva porque todo punto de la órbita es <span class="math">g\cdot x</span> para algún <span class="math">g</span>. La fórmula para <span class="math">G</span> finito es el teorema de Lagrange, <a class="ref" href="02-lagrange-y-cocientes.html#c02-lagrange">Teorema 2.4</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 370" role="img" aria-label="La biyección del teorema órbita-estabilizador para D cuatro actuando sobre los vértices, con el vértice uno. El estabilizador de uno es el subgrupo con e y r s. Sus cuatro clases laterales, e y r s; r y r al cuadrado s; r al cuadrado y r al cubo s; r al cubo y s, corresponden por flechas a los cuatro vértices, uno, dos, tres y cuatro, que son la órbita. Cuatro por dos es igual a ocho.">
+<defs><marker id="m05-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">ÓRBITA-ESTABILIZADOR: CLASES LATERALES ↔ ÓRBITA</text>
+<text x="150" y="58" class="t t-xs t-b t-m" text-anchor="middle">clases laterales de G₁ = {e, rs}</text>
+<text x="610" y="58" class="t t-xs t-b t-m" text-anchor="middle">órbita G·1 = {1, 2, 3, 4}</text>
+<rect x="30" y="76" width="240" height="42" rx="10" class="caja c-red"/>
+<text x="150" y="103" class="t t-b t-mono" text-anchor="middle">{ e , rs }</text>
+<circle cx="610" cy="97" r="19" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2;"/>
+<text x="610" y="103" class="t t-b t-mono" text-anchor="middle">1</text>
+<path d="M274 97 L586 97" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d4-accent)"/>
+<text x="430" y="90" class="t t-s t-mono" text-anchor="middle">g·G₁  ↦  e·1 = 1</text>
+<rect x="30" y="134" width="240" height="42" rx="10" class="caja c-red"/>
+<text x="150" y="161" class="t t-b t-mono" text-anchor="middle">{ r , r²s }</text>
+<circle cx="610" cy="155" r="19" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2;"/>
+<text x="610" y="161" class="t t-b t-mono" text-anchor="middle">2</text>
+<path d="M274 155 L586 155" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d4-accent)"/>
+<text x="430" y="148" class="t t-s t-mono" text-anchor="middle">g·G₁  ↦  r·1 = 2</text>
+<rect x="30" y="192" width="240" height="42" rx="10" class="caja c-red"/>
+<text x="150" y="219" class="t t-b t-mono" text-anchor="middle">{ r² , r³s }</text>
+<circle cx="610" cy="213" r="19" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2;"/>
+<text x="610" y="219" class="t t-b t-mono" text-anchor="middle">3</text>
+<path d="M274 213 L586 213" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d4-accent)"/>
+<text x="430" y="206" class="t t-s t-mono" text-anchor="middle">g·G₁  ↦  r²·1 = 3</text>
+<rect x="30" y="250" width="240" height="42" rx="10" class="caja c-red"/>
+<text x="150" y="277" class="t t-b t-mono" text-anchor="middle">{ r³ , s }</text>
+<circle cx="610" cy="271" r="19" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2;"/>
+<text x="610" y="277" class="t t-b t-mono" text-anchor="middle">4</text>
+<path d="M274 271 L586 271" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d4-accent)"/>
+<text x="430" y="264" class="t t-s t-mono" text-anchor="middle">g·G₁  ↦  r³·1 = 4</text>
+<rect x="150" y="320" width="460" height="36" rx="10" class="caja c-enl"/>
+<text x="380" y="343" class="t t-b" text-anchor="middle">|G| = |órbita| · |estabilizador| :  8 = 4 · 2</text>
+</svg></div><figcaption><b>La biyección del teorema.</b> Las cuatro clases laterales de <span class="math">G_1=\{e,rs\}</span> en <span class="math">D_4</span> corresponden a los cuatro vértices: cada clase reúne las simetrías que mandan el vértice 1 al mismo lugar.</figcaption></figure><div class="prose"><p>Con <span class="math">D_4</span> y el vértice <span class="math">1</span> la cuenta es <span class="math">|G|=4\cdot2=8</span>. De regalo, el tamaño de toda órbita divide al orden del grupo.</p><p>El teorema sirve para <i>contar el grupo</i> sin listarlo. Sea <span class="math">G</span> el grupo de giros del cubo, los movimientos rígidos que lo dejan ocupando su lugar. Los giros que dejan fijo un vértice son los del eje que pasa por ese vértice y el opuesto: <span class="math">3</span> (de <span class="math">0^\circ</span>, <span class="math">120^\circ</span> y <span class="math">240^\circ</span>). Hay giros que llevan cualquier vértice a cualquier otro, así que la órbita tiene <span class="math">8</span> vértices y <span class="math">|G|=8\cdot3=24</span>. Con las aristas sale <span class="math">12\cdot2</span> y con las caras <span class="math">6\cdot4</span>: otra vez <span class="math">24</span>. Los <span class="math">24</span> giros se reparten por su eje: la identidad, <span class="math">9</span> giros de caras opuestas (<span class="math">3</span> ejes por <span class="math">90^\circ</span>, <span class="math">180^\circ</span> y <span class="math">270^\circ</span>), <span class="math">8</span> de vértices opuestos (<span class="math">4</span> ejes por <span class="math">120^\circ</span> y <span class="math">240^\circ</span>) y <span class="math">6</span> de aristas opuestas (<span class="math">6</span> ejes por <span class="math">180^\circ</span>): <span class="math">1+9+8+6=24</span>.</p></div><figure class="fig fig-mapa" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Los veinticuatro giros del cubo según su eje. Un dibujo del cubo con tres ejes: uno por los centros de dos caras opuestas, otro por dos vértices opuestos y otro por los puntos medios de dos aristas opuestas. A la derecha, una tabla: la identidad, uno; giros de noventa y doscientos setenta grados por ejes de caras, seis, con tres ciclos sobre las caras; giros de ciento ochenta grados por ejes de caras, tres, con cuatro ciclos; giros de ciento veinte y doscientos cuarenta por ejes de vértices, ocho, con dos ciclos; giros de ciento ochenta por ejes de aristas, seis, con tres ciclos. Con dos colores el total es doscientos cuarenta, que dividido entre veinticuatro da diez.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS 24 GIROS DEL CUBO, POR SU EJE</text>
+<path d="M20 170 L184 170 L260 110 L96 110Z" style="stroke:none;stroke-width:0;fill:var(--accent-soft);"/>
+<line x1="20" y1="334" x2="20" y2="170" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<line x1="20" y1="334" x2="96" y2="274" style="stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:5 4;"/>
+<line x1="20" y1="334" x2="184" y2="334" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<line x1="20" y1="170" x2="96" y2="110" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<line x1="20" y1="170" x2="184" y2="170" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<line x1="96" y1="274" x2="96" y2="110" style="stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:5 4;"/>
+<line x1="96" y1="274" x2="260" y2="274" style="stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:5 4;"/>
+<line x1="96" y1="110" x2="260" y2="110" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<line x1="184" y1="334" x2="184" y2="170" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<line x1="184" y1="334" x2="260" y2="274" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<line x1="184" y1="170" x2="260" y2="110" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<line x1="260" y1="274" x2="260" y2="110" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<line x1="140" y1="94.9" x2="140" y2="349.1" style="stroke:var(--accent);stroke-width:3;fill:none;"/>
+<line x1="302" y1="70.8" x2="-22" y2="373.2" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<line x1="201.6" y1="264" x2="78.4" y2="180" style="stroke:var(--good);stroke-width:3;fill:none;"/>
+<circle cx="140" cy="222" r="4" style="fill:var(--ink);stroke:none"/>
+<rect x="24" y="358" width="250" height="62" rx="8" class="caja"/>
+<line x1="36" y1="376" x2="66" y2="376" style="stroke:var(--accent);stroke-width:3;fill:none;"/>
+<text x="74" y="380" class="t t-s" text-anchor="start">eje por caras opuestas</text>
+<line x1="36" y1="393" x2="66" y2="393" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="74" y="397" class="t t-s" text-anchor="start">eje por vértices opuestos</text>
+<line x1="36" y1="410" x2="66" y2="410" style="stroke:var(--good);stroke-width:3;fill:none;"/>
+<text x="74" y="414" class="t t-s" text-anchor="start">eje por aristas opuestas</text>
+<text x="330" y="60" class="t t-xs t-b t-m" text-anchor="start">tipo de giro</text>
+<text x="520" y="60" class="t t-xs t-b t-m" text-anchor="start">cuántos</text>
+<text x="585" y="60" class="t t-xs t-b t-m" text-anchor="start">ciclos</text>
+<text x="670" y="60" class="t t-xs t-b t-m" text-anchor="start">total (k = 2)</text>
+<rect x="320" y="70" width="420" height="38" rx="8" style="fill:var(--grid);"/>
+<text x="330" y="95" class="t t-s" text-anchor="start">identidad</text>
+<text x="525" y="95" class="t t-mono t-b" text-anchor="start">1</text>
+<text x="595" y="95" class="t t-mono t-b" text-anchor="start">6</text>
+<text x="700" y="95" class="t t-mono t-b" text-anchor="start">64</text>
+<rect x="320" y="114" width="420" height="38" rx="8" style="fill:var(--accent-soft);"/>
+<text x="330" y="139" class="t t-s" text-anchor="start">caras, 90° y 270°</text>
+<text x="525" y="139" class="t t-mono t-b" text-anchor="start">6</text>
+<text x="595" y="139" class="t t-mono t-b" text-anchor="start">3</text>
+<text x="700" y="139" class="t t-mono t-b" text-anchor="start">48</text>
+<rect x="320" y="158" width="420" height="38" rx="8" style="fill:var(--accent-soft);"/>
+<text x="330" y="183" class="t t-s" text-anchor="start">caras, 180°</text>
+<text x="525" y="183" class="t t-mono t-b" text-anchor="start">3</text>
+<text x="595" y="183" class="t t-mono t-b" text-anchor="start">4</text>
+<text x="700" y="183" class="t t-mono t-b" text-anchor="start">48</text>
+<rect x="320" y="202" width="420" height="38" rx="8" style="fill:var(--warm-soft);"/>
+<text x="330" y="227" class="t t-s" text-anchor="start">vértices, 120° y 240°</text>
+<text x="525" y="227" class="t t-mono t-b" text-anchor="start">8</text>
+<text x="595" y="227" class="t t-mono t-b" text-anchor="start">2</text>
+<text x="700" y="227" class="t t-mono t-b" text-anchor="start">32</text>
+<rect x="320" y="246" width="420" height="38" rx="8" style="fill:var(--good-soft);"/>
+<text x="330" y="271" class="t t-s" text-anchor="start">aristas, 180°</text>
+<text x="525" y="271" class="t t-mono t-b" text-anchor="start">6</text>
+<text x="595" y="271" class="t t-mono t-b" text-anchor="start">3</text>
+<text x="700" y="271" class="t t-mono t-b" text-anchor="start">48</text>
+<text x="330" y="306" class="t t-b" text-anchor="start">Total: 24 giros  ·  suma 240</text>
+<rect x="320" y="322" width="420" height="56" rx="10" class="caja c-enl"/>
+<text x="530" y="346" class="t t-s" text-anchor="middle">Pinturas de las caras con 2 colores:</text>
+<text x="530" y="366" class="t t-b t-mono" text-anchor="middle">240 / 24 = 10</text>
+</svg></div><figcaption><b>Los 24 giros del cubo, por su eje.</b> Tres ejes por los centros de caras opuestas, cuatro por vértices opuestos y seis por los puntos medios de aristas opuestas. A la derecha, la cuenta de ciclos de cada tipo sobre las seis caras, que se usa en la sección de Burnside.</figcaption></figure><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Órbita y estabilizador en el cubo: toca un vértice, una arista o una cara y mira su órbita, su estabilizador y que el producto de sus tamaños da 24</h3></div><p class="hint">Elige el tipo de elemento y toca uno de los puntos del cubo (o elígelo en la lista). El laboratorio calcula con los 24 giros la órbita y el estabilizador del elemento y comprueba la fórmula <span class="math">|G|=|G\cdot x|\,|G_x|</span>.</p><style>
+[id="05-lab-3"] canvas{max-width:100%;touch-action:none}
+[id="05-lab-3"] .aa5c-fila{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+[id="05-lab-3"] .readout .big{display:block}
+[id="05-lab-3"] .readout ul{margin:2px 0 2px 1.1em;padding:0}
+</style>
+<div class="aa5c-fila">
+  <div class="btns" id="aa5c-tipo" role="group" aria-label="Tipo de elemento del cubo">
+    <button type="button" data-t="v" aria-pressed="true">Vértice</button>
+    <button type="button" data-t="a" aria-pressed="false">Arista</button>
+    <button type="button" data-t="c" aria-pressed="false">Cara</button>
+  </div>
+  <div class="opciones"><label>Elemento <select id="aa5c-el"></select></label></div>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="aa5c-az">Girar la vista</label><output id="aa5c-az-o"></output><input type="range" id="aa5c-az" min="-180" max="180" step="1" value="34"></div>
+</div>
+<canvas id="aa5c-cv" role="img" aria-label="Un cubo en perspectiva con sus ocho vértices, doce aristas o seis caras marcados según el tipo elegido. El elemento elegido está resaltado en naranja, su órbita (todos los elementos del mismo tipo) en azul y el eje de su estabilizador en verde."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>elemento elegido</span><span><i style="background:var(--accent)"></i>su órbita</span><span><i style="background:var(--good)"></i>eje del estabilizador</span></div>
+<p class="hint">Toca un punto del cubo para elegirlo, o usa la lista. Arrastra en un lugar vacío para girar la vista. Los giros siguen la regla de la mano derecha.</p>
+<div class="readout texto" id="aa5c-out" aria-live="polite"></div></div></section>
+<section><h2>El lema de Burnside: contar collares y coloraciones</h2><div class="prose"><p>¿Cuántos collares (<i>necklaces</i>) distintos se pueden armar con <span class="math">6</span> cuentas de <span class="math">3</span> colores, si dos collares son el mismo cuando uno es el otro girado? Hay <span class="math">3^6=729</span> maneras de pintar las posiciones, pero muchas son el mismo collar. Contar órbitas a mano es tedioso; el lema de Burnside lo hace mirando solo los puntos fijos.</p></div><div class="enunciado enunciado-teorema" id="c05-burnside"><p class="enunciado-t"><b>Teorema 5.6</b> <span class="nombre">(lema de Burnside)</span></p><p>Si un grupo finito <span class="math">G</span> actúa sobre un conjunto finito <span class="math">X</span>, el número de órbitas es el promedio de los puntos fijos:</p><div class="math-display" id="eq:c05-burnside">|X/G|=\frac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|.\tag{5.2}</div></div><div class="prose"><p>La idea: se cuentan de dos maneras los pares <span class="math">(g,x)</span> con <span class="math">g\cdot x=x</span>. Por <span class="math">g</span>, cada uno aporta <span class="math">|\operatorname{Fix}(g)|</span>; por <span class="math">x</span>, aporta <span class="math">|G_x|</span>, que según el teorema anterior es <span class="math">|G|/|G\cdot x|</span>, y cada órbita suma exactamente <span class="math">|G|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-burnside">Teorema 5.6</a></summary><p>Sea <span class="math">P=\{(g,x)\in G\times X: g\cdot x=x\}</span>. Contando por <span class="math">g</span>, <span class="math">|P|=\sum_g|\operatorname{Fix}(g)|</span>; contando por <span class="math">x</span>, <span class="math">|P|=\sum_x|G_x|</span>. Por <a class="ref" href="#c05-orbita-estabilizador">Teorema 5.5</a>, <span class="math">|G_x|=|G|/|G\cdot x|</span>, de modo que <span class="math">|P|=|G|\sum_{x\in X}1/|G\cdot x|</span>. Si <span class="math">O</span> es una órbita, <span class="math">|G\cdot x|=|O|</span> para todos sus <span class="math">|O|</span> puntos, y estos suman <span class="math">|O|\cdot\frac1{|O|}=1</span>. Cada órbita contribuye <span class="math">1</span> a la suma, así que <span class="math">|P|=|G|\,|X/G|</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Verificación con <span class="math">D_4</span> sobre los vértices: los puntos fijos eran <span class="math">4,0,0,0,0,2,0,2</span> y <span class="math">\frac18(4+2+2)=1</span> órbita, como se vio. Sobre las <span class="math">16</span> pinturas con los giros de <span class="math">\langle r\rangle</span>: el giro <span class="math">r</span> deja fijas las <span class="math">2</span> pinturas de un solo color, <span class="math">r^2</span> deja fijas <span class="math">4</span> (colores iguales en vértices opuestos), <span class="math">r^3</span> otra vez <span class="math">2</span> y <span class="math">e</span> las <span class="math">16</span>; <span class="math">\frac14(16+2+4+2)=6</span>.</p><p>Para los collares hay que saber cuántas pinturas fija cada giro, y eso depende del <i>máximo común divisor</i>.</p></div><div class="enunciado enunciado-proposicion" id="c05-gcd"><p class="enunciado-t"><b>Proposición 5.7</b> <span class="nombre">(collares de n cuentas y k colores)</span></p><p>Sea <span class="math">\rho</span> el giro de un lugar de <span class="math">n</span> posiciones en círculo. El giro <span class="math">\rho^j</span> (<span class="math">0\le j&lt;n</span>) fija exactamente <span class="math">k^{\operatorname{mcd}(j,n)}</span> de las <span class="math">k^n</span> pinturas, con <span class="math">\operatorname{mcd}(0,n)=n</span>. Por tanto el número de collares es</p><div class="math-display" id="eq:c05-collares">\frac1n\sum_{j=0}^{n-1}k^{\operatorname{mcd}(j,n)}.\tag{5.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-gcd">Proposición 5.7</a></summary><p>La permutación <span class="math">i\mapsto i+j</span> de <span class="math">\mathbb Z/n\mathbb Z</span> tiene por ciclos las clases de <span class="math">i</span> módulo <span class="math">d=\operatorname{mcd}(j,n)</span>: el subgrupo generado por <span class="math">j</span> en <span class="math">\mathbb Z/n\mathbb Z</span> es el de los múltiplos de <span class="math">d</span> (<a class="ref" href="01-grupos.html#c01-subgrupos-ciclico">Teorema 1.16</a>). Hay <span class="math">d</span> ciclos. Una pintura queda fija si y solo si es constante en cada ciclo, lo que deja <span class="math">k</span> opciones por ciclo. Se aplica <a class="ref" href="#c05-burnside">Teorema 5.6</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c05-ej-collares"><p class="enunciado-t"><b>Ejemplo 5.8</b> <span class="nombre">(130 collares)</span></p><p>Con <span class="math">n=6</span> y <span class="math">k=3</span> los giros <span class="math">\rho^0,\dots,\rho^5</span> fijan <span class="math">3^6,3^1,3^2,3^3,3^2,3^1</span> pinturas, es decir, <span class="math">729,3,9,27,9,3</span>. La suma es <span class="math">780</span> y <span class="math">780/6=130</span> collares. Con <span class="math">n=4</span> y <span class="math">k=2</span>: <span class="math">\frac14(16+2+4+2)=6</span>, las seis familias de pinturas de la figura de las dieciséis pinturas.</p></div><figure class="fig fig-comparacion" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Tabla de Burnside para un collar de seis cuentas y tres colores. Seis columnas, una por cada giro de cero a cinco lugares. Para cada giro se dibuja el hexágono de las seis posiciones con los ciclos de la permutación unidos con el mismo color: el giro cero tiene seis ciclos, el uno y el cinco tienen un ciclo de seis, el dos y el cuatro tienen dos ciclos de tres, el tres tiene tres ciclos de dos. Las pinturas fijas con tres colores son 729, 3, 9, 27, 9 y 3. Su suma es 780 y dividida entre seis da 130 collares.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">BURNSIDE PARA UN COLLAR DE 6 CUENTAS Y 3 COLORES</text>
+<rect x="20" y="40" width="112" height="238" rx="10" class="caja"/>
+<text x="75" y="64" class="t t-b t-mono" text-anchor="middle">giro 0</text>
+<circle cx="75" cy="92" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="107.9" cy="111" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4;"/>
+<circle cx="107.9" cy="149" r="9" style="fill:var(--card);stroke:var(--good);stroke-width:2.4;"/>
+<circle cx="75" cy="168" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.4;"/>
+<circle cx="42.1" cy="149" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:2.4;"/>
+<circle cx="42.1" cy="111" r="9" style="fill:var(--card);stroke:var(--c-fis);stroke-width:2.4;"/>
+<text x="75" y="196" class="t t-s" text-anchor="middle">6 ciclos</text>
+<text x="75" y="220" class="t t-s t-mono t-m" text-anchor="middle">mcd(0,6) = 6</text>
+<text x="75" y="252" class="t t-b t-mono" text-anchor="middle">3^6 = 729</text>
+<rect x="140" y="40" width="112" height="238" rx="10" class="caja"/>
+<text x="195" y="64" class="t t-b t-mono" text-anchor="middle">giro 1</text>
+<line x1="195" y1="92" x2="227.9" y2="111" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="227.9" y1="111" x2="227.9" y2="149" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="227.9" y1="149" x2="195" y2="168" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="195" y1="168" x2="162.1" y2="149" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="162.1" y1="149" x2="162.1" y2="111" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="162.1" y1="111" x2="195" y2="92" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<circle cx="195" cy="92" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="227.9" cy="111" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="227.9" cy="149" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="195" cy="168" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="162.1" cy="149" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="162.1" cy="111" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<text x="195" y="196" class="t t-s" text-anchor="middle">1 ciclo</text>
+<text x="195" y="220" class="t t-s t-mono t-m" text-anchor="middle">mcd(1,6) = 1</text>
+<text x="195" y="252" class="t t-b t-mono" text-anchor="middle">3^1 = 3</text>
+<rect x="260" y="40" width="112" height="238" rx="10" class="caja"/>
+<text x="315" y="64" class="t t-b t-mono" text-anchor="middle">giro 2</text>
+<line x1="315" y1="92" x2="347.9" y2="149" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="347.9" y1="111" x2="315" y2="168" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<line x1="347.9" y1="149" x2="282.1" y2="149" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="315" y1="168" x2="282.1" y2="111" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<line x1="282.1" y1="149" x2="315" y2="92" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="282.1" y1="111" x2="347.9" y2="111" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<circle cx="315" cy="92" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="347.9" cy="111" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4;"/>
+<circle cx="347.9" cy="149" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="315" cy="168" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4;"/>
+<circle cx="282.1" cy="149" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="282.1" cy="111" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4;"/>
+<text x="315" y="196" class="t t-s" text-anchor="middle">2 ciclos</text>
+<text x="315" y="220" class="t t-s t-mono t-m" text-anchor="middle">mcd(2,6) = 2</text>
+<text x="315" y="252" class="t t-b t-mono" text-anchor="middle">3^2 = 9</text>
+<rect x="380" y="40" width="112" height="238" rx="10" class="caja"/>
+<text x="435" y="64" class="t t-b t-mono" text-anchor="middle">giro 3</text>
+<line x1="435" y1="92" x2="435" y2="168" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="467.9" y1="111" x2="402.1" y2="149" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<line x1="467.9" y1="149" x2="402.1" y2="111" style="stroke:var(--good);stroke-width:2.2;fill:none;"/>
+<line x1="435" y1="168" x2="435" y2="92" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="402.1" y1="149" x2="467.9" y2="111" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<line x1="402.1" y1="111" x2="467.9" y2="149" style="stroke:var(--good);stroke-width:2.2;fill:none;"/>
+<circle cx="435" cy="92" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="467.9" cy="111" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4;"/>
+<circle cx="467.9" cy="149" r="9" style="fill:var(--card);stroke:var(--good);stroke-width:2.4;"/>
+<circle cx="435" cy="168" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="402.1" cy="149" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4;"/>
+<circle cx="402.1" cy="111" r="9" style="fill:var(--card);stroke:var(--good);stroke-width:2.4;"/>
+<text x="435" y="196" class="t t-s" text-anchor="middle">3 ciclos</text>
+<text x="435" y="220" class="t t-s t-mono t-m" text-anchor="middle">mcd(3,6) = 3</text>
+<text x="435" y="252" class="t t-b t-mono" text-anchor="middle">3^3 = 27</text>
+<rect x="500" y="40" width="112" height="238" rx="10" class="caja"/>
+<text x="555" y="64" class="t t-b t-mono" text-anchor="middle">giro 4</text>
+<line x1="555" y1="92" x2="522.1" y2="149" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="587.9" y1="111" x2="522.1" y2="111" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<line x1="587.9" y1="149" x2="555" y2="92" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="555" y1="168" x2="587.9" y2="111" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<line x1="522.1" y1="149" x2="587.9" y2="149" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="522.1" y1="111" x2="555" y2="168" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<circle cx="555" cy="92" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="587.9" cy="111" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4;"/>
+<circle cx="587.9" cy="149" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="555" cy="168" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4;"/>
+<circle cx="522.1" cy="149" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="522.1" cy="111" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4;"/>
+<text x="555" y="196" class="t t-s" text-anchor="middle">2 ciclos</text>
+<text x="555" y="220" class="t t-s t-mono t-m" text-anchor="middle">mcd(4,6) = 2</text>
+<text x="555" y="252" class="t t-b t-mono" text-anchor="middle">3^2 = 9</text>
+<rect x="620" y="40" width="112" height="238" rx="10" class="caja"/>
+<text x="675" y="64" class="t t-b t-mono" text-anchor="middle">giro 5</text>
+<line x1="675" y1="92" x2="642.1" y2="111" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="707.9" y1="111" x2="675" y2="92" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="707.9" y1="149" x2="707.9" y2="111" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="675" y1="168" x2="707.9" y2="149" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="642.1" y1="149" x2="675" y2="168" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="642.1" y1="111" x2="642.1" y2="149" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<circle cx="675" cy="92" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="707.9" cy="111" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="707.9" cy="149" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="675" cy="168" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="642.1" cy="149" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<circle cx="642.1" cy="111" r="9" style="fill:var(--card);stroke:var(--accent);stroke-width:2.4;"/>
+<text x="675" y="196" class="t t-s" text-anchor="middle">1 ciclo</text>
+<text x="675" y="220" class="t t-s t-mono t-m" text-anchor="middle">mcd(5,6) = 1</text>
+<text x="675" y="252" class="t t-b t-mono" text-anchor="middle">3^1 = 3</text>
+<rect x="20" y="294" width="720" height="44" rx="10" class="caja c-red"/>
+<text x="380" y="321" class="t t-b" text-anchor="middle">729 + 3 + 9 + 27 + 9 + 3 = 780 pinturas fijas en total</text>
+<rect x="20" y="348" width="720" height="44" rx="10" class="caja c-enl"/>
+<text x="380" y="375" class="t t-b" text-anchor="middle">780 / 6 = 130 collares distintos</text>
+</svg></div><figcaption><b>Burnside en una tabla.</b> Para cada uno de los seis giros de un collar de 6 cuentas, el número de ciclos, las pinturas que fija con tres colores y el total que da <span class="math">130</span> collares.</figcaption></figure><div class="prose"><p>Los mismos puntos fijos sirven para cualquier objeto con simetrías. Para pintar las seis caras de un cubo con <span class="math">k</span> colores, salvo girar el cubo, hay que contar los ciclos que cada giro hace sobre las caras (la figura de los 24 giros): la identidad tiene <span class="math">6</span>, un giro de <span class="math">90^\circ</span> por un eje de caras <span class="math">3</span> (dos caras fijas y un ciclo de cuatro), uno de <span class="math">180^\circ</span> por un eje de caras <span class="math">4</span>, uno de <span class="math">120^\circ</span> por un eje de vértices <span class="math">2</span> y uno de <span class="math">180^\circ</span> por un eje de aristas <span class="math">3</span>. Con dos colores,</p><div class="math-display">\tfrac1{24}\bigl(2^6+6\cdot2^3+3\cdot2^4+8\cdot2^2+6\cdot2^3\bigr)=\tfrac{240}{24}=10.</div><p>Hay <span class="math">10</span> cubos distintos de dos colores.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Collares distintos: colorea las cuentas de un collar y mira qué coloraciones son la misma al girarlo; compara con Burnside</h3></div><p class="hint">Elige el número de cuentas y de colores y pinta las cuentas. Se muestran los giros de tu collar, cuántos collares distintos hay contados por fuerza bruta y por la fórmula de Burnside.</p><style>
+[id="05-lab-1"] canvas{max-width:100%;touch-action:manipulation}
+[id="05-lab-1"] .aa5a-bs{display:flex;flex-wrap:wrap;gap:6px}
+[id="05-lab-1"] .aa5a-bs button{min-width:2.6em;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+[id="05-lab-1"] .aa5a-bs i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+[id="05-lab-1"] .aa5a-rot{display:flex;flex-wrap:wrap;gap:8px 10px}
+[id="05-lab-1"] .aa5a-rot div.p{margin:0;display:grid;justify-items:center;gap:2px;font:600 .75rem var(--f-mono);color:var(--muted)}
+[id="05-lab-1"] .aa5a-rot div.p.rep{opacity:.35}
+[id="05-lab-1"] .aa5a-rot svg{width:58px;height:58px;display:block}
+[id="05-lab-1"] .aa5a-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="05-lab-1"] .readout .big{display:block}
+[id="05-lab-1"] .aa5a-sem{display:flex;align-items:center;gap:8px;font:600 .82rem var(--f-display);color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Número de cuentas n
+    <select id="aa5a-n"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
+  <label>Número de colores k
+    <select id="aa5a-k"><option>2</option><option selected>3</option><option>4</option></select></label>
+</div>
+<div class="btns" id="aa5a-pre" role="group" aria-label="Pinturas de ejemplo">
+  <button type="button" data-p="uno">Todas iguales</button>
+  <button type="button" data-p="alt">Alternadas</button>
+  <button type="button" data-p="az">Al azar</button>
+  <span class="aa5a-sem">semilla <b id="aa5a-sem">1</b> <button type="button" id="aa5a-otra">Otra</button></span>
+</div>
+<canvas id="aa5a-cv" role="img" aria-label="Un collar circular de cuentas de colores; cada cuenta lleva la letra de su color. Se cambia el color de una cuenta tocándola."></canvas>
+<div class="aa5a-t">Colorea con un botón por cuenta (o toca la cuenta en el collar)</div>
+<div class="aa5a-bs" id="aa5a-bs" role="group" aria-label="Una cuenta por botón"></div>
+<div class="aa5a-t">Tu collar girado j lugares: las pinturas atenuadas ya aparecieron antes, así que son el mismo collar</div>
+<div class="aa5a-rot" id="aa5a-rot"></div>
+<p class="hint">Cada pintura de arriba es un punto del conjunto X de las k^n pinturas; los giros son el grupo que actúa. Las pinturas sin atenuar son la órbita de tu collar.</p>
+<div class="readout texto" id="aa5a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Collares: fuerza bruta contra Burnside</h3></div><p>Vas a contar los collares de <span class="math">n</span> cuentas y <span class="math">k</span> colores de dos maneras: generando todas las pinturas y quedándote con una por órbita, y con la fórmula de Burnside. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>collares.py</code> dentro de <code>algebra-abstracta</code>. SymPy numera las posiciones desde 0, no desde 1.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Collares de n cuentas y k colores: fuerza bruta contra el lema de Burnside.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python collares.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln">from math import gcd</span>
+<span class="ln"></span>
+<span class="ln">from sympy.combinatorics.named_groups import CyclicGroup</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def canon(c):</span>
+<span class="ln">    """El representante de la órbita: la menor de todas las rotaciones."""</span>
+<span class="ln">    return min(c[i:] + c[:i] for i in range(len(c)))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def fuerza_bruta(n, k):</span>
+<span class="ln">    return len({canon(c) for c in product(range(k), repeat=n)})</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def burnside(n, k):</span>
+<span class="ln">    fijos = [k ** gcd(j, n) for j in range(n)]</span>
+<span class="ln">    return fijos, sum(fijos) // n</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for n, k in [(4, 2), (5, 3), (6, 3), (8, 4)]:</span>
+<span class="ln">    fijos, b = burnside(n, k)</span>
+<span class="ln">    print(f"n={n} k={k}: fuerza bruta {fuerza_bruta(n, k)}, Burnside {b}, puntos fijos {fijos}")</span>
+<span class="ln"></span>
+<span class="ln"># Los ciclos de cada rotación (SymPy numera las posiciones desde 0)</span>
+<span class="ln">g = CyclicGroup(6).generators[0]</span>
+<span class="ln">for j in range(6):</span>
+<span class="ln">    print(f"giro {j}: {(g**j).cyclic_form}  ciclos con los puntos fijos: {(g**j).cycles}  gcd({j}, 6) = {gcd(j, 6)}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 32 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python collares.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 collares.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">n=4 k=2: fuerza bruta 6, Burnside 6, puntos fijos [16, 2, 4, 2]</span>
+<span class="ln">n=5 k=3: fuerza bruta 51, Burnside 51, puntos fijos [243, 3, 3, 3, 3]</span>
+<span class="ln">n=6 k=3: fuerza bruta 130, Burnside 130, puntos fijos [729, 3, 9, 27, 9, 3]</span>
+<span class="ln">n=8 k=4: fuerza bruta 8230, Burnside 8230, puntos fijos [65536, 4, 16, 4, 256, 4, 16, 4]</span>
+<span class="ln">giro 0: []  ciclos con los puntos fijos: 6  gcd(0, 6) = 6</span>
+<span class="ln">giro 1: [[0, 1, 2, 3, 4, 5]]  ciclos con los puntos fijos: 1  gcd(1, 6) = 1</span>
+<span class="ln">giro 2: [[0, 2, 4], [1, 3, 5]]  ciclos con los puntos fijos: 2  gcd(2, 6) = 2</span>
+<span class="ln">giro 3: [[0, 3], [1, 4], [2, 5]]  ciclos con los puntos fijos: 3  gcd(3, 6) = 3</span>
+<span class="ln">giro 4: [[0, 4, 2], [1, 5, 3]]  ciclos con los puntos fijos: 2  gcd(4, 6) = 2</span>
+<span class="ln">giro 5: [[0, 5, 4, 3, 2, 1]]  ciclos con los puntos fijos: 1  gcd(5, 6) = 1</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> los dos métodos dan lo mismo en los cuatro casos, y para <span class="math">n=6</span>, <span class="math">k=3</span> ambos dan <span class="math">130</span>. La fuerza bruta recorre <span class="math">3^6=729</span> pinturas (o <span class="math">4^8=65\,536</span> en el último caso); Burnside solo suma seis potencias. La última parte muestra por qué: el giro <span class="math">j</span> tiene <span class="math">\operatorname{mcd}(j,6)</span> ciclos y fija <span class="math">3^{\operatorname{mcd}(j,6)}</span> pinturas. Para contar pulseras (<i>bracelets</i>: collares que además se pueden voltear), se agregan los reflejos al grupo y se divide entre <span class="math">2n</span>.</p></div><div class="prose"><p>En una pulsera el grupo pasa de los giros a <span class="math">D_n</span> (los giros y los reflejos) y se pierde el atajo de <span class="math">\operatorname{mcd}</span>. La versión con pesos, que cuenta por colores usados, es el teorema de Pólya con el <b>índice de ciclos</b> (<i>cycle index</i>); ambos viven en <a href="https://aaramirez.github.io/mate-combinatoria-algebraica/temario.html" target="_blank" rel="noopener">Combinatoria algebraica</a>.</p></div></section>
+<section><h2>La ecuación de clases y el centro de un p-grupo</h2><div class="prose"><p>Hay una acción que todo grupo tiene: la conjugación sobre sí mismo (<a href="03-homomorfismos.html">capítulo 3</a>). Sus órbitas son las <b>clases de conjugación</b> (<i>conjugacy classes</i>) <span class="math">\operatorname{cl}(x)=\{gxg^{-1}: g\in G\}</span>; el estabilizador de <span class="math">x</span> es el <b>centralizador</b> (<i>centralizer</i>) <span class="math">C_G(x)=\{g: gx=xg\}</span>; y los puntos que quedan fijos por todo el grupo son los que conmutan con todos: el <b>centro</b> (<i>center</i>) <span class="math">Z(G)</span>. Con <a class="ref" href="#c05-orbita-estabilizador">Teorema 5.5</a> sale de inmediato que <span class="math">|\operatorname{cl}(x)|=[G:C_G(x)]</span>, y que las clases de tamaño <span class="math">1</span> son los elementos centrales. Sumar los tamaños de todas las clases da la <b>ecuación de clases</b> (<i>class equation</i>).</p></div><div class="enunciado enunciado-teorema" id="c05-ecuacion-clases"><p class="enunciado-t"><b>Teorema 5.9</b> <span class="nombre">(ecuación de clases)</span></p><p>Sea <span class="math">G</span> un grupo finito y <span class="math">x_1,\dots,x_m</span> un representante de cada clase de conjugación con más de un elemento. Entonces</p><div class="math-display" id="eq:c05-clases">|G|=|Z(G)|+\sum_{i=1}^m[G:C_G(x_i)],\tag{5.4}</div><p>y cada índice <span class="math">[G:C_G(x_i)]</span> es mayor que <span class="math">1</span> y divide a <span class="math">|G|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-ecuacion-clases">Teorema 5.9</a></summary><p>Las clases de conjugación son las órbitas de la conjugación y parten <span class="math">G</span> (<a class="ref" href="#c05-particion">Proposición 5.4</a>). Las de un solo elemento son los <span class="math">x</span> con <span class="math">gxg^{-1}=x</span> para todo <span class="math">g</span>, es decir, <span class="math">Z(G)</span>. Cada una de las otras tiene <span class="math">[G:C_G(x_i)]</span> elementos por órbita-estabilizador, un número mayor que <span class="math">1</span> que divide a <span class="math">|G|</span> por Lagrange. Se suman los tamaños. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">D_4</span>: el centro es <span class="math">\{e,r^2\}</span> y las otras clases son <span class="math">\{r,r^3\}</span>, <span class="math">\{s,r^2s\}</span> y <span class="math">\{rs,r^3s\}</span>; la ecuación es <span class="math">8=2+2+2+2</span>, o separando el centro, <span class="math">8=1+1+2+2+2</span>. En <span class="math">S_3</span> las clases son <span class="math">\{e\}</span>, los dos <span class="math">3</span>-ciclos y las tres transposiciones: <span class="math">6=1+2+3</span>. En <span class="math">A_4</span>: <span class="math">12=1+3+4+4</span>. En <span class="math">S_4</span>: <span class="math">24=1+3+6+6+8</span>.</p></div><figure class="fig fig-comparacion" id="05-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="La ecuación de clases en cuatro grupos, como barras partidas en clases de conjugación. D cuatro, orden ocho: clases de tamaños uno, uno, dos, dos, dos. S tres, orden seis: uno, dos, tres. A cuatro, orden doce: uno, tres, cuatro, cuatro. S cuatro, orden veinticuatro: uno, tres, seis, seis, ocho. Las clases de tamaño uno, en verde, forman el centro: D cuatro tiene dos elementos centrales y los otros grupos solo la identidad.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA BARRA POR GRUPO, UN BLOQUE POR CLASE DE CONJUGACIÓN</text>
+<text x="20" y="78" class="t t-b t-mono" text-anchor="start">D₄ · 8</text>
+<rect x="111" y="52" width="23.5" height="38" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="122.8" y="77" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="136.5" y="52" width="23.5" height="38" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="148.2" y="77" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="162" y="52" width="49" height="38" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="186.5" y="77" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="213" y="52" width="49" height="38" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6;"/>
+<text x="237.5" y="77" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="264" y="52" width="49" height="38" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6;"/>
+<text x="288.5" y="77" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="110" y="108" class="t t-s t-mono t-m" text-anchor="start">8 = 1 + 1 + 2 + 2 + 2</text>
+<text x="20" y="154" class="t t-b t-mono" text-anchor="start">S₃ · 6</text>
+<rect x="111" y="128" width="23.5" height="38" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="122.8" y="153" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="136.5" y="128" width="49" height="38" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="161" y="153" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="187.5" y="128" width="74.5" height="38" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6;"/>
+<text x="224.8" y="153" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="110" y="184" class="t t-s t-mono t-m" text-anchor="start">6 = 1 + 2 + 3</text>
+<text x="20" y="230" class="t t-b t-mono" text-anchor="start">A₄ · 12</text>
+<rect x="111" y="204" width="23.5" height="38" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="122.8" y="229" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="136.5" y="204" width="74.5" height="38" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="173.8" y="229" class="t t-b t-mono" text-anchor="middle">3</text>
+<rect x="213" y="204" width="100" height="38" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6;"/>
+<text x="263" y="229" class="t t-b t-mono" text-anchor="middle">4</text>
+<rect x="315" y="204" width="100" height="38" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6;"/>
+<text x="365" y="229" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="110" y="260" class="t t-s t-mono t-m" text-anchor="start">12 = 1 + 3 + 4 + 4</text>
+<text x="20" y="306" class="t t-b t-mono" text-anchor="start">S₄ · 24</text>
+<rect x="111" y="280" width="23.5" height="38" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;"/>
+<text x="122.8" y="305" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="136.5" y="280" width="74.5" height="38" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="173.8" y="305" class="t t-b t-mono" text-anchor="middle">3</text>
+<rect x="213" y="280" width="151" height="38" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6;"/>
+<text x="288.5" y="305" class="t t-b t-mono" text-anchor="middle">6</text>
+<rect x="366" y="280" width="151" height="38" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6;"/>
+<text x="441.5" y="305" class="t t-b t-mono" text-anchor="middle">6</text>
+<rect x="519" y="280" width="202" height="38" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6;"/>
+<text x="620" y="305" class="t t-b t-mono" text-anchor="middle">8</text>
+<text x="110" y="336" class="t t-s t-mono t-m" text-anchor="start">24 = 1 + 3 + 6 + 6 + 8</text>
+<rect x="110" y="350" width="14" height="14" rx="3" style="fill:var(--good-soft);stroke:var(--good);"/>
+<text x="130" y="362" class="t t-s" text-anchor="start">clase de un solo elemento: el centro</text>
+<rect x="430" y="350" width="14" height="14" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);"/>
+<text x="450" y="362" class="t t-s" text-anchor="start">clase de más de un elemento</text>
+</svg></div><figcaption><b>La ecuación de clases en cuatro grupos.</b> Cada barra es el grupo y cada bloque, una clase de conjugación. Los bloques de tamaño <span class="math">1</span> (en verde) son el centro.</figcaption></figure><div class="lab" id="05-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La ecuación de clases: parte un grupo pequeño en clases de conjugación y mira los tamaños sumar el orden del grupo</h3></div><p class="hint">Elige un grupo de permutaciones. El laboratorio calcula sus clases de conjugación, el centro y el centralizador de cada clase, y comprueba que <span class="math">|G|=|Z(G)|+\sum[G:C_G(x_i)]</span>.</p><style>
+[id="05-lab-4"] .aa5d-bar{display:flex;gap:3px;width:100%}
+[id="05-lab-4"] .aa5d-bar button{min-width:0;padding:9px 0;border-radius:6px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);font:700 .9rem var(--f-mono);overflow:hidden}
+[id="05-lab-4"] .aa5d-bar button.c{border-color:var(--good);background:var(--good-soft)}
+[id="05-lab-4"] .aa5d-bar button[aria-pressed="true"]{outline:3px solid var(--warm);outline-offset:1px}
+[id="05-lab-4"] .aa5d-els{font:600 .88rem var(--f-mono);display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0}
+[id="05-lab-4"] .aa5d-els span{white-space:nowrap}
+[id="05-lab-4"] .aa5d-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="05-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grupo
+    <select id="aa5d-g">
+      <option value="z6">Z/6Z (abeliano, orden 6)</option>
+      <option value="s3">S₃ (orden 6)</option>
+      <option value="d4" selected>D₄, las simetrías del cuadrado (orden 8)</option>
+      <option value="d5">D₅ (orden 10)</option>
+      <option value="a4">A₄ (orden 12)</option>
+      <option value="d6">D₆ (orden 12)</option>
+      <option value="s4">S₄ (orden 24)</option>
+    </select></label>
+</div>
+<div class="aa5d-t">El grupo partido en clases de conjugación (un bloque por clase; el ancho es su tamaño; en verde, las de un solo elemento)</div>
+<div class="aa5d-bar" id="aa5d-bar" role="group" aria-label="Clases de conjugación, un botón por clase"></div>
+<div class="aa5d-t" id="aa5d-tt">Elementos de la clase elegida</div>
+<div class="aa5d-els" id="aa5d-els"></div>
+<p class="hint">Toca un bloque para ver los elementos de esa clase, su representante y su centralizador. Las permutaciones se componen de derecha a izquierda; D₄ usa los nombres r y s del capítulo 1.</p>
+<div class="readout texto" id="aa5d-out" aria-live="polite"></div></div><div class="prose"><p>La ecuación tiene una consecuencia fuerte cuando el orden del grupo es potencia de un primo. Un grupo así se llama <b><span class="math">p</span>-grupo</b> (<i><span class="math">p</span>-group</i>). Primero un lema sobre acciones.</p></div><div class="enunciado enunciado-lema" id="c05-punto-fijo"><p class="enunciado-t"><b>Lema 5.10</b> <span class="nombre">(puntos fijos de un p-grupo)</span></p><p>Si un <span class="math">p</span>-grupo <span class="math">P</span> actúa sobre un conjunto finito <span class="math">X</span> y <span class="math">X^P=\{x: g\cdot x=x\ \forall g\}</span> es el conjunto de puntos que ningún elemento mueve, entonces <span class="math">|X|\equiv|X^P|\pmod p</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-punto-fijo">Lema 5.10</a></summary><p>Por <a class="ref" href="#c05-orbita-estabilizador">Teorema 5.5</a> el tamaño de cada órbita divide a <span class="math">|P|=p^n</span>, así que es <span class="math">1</span> o múltiplo de <span class="math">p</span>. Las órbitas de tamaño <span class="math">1</span> son los puntos de <span class="math">X^P</span>. Sumando todas las órbitas, <span class="math">|X|=|X^P|+(\text{múltiplo de }p)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c05-p-grupo"><p class="enunciado-t"><b>Teorema 5.11</b> <span class="nombre">(el centro de un p-grupo)</span></p><p>Si <span class="math">|G|=p^n</span> con <span class="math">n\ge1</span>, entonces <span class="math">p</span> divide a <span class="math">|Z(G)|</span>; en particular <span class="math">Z(G)\ne\{e\}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-p-grupo">Teorema 5.11</a></summary><p>Se aplica <a class="ref" href="#c05-punto-fijo">Lema 5.10</a> a <span class="math">G</span> actuando sobre sí mismo por conjugación: el conjunto de puntos fijos es <span class="math">Z(G)</span> y <span class="math">|G|\equiv|Z(G)|\pmod p</span>. Como <span class="math">p\mid|G|</span>, también <span class="math">p\mid|Z(G)|</span>, y <span class="math">|Z(G)|\ge1</span> porque <span class="math">e</span> es central; luego <span class="math">|Z(G)|\ge p</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c05-p2"><p class="enunciado-t"><b>Corolario 5.12</b> <span class="nombre">(orden p²)</span></p><p>Todo grupo de orden <span class="math">p^2</span> es abeliano.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-p2">Corolario 5.12</a></summary><p>Por <a class="ref" href="#c05-p-grupo">Teorema 5.11</a>, <span class="math">|Z(G)|</span> es <span class="math">p</span> o <span class="math">p^2</span>. Si fuera <span class="math">p</span>, el cociente <span class="math">G/Z(G)</span> tendría orden <span class="math">p</span> y sería cíclico (<a class="ref" href="02-lagrange-y-cocientes.html#c02-orden-primo">Corolario 2.6</a>). Por <a class="ref" href="02-lagrange-y-cocientes.html#c02-ejr-7">Ejercicio 2.7</a>, un grupo cuyo cociente por el centro es cíclico es abeliano, así que <span class="math">G</span> sería abeliano y <span class="math">Z(G)=G</span>, contradicción. Por tanto <span class="math">|Z(G)|=p^2</span>, es decir, <span class="math">Z(G)=G</span> y <span class="math">G</span> es abeliano. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="05-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Diagrama de flujo de la demostración de que un grupo de orden potencia de un primo tiene centro no trivial. Paso uno: G de orden p a la n actúa sobre sí mismo por conjugación. Paso dos: las órbitas son las clases de conjugación y su tamaño divide a p a la n, así que es uno o un múltiplo de p. Paso tres: las órbitas de tamaño uno son los elementos del centro. Paso cuatro: el orden de G es igual al orden del centro más un múltiplo de p. Paso cinco: como p divide al orden de G, p divide al orden del centro, que por tanto es al menos p. A la derecha el ejemplo D cuatro: ocho igual a dos más dos más dos más dos, todos pares.">
+<defs><marker id="m05-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m05-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">POR QUÉ UN p-GRUPO TIENE CENTRO</text>
+<rect x="20" y="44" width="470" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="72" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="77" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="72" y="77" class="t t-s" text-anchor="start">G de orden pⁿ actúa sobre sí mismo por conjugación</text>
+<rect x="520" y="50" width="220" height="44" rx="10" class="caja"/>
+<text x="630" y="77" class="t t-s t-mono" text-anchor="middle">D₄, orden 8 = 2³</text>
+<path d="M500 72 L516 72" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m05-d8-muted)"/>
+<path d="M255 101 L255 115" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d8-accent)"/>
+<rect x="20" y="116" width="470" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="144" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="149" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="72" y="149" class="t t-s" text-anchor="start">Las órbitas son las clases; su tamaño divide a pⁿ: es 1 o múltiplo de p</text>
+<rect x="520" y="122" width="220" height="44" rx="10" class="caja"/>
+<text x="630" y="149" class="t t-s t-mono" text-anchor="middle">tamaños 1, 1, 2, 2, 2</text>
+<path d="M500 144 L516 144" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m05-d8-muted)"/>
+<path d="M255 173 L255 187" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d8-accent)"/>
+<rect x="20" y="188" width="470" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="216" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="221" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="72" y="221" class="t t-s" text-anchor="start">Las órbitas de tamaño 1 son exactamente los elementos del centro</text>
+<rect x="520" y="194" width="220" height="44" rx="10" class="caja"/>
+<text x="630" y="221" class="t t-s t-mono" text-anchor="middle">Z(D₄) = {e, r²}</text>
+<path d="M500 216 L516 216" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m05-d8-muted)"/>
+<path d="M255 245 L255 259" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d8-accent)"/>
+<rect x="20" y="260" width="470" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="288" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="293" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="72" y="293" class="t t-s" text-anchor="start">|G| = |Z(G)| + (múltiplo de p)</text>
+<rect x="520" y="266" width="220" height="44" rx="10" class="caja"/>
+<text x="630" y="293" class="t t-s t-mono" text-anchor="middle">8 = 2 + (2 + 2 + 2)</text>
+<path d="M500 288 L516 288" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m05-d8-muted)"/>
+<path d="M255 317 L255 331" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d8-accent)"/>
+<rect x="20" y="332" width="470" height="56" rx="10" class="caja c-enl"/>
+<circle cx="48" cy="360" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="365" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="72" y="365" class="t t-s" text-anchor="start">p divide a |G|, luego p divide a |Z(G)|: Z(G) ≠ {e}</text>
+<rect x="520" y="338" width="220" height="44" rx="10" class="caja"/>
+<text x="630" y="365" class="t t-s t-mono" text-anchor="middle">2 divide a 2 ✓</text>
+<path d="M500 360 L516 360" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m05-d8-muted)"/>
+</svg></div><figcaption><b>Por qué un p-grupo tiene centro.</b> De la conjugación a la ecuación de clases y de ahí a que <span class="math">p</span> divida al centro.</figcaption></figure><div class="prose"><p>La misma técnica prueba que, si un primo divide al orden, hay un elemento de ese orden.</p></div><div class="enunciado enunciado-teorema" id="c05-cauchy"><p class="enunciado-t"><b>Teorema 5.13</b> <span class="nombre">(Cauchy)</span></p><p>Si <span class="math">p</span> es un primo que divide a <span class="math">|G|</span>, <span class="math">G</span> tiene un elemento de orden <span class="math">p</span>.</p></div><div class="prose"><p>La idea es de James McKay: se hace actuar <span class="math">\mathbb Z/p\mathbb Z</span> por desplazamiento sobre las <span class="math">p</span>-tuplas de producto <span class="math">e</span> y se cuentan sus puntos fijos con el lema.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-cauchy">Teorema 5.13</a></summary><p>Sea <span class="math">X=\{(g_1,\dots,g_p)\in G^p: g_1g_2\cdots g_p=e\}</span>. Las primeras <span class="math">p-1</span> entradas son libres y la última queda determinada, así que <span class="math">|X|=|G|^{p-1}</span>, múltiplo de <span class="math">p</span>. El desplazamiento <span class="math">(g_1,\dots,g_p)\mapsto(g_2,\dots,g_p,g_1)</span> deja a <span class="math">X</span> en sí mismo, porque <span class="math">g_2\cdots g_pg_1=g_1^{-1}(g_1\cdots g_p)g_1=e</span>, y es una acción de <span class="math">\mathbb Z/p\mathbb Z</span>. Por <a class="ref" href="#c05-punto-fijo">Lema 5.10</a>, el número de puntos fijos es congruente con <span class="math">|X|</span> módulo <span class="math">p</span>, o sea múltiplo de <span class="math">p</span>. Un punto fijo es una tupla constante <span class="math">(g,\dots,g)</span> con <span class="math">g^p=e</span>, y <span class="math">(e,\dots,e)</span> es uno. Como el número de puntos fijos es un múltiplo de <span class="math">p</span> que es al menos <span class="math">1</span>, es al menos <span class="math">p\ge2</span>: hay <span class="math">g\ne e</span> con <span class="math">g^p=e</span>, y su orden divide a <span class="math">p</span> sin ser <span class="math">1</span>, luego es <span class="math">p</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>Los teoremas de Sylow: enunciados y usos</h2><div class="prose"><p>El teorema de Lagrange dice que el orden de un subgrupo <i>divide</i> al del grupo, pero no dice si existe. Cauchy da subgrupos de orden primo. Sylow (1872) da el subgrupo más grande posible de cada primo.</p></div><div class="enunciado enunciado-definicion" id="c05-sylow-def"><p class="enunciado-t"><b>Definición 5.14</b> <span class="nombre">(subgrupo de Sylow)</span></p><p>Si <span class="math">|G|=p^am</span> con <span class="math">p</span> primo y <span class="math">p\nmid m</span>, un <b><span class="math">p</span>-subgrupo de Sylow</b> (<i>Sylow <span class="math">p</span>-subgroup</i>) es un subgrupo de orden <span class="math">p^a</span>. Se escribe <span class="math">n_p</span> el número de <span class="math">p</span>-subgrupos de Sylow de <span class="math">G</span>.</p></div><div class="enunciado enunciado-teorema" id="c05-sylow"><p class="enunciado-t"><b>Teorema 5.15</b> <span class="nombre">(teoremas de Sylow)</span></p><p>Sea <span class="math">G</span> finito con <span class="math">|G|=p^am</span>, <span class="math">p\nmid m</span>. Entonces: (a) existe un <span class="math">p</span>-subgrupo de Sylow; (b) todos los <span class="math">p</span>-subgrupos de Sylow son conjugados entre sí, y todo <span class="math">p</span>-subgrupo está contenido en uno; (c) <span class="math">n_p\equiv1\pmod p</span> y <span class="math">n_p</span> divide a <span class="math">m</span>. En particular, <span class="math">n_p=1</span> si y solo si el <span class="math">p</span>-subgrupo de Sylow es normal.</p></div><div class="prose"><p>La demostración completa es de un curso de teoría de grupos; la idea usa justo lo de este capítulo. Para (a) se hace inducción sobre <span class="math">|G|</span> con la ecuación de clases: si <span class="math">p\nmid|Z(G)|</span>, algún índice <span class="math">[G:C_G(x_i)]</span> no es múltiplo de <span class="math">p</span>, y entonces <span class="math">C_G(x_i)</span>, un grupo menor, contiene un subgrupo de orden <span class="math">p^a</span>; si <span class="math">p\mid|Z(G)|</span>, Cauchy da un subgrupo normal <span class="math">N</span> de orden <span class="math">p</span>, se toma un subgrupo de Sylow de <span class="math">G/N</span> y se levanta. Para (b) y (c) se hace actuar un <span class="math">p</span>-subgrupo de Sylow <span class="math">P</span> por conjugación sobre el conjunto de todos ellos: por <a class="ref" href="#c05-punto-fijo">Lema 5.10</a>, el número de puntos fijos es congruente con <span class="math">n_p</span> módulo <span class="math">p</span>, y el único punto fijo es el propio <span class="math">P</span>.</p></div><figure class="fig fig-esquema" id="05-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Tabla de los teoremas de Sylow como filtro. Para cada orden, los valores posibles del número de subgrupos de Sylow, que debe dividir al cofactor y valer uno módulo el primo. Orden seis: n dos puede ser uno o tres, n tres solo uno; ejemplos Z seis y S tres. Orden quince: n tres y n cinco solo uno; el único grupo es Z quince. Orden doce: n dos uno o tres, n tres uno o cuatro; ejemplos Z doce, A cuatro y D seis. Orden veinticuatro: n dos uno o tres, n tres uno o cuatro; ejemplo S cuatro con tres y cuatro. Orden sesenta: n dos uno, tres, cinco o quince; n tres uno, cuatro o diez; n cinco uno o seis; ejemplo A cinco con cinco, diez y seis.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">SYLOW COMO FILTRO: n_p DIVIDE A m Y ES 1 MÓDULO p</text>
+<text x="30" y="56" class="t t-xs t-b t-m" text-anchor="start">orden</text>
+<text x="130" y="56" class="t t-xs t-b t-m" text-anchor="start">n₂</text>
+<text x="260" y="56" class="t t-xs t-b t-m" text-anchor="start">n₃</text>
+<text x="370" y="56" class="t t-xs t-b t-m" text-anchor="start">n₅</text>
+<text x="450" y="56" class="t t-xs t-b t-m" text-anchor="start">ejemplos (n₂, n₃, n₅)</text>
+<rect x="15" y="66" width="730" height="50" rx="8" style="fill:var(--accent-soft);"/>
+<text x="30" y="97" class="t t-b t-mono t-s" text-anchor="start">6 = 2·3</text>
+<text x="130" y="97" class="t t-mono t-s" text-anchor="start">1, 3</text>
+<text x="260" y="97" class="t t-mono t-s" text-anchor="start">1</text>
+<text x="370" y="97" class="t t-mono t-s" text-anchor="start">—</text>
+<text x="450" y="97" class="t t-s" text-anchor="start">Z/6 (1, 1) · S₃ (3, 1)</text>
+<rect x="15" y="124" width="730" height="50" rx="8" style="fill:var(--grid);"/>
+<text x="30" y="155" class="t t-b t-mono t-s" text-anchor="start">15 = 3·5</text>
+<text x="130" y="155" class="t t-mono t-s" text-anchor="start">—</text>
+<text x="260" y="155" class="t t-mono t-s" text-anchor="start">1</text>
+<text x="370" y="155" class="t t-mono t-s" text-anchor="start">1</text>
+<text x="450" y="155" class="t t-s" text-anchor="start">Z/15, el único grupo</text>
+<rect x="15" y="182" width="730" height="50" rx="8" style="fill:var(--accent-soft);"/>
+<text x="30" y="213" class="t t-b t-mono t-s" text-anchor="start">12 = 2²·3</text>
+<text x="130" y="213" class="t t-mono t-s" text-anchor="start">1, 3</text>
+<text x="260" y="213" class="t t-mono t-s" text-anchor="start">1, 4</text>
+<text x="370" y="213" class="t t-mono t-s" text-anchor="start">—</text>
+<text x="450" y="213" class="t t-s" text-anchor="start">Z/12 (1, 1) · A₄ (1, 4) · D₆ (3, 1)</text>
+<rect x="15" y="240" width="730" height="50" rx="8" style="fill:var(--grid);"/>
+<text x="30" y="271" class="t t-b t-mono t-s" text-anchor="start">24 = 2³·3</text>
+<text x="130" y="271" class="t t-mono t-s" text-anchor="start">1, 3</text>
+<text x="260" y="271" class="t t-mono t-s" text-anchor="start">1, 4</text>
+<text x="370" y="271" class="t t-mono t-s" text-anchor="start">—</text>
+<text x="450" y="271" class="t t-s" text-anchor="start">S₄ (3, 4)</text>
+<rect x="15" y="298" width="730" height="50" rx="8" style="fill:var(--accent-soft);"/>
+<text x="30" y="329" class="t t-b t-mono t-s" text-anchor="start">60 = 2²·3·5</text>
+<text x="130" y="329" class="t t-mono t-s" text-anchor="start">1, 3, 5, 15</text>
+<text x="260" y="329" class="t t-mono t-s" text-anchor="start">1, 4, 10</text>
+<text x="370" y="329" class="t t-mono t-s" text-anchor="start">1, 6</text>
+<text x="450" y="329" class="t t-s" text-anchor="start">A₅ (5, 10, 6)</text>
+<rect x="15" y="364" width="730" height="52" rx="10" class="caja c-enl"/>
+<text x="380" y="386" class="t t-b t-s" text-anchor="middle">Si solo cabe n_p = 1, el subgrupo de Sylow es normal.</text>
+<text x="380" y="406" class="t t-s" text-anchor="middle">Con orden 15 pasa para los dos primos: el grupo es Z/15.</text>
+</svg></div><figcaption><b>Sylow como filtro.</b> Para un orden dado, <span class="math">n_p</span> debe dividir a <span class="math">m</span> y ser <span class="math">1</span> módulo <span class="math">p</span>; en cada caso se muestran las opciones y los grupos conocidos que las realizan.</figcaption></figure><div class="prose"><p>Los usos son del tipo «el orden obliga»:</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-15"><p class="enunciado-t"><b>Ejemplo 5.16</b> <span class="nombre">(todo grupo de orden 15 es cíclico)</span></p><p>Sea <span class="math">|G|=15=3\cdot5</span>. Entonces <span class="math">n_5</span> divide a <span class="math">3</span> y es <span class="math">1</span> módulo <span class="math">5</span>: <span class="math">n_5=1</span>. Y <span class="math">n_3</span> divide a <span class="math">5</span> y es <span class="math">1</span> módulo <span class="math">3</span>; como <span class="math">5\equiv2</span>, <span class="math">n_3=1</span>. Los dos subgrupos de Sylow, <span class="math">P</span> de orden <span class="math">5</span> y <span class="math">Q</span> de orden <span class="math">3</span>, son normales y se cortan solo en <span class="math">e</span>. Para <span class="math">a\in P</span>, <span class="math">b\in Q</span>, el conmutador <span class="math">aba^{-1}b^{-1}</span> está en <span class="math">P\cap Q=\{e\}</span>, así que <span class="math">G=PQ\cong\mathbb Z/5\mathbb Z\times\mathbb Z/3\mathbb Z\cong\mathbb Z/15\mathbb Z</span> (teorema chino del resto, <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas</a>).</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-12"><p class="enunciado-t"><b>Ejemplo 5.17</b> <span class="nombre">(un grupo de orden 12 siempre tiene un Sylow normal)</span></p><p>Si <span class="math">|G|=12=2^2\cdot3</span>: <span class="math">n_3\in\{1,4\}</span> y <span class="math">n_2\in\{1,3\}</span>. Supón <span class="math">n_3=4</span>. Los cuatro subgrupos de orden <span class="math">3</span> se cortan de a dos en <span class="math">\{e\}</span>, así que aportan <span class="math">4\cdot2=8</span> elementos de orden <span class="math">3</span>. Quedan <span class="math">12-8=4</span> elementos, que deben formar el único <span class="math">2</span>-subgrupo de Sylow: <span class="math">n_2=1</span>. Entonces o <span class="math">n_3=1</span> o <span class="math">n_2=1</span>, y <span class="math">G</span> tiene un subgrupo normal propio. Ejemplos: <span class="math">A_4</span> tiene <span class="math">n_3=4</span> y <span class="math">n_2=1</span> (el normal es <span class="math">V_4</span>); <span class="math">D_6</span> tiene <span class="math">n_3=1</span> y <span class="math">n_2=3</span>.</p></div><div class="prose"><p>Un grupo es <b>simple</b> (<i>simple group</i>) si <span class="math">G\ne\{e\}</span> y sus únicos subgrupos normales son <span class="math">\{e\}</span> y <span class="math">G</span>; no se puede «partir» en un cociente más chico. Los <span class="math">\mathbb Z/p\mathbb Z</span> con <span class="math">p</span> primo son simples (no tienen más subgrupos, <a class="ref" href="02-lagrange-y-cocientes.html#c02-orden-primo">Corolario 2.6</a>). Para probar que un grupo <b>no</b> es simple basta mostrar un subgrupo normal propio, uno que no sea <span class="math">\{e\}</span> ni <span class="math">G</span>, y Sylow suele darlo: es lo que hizo el ejemplo del orden <span class="math">12</span>.</p><p>Hay un uso que reaparece en el <a href="14-hacia-galois.html">capítulo 14</a>: el grupo <span class="math">A_5</span>, de orden <span class="math">60</span>, tiene <span class="math">n_5\in\{1,6\}</span>, y en realidad son <span class="math">6</span>, que dan <span class="math">6\cdot4=24</span> elementos de orden <span class="math">5</span> (los <span class="math">5</span>-ciclos). Sylow no resuelve nada solo, pero siempre limita las opciones.</p></div><div class="lab" id="05-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sylow como calculadora: elige el orden de un grupo y mira las opciones posibles para el número de p-subgrupos de Sylow</h3></div><p class="hint">Escribe un orden <span class="math">n</span>. El laboratorio lo factoriza, lista para cada primo las opciones de <span class="math">n_p</span> que permiten los teoremas de Sylow y comprueba si una elección cabe: los subgrupos de orden primo se cortan solo en <span class="math">e</span>, así que contar sus elementos puede ser imposible.</p><style>
+[id="05-lab-5"] .aa5e-t{border-collapse:collapse;font-family:var(--f-mono);font-size:.86rem;width:100%}
+[id="05-lab-5"] .aa5e-t th,[id="05-lab-5"] .aa5e-t td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+[id="05-lab-5"] .aa5e-t th{color:var(--muted);font-weight:600}
+[id="05-lab-5"] .aa5e-w{overflow-x:auto;max-width:100%}
+[id="05-lab-5"] .aa5e-t select{width:auto;max-width:100%}
+[id="05-lab-5"] .readout .big{display:block}
+[id="05-lab-5"] .aa5e-ej{font:600 .84rem var(--f-display);color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Orden n del grupo (de 2 a 200)
+    <input type="number" id="aa5e-n" min="2" max="200" step="1" value="12"></label>
+</div>
+<div class="btns" id="aa5e-pre" role="group" aria-label="Órdenes de ejemplo"></div>
+<div class="aa5e-w"><table class="aa5e-t" id="aa5e-tab"><thead><tr><th>primo p</th><th>pᵃ · m</th><th>opciones de n<sub>p</sub></th><th>tu elección</th><th>elementos</th></tr></thead><tbody></tbody></table></div>
+<p class="hint">Para cada primo, n<sub>p</sub> divide a m y es 1 módulo p. Elige un valor de n<sub>p</sub> por primo y mira si los elementos que obliga a contar caben en un grupo de orden n.</p>
+<div class="readout texto" id="aa5e-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Grupos de automorfismos en la práctica.</b> Un grafo (una red social, una molécula, un circuito) tiene un grupo de simetrías: las permutaciones de sus vértices que respetan las aristas. Los programas <b>nauty</b> y <b>Traces</b>, de Brendan McKay y Adolfo Piperno, calculan ese grupo y una <i>etiqueta canónica</i> (<i>canonical label</i>) del grafo: dos grafos son isomorfos si y solo si tienen la misma etiqueta. Bajo el capó es este capítulo: las órbitas de los vértices dicen cuáles son indistinguibles y, por órbita-estabilizador, el orden del grupo es el producto de los tamaños de las órbitas a lo largo de una cadena de estabilizadores, sin listar ninguna simetría. En Python hay un envoltorio, <code>pynauty</code>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c05-ejr-1"><p class="enunciado-t"><b>Ejercicio 5.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Comprueba que <span class="math">g\cdot x=gxg^{-1}</span> es una acción de <span class="math">G</span> sobre <span class="math">G</span> y que el núcleo de la acción es <span class="math">Z(G)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la segunda propiedad, calcula <span class="math">g\cdot(h\cdot x)</span>. El núcleo son los <span class="math">g</span> que fijan todos los <span class="math">x</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">e\cdot x=x</span> y <span class="math">g\cdot(h\cdot x)=g(hxh^{-1})g^{-1}=(gh)x(gh)^{-1}=(gh)\cdot x</span>. Un <span class="math">g</span> actúa trivialmente si <span class="math">gxg^{-1}=x</span>, es decir <span class="math">gx=xg</span>, para todo <span class="math">x</span>: eso es <span class="math">g\in Z(G)</span>.</p></details><div class="ejercicio" id="c05-ejr-2"><p class="enunciado-t"><b>Ejercicio 5.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p><span class="math">S_3</span> actúa sobre <span class="math">\{1,2,3\}</span>. Halla la órbita y el estabilizador de <span class="math">1</span> y comprueba <a class="ref" href="#c05-orbita-estabilizador">Teorema 5.5</a>.</p></div><details class="pista"><summary>Pista</summary><p>El estabilizador son las permutaciones que dejan fijo el <span class="math">1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La órbita es <span class="math">\{1,2,3\}</span> (hay una transposición que lleva <span class="math">1</span> a cada otro punto), de tamaño <span class="math">3</span>. El estabilizador es <span class="math">\{\mathrm{id},(2\ 3)\}</span>, de tamaño <span class="math">2</span>. Y <span class="math">3\cdot2=6=|S_3|</span>.</p></details><div class="ejercicio" id="c05-ejr-3"><p class="enunciado-t"><b>Ejercicio 5.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula con <a class="ref" href="#c05-gcd">Proposición 5.7</a> los collares de <span class="math">5</span> cuentas con <span class="math">3</span> colores, y los de <span class="math">6</span> cuentas con <span class="math">2</span> colores.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">n=5</span>, <span class="math">\operatorname{mcd}(j,5)=1</span> si <span class="math">j\ne0</span>. Para <span class="math">n=6</span> usa los mcd de la tabla de la sección.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">n=5</span>, <span class="math">k=3</span>: <span class="math">\frac15(3^5+4\cdot3)=\frac{255}5=51</span>. Para <span class="math">n=6</span>, <span class="math">k=2</span>: <span class="math">\frac16(2^6+2+2^2+2^3+2^2+2)=\frac{84}6=14</span>.</p></details><div class="ejercicio" id="c05-ejr-4"><p class="enunciado-t"><b>Ejercicio 5.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿De cuántas maneras se pintan las seis caras de un cubo con <span class="math">3</span> colores, si dos pinturas que se obtienen girando el cubo son la misma?</p></div><details class="pista"><summary>Pista</summary><p>Usa los ciclos sobre las caras de la figura de los 24 giros: <span class="math">6,3,4,2,3</span> ciclos, con <span class="math">1,6,3,8,6</span> giros.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac1{24}(3^6+6\cdot3^3+3\cdot3^4+8\cdot3^2+6\cdot3^3)=\frac{729+162+243+72+162}{24}=\frac{1368}{24}=57</span>.</p></details><div class="ejercicio" id="c05-ejr-5"><p class="enunciado-t"><b>Ejercicio 5.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla las clases de conjugación de <span class="math">D_5</span> (orden <span class="math">10</span>, con <span class="math">r</span> de orden <span class="math">5</span>) y comprueba la ecuación de clases.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">sr^ks^{-1}=r^{-k}</span>, así que <span class="math">r^k</span> y <span class="math">r^{-k}</span> son conjugados. Los cinco reflejos están todos en una clase, porque <span class="math">5</span> es impar.</p></details><details class="solucion"><summary>Solución</summary><p>Las clases son <span class="math">\{e\}</span>, <span class="math">\{r,r^4\}</span>, <span class="math">\{r^2,r^3\}</span> y los cinco reflejos. El centro es <span class="math">\{e\}</span> y <span class="math">10=1+2+2+5</span>. Cada tamaño divide a <span class="math">10</span>.</p></details><div class="ejercicio" id="c05-ejr-6"><p class="enunciado-t"><b>Ejercicio 5.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Cuenta con Burnside las pinturas de los vértices de un cuadrado con <span class="math">2</span> colores, salvo las ocho simetrías de <span class="math">D_4</span>, y compara con las seis salvo giros.</p></div><details class="pista"><summary>Pista</summary><p>Cuenta los ciclos de cada simetría sobre los vértices: <span class="math">e</span>, <span class="math">4</span>; <span class="math">r</span> y <span class="math">r^3</span>, <span class="math">1</span>; <span class="math">r^2</span>, <span class="math">2</span>; los reflejos por diagonales, <span class="math">3</span>; los otros dos reflejos, <span class="math">2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac18(2^4+2+2^2+2+2^2+2^3+2^2+2^3)=\frac{48}8=6</span>. Con <span class="math">D_4</span> hay también <span class="math">6</span>: cada órbita de los giros ya contiene los reflejos de sus pinturas.</p></details><div class="ejercicio" id="c05-ejr-7"><p class="enunciado-t"><b>Ejercicio 5.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que un grupo de orden <span class="math">56</span> no es simple.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">56=2^3\cdot7</span>. Mira <span class="math">n_7</span> y cuenta los elementos de orden <span class="math">7</span> si <span class="math">n_7\ne1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">n_7</span> divide a <span class="math">8</span> y es <span class="math">1</span> módulo <span class="math">7</span>: <span class="math">n_7\in\{1,8\}</span>. Si <span class="math">n_7=1</span>, el subgrupo de orden <span class="math">7</span> es normal y propio. Si <span class="math">n_7=8</span>, los ocho subgrupos de orden <span class="math">7</span> se cortan de a dos en <span class="math">\{e\}</span> y aportan <span class="math">8\cdot6=48</span> elementos de orden <span class="math">7</span>. Quedan <span class="math">56-48=8</span> elementos, que deben formar el único <span class="math">2</span>-subgrupo de Sylow (de orden <span class="math">8</span>): <span class="math">n_2=1</span>, un subgrupo normal propio. En ambos casos <span class="math">G</span> no es simple.</p></details><div class="ejercicio" id="c05-ejr-8"><p class="enunciado-t"><b>Ejercicio 5.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Con <span class="math">p</span> primo, demuestra que hay <span class="math">\frac1p(k^p+(p-1)k)</span> collares de <span class="math">p</span> cuentas con <span class="math">k</span> colores y deduce el pequeño teorema de Fermat: <span class="math">p\mid k^p-k</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\operatorname{mcd}(j,p)=1</span> para <span class="math">0&lt;j&lt;p</span>. El número de collares es un entero.</p></details><details class="solucion"><summary>Solución</summary><p>Por <a class="ref" href="#c05-gcd">Proposición 5.7</a>, <span class="math">\frac1p(k^p+(p-1)k)</span>. Es un entero, así que <span class="math">p\mid k^p+(p-1)k=(k^p-k)+pk</span>, y por tanto <span class="math">p\mid k^p-k</span>. Es una prueba distinta de la de <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas</a> (permutación de restos) y de la del capítulo 2 (Lagrange).</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Burnside paso a paso</h3></div><div class="code-copia"><pre><code>Quiero contar cuántas maneras hay de pintar las aristas de un tetraedro con dos colores, salvo girar el tetraedro. No me des la respuesta: dime qué grupo actúa y sobre qué conjunto, y guíame a calcular los puntos fijos de cada tipo de giro, uno por uno. Al final dime el resultado para que lo compare con el mío y, si no coincide, ayúdame a encontrar el giro mal contado.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Sylow con un orden mío</h3></div><div class="code-copia"><pre><code>Elige un orden $n$ entre $30$ y $100$ que no sea potencia de primo y dame, sin resolverlo, el problema «demuestra que un grupo de orden $n$ no es simple». Guíame con preguntas: qué dicen los teoremas de Sylow para cada primo, qué pasa si todos los $n_p$ son mayores que $1$ y cuántos elementos se cuentan. Después revisa si olvidé algún caso.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El tamaño de una órbita por el de su estabilizador es el orden del grupo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es una acción de un grupo sobre un conjunto?</summary><p>Una regla <span class="math">g\cdot x</span> con <span class="math">e\cdot x=x</span> y <span class="math">g\cdot(h\cdot x)=(gh)\cdot x</span>; equivale a un homomorfismo de <span class="math">G</span> en las permutaciones de <span class="math">X</span>.</p></details><details><summary>¿Qué son la órbita y el estabilizador de <span class="math">x</span>?</summary><p>La órbita son los puntos adonde <span class="math">G</span> lleva a <span class="math">x</span>; el estabilizador, los elementos que lo dejan fijo (un subgrupo).</p></details><details><summary>¿Cuál es la relación entre sus tamaños?</summary><p><span class="math">|G|=|G\cdot x|\,|G_x|</span>.</p></details><details><summary>¿Qué dice el lema de Burnside?</summary><p>El número de órbitas es el promedio, sobre <span class="math">g\in G</span>, de los puntos fijos de <span class="math">g</span>.</p></details><details><summary>¿Cuántos collares de <span class="math">6</span> cuentas y <span class="math">3</span> colores hay?</summary><p><span class="math">130</span>, porque <span class="math">\frac16(3^6+3+3^2+3^3+3^2+3)=130</span>.</p></details><details><summary>¿Qué dice la ecuación de clases?</summary><p><span class="math">|G|=|Z(G)|+\sum[G:C_G(x_i)]</span>, con un representante de cada clase de más de un elemento.</p></details><details><summary>¿Qué se concluye si <span class="math">|G|=p^n</span>?</summary><p>Que <span class="math">p</span> divide a <span class="math">|Z(G)|</span>, así que el centro no es trivial.</p></details><details><summary>¿Qué restricciones pone Sylow a <span class="math">n_p</span>?</summary><p><span class="math">n_p\equiv1\pmod p</span> y <span class="math">n_p</span> divide a <span class="math">m</span>, el cofactor de <span class="math">p^a</span> en <span class="math">|G|</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el índice de ciclos de un grupo de permutaciones y cómo el teorema de Pólya cuenta coloraciones con una cantidad dada de cada color?<small>Pista: busca «Pólya enumeration theorem cycle index».</small></li><li>¿Qué son los grupos cristalográficos (los 17 del plano y los 230 del espacio) y cómo se usan acciones de grupos para clasificar cristales y papeles tapiz?<small>Pista: busca «wallpaper group crystallographic group classification».</small></li><li>¿Qué es el normalizador <span class="math">N_G(H)</span> de un subgrupo y por qué <span class="math">n_p=[G:N_G(P)]</span>?<small>Pista: busca «normalizer of a subgroup Sylow».</small></li><li>¿Por qué el lema de Burnside se llama a veces lema de Cauchy–Frobenius, y de quién es en realidad?<small>Pista: busca «Burnside lemma Cauchy Frobenius history».</small></li><li>¿Qué es un grupo de Frobenius, una acción transitiva en la que ningún elemento distinto de la identidad fija más de un punto, y qué dice el teorema de Frobenius sobre su núcleo?<small>Pista: busca «Frobenius group Frobenius kernel theorem».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Group_action" target="_blank" rel="noopener">Group action <small>definiciones, ejemplos y el teorema órbita-estabilizador, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Burnside%27s_lemma" target="_blank" rel="noopener">Burnside's lemma <small>enunciado, demostración y ejemplos con collares y cubos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Sylow_theorems" target="_blank" rel="noopener">Sylow theorems <small>enunciados, demostraciones y aplicaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Conjugacy_class" target="_blank" rel="noopener">Conjugacy class <small>clases de conjugación, ecuación de clases y su uso en los p-grupos, en inglés</small></a><a class="vid" href="https://pallini.di.uniroma1.it/" target="_blank" rel="noopener">nauty y Traces <small>el programa y la documentación del grupo de automorfismos de grafos, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/combinatorics/perm_groups.html" target="_blank" rel="noopener">Grupos de permutaciones en SymPy <small><code>PermutationGroup</code>, órbitas, estabilizadores y subgrupos de Sylow, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const R=4.4; // radio visible
+  let n=0,P=[2,1],paso=1,F=null,arrastrando=false;
+  const el=id=>document.getElementById(id);
+  const gradosG=()=>{const v=+el('aa5b-t').value;return n?v*360/n:v;}; // el control es k (índice) si el grupo es finito
+  function ajustarControl(){
+    const t=el('aa5b-t');
+    if(n){t.min=0;t.max=n-1;t.step=1;if(+t.value>n-1)t.value=1%n;el('aa5b-tl').textContent='Giro g = ρ^k, con k =';}
+    else{t.min=0;t.max=360;t.step=1;el('aa5b-tl').textContent='Giro g: ángulo (grados)';}
+  }
+  function rot(p,deg){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [c*p[0]-s*p[1],s*p[0]+c*p[1]];}
+  function leer(){
+    n=+el('aa5b-g').value;
+    P=[+el('aa5b-px').value,+el('aa5b-py').value];
+    const g=gradosG();
+    el('aa5b-t-o').textContent=n?('k = '+el('aa5b-t').value+' → '+dec(g,1)+'°'):(dec(g,0)+'°');
+    el('aa5b-px-o').textContent=dec(P[0],1);el('aa5b-py-o').textContent=dec(P[1],1);
+    texto();dib();
+  }
+  function texto(){
+    const g=gradosG(),r=Math.hypot(P[0],P[1]),origen=r<1e-9,Q=rot(P,g),ident=(((g%360)+360)%360)<1e-9;
+    const L=[];
+    L.push('<span class="big">P = ('+dec(P[0],1)+'; '+dec(P[1],1)+'),  g·P = ('+dec(Q[0],2)+'; '+dec(Q[1],2)+'),  |P| = '+dec(r,2)+'</span>');
+    if(origen)L.push('<span class="ok">P es el origen: su órbita es {O}, un solo punto (el origen es punto fijo de todo el grupo).</span>');
+    else if(!n)L.push('<span>Órbita de P: la circunferencia de radio '+dec(r,2)+' con centro en O, con infinitos puntos.</span>');
+    else L.push('<span>Órbita de P: '+n+' puntos sobre la circunferencia de radio '+dec(r,2)+', separados '+dec(360/n,1)+'°.</span>');
+    if(origen)L.push('<span>Estabilizador de P: todo el grupo'+(n?' ('+n+' elementos).':'.')+'</span>');
+    else L.push('<span>Estabilizador de P: solo el giro de 0° (la identidad): un giro distinto de la identidad no deja fijo ningún punto salvo el origen.</span>');
+    if(n)L.push('<span class="ok">Órbita-estabilizador: |G| = |órbita| · |estabilizador|, es decir, '+n+' = '+(origen?'1 · '+n:n+' · 1')+'.</span>');
+    else L.push('<span>El grupo es infinito: la órbita (una circunferencia) es infinita y el estabilizador de un punto no nulo es trivial.</span>');
+    L.push('<span>'+(ident?'g es la identidad: Fix(g) es todo el plano.':'Fix(g) = {O}: el giro de '+dec(g,1)+'° solo deja fijo el origen.')+'</span>');
+    el('aa5b-out').innerHTML=L.join('');
+  }
+  const dib=canvasWidget($('#aa5b-cv'),w=>w<520?1.0:.78,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-R,x1:R,y0:-R,y1:R,sx:1,sy:1,equal:true,cy:0,etiqueta:coma});
+    const px=F.pw/(F.x1-F.x0);
+    const g=gradosG(),r=Math.hypot(P[0],P[1]),ox=F.X(0),oy=F.Y(0);
+    if($('#aa5b-m').checked){ctx.save();ctx.strokeStyle=tok('--line');ctx.lineWidth=1;ctx.setLineDash([3,4]);
+      for(let k=1;k<=4;k++){ctx.beginPath();ctx.arc(ox,oy,k*px,0,7);ctx.stroke();}ctx.restore();}
+    // órbita
+    ctx.save();ctx.strokeStyle=tok('--accent');ctx.fillStyle=tok('--accent');ctx.lineWidth=2.5;
+    if(r>1e-9){
+      if(!n){ctx.beginPath();ctx.arc(ox,oy,r*px,0,7);ctx.stroke();}
+      else{for(let k=0;k<n;k++){const Q=rot(P,k*360/n);dot(ctx,F.X(Q[0]),F.Y(Q[1]),tok('--accent'),5);}}
+    }
+    ctx.restore();
+    // g·P
+    const Q=rot(P,g);
+    if(r>1e-9&&(((g%360)+360)%360)>1e-9){
+      const a0=Math.atan2(P[1],P[0]),a1=a0+g*Math.PI/180;
+      ctx.save();ctx.strokeStyle=tok('--good');ctx.lineWidth=2.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(ox,oy,r*px,-a0,-a1,true);ctx.stroke();ctx.restore();
+      ctx.save();ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(F.X(Q[0]),F.Y(Q[1]));ctx.stroke();ctx.restore();
+    }
+    dot(ctx,F.X(Q[0]),F.Y(Q[1]),tok('--good'),6);label(ctx,'g·P',F.X(Q[0])+9,F.Y(Q[1])-10,tok('--good'));
+    // origen
+    ctx.save();ctx.strokeStyle=tok('--muted');ctx.lineWidth=2;ctx.beginPath();ctx.arc(ox,oy,5,0,7);ctx.stroke();ctx.restore();
+    label(ctx,'O',ox+8,oy+14,tok('--muted'));
+    // P
+    dot(ctx,F.X(P[0]),F.Y(P[1]),tok('--warm'),7);label(ctx,'P',F.X(P[0])+10,F.Y(P[1])-11,tok('--warm'));
+  });
+  const cv=$('#aa5b-cv');
+  const aPunto=ev=>{const b=cv.getBoundingClientRect();return [F.IX(ev.clientX-b.left),F.IY(ev.clientY-b.top)];};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;const q=aPunto(ev);const d=Math.hypot(F.X(q[0])-F.X(P[0]),F.Y(q[1])-F.Y(P[1]));
+    if(d<=28){arrastrando=true;cv.setPointerCapture(ev.pointerId);}});
+  cv.addEventListener('pointermove',ev=>{if(!arrastrando)return;let q=aPunto(ev);
+    q=[Math.max(-4,Math.min(4,q[0])),Math.max(-4,Math.min(4,q[1]))];
+    if(Math.hypot(q[0],q[1])<0.15)q=[0,0];
+    el('aa5b-px').value=Math.round(q[0]*10)/10;el('aa5b-py').value=Math.round(q[1]*10)/10;
+    if(q[0]===0&&q[1]===0){el('aa5b-px').value=0;el('aa5b-py').value=0;}
+    leer();});
+  const fin=()=>{arrastrando=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  ['aa5b-t','aa5b-px','aa5b-py','aa5b-m'].forEach(i=>el(i).addEventListener('input',leer));
+  el('aa5b-g').addEventListener('change',()=>{n=+el('aa5b-g').value;ajustarControl();leer();});
+  el('aa5b-o').addEventListener('click',()=>{el('aa5b-px').value=0;el('aa5b-py').value=0;leer();});
+  el('aa5b-r').addEventListener('click',()=>{el('aa5b-px').value=2;el('aa5b-py').value=1;leer();});
+  ajustarControl();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const el=id=>document.getElementById(id);
+  const cam={az:0.6,el:0.35};
+  const sg=[1,-1];
+  // los 24 giros: matrices con una entrada ±1 por fila y por columna y determinante 1
+  const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+  const det=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+  const G=[];
+  perms.forEach(p=>sg.forEach(a=>sg.forEach(b=>sg.forEach(c=>{const s=[a,b,c];const M=[[0,0,0],[0,0,0],[0,0,0]];for(let i=0;i<3;i++)M[i][p[i]]=s[i];if(det(M)===1)G.push(M);}))));
+  const act=(M,v)=>[0,1,2].map(i=>M[i][0]*v[0]+M[i][1]*v[1]+M[i][2]*v[2]);
+  const igual=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  // elementos
+  const V=[];sg.forEach(x=>sg.forEach(y=>sg.forEach(z=>V.push([x,y,z]))));
+  const Ar=[];[0,1,2].forEach(k=>sg.forEach(a=>sg.forEach(b=>{const v=[0,0,0];const o=[0,1,2].filter(i=>i!==k);v[o[0]]=a;v[o[1]]=b;Ar.push(v);})));
+  const Ca=[];[0,1,2].forEach(k=>sg.forEach(a=>{const v=[0,0,0];v[k]=a;Ca.push(v);}));
+  const LISTAS={v:V,a:Ar,c:Ca};
+  const NOM={v:['vértice','vértices'],a:['arista','aristas'],c:['cara','caras']};
+  let tipo='v',idx=0,tomado=false;
+  const sgn=x=>x>0?'+':x<0?'−':'0';
+  const coord=v=>'('+v.map(x=>x<0?'−'+(-x):String(x)).join(', ')+')';
+  function describir(M){
+    const tr=M[0][0]+M[1][1]+M[2][2];
+    if(tr===3)return 'la identidad (giro de 0°)';
+    const ang=tr===0?120:tr===-1?180:90;let a;
+    if(ang!==180)a=[M[2][1]-M[1][2],M[0][2]-M[2][0],M[1][0]-M[0][1]];
+    else{let col=null;for(let j=0;j<3&&!col;j++){const c=[M[0][j]+(j===0?1:0),M[1][j]+(j===1?1:0),M[2][j]+(j===2?1:0)];if(c.some(x=>x!==0))col=c;}a=col;
+      const f=a.find(x=>x!==0);if(f<0)a=a.map(x=>-x);}
+    const g=a.reduce((s,x)=>gcd(s,x),0)||1;a=a.map(x=>x/g);
+    return 'giro de '+ang+'° alrededor de '+coord(a);
+  }
+  function estado(){
+    const L=LISTAS[tipo],x=L[idx];
+    const orb=[];G.forEach(M=>{const y=act(M,x);if(!orb.some(o=>igual(o,y)))orb.push(y);});
+    const est=G.filter(M=>igual(act(M,x),x));
+    return {L,x,orb,est};
+  }
+  function rellenar(){
+    const s=el('aa5c-el');s.innerHTML='';
+    LISTAS[tipo].forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=NOM[tipo][0]+' '+(i+1)+'  '+coord(v);s.appendChild(o);});
+    s.value=idx;
+  }
+  function leer(){
+    cam.az=+el('aa5c-az').value*Math.PI/180;el('aa5c-az-o').textContent=el('aa5c-az').value+'°';
+    const {L,x,orb,est}=estado();
+    const n1=NOM[tipo];
+    const lis=est.map(M=>'<li>'+describir(M)+'</li>').join('');
+    const out=[];
+    out.push('<span class="big">'+n1[0][0].toUpperCase()+n1[0].slice(1)+' '+(idx+1)+' = '+coord(x)+'</span>');
+    out.push('<span>Órbita: '+orb.length+' de los '+L.length+' '+n1[1]+' del cubo'+(orb.length===L.length?' (los giros llevan este elemento a cualquier otro del mismo tipo: la acción es transitiva sobre los '+n1[1]+').':'.')+'</span>');
+    out.push('<span>Estabilizador: '+est.length+' giros que lo dejan en su lugar:</span><ul>'+lis+'</ul>');
+    out.push('<span class="ok">|órbita| · |estabilizador| = '+orb.length+' · '+est.length+' = '+(orb.length*est.length)+' = |G| = '+G.length+'.</span>');
+    el('aa5c-out').innerHTML=out.join('');
+    dib();
+  }
+  const dib=canvasWidget($('#aa5c-cv'),w=>w<520?1.0:0.72,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const Vw=vista3d(w,h,cam,2.1);
+    const col=nm=>tok(nm);
+    const rgb=(nm,a)=>{const [r,g,b]=hexRgb(tok(nm));return 'rgba('+r+','+g+','+b+','+a+')';};
+    // caras del cubo, translúcidas
+    Ca.forEach(f=>{const k=f.findIndex(x=>x!==0),o=[0,1,2].filter(i=>i!==k);
+      const q=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([a,b])=>{const v=[0,0,0];v[k]=f[k];v[o[0]]=a;v[o[1]]=b;return v;});
+      poli3d(ctx,Vw,q,rgb('--accent',0.05),null);});
+    // aristas del cubo
+    V.forEach((a,i)=>V.forEach((b,j)=>{if(i<j&&((a[0]!==b[0])+(a[1]!==b[1])+(a[2]!==b[2]))===1)linea3d(ctx,Vw,a,b,col('--ink'),1.8);}));
+    const {L,x,orb,est}=estado();
+    // elemento elegido
+    if(tipo==='a'){const k=x.findIndex(t=>t===0);const A=x.slice(),B=x.slice();A[k]=-1;B[k]=1;linea3d(ctx,Vw,A,B,col('--warm'),5);}
+    if(tipo==='c'){const k=x.findIndex(t=>t!==0),o=[0,1,2].filter(i=>i!==k);
+      const q=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([a,b])=>{const v=[0,0,0];v[k]=x[k];v[o[0]]=a;v[o[1]]=b;return v;});
+      poli3d(ctx,Vw,q,rgb('--warm',0.28),col('--warm'),2.5);}
+    // eje del estabilizador
+    if(est.length>1){const e=1.45;linea3d(ctx,Vw,x.map(t=>t*e),x.map(t=>-t*e),col('--good'),3,[8,5]);}
+    // puntos
+    ctx.font='600 11px '+tok('--f-mono');ctx.textAlign='left';ctx.textBaseline='middle';
+    L.forEach((p,i)=>{const [px,py]=Vw.P(p),enOrb=orb.some(o=>igual(o,p));
+      if(i===idx){ctx.beginPath();ctx.arc(px,py,8,0,7);ctx.fillStyle=col('--warm');ctx.fill();}
+      else if(enOrb){ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fillStyle=col('--accent');ctx.fill();}
+      ctx.fillStyle=col('--muted');ctx.fillText(String(i+1),px+9,py-9);});
+  });
+  // elegir tocando
+  const cv=$('#aa5c-cv');
+  const hit=ev=>{const b=cv.getBoundingClientRect(),w=b.width,h=b.height,Vw=vista3d(w,h,cam,2.1);
+    const mx=ev.clientX-b.left,my=ev.clientY-b.top;let best=-1,bd=1e9;
+    LISTAS[tipo].forEach((p,i)=>{const [px,py]=Vw.P(p),d=Math.hypot(px-mx,py-my);if(d<bd){bd=d;best=i;}});
+    return bd<=24?best:-1;};
+  cv.addEventListener('pointerdown',ev=>{const i=hit(ev);tomado=i>=0;if(tomado){idx=i;el('aa5c-el').value=idx;leer();}});
+  girar3d(cv,cam,()=>{let a=Math.round(cam.az*180/Math.PI);a=((a+180)%360+360)%360-180;el('aa5c-az').value=a;leer();},()=>tomado);
+  el('aa5c-az').addEventListener('input',leer);
+  el('aa5c-el').addEventListener('change',ev=>{idx=+ev.target.value;leer();});
+  el('aa5c-tipo').addEventListener('click',ev=>{const b=ev.target.closest('button[data-t]');if(!b)return;tipo=b.dataset.t;idx=0;
+    el('aa5c-tipo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));rellenar();leer();});
+  rellenar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const mcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const el=id=>document.getElementById(id);
+  const LET=['A','B','C','D'],COLS=['--accent','--warm','--good','--c-apl'];
+  let n=6,k=3,c=[0,1,2,0,1,2],semilla=1,total=0,reps=null,ordenados=null;
+  const rotar=(a,j)=>a.map((_,i)=>a[((i-j)%a.length+a.length)%a.length]);
+  const clave=a=>a.join('');
+  const canon=a=>{let m=null;for(let j=0;j<a.length;j++){const s=clave(rotar(a,j));if(m===null||s<m)m=s;}return m;};
+  function contar(){ // fuerza bruta: una clave canónica por órbita
+    const set=new Set();const a=new Array(n).fill(0);
+    const rec=i=>{if(i===n){set.add(canon(a));return;}for(let v=0;v<k;v++){a[i]=v;rec(i+1);}};
+    rec(0);ordenados=Array.from(set).sort();total=set.size;
+  }
+  const burnside=()=>{let s=0;const fijos=[];for(let j=0;j<n;j++){const f=Math.pow(k,mcd(j,n));fijos.push(f);s+=f;}return {fijos,suma:s,res:s/n};};
+  function anillo(a,tam,etq){
+    const r0=tam*0.34,cx=tam/2,cy=tam/2,rb=Math.max(3,Math.min(tam*0.13,r0*Math.sin(Math.PI/a.length)*0.85));
+    let s='<svg viewBox="0 0 '+tam+' '+tam+'" role="img" aria-label="'+etq+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r0+'" fill="none" stroke="var(--line)" stroke-width="1.5"/>';
+    a.forEach((v,i)=>{const t=-Math.PI/2+2*Math.PI*i/a.length;
+      s+='<circle cx="'+(cx+r0*Math.cos(t)).toFixed(1)+'" cy="'+(cy+r0*Math.sin(t)).toFixed(1)+'" r="'+rb.toFixed(1)+'" style="fill:var('+COLS[v]+');stroke:var(--ink);stroke-width:1"/>';});
+    return s+'</svg>';
+  }
+  function crearBotones(){
+    const b=el('aa5a-bs');b.innerHTML='';
+    for(let i=0;i<n;i++){const x=document.createElement('button');x.type='button';x.dataset.i=i;x.addEventListener('click',()=>{c[i]=(c[i]+1)%k;leer();});b.appendChild(x);}
+  }
+  function leer(){
+    if(c.length!==n||c.some(v=>v>=k)){c=Array.from({length:n},(_,i)=>i%k);}
+    el('aa5a-sem').textContent=semilla;
+    el('aa5a-bs').querySelectorAll('button').forEach((x,i)=>{x.innerHTML='<i style="background:var('+COLS[c[i]]+')"></i>'+(i+1)+LET[c[i]];x.setAttribute('aria-label','Cuenta '+(i+1)+', color '+LET[c[i]]+'; tocar para cambiar');});
+    // giros
+    const vistas=new Set();let html='',per=n;
+    for(let j=0;j<n;j++){const r=rotar(c,j),kk=clave(r),rep=vistas.has(kk);vistas.add(kk);
+      html+='<div class="p'+(rep?' rep':'')+'">'+anillo(r,58,'Collar girado '+j+' lugares')+'<span>ρ'+(j?'^'+j:'⁰')+'</span></div>';}
+    for(let j=1;j<=n;j++){if(clave(rotar(c,j))===clave(c)){per=j;break;}}
+    el('aa5a-rot').innerHTML=html;
+    const B=burnside(),orbita=vistas.size,est=n/orbita;
+    const idx=ordenados.indexOf(canon(c))+1;
+    const L=[];
+    L.push('<span class="big">Fuerza bruta: '+total+' collares distintos.  Burnside: '+B.suma+' / '+n+' = '+B.res+(B.res===total?'.  Coinciden.':'.  ¡No coinciden!')+'</span>');
+    L.push('<span>Pinturas posibles: k^n = '+k+'^'+n+' = '+Math.pow(k,n)+'. Tu pintura es '+c.map(v=>LET[v]).join(' ')+', del collar número '+idx+' de '+total+'.</span>');
+    L.push('<span>Giros de tu pintura: '+orbita+' pinturas distintas (su órbita). Giros que la dejan igual (su estabilizador): '+est+' de '+n+'. Órbita-estabilizador: '+orbita+' · '+est+' = '+n+' = |G|.</span>');
+    L.push('<span>Puntos fijos de cada giro ρ^j (j = 0..'+(n-1)+'): '+B.fijos.map((f,j)=>k+'^mcd('+j+','+n+') = '+f).join(';  ')+'.</span>');
+    el('aa5a-out').innerHTML=L.join('');
+    dib();
+  }
+  const dib=canvasWidget($('#aa5a-cv'),w=>w<520?0.75:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const cx=w/2,cy=h/2,R=Math.min(w,h)*0.36,rb=Math.min(30,R*Math.sin(Math.PI/n)*0.9);
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    ctx.font='700 '+Math.max(11,rb*0.8)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    c.forEach((v,i)=>{const t=-Math.PI/2+2*Math.PI*i/n,x=cx+R*Math.cos(t),y=cy+R*Math.sin(t);
+      ctx.beginPath();ctx.arc(x,y,rb,0,7);ctx.fillStyle=tok(COLS[v]);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();
+      ctx.fillStyle=tok('--card');ctx.fillText(LET[v],x,y+1);
+      ctx.fillStyle=tok('--muted');ctx.font='600 11px '+tok('--f-mono');ctx.fillText(String(i+1),cx+(R+rb+11)*Math.cos(t),cy+(R+rb+11)*Math.sin(t));
+      ctx.font='700 '+Math.max(11,rb*0.8)+'px '+tok('--f-mono');});
+  });
+  $('#aa5a-cv').addEventListener('click',ev=>{const b=ev.currentTarget.getBoundingClientRect(),w=b.width,h=b.height,cx=w/2,cy=h/2,R=Math.min(w,h)*0.36,rb=Math.min(30,R*Math.sin(Math.PI/n)*0.9);
+    const x=ev.clientX-b.left,y=ev.clientY-b.top;let best=-1,bd=1e9;
+    for(let i=0;i<n;i++){const t=-Math.PI/2+2*Math.PI*i/n,d=Math.hypot(x-(cx+R*Math.cos(t)),y-(cy+R*Math.sin(t)));if(d<bd){bd=d;best=i;}}
+    if(bd<=rb+10){c[best]=(c[best]+1)%k;leer();}});
+  const azar=()=>{const r=mulberry32(semilla*7919);c=Array.from({length:n},()=>Math.floor(r()*k));};
+  function nueva(){n=+el('aa5a-n').value;k=+el('aa5a-k').value;c=Array.from({length:n},(_,i)=>i%k);contar();crearBotones();leer();}
+  el('aa5a-n').addEventListener('change',nueva);el('aa5a-k').addEventListener('change',nueva);
+  el('aa5a-pre').addEventListener('click',ev=>{const b=ev.target.closest('button[data-p]');if(!b)return;
+    if(b.dataset.p==='uno')c=new Array(n).fill(0);else if(b.dataset.p==='alt')c=Array.from({length:n},(_,i)=>i%2?1%k:0);else azar();leer();});
+  el('aa5a-otra').addEventListener('click',()=>{semilla++;azar();leer();});
+  nueva();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const comp=(a,b)=>a.map((_,i)=>a[b[i]]);            // a∘b: primero b
+  const inv=a=>{const r=new Array(a.length);a.forEach((x,i)=>{r[x]=i;});return r;};
+  const key=a=>a.join(',');
+  const ident=m=>Array.from({length:m},(_,i)=>i);
+  function cierre(gens){const m=gens[0].length,e=ident(m),vis=new Map([[key(e),e]]);let cola=[e];
+    while(cola.length){const nueva=[];cola.forEach(g=>gens.forEach(s=>{const h=comp(s,g);const k=key(h);if(!vis.has(k)){vis.set(k,h);nueva.push(h);}}));cola=nueva;}
+    return Array.from(vis.values());}
+  const ciclos=a=>{const vis=new Set(),out=[];a.forEach((_,i)=>{if(vis.has(i)||a[i]===i){vis.add(i);return;}const c=[];let j=i;while(!vis.has(j)){vis.add(j);c.push(j+1);j=a[j];}out.push('('+c.join(' ')+')');});return out.length?out.join(''):'id';};
+  const ciclico=m=>{const r=ident(m).map(i=>(i+1)%m);return [r];};
+  const diedro=m=>{const r=ident(m).map(i=>(i+1)%m),s=ident(m).map(i=>(m-i)%m);return [r,s];};
+  const GRUPOS={
+    z6:{gens:()=>ciclico(6),nom:'Z/6Z'},
+    s3:{gens:()=>[[1,0,2],[1,2,0]],nom:'S₃'},
+    d4:{gens:()=>{const r=[1,2,3,0],s=[3,2,1,0];return [r,s];},nom:'D₄'},
+    d5:{gens:()=>diedro(5),nom:'D₅'},
+    a4:{gens:()=>[[1,2,0,3],[1,0,3,2]],nom:'A₄'},
+    d6:{gens:()=>diedro(6),nom:'D₆'},
+    s4:{gens:()=>[[1,0,2,3],[1,2,3,0]],nom:'S₄'}};
+  const primo=n=>{for(let p=2;p<=n;p++){if(n%p===0){let m=n;while(m%p===0)m/=p;return m===1?p:0;}}return 0;};
+  let G=[],clases=[],centro=[],sel=0,nombres=null,id='d4';
+  function pot(a,k){let r=ident(a.length);for(let i=0;i<k;i++)r=comp(a,r);return r;}
+  function armar(){
+    id=el('aa5d-g').value;const gens=GRUPOS[id].gens();G=cierre(gens);
+    // nombres r^a s^b para D4 (r·s: primero s)
+    nombres=null;
+    if(id==='d4'){const r=gens[0],s=gens[1];nombres=new Map();for(let a=0;a<4;a++)for(let b=0;b<2;b++){const g=comp(pot(r,a),b?s:ident(4));nombres.set(key(g),(a===0&&b===0)?'e':((a?('r'+(a>1?['','','²','³'][a]:'')):'')+(b?'s':'')));}}
+    const vis=new Set();clases=[];
+    G.forEach(g=>{if(vis.has(key(g)))return;const cl=new Map();G.forEach(h=>{const x=comp(comp(h,g),inv(h));cl.set(key(x),x);});
+      cl.forEach((_,k)=>vis.add(k));clases.push(Array.from(cl.values()));});
+    clases.sort((a,b)=>a.length-b.length);
+    centro=clases.filter(c=>c.length===1).map(c=>c[0]);
+    sel=clases.findIndex(c=>c.length>1);if(sel<0)sel=0;
+    dibujar();
+  }
+  const nom=g=>nombres?nombres.get(key(g))+'  '+ciclos(g):ciclos(g);
+  function dibujar(){
+    const bar=el('aa5d-bar');bar.innerHTML='';
+    clases.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.style.flex=String(c.length)+' 1 0';b.textContent=String(c.length);
+      b.className=c.length===1?'c':'';b.setAttribute('aria-pressed',i===sel?'true':'false');
+      b.setAttribute('aria-label','Clase de '+c.length+' '+(c.length===1?'elemento':'elementos'));b.addEventListener('click',()=>{sel=i;dibujar();});bar.appendChild(b);});
+    const c=clases[sel],x=c[0];
+    el('aa5d-els').innerHTML=c.map(g=>'<span>'+nom(g)+'</span>').join('');
+    el('aa5d-tt').textContent='Elementos de la clase elegida ('+c.length+')';
+    const cen=G.filter(h=>key(comp(h,x))===key(comp(x,h))).length;
+    const tam=clases.map(c=>c.length),ord=G.length,noC=tam.filter(t=>t>1);
+    const L=[];
+    L.push('<span class="big">|G| = '+ord+' = '+tam.join(' + ')+'</span>');
+    L.push('<span>Centro: '+centro.length+' elemento'+(centro.length===1?'':'s')+' ('+(centro.length===ord?'todos: el grupo es abeliano':centro.map(g=>nombres?nombres.get(key(g)):ciclos(g)).join(', '))+'). Ecuación de clases: '+ord+' = '+centro.length+(noC.length?' + '+noC.join(' + '):'')+'.</span>');
+    L.push('<span>Clase elegida: '+c.length+' elemento'+(c.length===1?'':'s')+'; centralizador del representante '+nom(x).split('  ')[0]+': '+cen+' elementos; índice '+ord+' / '+cen+' = '+(ord/cen)+' = '+c.length+(ord/cen===c.length?' (órbita-estabilizador).':'.')+' El tamaño '+c.length+(ord%c.length===0?' divide':' no divide')+' a '+ord+'.</span>');
+    const p=primo(ord);
+    if(p)L.push('<span class="ok">|G| = '+p+'^'+Math.round(Math.log(ord)/Math.log(p))+' es una potencia de un primo: '+p+' divide a todos los tamaños de clase mayores que 1, así que divide a |Z(G)| = '+centro.length+' ('+(centro.length%p===0?'sí':'no')+'): el centro no es trivial.</span>');
+    else L.push('<span>|G| = '+ord+' no es potencia de un primo, y el centro '+(centro.length===1?'es trivial.':'tiene '+centro.length+' elementos.')+'</span>');
+    el('aa5d-out').innerHTML=L.join('');
+  }
+  el('aa5d-g').addEventListener('change',armar);
+  armar();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+  const sub=n=>String(n).split('').map(c=>SUB[c]).join('');
+  const SUP=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>n===1?'':String(n).split('').map(c=>SUP[+c]).join('');
+  const factor=n=>{const f=[];for(let p=2;p*p<=n;p++){let a=0;while(n%p===0){n/=p;a++;}if(a)f.push([p,a]);}if(n>1)f.push([n,1]);return f;};
+  const divisores=m=>{const d=[];for(let i=1;i<=m;i++)if(m%i===0)d.push(i);return d;};
+  // grupos conocidos: orden → [nombre, {p: n_p}] (calculados con SymPy)
+  const CONOCIDOS={6:[['Z/6Z',{2:1,3:1}],['S₃',{2:3,3:1}]],8:[['D₄',{2:1}]],10:[['D₅',{2:5,5:1}]],12:[['Z/12Z',{2:1,3:1}],['A₄',{2:1,3:4}],['D₆',{2:3,3:1}]],15:[['Z/15Z',{3:1,5:1}]],24:[['S₄',{2:3,3:4}]],60:[['A₅',{2:5,3:10,5:6}]],120:[['S₅',{2:15,3:10,5:6}]]};
+  let primos=[],elec={};
+  function armar(){
+    let n=Math.round(+el('aa5e-n').value);if(!(n>=2))n=2;if(n>200)n=200;
+    const tb=el('aa5e-tab').querySelector('tbody');tb.innerHTML='';primos=[];
+    factor(n).forEach(([p,a])=>{const m=n/Math.pow(p,a),ops=divisores(m).filter(d=>d%p===1%p);primos.push({p,a,m,ops});
+      if(!(p in elec)||!ops.includes(elec[p]))elec[p]=ops[0];
+      const tr=document.createElement('tr');
+      tr.innerHTML='<td>'+p+'</td><td>'+Math.pow(p,a)+' · '+m+'</td><td>'+ops.join(', ')+(ops.length===1?'  (forzado: normal)':'')+'</td><td></td><td class="aa5e-c"></td>';
+      const s=document.createElement('select');s.setAttribute('aria-label','Valor de n'+sub(p));ops.forEach(o=>{const op=document.createElement('option');op.value=o;op.textContent='n'+sub(p)+' = '+o;s.appendChild(op);});
+      s.value=elec[p];s.addEventListener('change',()=>{elec[p]=+s.value;resumen();});
+      tr.children[3].appendChild(s);tb.appendChild(tr);});
+    resumen();
+  }
+  function resumen(){
+    const n=Math.round(+el('aa5e-n').value)||2,N=Math.min(200,Math.max(2,n));
+    const filas=el('aa5e-tab').querySelectorAll('tbody tr');let usados=1;const det=[];
+    primos.forEach((q,i)=>{const e=elec[q.p];let c;
+      const pa=Math.pow(q.p,q.a);
+      if(q.a===1){c=e*(q.p-1);det.push(e+' subgrupo'+(e===1?'':'s')+' de orden '+q.p+(e===1?'':' (se cortan solo en e)')+' aporta'+(e===1?'':'n')+' '+e+'·'+(q.p-1)+' = '+c+' elementos de orden '+q.p);}
+      else if(e===1){c=pa-1;det.push('el único subgrupo de Sylow de orden '+pa+' aporta '+c+' elementos distintos de e');}
+      else{c=2*pa-pa/q.p-1;det.push('dos subgrupos de Sylow de orden '+pa+' distintos se cortan en a lo sumo '+(pa/q.p)+' elementos, así que aportan al menos '+c+' elementos distintos de e');}
+      usados+=c;filas[i].querySelector('.aa5e-c').textContent=c+(q.a>1?'+':'');});
+    const L=[];
+    const fac=primos.map(q=>q.p+sup(q.a)).join(' · ');
+    L.push('<span class="big">n = '+N+' = '+fac+'</span>');
+    const forz=primos.filter(q=>q.ops.length===1).map(q=>q.p);
+    const hay1=primos.some(q=>q.ops.includes(1));
+    if(primos.length===1)L.push('<span>n es potencia de un primo: el único subgrupo de Sylow es el grupo entero (n'+sub(primos[0].p)+' = 1).</span>');
+    else if(forz.length)L.push('<span class="ok">Forzados por Sylow: n'+forz.map(p=>sub(p)).join(', n')+' = 1. Esos subgrupos de Sylow son normales, así que ningún grupo de orden '+N+' es simple.</span>');
+    else L.push('<span>Ningún n<sub>p</sub> está forzado a ser 1 por la divisibilidad y la congruencia. Prueba combinaciones: contar elementos puede forzarlo.</span>');
+    L.push('<span>Con tu elección: '+det.join('; ')+'. En total, al menos '+usados+' elementos contando la identidad, para un grupo de orden '+N+'.</span>');
+    const cabe=usados<=N;
+    L.push(cabe?'<span class="ok">'+usados+' ≤ '+N+': los elementos caben (esta cuenta no descarta la elección).</span>':'<span class="warn">'+usados+' > '+N+': no caben. Ningún grupo de orden '+N+' tiene esos valores de n<sub>p</sub>: al menos uno de los n<sub>p</sub> tiene que ser menor.</span>');
+    const dic=CONOCIDOS[N];
+    if(dic)L.push('<span>Algunos grupos conocidos de orden '+N+': '+dic.map(([nm,v])=>nm+' con ('+primos.map(q=>'n'+sub(q.p)+' = '+v[q.p]).join(', ')+')').join(';  ')+'.</span>');
+    el('aa5e-out').innerHTML=L.join('');
+  }
+  [6,12,15,21,30,56,60].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=String(v);b.addEventListener('click',()=>{el('aa5e-n').value=v;armar();});el('aa5e-pre').appendChild(b);});
+  el('aa5e-n').addEventListener('input',armar);
+  armar();
+})();
+</script>
+</body>
+</html>

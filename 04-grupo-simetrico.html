@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupo simétrico · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="grupo-simetrico">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 14</span><h1>El grupo simétrico y las representaciones</h1><p class="lede">Barajar un mazo, girar una cara del cubo de Rubik o renombrar las esquinas de un cuadrado son la misma operación: reordenar. El conjunto de todos los reordenamientos de n objetos es el grupo simétrico, y resulta ser el grupo universal: todo grupo finito vive dentro de uno. Este capítulo aprende a escribir permutaciones con ciclos, demuestra que su signo está bien definido (por eso el rompecabezas del 15 tiene posiciones imposibles), prueba el teorema de Cayley, convierte grupos en matrices y usa todo para entender el orden de una secuencia de giros del cubo.</p><p class="descargas"><a href="04-grupo-simetrico.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Permutaciones y notación de ciclos</h2><div class="prose"><p>Cinco personas se sientan en cinco sillas numeradas; todos se levantan y se vuelven a sentar de modo que cada silla sigue ocupada por una sola persona. Eso es una permutación. Las simetrías del cuadrado del <a href="01-grupos.html">capítulo 1</a> ya eran permutaciones de sus cuatro vértices; ahora las estudiamos todas.</p></div><div class="enunciado enunciado-definicion" id="c04-permutacion"><p class="enunciado-t"><b>Definición 4.1</b> <span class="nombre">(permutación y grupo simétrico)</span></p><p>Una <b>permutación</b> (<i>permutation</i>) de <span class="math">\{1,\dots,n\}</span> es una función biyectiva <span class="math">\sigma\colon\{1,\dots,n\}\to\{1,\dots,n\}</span>. El conjunto de todas, con la composición, es el <b>grupo simétrico</b> (<i>symmetric group</i>) <span class="math">S_n</span>, de orden <span class="math">n!</span>. Se compone de derecha a izquierda: <span class="math">\sigma\tau</span> es «primero <span class="math">\tau</span>, después <span class="math">\sigma</span>». El neutro es <span class="math">\mathrm{id}</span>.</p></div><div class="prose"><p>Hay dos maneras de escribir una permutación. La de <b>dos filas</b> pone arriba cada número y abajo su imagen. La de <b>ciclos</b> (<i>cycle notation</i>) sigue la historia de cada número: <span class="math">\sigma=\begin{pmatrix}1&amp;2&amp;3&amp;4&amp;5&amp;6\\2&amp;3&amp;1&amp;5&amp;4&amp;6\end{pmatrix}</span> manda <span class="math">1\mapsto2\mapsto3\mapsto1</span> y <span class="math">4\mapsto5\mapsto4</span>, y deja fijo el <span class="math">6</span>; se escribe <span class="math">\sigma=(1\ 2\ 3)(4\ 5)</span> y los puntos fijos se omiten. Un <b>ciclo</b> (<i>cycle</i>) de longitud <span class="math">k</span> es un <span class="math">(a_1\ a_2\ \dots\ a_k)</span> que manda cada <span class="math">a_i</span> al siguiente y el último al primero; uno de longitud <span class="math">2</span> se llama <b>transposición</b> (<i>transposition</i>).</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 340" role="img" aria-label="La permutación sigma de seis números en dos filas y en ciclos. Arriba la fila de posiciones uno a seis y debajo las imágenes dos, tres, uno, cinco, cuatro, seis. A la derecha, seis puntos en círculo con flechas: uno va a dos, dos a tres y tres a uno, formando un ciclo; cuatro va a cinco y cinco a cuatro, otro ciclo; el seis se queda en su lugar. Se escribe sigma igual a uno dos tres, cuatro cinco.">
+<defs><marker id="m04-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04-d1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">UNA PERMUTACIÓN DE DOS FORMAS: DOS FILAS Y CICLOS</text>
+<text x="165" y="66" class="t t-b" text-anchor="middle">Dos filas</text>
+<rect x="40" y="86" width="40" height="36" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="60" y="110" class="t t-mono t-b" text-anchor="middle">1</text>
+<path d="M60 122L60 150" marker-end="url(#m04-d1-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+<rect x="40" y="152" width="40" height="36" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="60" y="176" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="86" y="86" width="40" height="36" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="106" y="110" class="t t-mono t-b" text-anchor="middle">2</text>
+<path d="M106 122L106 150" marker-end="url(#m04-d1-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+<rect x="86" y="152" width="40" height="36" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="106" y="176" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="132" y="86" width="40" height="36" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="152" y="110" class="t t-mono t-b" text-anchor="middle">3</text>
+<path d="M152 122L152 150" marker-end="url(#m04-d1-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+<rect x="132" y="152" width="40" height="36" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="152" y="176" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="178" y="86" width="40" height="36" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="198" y="110" class="t t-mono t-b" text-anchor="middle">4</text>
+<path d="M198 122L198 150" marker-end="url(#m04-d1-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.8"/>
+<rect x="178" y="152" width="40" height="36" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="198" y="176" class="t t-mono t-b" text-anchor="middle">5</text>
+<rect x="224" y="86" width="40" height="36" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="244" y="110" class="t t-mono t-b" text-anchor="middle">5</text>
+<path d="M244 122L244 150" marker-end="url(#m04-d1-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.8"/>
+<rect x="224" y="152" width="40" height="36" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="244" y="176" class="t t-mono t-b" text-anchor="middle">4</text>
+<rect x="270" y="86" width="40" height="36" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="290" y="110" class="t t-mono t-b" text-anchor="middle">6</text>
+<path d="M290 122L290 150" marker-end="url(#m04-d1-muted)" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<rect x="270" y="152" width="40" height="36" rx="8" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.4"/>
+<text x="290" y="176" class="t t-mono t-b" text-anchor="middle">6</text>
+<text x="25" y="108" class="t" text-anchor="middle"></text>
+<text x="165" y="214" class="t t-s t-m" text-anchor="middle">arriba: dónde está;  abajo: adónde va</text>
+<rect x="30" y="240" width="270" height="76" rx="10" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="165" y="266" class="t t-mono t-b" text-anchor="middle">σ = (1 2 3)(4 5)(6) = (1 2 3)(4 5)</text>
+<text x="165" y="292" class="t t-s t-m" text-anchor="middle">los puntos fijos no se escriben</text>
+<text x="525" y="66" class="t t-b" text-anchor="middle">Ciclos</text>
+<path d="M539.722 100.5Q573.136 103.626 592.55 131" marker-end="url(#m04-d1-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M609.87 158Q623.87 188.5 609.87 219" marker-end="url(#m04-d1-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M601.37 224.278Q556.061 173.799 535 109.321" marker-end="url(#m04-d1-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M510.278 279.5Q472.864 283.303 457.45 249" marker-end="url(#m04-d1-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M454.852 247.5Q492.266 243.697 507.679 278" marker-end="url(#m04-d1-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.2"/>
+<circle cx="525" cy="92" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="525" y="97" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="609.87" cy="141" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="609.87" y="146" class="t t-mono t-b" text-anchor="middle">2</text>
+<circle cx="609.87" cy="239" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="609.87" y="244" class="t t-mono t-b" text-anchor="middle">3</text>
+<circle cx="525" cy="288" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="525" y="293" class="t t-mono t-b" text-anchor="middle">4</text>
+<circle cx="440.13" cy="239" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="440.13" y="244" class="t t-mono t-b" text-anchor="middle">5</text>
+<circle cx="440.13" cy="141" r="15" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.6"/>
+<text x="440.13" y="146" class="t t-mono t-b" text-anchor="middle">6</text>
+<text x="440.13" y="175" class="t t-s t-m" text-anchor="middle">fijo</text>
+</svg></div><figcaption><b>Dos filas y ciclos.</b> Cada flecha es un número que se mueve a su imagen. Los números que se devuelven al punto de partida forman un ciclo; el que no se mueve (el <span class="math">6</span>) es un ciclo de longitud <span class="math">1</span> que no se escribe.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c04-ej-s3"><p class="enunciado-t"><b>Ejemplo 4.2</b> <span class="nombre">(S₃ no es abeliano)</span></p><p>En <span class="math">S_3</span>: <span class="math">(1\ 2)(1\ 3)</span> aplica primero <span class="math">(1\ 3)</span> y después <span class="math">(1\ 2)</span>: <span class="math">1\mapsto3\mapsto3</span>, <span class="math">3\mapsto1\mapsto2</span>, <span class="math">2\mapsto2\mapsto1</span>, o sea <span class="math">(1\ 3\ 2)</span>. En cambio <span class="math">(1\ 3)(1\ 2)=(1\ 2\ 3)</span>. Distintos: <span class="math">S_3</span> es el grupo no abeliano más chico. Sus seis elementos son <span class="math">\mathrm{id}</span>, tres transposiciones y dos ciclos de longitud <span class="math">3</span>, con órdenes <span class="math">1,2,2,2,3,3</span>.</p></div><figure class="fig fig-flujo" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 400" role="img" aria-label="Componer de derecha a izquierda en S tres. A la izquierda, el producto uno dos por uno tres: se sigue cada número, primero por la transposición uno tres y después por uno dos. El uno va al tres, el tres va al dos y el dos va al uno: resulta el ciclo uno tres dos. A la derecha, el producto en el otro orden, uno tres por uno dos, da el ciclo uno dos tres. Los resultados son distintos.">
+<defs><marker id="m04-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04-d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">COMPONER DE DERECHA A IZQUIERDA: (1 2)(1 3) FRENTE A (1 3)(1 2)</text>
+<text x="150" y="56" class="t t-b t-mono" text-anchor="middle">(1 2)(1 3)</text>
+<text x="40" y="92" class="t t-s t-m" text-anchor="middle">x</text>
+<text x="150" y="92" class="t t-s t-m" text-anchor="middle">tras (1 3)</text>
+<text x="260" y="92" class="t t-s t-m" text-anchor="middle">tras (1 2)</text>
+<circle cx="40" cy="130" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="40" y="135" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="150" cy="130" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="150" y="135" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="260" cy="130" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="260" y="135" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="40" cy="192" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="40" y="197" class="t t-mono t-b" text-anchor="middle">2</text>
+<circle cx="150" cy="192" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="150" y="197" class="t t-mono t-b" text-anchor="middle">2</text>
+<circle cx="260" cy="192" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="260" y="197" class="t t-mono t-b" text-anchor="middle">2</text>
+<circle cx="40" cy="254" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="40" y="259" class="t t-mono t-b" text-anchor="middle">3</text>
+<circle cx="150" cy="254" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="150" y="259" class="t t-mono t-b" text-anchor="middle">3</text>
+<circle cx="260" cy="254" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="260" y="259" class="t t-mono t-b" text-anchor="middle">3</text>
+<path d="M56 130L134 254" marker-end="url(#m04-d2-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M166 254L244 254" marker-end="url(#m04-d2-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M56 192L134 192" marker-end="url(#m04-d2-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.4"/>
+<path d="M166 192L244 130" marker-end="url(#m04-d2-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.4"/>
+<path d="M56 254L134 130" marker-end="url(#m04-d2-good)" style="fill:none;stroke:var(--good);stroke-width:2.4"/>
+<path d="M166 130L244 192" marker-end="url(#m04-d2-good)" style="fill:none;stroke:var(--good);stroke-width:2.4"/>
+<text x="150" y="336" class="t t-mono t-b" text-anchor="middle">= (1 3 2)</text>
+<text x="500" y="56" class="t t-b t-mono" text-anchor="middle">(1 3)(1 2)</text>
+<text x="390" y="92" class="t t-s t-m" text-anchor="middle">x</text>
+<text x="500" y="92" class="t t-s t-m" text-anchor="middle">tras (1 2)</text>
+<text x="610" y="92" class="t t-s t-m" text-anchor="middle">tras (1 3)</text>
+<circle cx="390" cy="130" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="390" y="135" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="500" cy="130" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="500" y="135" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="610" cy="130" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="610" y="135" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="390" cy="192" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="390" y="197" class="t t-mono t-b" text-anchor="middle">2</text>
+<circle cx="500" cy="192" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="500" y="197" class="t t-mono t-b" text-anchor="middle">2</text>
+<circle cx="610" cy="192" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="610" y="197" class="t t-mono t-b" text-anchor="middle">2</text>
+<circle cx="390" cy="254" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="390" y="259" class="t t-mono t-b" text-anchor="middle">3</text>
+<circle cx="500" cy="254" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="500" y="259" class="t t-mono t-b" text-anchor="middle">3</text>
+<circle cx="610" cy="254" r="15" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="610" y="259" class="t t-mono t-b" text-anchor="middle">3</text>
+<path d="M406 130L484 192" marker-end="url(#m04-d2-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M516 192L594 192" marker-end="url(#m04-d2-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M406 192L484 130" marker-end="url(#m04-d2-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.4"/>
+<path d="M516 130L594 254" marker-end="url(#m04-d2-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.4"/>
+<path d="M406 254L484 254" marker-end="url(#m04-d2-good)" style="fill:none;stroke:var(--good);stroke-width:2.4"/>
+<path d="M516 254L594 130" marker-end="url(#m04-d2-good)" style="fill:none;stroke:var(--good);stroke-width:2.4"/>
+<text x="500" y="336" class="t t-mono t-b" text-anchor="middle">= (1 2 3)</text>
+<text x="350" y="376" class="t t-s t-m" text-anchor="middle">se empieza por la derecha: los dos productos dan permutaciones distintas</text>
+</svg></div><figcaption><b>Componer de derecha a izquierda.</b> Se sigue cada número por las dos permutaciones, empezando por la de la derecha. Cambiar el orden de los factores cambia el resultado: <span class="math">(1\ 2)(1\ 3)\ne(1\ 3)(1\ 2)</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="c04-ciclos"><p class="enunciado-t"><b>Teorema 4.3</b> <span class="nombre">(descomposición en ciclos disjuntos)</span></p><p>Toda permutación es producto de ciclos disjuntos (sin elementos en común), y esa descomposición es única salvo el orden de los factores. Los ciclos disjuntos conmutan.</p></div><div class="prose"><p>La idea: se sigue un número, <span class="math">i,\sigma(i),\sigma^2(i),\dots</span>, hasta que vuelve a <span class="math">i</span>; lo recorrido es un ciclo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-ciclos">Teorema 4.3</a></summary><p>Escribe <span class="math">i\sim j</span> si <span class="math">j=\sigma^k(i)</span> para algún entero <span class="math">k</span>. Es una relación de equivalencia (con <span class="math">k=0</span>, <span class="math">-k</span> y la suma de exponentes). La clase de <span class="math">i</span> es <span class="math">\{i,\sigma(i),\dots,\sigma^{\ell-1}(i)\}</span> con <span class="math">\ell</span> el menor entero positivo con <span class="math">\sigma^\ell(i)=i</span>: el conjunto es finito, así que una potencia se repite, y por ser <span class="math">\sigma</span> inyectiva la primera repetida es <span class="math">i</span>. En esa clase <span class="math">\sigma</span> actúa como el ciclo <span class="math">(i\ \sigma(i)\ \dots\ \sigma^{\ell-1}(i))</span> y deja fijo lo demás. Las clases reparten <span class="math">\{1,\dots,n\}</span>, y <span class="math">\sigma</span> es el producto de los ciclos de sus clases. Unicidad: en cualquier descomposición en ciclos disjuntos, el ciclo que contiene a <span class="math">i</span> debe mandar <span class="math">i\mapsto\sigma(i)\mapsto\sigma^2(i)\dots</span>, o sea es el de la clase de <span class="math">i</span>. Dos ciclos disjuntos mueven conjuntos distintos de números y no se estorban: en cualquier orden, el resultado es el mismo.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="c04-orden-mcm"><p class="enunciado-t"><b>Proposición 4.4</b> <span class="nombre">(el orden es el mínimo común múltiplo de las longitudes)</span></p><p>Si los ciclos disjuntos de <span class="math">\sigma</span> tienen longitudes <span class="math">\ell_1,\dots,\ell_k</span>, entonces <span class="math">\operatorname{ord}(\sigma)=\operatorname{mcm}(\ell_1,\dots,\ell_k)</span>, donde mcm es el mínimo común múltiplo (<i>least common multiple</i>).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-orden-mcm">Proposición 4.4</a></summary><p>Como los ciclos conmutan, <span class="math">\sigma^m=\gamma_1^m\cdots\gamma_k^m</span>, y al ser disjuntos, <span class="math">\sigma^m=\mathrm{id}</span> si y solo si cada <span class="math">\gamma_i^m=\mathrm{id}</span>. Un ciclo de longitud <span class="math">\ell</span> cumple <span class="math">\gamma^m(a_1)=a_{1+m\bmod\ell}</span>, así que <span class="math">\gamma^m=\mathrm{id}\iff\ell\mid m</span>. Luego <span class="math">\sigma^m=\mathrm{id}</span> si y solo si <span class="math">m</span> es múltiplo de todas las longitudes, y el menor <span class="math">m&gt;0</span> así es el mcm.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por ejemplo, <span class="math">(1\ 2\ 3\ 4)(5\ 6\ 7)</span> tiene orden <span class="math">\operatorname{mcm}(4,3)=12</span>; en <span class="math">S_5</span> el mayor orden es <span class="math">6</span>, el de <span class="math">(1\ 2\ 3)(4\ 5)</span>; y de los <span class="math">120</span> elementos de <span class="math">S_5</span> hay <span class="math">20</span> de orden <span class="math">6</span>, <span class="math">30</span> de orden <span class="math">4</span>, <span class="math">24</span> de orden <span class="math">5</span>, <span class="math">20</span> de orden <span class="math">3</span>, <span class="math">25</span> de orden <span class="math">2</span> y <span class="math">1</span> de orden <span class="math">1</span>.</p><p>El orden también sirve para calcular potencias enormes. Si <span class="math">\sigma=(1\ 2\ 3)(4\ 5\ 6\ 7)</span> tiene orden <span class="math">12</span>, entonces <span class="math">\sigma^{100}=\sigma^{100\bmod12}=\sigma^4=(1\ 2\ 3)^4(4\ 5\ 6\ 7)^4=(1\ 2\ 3)</span>, porque el ciclo de longitud <span class="math">4</span> da una vuelta completa a la cuarta potencia.</p></div><figure class="fig fig-comparacion" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 330" role="img" aria-label="El orden de una permutación sale de las longitudes de sus ciclos. Tres ejemplos de S siete: uno dos tres cuatro con cinco seis siete tiene ciclos de longitud cuatro y tres y orden doce; uno dos con tres cuatro cinco y seis siete tiene longitudes dos, tres y dos y orden seis; uno dos tres cuatro cinco con seis siete tiene longitudes cinco y dos y orden diez. El orden es el mínimo común múltiplo.">
+<defs><marker id="m04-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04-d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">EL ORDEN ES EL MCM DE LAS LONGITUDES DE LOS CICLOS</text>
+<rect x="20" y="44" width="216" height="266" rx="12" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="128" y="68" class="t t-s t-mono t-b" text-anchor="middle">(1 2 3 4)(5 6 7)</text>
+<path d="M128.485 90.4853Q142.333 94.2529 146.101 108.101" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<path d="M147.515 126.485Q143.747 140.333 129.899 144.101" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<path d="M111.515 145.515Q97.6671 141.747 93.8995 127.899" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<path d="M92.4853 109.515Q96.2529 95.6671 110.101 91.8995" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="120" cy="82" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="120" y="86" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="156" cy="118" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="156" y="122" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="120" cy="154" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="120" y="158" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="84" cy="118" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="84" y="122" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="188" y="122" class="t t-s t-m" text-anchor="start">ℓ = 4</text>
+<path d="M126 188.392Q142.648 199.769 144.177 219.876" marker-end="url(#m04-d3-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M139.177 232Q121 240.73 102.823 232" marker-end="url(#m04-d3-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M94.8231 221.608Q96.3515 201.501 113 190.124" marker-end="url(#m04-d3-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<circle cx="120" cy="178" r="11" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="120" y="182" class="t t-s t-mono" text-anchor="middle">5</text>
+<circle cx="151.177" cy="232" r="11" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="151.177" y="236" class="t t-s t-mono" text-anchor="middle">6</text>
+<circle cx="88.8231" cy="232" r="11" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="88.8231" y="236" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="188" y="218" class="t t-s t-m" text-anchor="start">ℓ = 3</text>
+<text x="128" y="296" class="t t-s t-mono t-b" text-anchor="middle">mcm(4, 3) = 12</text>
+<rect x="248" y="44" width="216" height="266" rx="12" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="356" y="68" class="t t-s t-mono t-b" text-anchor="middle">(1 2)(3 4 5)(6 7)</text>
+<path d="M337 100Q348 113 359 100" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<path d="M359 100Q348 87 337 100" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="326" cy="100" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="326" y="104" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="370" cy="100" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="370" y="104" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="416" y="104" class="t t-s t-m" text-anchor="start">ℓ = 2</text>
+<path d="M354 152.392Q370.648 163.769 372.177 183.876" marker-end="url(#m04-d3-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M367.177 196Q349 204.73 330.823 196" marker-end="url(#m04-d3-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M322.823 185.608Q324.352 165.501 341 154.124" marker-end="url(#m04-d3-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<circle cx="348" cy="142" r="11" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="348" y="146" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="379.177" cy="196" r="11" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="379.177" y="200" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="316.823" cy="196" r="11" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="316.823" y="200" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="416" y="182" class="t t-s t-m" text-anchor="start">ℓ = 3</text>
+<path d="M337 252Q348 265 359 252" marker-end="url(#m04-d3-good)" style="fill:none;stroke:var(--good);stroke-width:1.6"/>
+<path d="M359 252Q348 239 337 252" marker-end="url(#m04-d3-good)" style="fill:none;stroke:var(--good);stroke-width:1.6"/>
+<circle cx="326" cy="252" r="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="326" y="256" class="t t-s t-mono" text-anchor="middle">6</text>
+<circle cx="370" cy="252" r="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="370" y="256" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="416" y="256" class="t t-s t-m" text-anchor="start">ℓ = 2</text>
+<text x="356" y="296" class="t t-s t-mono t-b" text-anchor="middle">mcm(2, 3, 2) = 6</text>
+<rect x="476" y="44" width="216" height="266" rx="12" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="584" y="68" class="t t-s t-mono t-b" text-anchor="middle">(1 2 3 4 5)(6 7)</text>
+<path d="M585.708 89.0534Q595.793 89.0566 598.912 98.6464" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<path d="M606.53 118.288Q609.643 127.88 601.487 133.81" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<path d="M585.16 147.125Q577 153.049 568.84 147.125" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<path d="M551.132 135.712Q542.975 129.782 546.088 120.19" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<path d="M551.47 99.822Q554.589 90.2322 564.674 90.229" marker-end="url(#m04-d3-accent)" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<circle cx="576" cy="82" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="576" y="86" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="610.238" cy="106.875" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="610.238" y="110.875" class="t t-s t-mono" text-anchor="middle">2</text>
+<circle cx="597.16" cy="147.125" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="597.16" y="151.125" class="t t-s t-mono" text-anchor="middle">3</text>
+<circle cx="554.84" cy="147.125" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="554.84" y="151.125" class="t t-s t-mono" text-anchor="middle">4</text>
+<circle cx="541.762" cy="106.875" r="11" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="541.762" y="110.875" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="644" y="122" class="t t-s t-m" text-anchor="start">ℓ = 5</text>
+<path d="M565 214Q576 227 587 214" marker-end="url(#m04-d3-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M587 214Q576 201 565 214" marker-end="url(#m04-d3-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<circle cx="554" cy="214" r="11" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="554" y="218" class="t t-s t-mono" text-anchor="middle">6</text>
+<circle cx="598" cy="214" r="11" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="598" y="218" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="644" y="218" class="t t-s t-m" text-anchor="start">ℓ = 2</text>
+<text x="584" y="296" class="t t-s t-mono t-b" text-anchor="middle">mcm(5, 2) = 10</text>
+</svg></div><figcaption><b>El orden sale de los ciclos.</b> Tres permutaciones de <span class="math">S_7</span> con sus ciclos como engranajes: cada uno da una vuelta completa cada <span class="math">\ell</span> pasos y todos vuelven a la posición de partida a la vez cuando el paso es múltiplo común de las longitudes.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c04-conj-ciclos"><p class="enunciado-t"><b>Proposición 4.5</b> <span class="nombre">(conjugar renombra)</span></p><p>Para <span class="math">\tau\in S_n</span>, <span class="math">\tau\,(a_1\ \dots\ a_k)\,\tau^{-1}=(\tau(a_1)\ \dots\ \tau(a_k))</span>. Por tanto, dos permutaciones son conjugadas en <span class="math">S_n</span> si y solo si tienen las mismas longitudes de ciclos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-conj-ciclos">Proposición 4.5</a></summary><p>El lado izquierdo manda <span class="math">\tau(a_i)\mapsto\tau\big((a_1\ \dots\ a_k)(a_i)\big)=\tau(a_{i+1})</span>, y deja fijo todo lo que no es <span class="math">\tau(a_i)</span>. Aplicando eso a cada ciclo, conjugar es cambiar los nombres de los números. Si dos permutaciones tienen las mismas longitudes de ciclos, existe un <span class="math">\tau</span> que empareja un ciclo con otro de la misma longitud.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, en <span class="math">S_4</span> los ciclos <span class="math">r=(1\ 2\ 3\ 4)</span> y <span class="math">r^3=(1\ 4\ 3\ 2)</span> son conjugados, porque ambos tienen longitud <span class="math">4</span>. En un subgrupo como <span class="math">D_4</span> las clases de conjugación son más finas, porque solo se puede conjugar con los elementos del subgrupo: <span class="math">r^2=(1\ 3)(2\ 4)</span> y <span class="math">s=(1\ 4)(2\ 3)</span> tienen el mismo tipo, <span class="math">(2,2)</span>, y sin embargo no son conjugados en <span class="math">D_4</span> (<span class="math">r^2</span> es del centro y <span class="math">s</span> no). La clasificación de <span class="math">D_4</span> sigue siendo la del <a href="03-homomorfismos.html">capítulo 3</a>: <span class="math">\{e\}</span>, <span class="math">\{r^2\}</span>, <span class="math">\{r,r^3\}</span>, <span class="math">\{s,r^2s\}</span> y <span class="math">\{rs,r^3s\}</span>.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ciclos en vivo: arrastra flechas entre <span class="math">6</span> posiciones y mira la permutación en ciclos, su signo y sus potencias</h3></div><p class="hint">Arrastra de un número a otro para decir adónde va; la permutación se corrige sola para seguir siendo biyectiva. El laboratorio muestra los ciclos, el orden, el signo y las potencias <span class="math">\sigma^k</span>.</p><style>
+[id="04-lab-1"] canvas{max-width:100%;min-width:0}
+[id="04-lab-1"] .aa4a-sel{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+[id="04-lab-1"] .aa4a-sel label{display:flex;align-items:center;gap:5px;font:600 .85rem var(--f-mono);color:var(--ink)}
+[id="04-lab-1"] .aa4a-sel select{width:auto}
+[id="04-lab-1"] .readout .big{display:block}
+</style>
+<div class="aa4a-sel" id="aa4a-sel" role="group" aria-label="Imagen de cada posición"></div>
+<div class="btns">
+  <button type="button" id="aa4a-id">Identidad</button>
+  <button type="button" id="aa4a-ej1">(1 2 3)(4 5)</button>
+  <button type="button" id="aa4a-ej2">Un ciclo de longitud 6</button>
+  <button type="button" id="aa4a-inv">Inversa σ⁻¹</button>
+  <button type="button" id="aa4a-rnd">Otra al azar</button>
+</div>
+<canvas id="aa4a-cv" role="img" aria-label="Seis posiciones en un hexágono, con una flecha de cada posición a su imagen. Cada ciclo tiene su color y las posiciones fijas van en gris."></canvas>
+<div class="ctls">
+  <label>Potencia k de σ <input type="range" id="aa4a-k" min="-6" max="12" step="1" value="2"> <output id="aa4a-k-o"></output></label>
+</div>
+<p class="hint">Arrastra de una posición a otra para decir adónde va (si ya llegaba otra flecha ahí, esa se corrige para seguir siendo biyección), o usa las listas. Arrastrar una posición sobre sí misma la deja fija.</p>
+<div class="readout texto" id="aa4a-out" aria-live="polite"></div></div></section>
+<section><h2>Toda permutación es producto de transposiciones</h2><div class="prose"><p>Reordenar una fila de cartas se puede hacer siempre intercambiando de dos en dos. Es el teorema que justifica los algoritmos de ordenamiento.</p></div><div class="enunciado enunciado-teorema" id="c04-transposiciones"><p class="enunciado-t"><b>Teorema 4.6</b> <span class="nombre">(toda permutación es producto de transposiciones)</span></p><p>Todo ciclo se escribe como producto de transposiciones:</p><div class="math-display" id="eq:c04-ciclo">(a_1\ a_2\ \dots\ a_k)=(a_1\ a_k)\cdots(a_1\ a_3)(a_1\ a_2).\tag{4.1}</div><p>Por tanto, toda permutación de <span class="math">S_n</span>, <span class="math">n\ge2</span>, es producto de transposiciones (<span class="math">\mathrm{id}=(1\ 2)(1\ 2)</span>).</p></div><div class="prose"><p>La idea: «se lleva el <span class="math">a_1</span> de paseo»: la primera transposición pone <span class="math">a_2</span> en su lugar, la segunda <span class="math">a_3</span>, y así sucesivamente.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-transposiciones">Teorema 4.6</a></summary><p>Evalúa el lado derecho, empezando por la derecha. <span class="math">a_1</span> pasa a <span class="math">a_2</span> en el primer factor, y los demás factores no tocan a <span class="math">a_2</span>. <span class="math">a_j</span> (<span class="math">2\le j&lt;k</span>) no cambia hasta el factor <span class="math">(a_1\ a_j)</span>, que lo manda a <span class="math">a_1</span>, y el siguiente <span class="math">(a_1\ a_{j+1})</span> lo manda a <span class="math">a_{j+1}</span>. <span class="math">a_k</span> solo cambia en el último factor, que lo manda a <span class="math">a_1</span>. Son las imágenes de <span class="math">(a_1\ \dots\ a_k)</span>. Para una permutación cualquiera, se usa el teorema <a class="ref" href="#c04-ciclos">Teorema 4.3</a> y se reemplaza cada ciclo.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 700 400" role="img" aria-label="Un ciclo de longitud cinco como producto de cuatro transposiciones. Se parte de las fichas uno a cinco en orden y se aplican los intercambios uno dos, uno tres, uno cuatro y uno cinco. Tras cada uno, otra ficha queda en su lugar final. El resultado es la fila cinco, uno, dos, tres, cuatro: el ciclo uno dos tres cuatro cinco igual a uno cinco por uno cuatro por uno tres por uno dos.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">UN CICLO DE LONGITUD 5 EN CUATRO TRANSPOSICIONES</text>
+<text x="30" y="56" class="t t-s t-m" text-anchor="start">posición</text>
+<text x="237" y="56" class="t t-s t-m t-mono" text-anchor="middle">1</text>
+<text x="289" y="56" class="t t-s t-m t-mono" text-anchor="middle">2</text>
+<text x="341" y="56" class="t t-s t-m t-mono" text-anchor="middle">3</text>
+<text x="393" y="56" class="t t-s t-m t-mono" text-anchor="middle">4</text>
+<text x="445" y="56" class="t t-s t-m t-mono" text-anchor="middle">5</text>
+<text x="30" y="98" class="t t-s" text-anchor="start">fichas al inicio</text>
+<rect x="215" y="72" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="237" y="98" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="267" y="72" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="289" y="98" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="319" y="72" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="341" y="98" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="371" y="72" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="393" y="98" class="t t-mono t-b" text-anchor="middle">4</text>
+<rect x="423" y="72" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="445" y="98" class="t t-mono t-b" text-anchor="middle">5</text>
+<path d="M475 112L475 128" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="30" y="154" class="t t-s" text-anchor="start">tras (1 2)</text>
+<rect x="215" y="128" width="44" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="237" y="154" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="267" y="128" width="44" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="289" y="154" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="319" y="128" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="341" y="154" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="371" y="128" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="393" y="154" class="t t-mono t-b" text-anchor="middle">4</text>
+<rect x="423" y="128" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="445" y="154" class="t t-mono t-b" text-anchor="middle">5</text>
+<path d="M475 168L475 184" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="30" y="210" class="t t-s" text-anchor="start">tras (1 3)</text>
+<rect x="215" y="184" width="44" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="237" y="210" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="267" y="184" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="289" y="210" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="319" y="184" width="44" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="341" y="210" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="371" y="184" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="393" y="210" class="t t-mono t-b" text-anchor="middle">4</text>
+<rect x="423" y="184" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="445" y="210" class="t t-mono t-b" text-anchor="middle">5</text>
+<path d="M475 224L475 240" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="30" y="266" class="t t-s" text-anchor="start">tras (1 4)</text>
+<rect x="215" y="240" width="44" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="237" y="266" class="t t-mono t-b" text-anchor="middle">4</text>
+<rect x="267" y="240" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="289" y="266" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="319" y="240" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="341" y="266" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="371" y="240" width="44" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="393" y="266" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="423" y="240" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="445" y="266" class="t t-mono t-b" text-anchor="middle">5</text>
+<path d="M475 280L475 296" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="30" y="322" class="t t-s" text-anchor="start">tras (1 5)</text>
+<rect x="215" y="296" width="44" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="237" y="322" class="t t-mono t-b" text-anchor="middle">5</text>
+<rect x="267" y="296" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="289" y="322" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="319" y="296" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="341" y="322" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="371" y="296" width="44" height="40" rx="6" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="393" y="322" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="423" y="296" width="44" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="445" y="322" class="t t-mono t-b" text-anchor="middle">4</text>
+<text x="500" y="100" class="t" text-anchor="middle"></text>
+<rect x="490" y="92" width="190" height="60" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="585" y="114" class="t t-s" text-anchor="middle">cada paso deja una ficha</text>
+<text x="585" y="130" class="t t-s" text-anchor="middle">en su lugar final (la 2, la 3…)</text>
+<rect x="490" y="252" width="190" height="74" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="585" y="274" class="t t-s t-mono" text-anchor="middle">(1 2 3 4 5) =</text>
+<text x="585" y="291" class="t t-s t-mono" text-anchor="middle">(1 5)(1 4)(1 3)(1 2)</text>
+<text x="585" y="308" class="t t-s t-mono" text-anchor="middle">k − 1 = 4 transposiciones</text>
+<text x="350" y="378" class="t t-s t-m" text-anchor="middle">las dos fichas que se intercambian en cada paso van resaltadas</text>
+</svg></div><figcaption><b>Un ciclo de longitud 5 en cuatro transposiciones.</b> Tras cada transposición, otro elemento queda en su lugar. En general, un ciclo de longitud <span class="math">k</span> cuesta <span class="math">k-1</span> transposiciones.</figcaption></figure><div class="prose"><p>La descomposición <b>no es única</b>: <span class="math">(1\ 2\ 3)=(1\ 3)(1\ 2)=(1\ 2)(2\ 3)</span>. Lo que sí se conserva es la paridad, y eso es lo que se demuestra a continuación. Un resultado práctico: bastan las transposiciones de vecinos.</p></div><div class="enunciado enunciado-corolario" id="c04-adyacentes"><p class="enunciado-t"><b>Corolario 4.7</b> <span class="nombre">(transposiciones de vecinos)</span></p><p><span class="math">S_n</span> está generado por <span class="math">(1\ 2),(2\ 3),\dots,(n-1\ n)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-adyacentes">Corolario 4.7</a></summary><p>Basta obtener cada <span class="math">(i\ j)</span> con <span class="math">i&lt;j</span>. Si <span class="math">j=i+1</span> ya está. Si no, por <a class="ref" href="#c04-conj-ciclos">Proposición 4.5</a>, <span class="math">(i\ i{+}1)(i{+}1\ j)(i\ i{+}1)=(i\ j)</span>, y se sigue por inducción sobre <span class="math">j-i</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es la mecánica de la <b>ordenación burbuja</b> (<i>bubble sort</i>): cada intercambio de vecinos es un generador.</p></div></section>
+<section><h2>El signo y el grupo alternante</h2><div class="prose"><p>Si una permutación se puede hacer con <span class="math">3</span> intercambios, ¿podría también hacerse con <span class="math">4</span>? Pregunta con consecuencias: el rompecabezas del 15 y la mitad de las posiciones del cubo dependen de la respuesta.</p><p>Para cada permutación <span class="math">\sigma</span> sea <span class="math">c(\sigma)</span> el número de ciclos <b>contando los puntos fijos</b> como ciclos de longitud <span class="math">1</span>; por ejemplo <span class="math">c\big((1\ 2\ 3)(4\ 5)\big)=3</span> en <span class="math">S_6</span>.</p></div><div class="enunciado enunciado-lema" id="c04-ciclos-cambian"><p class="enunciado-t"><b>Lema 4.8</b> <span class="nombre">(una transposición cambia el número de ciclos en uno)</span></p><p>Si <span class="math">\tau=(a\ b)</span>, entonces <span class="math">c(\sigma\tau)=c(\sigma)+1</span> si <span class="math">a</span> y <span class="math">b</span> están en el mismo ciclo de <span class="math">\sigma</span>, y <span class="math">c(\sigma\tau)=c(\sigma)-1</span> si están en ciclos distintos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-ciclos-cambian">Lema 4.8</a></summary><p>Como <span class="math">\sigma\tau</span> aplica primero <span class="math">\tau</span>: <span class="math">(\sigma\tau)(a)=\sigma(b)</span>, <span class="math">(\sigma\tau)(b)=\sigma(a)</span>, y en los demás números coincide con <span class="math">\sigma</span>. Si están en el mismo ciclo, escríbelo <span class="math">(a\ x_1\dots x_p\ b\ y_1\dots y_q)</span>. Entonces <span class="math">\sigma\tau</span> manda <span class="math">a\mapsto\sigma(b)=y_1\mapsto\dots\mapsto y_q\mapsto a</span> y <span class="math">b\mapsto\sigma(a)=x_1\mapsto\dots\mapsto x_p\mapsto b</span>: el ciclo se parte en <span class="math">(a\ y_1\dots y_q)(b\ x_1\dots x_p)</span>. Si están en ciclos distintos, <span class="math">(a\ x_1\dots x_p)</span> y <span class="math">(b\ y_1\dots y_q)</span>, entonces <span class="math">\sigma\tau</span> recorre <span class="math">a\mapsto y_1\mapsto\dots\mapsto y_q\mapsto b\mapsto x_1\mapsto\dots\mapsto x_p\mapsto a</span>: los dos ciclos se funden en uno.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 440" role="img" aria-label="Multiplicar por una transposición parte o funde ciclos. Arriba: a y b están en un mismo ciclo, a x uno x dos b y uno y dos; al multiplicar por a b el ciclo se parte en dos, a y uno y dos, y b x uno x dos, y el número de ciclos sube en uno. Abajo: a y b están en ciclos distintos y al multiplicar por a b los dos ciclos se funden en uno, así que el número de ciclos baja en uno.">
+<defs><marker id="m04-d5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="m04-d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m04-d5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="m04-d5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">UNA TRANSPOSICIÓN PARTE O FUNDE CICLOS, SIEMPRE DE UNO EN UNO</text>
+<text x="350" y="52" class="t t-b" text-anchor="middle">a y b en el mismo ciclo: se parte</text>
+<path d="M132.99 87.5Q146.8 86.5816 152.909 99" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M167.631 122.5Q175.331 134 167.631 145.5" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M154.641 170Q148.532 182.418 134.722 181.5" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M107.01 182.5Q93.2003 183.418 87.091 171" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M72.3686 147.5Q64.6686 136 72.3686 124.5" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M85.359 100Q91.4683 87.5816 105.278 88.5" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="120" cy="80" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="120" y="84" class="t t-s t-mono" text-anchor="middle">a</text>
+<circle cx="167.631" cy="107.5" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="167.631" y="111.5" class="t t-s t-mono" text-anchor="middle">x₁</text>
+<circle cx="167.631" cy="162.5" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="167.631" y="166.5" class="t t-s t-mono" text-anchor="middle">x₂</text>
+<circle cx="120" cy="190" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="120" y="194" class="t t-s t-mono" text-anchor="middle">b</text>
+<circle cx="72.3686" cy="162.5" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="72.3686" y="166.5" class="t t-s t-mono" text-anchor="middle">y₁</text>
+<circle cx="72.3686" cy="107.5" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="72.3686" y="111.5" class="t t-s t-mono" text-anchor="middle">y₂</text>
+<path d="M210 135L330 135" marker-end="url(#m04-d5-warm)" style="fill:none;stroke:var(--warm);stroke-width:2.4"/>
+<text x="270" y="120" class="t t-s t-mono t-b" text-anchor="middle">× (a b)</text>
+<path d="M447.5 114.99Q460.719 121.883 460.079 136.778" marker-end="url(#m04-d5-enl)" style="fill:none;stroke:var(--c-enl);stroke-width:1.6"/>
+<path d="M453.579 151.5Q441 159.502 428.421 151.5" marker-end="url(#m04-d5-enl)" style="fill:none;stroke:var(--c-enl);stroke-width:1.6"/>
+<path d="M418.921 138.51Q418.281 123.615 431.5 116.722" marker-end="url(#m04-d5-enl)" style="fill:none;stroke:var(--c-enl);stroke-width:1.6"/>
+<circle cx="440" cy="102" r="14" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="440" y="106" class="t t-s t-mono" text-anchor="middle">a</text>
+<circle cx="468.579" cy="151.5" r="14" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="468.579" y="155.5" class="t t-s t-mono" text-anchor="middle">y₁</text>
+<circle cx="411.421" cy="151.5" r="14" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="411.421" y="155.5" class="t t-s t-mono" text-anchor="middle">y₂</text>
+<path d="M597.5 114.99Q610.719 121.883 610.079 136.778" marker-end="url(#m04-d5-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M603.579 151.5Q591 159.502 578.421 151.5" marker-end="url(#m04-d5-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M568.921 138.51Q568.281 123.615 581.5 116.722" marker-end="url(#m04-d5-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<circle cx="590" cy="102" r="14" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="590" y="106" class="t t-s t-mono" text-anchor="middle">b</text>
+<circle cx="618.579" cy="151.5" r="14" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="618.579" y="155.5" class="t t-s t-mono" text-anchor="middle">x₁</text>
+<circle cx="561.421" cy="151.5" r="14" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="561.421" y="155.5" class="t t-s t-mono" text-anchor="middle">x₂</text>
+<text x="120" y="222" class="t t-s t-m" text-anchor="middle">c ciclos</text>
+<text x="515" y="222" class="t t-s t-m" text-anchor="middle">c + 1 ciclos</text>
+<text x="350" y="262" class="t t-b" text-anchor="middle">a y b en ciclos distintos: se funden</text>
+<path d="M97.5 324.99Q110.719 331.883 110.079 346.778" marker-end="url(#m04-d5-enl)" style="fill:none;stroke:var(--c-enl);stroke-width:1.6"/>
+<path d="M103.579 361.5Q91 369.502 78.4212 361.5" marker-end="url(#m04-d5-enl)" style="fill:none;stroke:var(--c-enl);stroke-width:1.6"/>
+<path d="M68.9212 348.51Q68.2806 333.615 81.5 326.722" marker-end="url(#m04-d5-enl)" style="fill:none;stroke:var(--c-enl);stroke-width:1.6"/>
+<circle cx="90" cy="312" r="14" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="90" y="316" class="t t-s t-mono" text-anchor="middle">a</text>
+<circle cx="118.579" cy="361.5" r="14" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="118.579" y="365.5" class="t t-s t-mono" text-anchor="middle">x₁</text>
+<circle cx="61.4212" cy="361.5" r="14" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="61.4212" y="365.5" class="t t-s t-mono" text-anchor="middle">x₂</text>
+<path d="M227.5 324.99Q240.719 331.883 240.079 346.778" marker-end="url(#m04-d5-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M233.579 361.5Q221 369.502 208.421 361.5" marker-end="url(#m04-d5-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<path d="M198.921 348.51Q198.281 333.615 211.5 326.722" marker-end="url(#m04-d5-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:1.6"/>
+<circle cx="220" cy="312" r="14" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="220" y="316" class="t t-s t-mono" text-anchor="middle">b</text>
+<circle cx="248.579" cy="361.5" r="14" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="248.579" y="365.5" class="t t-s t-mono" text-anchor="middle">y₁</text>
+<circle cx="191.421" cy="361.5" r="14" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="191.421" y="365.5" class="t t-s t-mono" text-anchor="middle">y₂</text>
+<path d="M285 345L385 345" marker-end="url(#m04-d5-warm)" style="fill:none;stroke:var(--warm);stroke-width:2.4"/>
+<text x="335" y="330" class="t t-s t-mono t-b" text-anchor="middle">× (a b)</text>
+<path d="M552.99 297.5Q566.8 296.582 572.909 309" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M587.631 332.5Q595.331 344 587.631 355.5" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M574.641 380Q568.532 392.418 554.722 391.5" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M527.01 392.5Q513.2 393.418 507.091 381" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M492.369 357.5Q484.669 346 492.369 334.5" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<path d="M505.359 310Q511.468 297.582 525.278 298.5" marker-end="url(#m04-d5-red)" style="fill:none;stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="540" cy="290" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="540" y="294" class="t t-s t-mono" text-anchor="middle">a</text>
+<circle cx="587.631" cy="317.5" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="587.631" y="321.5" class="t t-s t-mono" text-anchor="middle">y₁</text>
+<circle cx="587.631" cy="372.5" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="587.631" y="376.5" class="t t-s t-mono" text-anchor="middle">y₂</text>
+<circle cx="540" cy="400" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="540" y="404" class="t t-s t-mono" text-anchor="middle">b</text>
+<circle cx="492.369" cy="372.5" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="492.369" y="376.5" class="t t-s t-mono" text-anchor="middle">x₁</text>
+<circle cx="492.369" cy="317.5" r="14" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="492.369" y="321.5" class="t t-s t-mono" text-anchor="middle">x₂</text>
+<text x="155" y="412" class="t t-s t-m" text-anchor="middle">c ciclos</text>
+<text x="540" y="422" class="t t-s t-m" text-anchor="middle">c − 1 ciclos</text>
+</svg></div><figcaption><b>Una transposición parte o funde ciclos.</b> Arriba, <span class="math">a</span> y <span class="math">b</span> en el mismo ciclo: al multiplicar por <span class="math">(a\ b)</span> el ciclo se corta en dos. Abajo, en ciclos distintos: se unen en uno. De cualquier modo cambia en uno el número de ciclos.</figcaption></figure><div class="enunciado enunciado-teorema" id="c04-signo"><p class="enunciado-t"><b>Teorema 4.9</b> <span class="nombre">(el signo está bien definido)</span></p><p>Para <span class="math">n\ge2</span>, la función <span class="math">\operatorname{sgn}(\sigma)=(-1)^{\,n-c(\sigma)}</span> es un homomorfismo <span class="math">S_n\to\{1,-1\}</span>, y si <span class="math">\sigma=\tau_1\cdots\tau_k</span> con transposiciones <span class="math">\tau_i</span>, entonces <span class="math">\operatorname{sgn}\sigma=(-1)^k</span>. En particular, <b>ningún producto de transposiciones puede ser a la vez de longitud par e impar</b> para una misma permutación.</p></div><div class="prose"><p>La idea: cada transposición cambia <span class="math">c</span> en uno, o sea cambia el signo; y de la identidad (<span class="math">c=n</span>, signo <span class="math">1</span>) solo se llega a <span class="math">\sigma</span> con un número de pasos de la paridad correcta.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-signo">Teorema 4.9</a></summary><p>Por <a class="ref" href="#c04-ciclos-cambian">Lema 4.8</a>, <span class="math">\operatorname{sgn}(\sigma\tau)=-\operatorname{sgn}(\sigma)</span> para toda transposición <span class="math">\tau</span>. Por inducción, <span class="math">\operatorname{sgn}(\sigma\tau_1\cdots\tau_k)=(-1)^k\operatorname{sgn}\sigma</span>. Con <span class="math">\sigma=\mathrm{id}</span> (cuyo signo es <span class="math">(-1)^{n-n}=1</span>) queda <span class="math">\operatorname{sgn}(\tau_1\cdots\tau_k)=(-1)^k</span>: el número <span class="math">k</span> solo puede tener la paridad de <span class="math">n-c</span>. Ahora, para <span class="math">\rho</span> y <span class="math">\pi=\tau_1\cdots\tau_k</span> cualesquiera (existe por <a class="ref" href="#c04-transposiciones">Teorema 4.6</a>): <span class="math">\operatorname{sgn}(\rho\pi)=(-1)^k\operatorname{sgn}\rho=\operatorname{sgn}\pi\,\operatorname{sgn}\rho</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Una permutación es <b>par</b> (<i>even</i>) si su signo es <span class="math">+1</span> e <b>impar</b> (<i>odd</i>) si es <span class="math">-1</span>. Un ciclo de longitud <span class="math">k</span> tiene signo <span class="math">(-1)^{k-1}</span> (<span class="math">k-1</span> transposiciones, figura anterior) y el signo es multiplicativo: <span class="math">(1\ 2\ 3)(4\ 5)</span> es impar. Con <span class="math">n-c(\sigma)</span> se obtiene además el <b>mínimo</b> de transposiciones que necesita <span class="math">\sigma</span>: <span class="math">n-c(\sigma)</span>, y cada ciclo de longitud <span class="math">k</span> aporta <span class="math">k-1</span>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 700 440" role="img" aria-label="Los veinticuatro elementos de S cuatro por tipo de ciclos, con su signo. Barras: la identidad, una; una transposición, seis, impares; dos transposiciones disjuntas, tres, pares; un ciclo de longitud tres, ocho, pares; un ciclo de longitud cuatro, seis, impares. Las pares suman doce, que es el grupo alternante A cuatro; las impares suman doce.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">LAS 24 PERMUTACIONES DE S₄ POR TIPO DE CICLOS Y SIGNO</text>
+<path d="M40 310L670 310" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<rect x="70" y="282" width="80" height="28" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="110" y="274" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="110" y="330" class="t t-s t-mono t-b" text-anchor="middle">id</text>
+<text x="110" y="348" class="t t-s t-m" text-anchor="middle">c = 4   signo +</text>
+<rect x="190" y="142" width="80" height="168" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="230" y="134" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="230" y="330" class="t t-s t-mono t-b" text-anchor="middle">(a b)</text>
+<text x="230" y="348" class="t t-s t-m" text-anchor="middle">c = 3   signo −</text>
+<rect x="310" y="226" width="80" height="84" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="350" y="218" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="350" y="330" class="t t-s t-mono t-b" text-anchor="middle">(a b)(c d)</text>
+<text x="350" y="348" class="t t-s t-m" text-anchor="middle">c = 2   signo +</text>
+<rect x="430" y="86" width="80" height="224" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="470" y="78" class="t t-b t-mono" text-anchor="middle">8</text>
+<text x="470" y="330" class="t t-s t-mono t-b" text-anchor="middle">(a b c)</text>
+<text x="470" y="348" class="t t-s t-m" text-anchor="middle">c = 2   signo +</text>
+<rect x="550" y="142" width="80" height="168" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="590" y="134" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="590" y="330" class="t t-s t-mono t-b" text-anchor="middle">(a b c d)</text>
+<text x="590" y="348" class="t t-s t-m" text-anchor="middle">c = 1   signo −</text>
+<rect x="60" y="372" width="14" height="14" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="82" y="384" class="t t-s" text-anchor="start">pares: 1 + 3 + 8 = 12  →  A₄</text>
+<rect x="330" y="372" width="14" height="14" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="352" y="384" class="t t-s" text-anchor="start">impares: 6 + 6 = 12</text>
+<text x="350" y="424" class="t t-s t-m" text-anchor="middle">signo = (−1)^(n − c): c cuenta los ciclos, con los puntos fijos</text>
+</svg></div><figcaption><b>Los <span class="math">24</span> elementos de <span class="math">S_4</span> por tipo de ciclos.</b> Cada columna es un tipo, con cuántas permutaciones lo tienen; en verde las pares (<span class="math">1+3+8=12</span>), en rosa las impares (<span class="math">6+6=12</span>). El grupo alternante <span class="math">A_4</span> es la mitad de <span class="math">S_4</span>.</figcaption></figure><div class="enunciado enunciado-definicion" id="c04-alternante"><p class="enunciado-t"><b>Definición 4.10</b> <span class="nombre">(grupo alternante)</span></p><p>El <b>grupo alternante</b> (<i>alternating group</i>) <span class="math">A_n</span> es el núcleo del signo: las permutaciones pares de <span class="math">S_n</span>.</p></div><div class="prose"><p>Por <a class="ref" href="03-homomorfismos.html#c03-nucleo">Teorema 3.6</a>, <span class="math">A_n\trianglelefteq S_n</span>. Como <span class="math">\operatorname{sgn}(1\ 2)=-1</span>, el signo es sobre <span class="math">\{\pm1\}</span> y el primer teorema de isomorfismo (<a class="ref" href="03-homomorfismos.html#c03-primer-iso">Teorema 3.12</a>) da <span class="math">S_n/A_n\cong\{\pm1\}</span> y <span class="math">|A_n|=n!/2</span>. Así, <span class="math">A_3=\{\mathrm{id},(1\ 2\ 3),(1\ 3\ 2)\}\cong\mathbb Z/3\mathbb Z</span>, y <span class="math">A_4</span> (orden <span class="math">12</span>) tiene la identidad, ocho ciclos de longitud <span class="math">3</span> y tres productos <span class="math">(1\ 2)(3\ 4)</span>, <span class="math">(1\ 3)(2\ 4)</span>, <span class="math">(1\ 4)(2\ 3)</span>, que con la identidad forman <span class="math">V_4\trianglelefteq A_4</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-15"><p class="enunciado-t"><b>Ejemplo 4.11</b> <span class="nombre">(el rompecabezas del 15)</span></p><p>Cada movimiento desliza una ficha al hueco, es decir, intercambia el hueco con una ficha: una transposición. Pintado el tablero como un ajedrez, el hueco cambia de color en cada movimiento; para que vuelva a su casilla hacen falta un número par de movimientos, y por tanto la permutación de las quince fichas es par. Intercambiar solo dos fichas (una transposición, impar) es imposible: la mitad de las posiciones no se alcanzan. Lo demostraron W. W. Johnson y W. E. Story en 1879.</p></div><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ordenar con intercambios: ordena una fila de cartas solo con transposiciones y mira que la paridad del número de pasos no depende de tu estrategia</h3></div><p class="hint">Toca dos cartas para intercambiarlas. El laboratorio cuenta tus pasos y su paridad, y muestra que el producto «signo de la fila por <span class="math">(-1)^{\text{pasos}}</span>» no cambia nunca; dos estrategias automáticas ordenan con cantidades distintas de pasos y la misma paridad.</p><style>
+[id="04-lab-3"] .aa4c-fila{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
+[id="04-lab-3"] .aa4c-c{min-width:3.1em;padding:14px 4px;font:700 1.3rem var(--f-mono);border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;text-align:center}
+[id="04-lab-3"] .aa4c-c.aa4c-ok{border-color:var(--good);background:var(--good-soft)}
+[id="04-lab-3"] .aa4c-c.aa4c-sel{border-color:var(--warm);background:var(--warm-soft);transform:translateY(-6px)}
+[id="04-lab-3"] .aa4c-pos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font:600 .78rem var(--f-mono);color:var(--muted)}
+[id="04-lab-3"] .aa4c-pos span{min-width:3.1em;text-align:center}
+[id="04-lab-3"] table.aa4c-t{border-collapse:collapse;font-family:var(--f-mono);font-size:.84rem;width:100%}
+[id="04-lab-3"] table.aa4c-t th,[id="04-lab-3"] table.aa4c-t td{padding:3px 8px;border-bottom:1px solid var(--line);text-align:right}
+[id="04-lab-3"] table.aa4c-t th:first-child,[id="04-lab-3"] table.aa4c-t td:first-child{text-align:left}
+[id="04-lab-3"] .readout .big{display:block}
+</style>
+<div class="aa4c-fila" id="aa4c-f" role="group" aria-label="Fila de cartas: toca dos para intercambiarlas"></div>
+<div class="aa4c-pos" id="aa4c-p" aria-hidden="true"></div>
+<div class="btns">
+  <button type="button" id="aa4c-undo">Deshacer</button>
+  <button type="button" id="aa4c-reset">Volver a la fila inicial</button>
+  <button type="button" id="aa4c-bur">Ordenar con burbuja</button>
+  <button type="button" id="aa4c-sel">Ordenar con ciclos</button>
+  <button type="button" id="aa4c-new">Otra fila al azar</button>
+</div>
+<p class="hint">Toca una carta y luego otra: se intercambian de lugar (una transposición). La fila es la permutación que lleva cada lugar a su carta; ordenada es la identidad. Los dos botones automáticos ordenan desde la fila actual con estrategias distintas.</p>
+<div class="readout texto" id="aa4c-out" aria-live="polite"></div>
+<table class="aa4c-t" id="aa4c-tab" aria-label="Pasos de cada estrategia desde la fila inicial"></table></div></section>
+<section><h2>El teorema de Cayley: todo grupo finito es un grupo de permutaciones</h2><div class="prose"><p>Las simetrías del cuadrado son permutaciones de los vértices. Cayley notó que <b>cualquier</b> grupo se puede ver así, con un truco: hacer que el grupo se permute a sí mismo.</p></div><div class="enunciado enunciado-teorema" id="c04-cayley"><p class="enunciado-t"><b>Teorema 4.12</b> <span class="nombre">(Cayley)</span></p><p>Todo grupo <span class="math">G</span> es isomorfo a un subgrupo del grupo de permutaciones de <span class="math">G</span>. En particular, si <span class="math">|G|=n</span>, <span class="math">G</span> es isomorfo a un subgrupo de <span class="math">S_n</span>.</p></div><div class="prose"><p>La idea: cada <span class="math">g</span> actúa sobre <span class="math">G</span> multiplicando por la izquierda, y esa multiplicación es una permutación de los elementos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-cayley">Teorema 4.12</a></summary><p>Para <span class="math">g\in G</span> sea <span class="math">\lambda_g\colon G\to G</span>, <span class="math">\lambda_g(x)=gx</span>. Es biyectiva, con inversa <span class="math">\lambda_{g^{-1}}</span> (cancelación, <a class="ref" href="01-grupos.html#c01-consecuencias">Teorema 1.5</a>). Además <span class="math">\lambda_{gh}(x)=ghx=\lambda_g(\lambda_h(x))</span>, es decir, <span class="math">\lambda_{gh}=\lambda_g\circ\lambda_h</span>: la función <span class="math">g\mapsto\lambda_g</span> es un homomorfismo al grupo de permutaciones de <span class="math">G</span>. Es inyectiva: si <span class="math">\lambda_g=\lambda_h</span>, entonces <span class="math">g=\lambda_g(e)=\lambda_h(e)=h</span>. Por <a class="ref" href="03-homomorfismos.html#c03-propiedades">Proposición 3.3</a> su imagen es un subgrupo, y <span class="math">G</span> es isomorfo a ella. Al numerar los <span class="math">n</span> elementos de <span class="math">G</span> de <span class="math">1</span> a <span class="math">n</span>, el grupo de permutaciones de <span class="math">G</span> es <span class="math">S_n</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Mira una tabla de Cayley (<a class="ref" href="01-grupos.html#c01-cayley">Definición 1.7</a>): la fila de <span class="math">g</span> contiene los productos <span class="math">gx</span> en el orden de las columnas, que es precisamente la permutación <span class="math">\lambda_g</span>. Cada fila es una permutación, y por eso la tabla es un cuadrado latino. En <span class="math">\mathbb Z/4\mathbb Z</span>: <span class="math">\lambda_1=(0\ 1\ 2\ 3)</span>, <span class="math">\lambda_2=(0\ 2)(1\ 3)</span>, <span class="math">\lambda_3=(0\ 3\ 2\ 1)</span>. En <span class="math">V_4=\{e,a,b,c\}</span>: <span class="math">\lambda_a=(e\ a)(b\ c)</span>, <span class="math">\lambda_b=(e\ b)(a\ c)</span>, <span class="math">\lambda_c=(e\ c)(a\ b)</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 700 372" role="img" aria-label="El teorema de Cayley para Z módulo cuatro. A la izquierda, la tabla de Cayley de la suma módulo cuatro con la fila del uno resaltada. A la derecha, cada fila leída como una permutación de los cuatro elementos: la fila del cero es la identidad, la del uno es el ciclo cero uno dos tres, la del dos es cero dos por uno tres y la del tres es cero tres dos uno. Estas cuatro permutaciones forman un subgrupo de S cuatro isomorfo a Z módulo cuatro.">
+<defs><marker id="m04-d7-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">CAYLEY: CADA FILA DE LA TABLA ES UNA PERMUTACIÓN</text>
+<text x="44" y="88" class="t t-m" text-anchor="middle">+</text>
+<text x="108" y="88" class="t t-b t-mono" text-anchor="middle">0</text>
+<text x="44" y="149" class="t t-b t-mono" text-anchor="middle">0</text>
+<text x="160" y="88" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="44" y="201" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="212" y="88" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="44" y="253" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="264" y="88" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="44" y="305" class="t t-b t-mono" text-anchor="middle">3</text>
+<rect x="84" y="120" width="48" height="48" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.2"/>
+<text x="108" y="149" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="136" y="120" width="48" height="48" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="160" y="149" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="188" y="120" width="48" height="48" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="212" y="149" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="240" y="120" width="48" height="48" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.2"/>
+<text x="264" y="149" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="84" y="172" width="48" height="48" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2.6"/>
+<text x="108" y="201" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="136" y="172" width="48" height="48" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2.6"/>
+<text x="160" y="201" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="188" y="172" width="48" height="48" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2.6"/>
+<text x="212" y="201" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="240" y="172" width="48" height="48" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2.6"/>
+<text x="264" y="201" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="84" y="224" width="48" height="48" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="108" y="253" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="136" y="224" width="48" height="48" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.2"/>
+<text x="160" y="253" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="188" y="224" width="48" height="48" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.2"/>
+<text x="212" y="253" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="240" y="224" width="48" height="48" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="264" y="253" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="84" y="276" width="48" height="48" rx="6" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.2"/>
+<text x="108" y="305" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="136" y="276" width="48" height="48" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.2"/>
+<text x="160" y="305" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="188" y="276" width="48" height="48" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2"/>
+<text x="212" y="305" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="240" y="276" width="48" height="48" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.2"/>
+<text x="264" y="305" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="82" y="170" width="208" height="52" rx="4" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<text x="165" y="350" class="t t-s t-m" text-anchor="middle">tabla de ℤ/4ℤ: la fila de g es x ↦ g + x</text>
+<path d="M305 190L360 190" marker-end="url(#m04-d7-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<text x="332" y="172" class="t t-s" text-anchor="middle">leer</text>
+<text x="332" y="208" class="t t-s" text-anchor="middle">la fila</text>
+<rect x="375" y="82" width="300" height="50" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="395" y="113" class="t t-mono t-b" text-anchor="start">λ₀</text>
+<text x="660" y="113" class="t t-mono" text-anchor="end">id</text>
+<rect x="375" y="144" width="300" height="50" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2.4"/>
+<text x="395" y="175" class="t t-mono t-b" text-anchor="start">λ₁</text>
+<text x="660" y="175" class="t t-mono" text-anchor="end">(0 1 2 3)</text>
+<rect x="375" y="206" width="300" height="50" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="395" y="237" class="t t-mono t-b" text-anchor="start">λ₂</text>
+<text x="660" y="237" class="t t-mono" text-anchor="end">(0 2)(1 3)</text>
+<rect x="375" y="268" width="300" height="50" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="395" y="299" class="t t-mono t-b" text-anchor="start">λ₃</text>
+<text x="660" y="299" class="t t-mono" text-anchor="end">(0 3 2 1)</text>
+<text x="525" y="350" class="t t-s t-mono t-m" text-anchor="middle">λ_g(x) = g + x;  λ_g ∘ λ_h = λ_(g+h)</text>
+</svg></div><figcaption><b>Cayley para <span class="math">\mathbb Z/4\mathbb Z</span>.</b> Cada fila de la tabla (resaltada la de <span class="math">1</span>) se lee como una permutación de los cuatro elementos; a la derecha, los cuatro ciclos. Los cuatro ciclos forman un subgrupo de <span class="math">S_4</span> isomorfo al grupo de partida.</figcaption></figure><div class="prose"><p>Cayley lo enunció en 1854, y de ahí sale una manera de pensar: estudiar los subgrupos de los grupos simétricos equivale a estudiar <b>todos</b> los grupos finitos. Eso sí, la inmersión no es económica: <span class="math">S_3</span> ya vive en <span class="math">S_3</span>, y Cayley lo manda a <span class="math">S_6</span>.</p></div><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cayley en acción: elige un grupo pequeño y mira cada elemento convertirse en la permutación de las filas de su tabla</h3></div><p class="hint">Elige un grupo y un elemento <span class="math">g</span>: se resalta su fila, se dibuja la permutación <span class="math">\lambda_g</span> y se escribe en ciclos. Con un segundo elemento <span class="math">h</span> se comprueba que <span class="math">\lambda_g\circ\lambda_h=\lambda_{gh}</span>.</p><style>
+[id="04-lab-4"] .aa4d-par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){[id="04-lab-4"] .aa4d-par{grid-template-columns:minmax(0,1fr)}}
+[id="04-lab-4"] canvas{max-width:100%;min-width:0}
+[id="04-lab-4"] .aa4d-cap{font:700 .82rem var(--f-display);color:var(--muted);margin:0 0 4px}
+[id="04-lab-4"] .aa4d-w{overflow-x:auto;max-width:100%}
+[id="04-lab-4"] .aa4d-tb{border-collapse:separate;border-spacing:2px;font-family:var(--f-mono);font-size:.82rem}
+[id="04-lab-4"] .aa4d-tb th{color:var(--muted);font-weight:700;padding:2px 4px;white-space:nowrap}
+[id="04-lab-4"] .aa4d-tb td{min-width:2.2em;text-align:center;padding:5px 2px;border-radius:5px;border:2px solid transparent;font-weight:600;white-space:nowrap}
+[id="04-lab-4"] .aa4d-tb tr.aa4d-fg td{border-top-color:var(--accent);border-bottom-color:var(--accent)}
+[id="04-lab-4"] .aa4d-tb tr.aa4d-fh td{outline:2px dashed var(--c-apl);outline-offset:-2px}
+[id="04-lab-4"] .aa4d-c0{background:color-mix(in srgb,var(--c-enl) 38%,var(--card))}
+[id="04-lab-4"] .aa4d-c1{background:color-mix(in srgb,var(--c-red) 34%,var(--card))}
+[id="04-lab-4"] .aa4d-c2{background:color-mix(in srgb,var(--c-apl) 34%,var(--card))}
+[id="04-lab-4"] .aa4d-c3{background:color-mix(in srgb,var(--c-tra) 34%,var(--card))}
+[id="04-lab-4"] .aa4d-c4{background:color-mix(in srgb,var(--c-fis) 34%,var(--card))}
+[id="04-lab-4"] .aa4d-c5{background:color-mix(in srgb,var(--accent) 34%,var(--card))}
+[id="04-lab-4"] .aa4d-c6{background:color-mix(in srgb,var(--warm) 34%,var(--card))}
+[id="04-lab-4"] .aa4d-c7{background:color-mix(in srgb,var(--muted) 34%,var(--card))}
+[id="04-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grupo
+    <select id="aa4d-gr">
+      <option value="z4">ℤ/4ℤ (suma)</option><option value="v4">V₄ (Klein)</option><option value="z6">ℤ/6ℤ (suma)</option>
+      <option value="u8">(ℤ/8ℤ)ˣ (producto)</option><option value="s3" selected>S₃</option><option value="d4">D₄ (simetrías del cuadrado)</option>
+    </select></label>
+  <label>Elemento g (su fila) <select id="aa4d-g"></select></label>
+  <label>Otro elemento h <select id="aa4d-h"></select></label>
+</div>
+<div class="aa4d-par">
+  <div><p class="aa4d-cap">Tabla de Cayley: la fila de g (azul) es λ_g, la de h (punteada) es λ_h</p><div class="aa4d-w"><table class="aa4d-tb" id="aa4d-t" aria-label="Tabla de Cayley del grupo"></table></div></div>
+  <div><p class="aa4d-cap">λ_g : x ↦ g·x como permutación de los elementos</p>
+    <canvas id="aa4d-cv" role="img" aria-label="Los elementos del grupo en círculo con una flecha de cada x a g por x."></canvas></div>
+</div>
+<p class="hint">Cada fila de la tabla es una permutación de los elementos (aparece cada color una vez). La flecha va de x a g·x. Todas las filas juntas forman un subgrupo de S<sub>n</sub> isomorfo al grupo: eso afirma el teorema de Cayley.</p>
+<div class="readout texto" id="aa4d-out" aria-live="polite"></div></div></section>
+<section><h2>Representar grupos finitos con matrices de permutación</h2><div class="prose"><p>Una permutación también se puede ver como una matriz que reordena las coordenadas de un vector. Así los grupos entran al álgebra lineal.</p></div><div class="enunciado enunciado-definicion" id="c04-matriz"><p class="enunciado-t"><b>Definición 4.13</b> <span class="nombre">(matriz de permutación)</span></p><p>La <b>matriz de permutación</b> (<i>permutation matrix</i>) de <span class="math">\sigma\in S_n</span> es la matriz <span class="math">P_\sigma</span> de <span class="math">n\times n</span> con <span class="math">P_\sigma\mathbf e_j=\mathbf e_{\sigma(j)}</span>: tiene un <span class="math">1</span> en la posición <span class="math">(\sigma(j),j)</span> de cada columna <span class="math">j</span> y ceros en los demás sitios. Actúa sobre un vector mandando la coordenada <span class="math">j</span> a la posición <span class="math">\sigma(j)</span>.</p></div><div class="enunciado enunciado-proposicion" id="c04-matriz-hom"><p class="enunciado-t"><b>Proposición 4.14</b> <span class="nombre">(σ ↦ P_σ es un homomorfismo inyectivo)</span></p><p><span class="math">P_{\sigma\tau}=P_\sigma P_\tau</span>, <span class="math">P_{\mathrm{id}}=I</span>, <span class="math">P_\sigma^{-1}=P_\sigma^{\mathsf T}=P_{\sigma^{-1}}</span> y <span class="math">\det P_\sigma=\operatorname{sgn}\sigma</span>. Por tanto <span class="math">\sigma\mapsto P_\sigma</span> es un homomorfismo inyectivo <span class="math">S_n\to GL_n(\mathbb R)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-matriz-hom">Proposición 4.14</a></summary><p><span class="math">P_\sigma P_\tau\mathbf e_j=P_\sigma\mathbf e_{\tau(j)}=\mathbf e_{\sigma\tau(j)}=P_{\sigma\tau}\mathbf e_j</span> para cada <span class="math">j</span>. Las columnas de <span class="math">P_\sigma</span> son los <span class="math">\mathbf e_{\sigma(j)}</span>, distintos y ortonormales, así que <span class="math">P_\sigma^{\mathsf T}P_\sigma=I</span>. Una transposición intercambia dos columnas de <span class="math">I</span>, con determinante <span class="math">-1</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html" target="_blank" rel="noopener">determinantes</a>); como <span class="math">\det</span> es multiplicativo, <span class="math">\det P_{\tau_1\cdots\tau_k}=(-1)^k=\operatorname{sgn}</span>. Si <span class="math">P_\sigma=I</span> entonces <span class="math">\sigma(j)=j</span> para todo <span class="math">j</span>: es inyectivo.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La igualdad <span class="math">\det P_\sigma=\operatorname{sgn}\sigma</span> es una <b>segunda prueba</b> de que la paridad está bien definida, pues <span class="math">\det</span> ya está definido y es multiplicativo. Con el teorema de Cayley se obtiene un hecho llamativo: todo grupo finito de orden <span class="math">n</span> es isomorfo a un grupo de matrices <span class="math">n\times n</span>. A veces hay representaciones mucho más pequeñas: <span class="math">D_4</span> tiene <span class="math">8</span> elementos pero queda fielmente representado con matrices <span class="math">2\times2</span>, <span class="math">r\mapsto\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span> y <span class="math">s\mapsto\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}</span>, que son los giros y reflejos del plano; con matrices de permutación sobre los vértices harían falta <span class="math">4\times4</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 700 340" role="img" aria-label="De la permutación a su matriz. A la izquierda, la permutación sigma igual a uno dos tres como un triángulo de flechas uno a dos, dos a tres y tres a uno. En el centro, su matriz de permutación de tres por tres, con unos en las posiciones fila dos columna uno, fila tres columna dos y fila uno columna tres. A la derecha, el efecto sobre un vector x uno, x dos, x tres: lo manda a x tres, x uno, x dos, es decir, mueve la coordenada j a la posición sigma de j.">
+<defs><marker id="m04-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04-d8-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m04-d8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">DE LA PERMUTACIÓN A SU MATRIZ: P_σ e_j = e_σ(j)</text>
+<path d="M118.5 102.722Q149.953 125.201 153.694 163.679" marker-end="url(#m04-d8-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M146.694 181Q111.5 197 76.3064 181" marker-end="url(#m04-d8-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M64.8064 166.278Q68.5468 127.799 100 105.321" marker-end="url(#m04-d8-good)" style="fill:none;stroke:var(--good);stroke-width:2.2"/>
+<circle cx="110" cy="88" r="15" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="110" y="93" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="163.694" cy="181" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="163.694" y="186" class="t t-mono t-b" text-anchor="middle">2</text>
+<circle cx="56.3064" cy="181" r="15" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="56.3064" y="186" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="110" y="250" class="t t-mono t-b" text-anchor="middle">σ = (1 2 3)</text>
+<text x="110" y="274" class="t t-s t-m" text-anchor="middle">1 ↦ 2,  2 ↦ 3,  3 ↦ 1</text>
+<path d="M260 86Q250 168 260 250" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+<path d="M420 86Q430 168 420 250" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+<text x="286" y="121" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="338" y="121" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="367" y="93" width="46" height="46" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="390" y="121" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="263" y="145" width="46" height="46" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="286" y="173" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="338" y="173" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="390" y="173" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="286" y="225" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="315" y="197" width="46" height="46" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="338" y="225" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="390" y="225" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="286" y="76" class="t t-xs t-mono" text-anchor="middle" style="font-size:10px">e₁↦e₂</text>
+<text x="338" y="76" class="t t-xs t-mono" text-anchor="middle" style="font-size:10px">e₂↦e₃</text>
+<text x="390" y="76" class="t t-xs t-mono" text-anchor="middle" style="font-size:10px">e₃↦e₁</text>
+<text x="338" y="282" class="t t-s t-mono t-m" text-anchor="middle">columna j = e_σ(j)</text>
+<rect x="470" y="90" width="210" height="160" rx="10" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="575" y="116" class="t t-s t-mono t-b" text-anchor="middle">P_σ · (x₁, x₂, x₃)ᵀ</text>
+<text x="575" y="146" class="t t-s t-mono" text-anchor="middle">= (x₃, x₁, x₂)ᵀ</text>
+<text x="575" y="166" class="t t-s t-mono" text-anchor="middle">la coordenada j pasa a</text>
+<text x="575" y="186" class="t t-s t-mono" text-anchor="middle">la posición σ(j)</text>
+<text x="575" y="232" class="t t-s t-m" text-anchor="middle">x₁ ↦ posición 2</text>
+<text x="130" y="318" class="t t-s t-mono t-b" text-anchor="middle">P_(στ) = P_σ · P_τ</text>
+<text x="350" y="318" class="t t-s t-mono t-b" text-anchor="middle">det P_σ = sgn σ</text>
+<text x="560" y="318" class="t t-s t-mono t-b" text-anchor="middle">P_σ⁻¹ = P_σᵀ</text>
+</svg></div><figcaption><b>De la permutación a la matriz.</b> <span class="math">\sigma=(1\ 2\ 3)</span> y su matriz <span class="math">P_\sigma</span>: un único <span class="math">1</span> por columna, en la fila de la imagen. Componer permutaciones es multiplicar matrices.</figcaption></figure><div class="lab" id="04-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Matrices de permutación: elige una permutación y mira su matriz mover las coordenadas de un vector; compón dos y multiplica</h3></div><p class="hint">Elige <span class="math">\sigma</span> y <span class="math">\tau</span> en <span class="math">S_3</span> o <span class="math">S_4</span> y un vector. Se muestra <span class="math">P_\sigma\mathbf v</span> y se comprueba que <span class="math">P_\sigma P_\tau=P_{\sigma\tau}</span> y que el determinante es el signo.</p><style>
+[id="04-lab-5"] .aa4e-fila{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin:4px 0}
+[id="04-lab-5"] .aa4e-fila label{display:flex;align-items:center;gap:5px;font:600 .85rem var(--f-mono);color:var(--ink)}
+[id="04-lab-5"] .aa4e-fila select{width:auto}
+[id="04-lab-5"] .aa4e-fila input{width:3.6em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-5"] .aa4e-eq{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0;max-width:100%}
+[id="04-lab-5"] .aa4e-m{display:inline-grid;gap:3px 5px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;vertical-align:middle}
+[id="04-lab-5"] .aa4e-m span{min-width:2em;text-align:center;padding:3px 3px;border-radius:5px;font:600 .9rem var(--f-mono);color:var(--muted)}
+[id="04-lab-5"] .aa4e-m span.aa4e-u{background:var(--accent-soft);color:var(--ink)}
+[id="04-lab-5"] .aa4e-m span.aa4e-v{background:var(--c-apl-s);color:var(--ink)}
+[id="04-lab-5"] .aa4e-m span.aa4e-g{background:var(--good-soft);color:var(--ink)}
+[id="04-lab-5"] .aa4e-m span.aa4e-n{color:var(--ink)}
+[id="04-lab-5"] .aa4e-op{font:700 1.2rem var(--f-mono);color:var(--muted)}
+[id="04-lab-5"] .aa4e-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 0}
+[id="04-lab-5"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Tamaño n <select id="aa4e-n"><option value="3" selected>S₃ (3 × 3)</option><option value="4">S₄ (4 × 4)</option></select></label>
+</div>
+<div class="aa4e-fila" id="aa4e-s" role="group" aria-label="Permutación sigma"></div>
+<div class="aa4e-fila" id="aa4e-tt" role="group" aria-label="Permutación tau"></div>
+<div class="aa4e-fila" id="aa4e-v" role="group" aria-label="Vector"></div>
+<div class="btns"><button type="button" id="aa4e-rnd">Dos permutaciones al azar</button><button type="button" id="aa4e-ej">σ = (1 2 3), τ = (1 2)</button></div>
+<p class="aa4e-t">P<sub>σ</sub> mueve las coordenadas: la coordenada j pasa a la posición σ(j)</p>
+<div class="aa4e-eq" id="aa4e-e1"></div>
+<p class="aa4e-t">Componer permutaciones es multiplicar matrices: P<sub>σ</sub> P<sub>τ</sub> = P<sub>στ</sub></p>
+<div class="aa4e-eq" id="aa4e-e2"></div>
+<p class="hint">Cambia σ y τ con las listas (si repites una imagen, se intercambian para seguir siendo permutación) y el vector con sus casillas. Los unos de cada matriz marcan adónde va cada coordenada.</p>
+<div class="readout texto" id="aa4e-out" aria-live="polite"></div></div></section>
+<section><h2>El cubo de Rubik como grupo de permutaciones</h2><div class="prose"><p>El cubo es un grupo de permutaciones de verdad. Numeramos las <span class="math">48</span> pegatinas que se mueven (los seis centros no se mueven) del <span class="math">1</span> al <span class="math">48</span> como en el ejemplo de GAP (<i>Groups, Algorithms, Programming</i>, el sistema de álgebra computacional para grupos), con el desarrollo de la figura. Con la notación de Singmaster, <span class="math">U,L,F,R,B,D</span> son los giros de un cuarto de vuelta, en sentido horario mirando la cara. Cada uno es una permutación de las <span class="math">48</span> posiciones. Por ejemplo,</p><div class="math-display">U=(1\ 3\ 8\ 6)(2\ 5\ 7\ 4)(9\ 33\ 25\ 17)(10\ 34\ 26\ 18)(11\ 35\ 27\ 19)</div><p>tiene <b>cinco ciclos de longitud <span class="math">4</span></b>: dos para las ocho pegatinas de la cara y tres para las doce de las caras vecinas. Cada giro es impar.</p></div><figure class="fig fig-mapa" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 700 400" role="img" aria-label="El cubo de Rubik desplegado en cruz con las cuarenta y ocho pegatinas numeradas como en GAP. La cara superior U tiene los números uno a ocho; la izquierda L, nueve a dieciséis; el frente F, diecisiete a veinticuatro; la derecha R, veinticinco a treinta y dos; la trasera B, treinta y tres a cuarenta; la inferior D, cuarenta y uno a cuarenta y ocho. El centro de cada cara no se mueve. Resaltadas con borde, las veinte posiciones que mueve el giro U, en cinco ciclos de longitud cuatro.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">EL CUBO DESPLEGADO: LAS 48 POSICIONES (NUMERACIÓN DE GAP)</text>
+<rect x="118" y="41" width="29" height="29" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.6"/>
+<text x="132.5" y="59.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">1</text>
+<rect x="149" y="41" width="29" height="29" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.6"/>
+<text x="163.5" y="59.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">2</text>
+<rect x="180" y="41" width="29" height="29" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.6"/>
+<text x="194.5" y="59.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">3</text>
+<rect x="118" y="72" width="29" height="29" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.6"/>
+<text x="132.5" y="90.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">4</text>
+<rect x="149" y="72" width="29" height="29" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1"/>
+<text x="163.5" y="91.5" class="t t-b" text-anchor="middle">U</text>
+<rect x="180" y="72" width="29" height="29" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.6"/>
+<text x="194.5" y="90.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">5</text>
+<rect x="118" y="103" width="29" height="29" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.6"/>
+<text x="132.5" y="121.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">6</text>
+<rect x="149" y="103" width="29" height="29" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.6"/>
+<text x="163.5" y="121.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">7</text>
+<rect x="180" y="103" width="29" height="29" rx="4" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:2.6"/>
+<text x="194.5" y="121.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">8</text>
+<rect x="25" y="134" width="29" height="29" rx="4" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2.6"/>
+<text x="39.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">9</text>
+<rect x="56" y="134" width="29" height="29" rx="4" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2.6"/>
+<text x="70.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">10</text>
+<rect x="87" y="134" width="29" height="29" rx="4" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:2.6"/>
+<text x="101.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">11</text>
+<rect x="25" y="165" width="29" height="29" rx="4" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1"/>
+<text x="39.5" y="183.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">12</text>
+<rect x="56" y="165" width="29" height="29" rx="4" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1"/>
+<text x="70.5" y="184.5" class="t t-b" text-anchor="middle">L</text>
+<rect x="87" y="165" width="29" height="29" rx="4" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1"/>
+<text x="101.5" y="183.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">13</text>
+<rect x="25" y="196" width="29" height="29" rx="4" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1"/>
+<text x="39.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">14</text>
+<rect x="56" y="196" width="29" height="29" rx="4" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1"/>
+<text x="70.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">15</text>
+<rect x="87" y="196" width="29" height="29" rx="4" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1"/>
+<text x="101.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">16</text>
+<rect x="118" y="134" width="29" height="29" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2.6"/>
+<text x="132.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">17</text>
+<rect x="149" y="134" width="29" height="29" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2.6"/>
+<text x="163.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">18</text>
+<rect x="180" y="134" width="29" height="29" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2.6"/>
+<text x="194.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">19</text>
+<rect x="118" y="165" width="29" height="29" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1"/>
+<text x="132.5" y="183.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">20</text>
+<rect x="149" y="165" width="29" height="29" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1"/>
+<text x="163.5" y="184.5" class="t t-b" text-anchor="middle">F</text>
+<rect x="180" y="165" width="29" height="29" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1"/>
+<text x="194.5" y="183.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">21</text>
+<rect x="118" y="196" width="29" height="29" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1"/>
+<text x="132.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">22</text>
+<rect x="149" y="196" width="29" height="29" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1"/>
+<text x="163.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">23</text>
+<rect x="180" y="196" width="29" height="29" rx="4" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1"/>
+<text x="194.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">24</text>
+<rect x="211" y="134" width="29" height="29" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2.6"/>
+<text x="225.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">25</text>
+<rect x="242" y="134" width="29" height="29" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2.6"/>
+<text x="256.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">26</text>
+<rect x="273" y="134" width="29" height="29" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2.6"/>
+<text x="287.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">27</text>
+<rect x="211" y="165" width="29" height="29" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1"/>
+<text x="225.5" y="183.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">28</text>
+<rect x="242" y="165" width="29" height="29" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1"/>
+<text x="256.5" y="184.5" class="t t-b" text-anchor="middle">R</text>
+<rect x="273" y="165" width="29" height="29" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1"/>
+<text x="287.5" y="183.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">29</text>
+<rect x="211" y="196" width="29" height="29" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1"/>
+<text x="225.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">30</text>
+<rect x="242" y="196" width="29" height="29" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1"/>
+<text x="256.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">31</text>
+<rect x="273" y="196" width="29" height="29" rx="4" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1"/>
+<text x="287.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">32</text>
+<rect x="304" y="134" width="29" height="29" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2.6"/>
+<text x="318.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">33</text>
+<rect x="335" y="134" width="29" height="29" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2.6"/>
+<text x="349.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">34</text>
+<rect x="366" y="134" width="29" height="29" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2.6"/>
+<text x="380.5" y="152.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">35</text>
+<rect x="304" y="165" width="29" height="29" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1"/>
+<text x="318.5" y="183.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">36</text>
+<rect x="335" y="165" width="29" height="29" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1"/>
+<text x="349.5" y="184.5" class="t t-b" text-anchor="middle">B</text>
+<rect x="366" y="165" width="29" height="29" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1"/>
+<text x="380.5" y="183.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">37</text>
+<rect x="304" y="196" width="29" height="29" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1"/>
+<text x="318.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">38</text>
+<rect x="335" y="196" width="29" height="29" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1"/>
+<text x="349.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">39</text>
+<rect x="366" y="196" width="29" height="29" rx="4" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1"/>
+<text x="380.5" y="214.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">40</text>
+<rect x="118" y="227" width="29" height="29" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1"/>
+<text x="132.5" y="245.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">41</text>
+<rect x="149" y="227" width="29" height="29" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1"/>
+<text x="163.5" y="245.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">42</text>
+<rect x="180" y="227" width="29" height="29" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1"/>
+<text x="194.5" y="245.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">43</text>
+<rect x="118" y="258" width="29" height="29" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1"/>
+<text x="132.5" y="276.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">44</text>
+<rect x="149" y="258" width="29" height="29" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1"/>
+<text x="163.5" y="277.5" class="t t-b" text-anchor="middle">D</text>
+<rect x="180" y="258" width="29" height="29" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1"/>
+<text x="194.5" y="276.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">45</text>
+<rect x="118" y="289" width="29" height="29" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1"/>
+<text x="132.5" y="307.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">46</text>
+<rect x="149" y="289" width="29" height="29" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1"/>
+<text x="163.5" y="307.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">47</text>
+<rect x="180" y="289" width="29" height="29" rx="4" style="fill:var(--paper);stroke:var(--muted);stroke-width:1"/>
+<text x="194.5" y="307.5" class="t t-xs t-mono" text-anchor="middle" style="font-size:11px;letter-spacing:0">48</text>
+<rect x="414" y="40" width="274" height="228" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="551" y="64" class="t t-b" text-anchor="middle">U en ciclos</text>
+<text x="426" y="90" class="t t-s t-mono" text-anchor="start">(1 3 8 6)</text>
+<text x="426" y="112" class="t t-s t-mono" text-anchor="start">(2 5 7 4)</text>
+<text x="426" y="134" class="t t-s t-mono" text-anchor="start">(9 33 25 17)</text>
+<text x="426" y="156" class="t t-s t-mono" text-anchor="start">(10 34 26 18)</text>
+<text x="426" y="178" class="t t-s t-mono" text-anchor="start">(11 35 27 19)</text>
+<text x="551" y="218" class="t t-s t-m" text-anchor="middle">cinco ciclos</text>
+<text x="551" y="235" class="t t-s t-m" text-anchor="middle">de longitud 4</text>
+<text x="210" y="349" class="t t-s t-m" text-anchor="middle">borde grueso: las 20 posiciones que mueve U</text>
+</svg></div><figcaption><b>El cubo desplegado y sus 48 posiciones.</b> Numeración de GAP: arriba (U) <span class="math">1</span>–<span class="math">8</span>, izquierda (L) <span class="math">9</span>–<span class="math">16</span>, frente (F) <span class="math">17</span>–<span class="math">24</span>, derecha (R) <span class="math">25</span>–<span class="math">32</span>, atrás (B) <span class="math">33</span>–<span class="math">40</span> y abajo (D) <span class="math">41</span>–<span class="math">48</span>. El giro <span class="math">U</span> lleva en ciclos de longitud <span class="math">4</span> las posiciones marcadas.</figcaption></figure><div class="prose"><p>Una secuencia de giros se lee como se mueve la mano: <span class="math">RU</span> es «primero <span class="math">R</span>, después <span class="math">U</span>». Con la composición de derecha a izquierda, ese movimiento es el producto <span class="math">U\cdot R</span> (primero <span class="math">R</span>). Lo que importa es que el movimiento resultante es una permutación, y se le aplican los resultados anteriores.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-ru"><p class="enunciado-t"><b>Ejemplo 4.15</b> <span class="nombre">(R U y su orden 105)</span></p><p>La permutación de <span class="math">R</span> seguida de <span class="math">U</span> tiene ciclos de longitudes <span class="math">15</span>, <span class="math">7</span>, <span class="math">7</span> y <span class="math">3</span> (los demás <span class="math">16</span> pegatinas quedan en su lugar). Por <a class="ref" href="#c04-orden-mcm">Proposición 4.4</a>, su orden es <span class="math">\operatorname{mcm}(15,7,7,3)=105</span>: repetir <span class="math">RU</span> ciento cinco veces deja el cubo como estaba, y ninguna cantidad menor. Como <span class="math">15,7,7,3</span> son impares, <span class="math">RU</span> es par (cada giro es impar, y dos impares dan par).</p></div><div class="prose"><p>El grupo del cubo es el subgrupo <span class="math">G=\langle U,L,F,R,B,D\rangle</span> de <span class="math">S_{48}</span>, y tiene</p><div class="math-display">|G|=43\,252\,003\,274\,489\,856\,000=\frac{8!\,12!\,3^8\,2^{12}}{12}=2^{27}3^{14}5^37^211</div><p>elementos. El <span class="math">8!\,12!\,3^8\,2^{12}</span> cuenta ordenar y orientar a mano las <span class="math">8</span> esquinas y las <span class="math">12</span> aristas; el <span class="math">12</span> lo ponen tres leyes que el cubo nunca viola: la orientación de las esquinas suma <span class="math">0</span> mod <span class="math">3</span>, la de las aristas suma <span class="math">0</span> mod <span class="math">2</span>, y las esquinas y las aristas tienen siempre la <b>misma paridad</b> de permutación (cada giro mueve cuatro esquinas y cuatro aristas en un ciclo de longitud <span class="math">4</span>, ambos impares). Por eso no se puede intercambiar solo dos aristas. Se enuncian sin demostrar.</p></div><div class="ml"><b>En la práctica</b><p><b>Resolver el cubo con computadora.</b> Nadie lista <span class="math">4{,}3\times10^{19}</span> posiciones: se explota el grupo. El algoritmo de dos fases de Herbert Kociemba (1992) primero lleva el cubo al subgrupo <span class="math">H=\langle U,D,R^2,L^2,F^2,B^2\rangle</span>, de <span class="math">19\,508\,428\,800</span> elementos (<span class="math">2\,217\,093\,120</span> veces más chico que <span class="math">G</span>), y luego resuelve dentro de <span class="math">H</span> usando solo esos giros; es la base de la mayoría de los resolvedores. En 2010, Tomas Rokicki, Herbert Kociemba, Morley Davidson y John Dethridge demostraron con una búsqueda por computadora que toda posición se resuelve en a lo sumo <span class="math">20</span> giros de cara (contando media vuelta como un giro): el «número de Dios» (<i>God's number</i>) es <span class="math">20</span>. El método reparte el grupo en clases laterales de <span class="math">H</span>, es decir, usa el teorema de Lagrange del <a href="02-lagrange-y-cocientes.html">capítulo 2</a>.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El cubo de Rubik: aplica una secuencia de giros y mira su descomposición en ciclos y su orden</h3></div><p class="hint">Escribe una secuencia (por ejemplo <span class="math">R\ U</span>) o pulsa los giros; el cubo desplegado muestra cómo quedan las pegatinas. Se calcula la permutación de las <span class="math">48</span> posiciones, sus ciclos y su orden como mcm, y puedes repetir la secuencia para ver el cubo volver al inicio.</p><style>
+[id="04-lab-2"] canvas{max-width:100%;min-width:0}
+[id="04-lab-2"] .aa4b-seq{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[id="04-lab-2"] .aa4b-seq input[type=text]{flex:1 1 12em;min-width:8em;font:600 1rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="04-lab-2"] .aa4b-seq select{width:auto}
+[id="04-lab-2"] .aa4b-btn button{min-width:2.6em;font:700 1rem var(--f-mono)}
+[id="04-lab-2"] .readout .big{display:block}
+[id="04-lab-2"] .aa4b-chk{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 .85rem var(--f-display);color:var(--muted)}
+[id="04-lab-2"] .aa4b-chk label{display:flex;align-items:center;gap:6px}
+[id="04-lab-2"] .aa4b-cic{word-break:break-word}
+</style>
+<div class="aa4b-seq">
+  <label for="aa4b-q" style="font:600 .85rem var(--f-display);color:var(--muted)">Secuencia (de izquierda a derecha)</label>
+  <input type="text" id="aa4b-q" value="R U" spellcheck="false" autocomplete="off" aria-label="Secuencia de giros en notación de Singmaster">
+  <select id="aa4b-pre" aria-label="Secuencias de ejemplo">
+    <option value="">Ejemplos…</option>
+    <option value="R U">R U (orden 105)</option>
+    <option value="R U R' U'">R U R' U' (orden 6)</option>
+    <option value="R U2 D' B D'">R U2 D' B D' (orden 1260)</option>
+    <option value="U">U (orden 4)</option>
+    <option value="F2 B2">F2 B2 (orden 2)</option>
+    <option value="R U R' U' R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'">(R U R' U') seis veces</option>
+  </select>
+</div>
+<div class="btns aa4b-btn" id="aa4b-btn" role="group" aria-label="Añadir un giro"></div>
+<div class="aa4b-seq">
+  <label style="font:600 .85rem var(--f-display);color:var(--muted)">Giro: <select id="aa4b-mod" aria-label="Tipo de giro"><option value="">un cuarto horario (X)</option><option value="'">un cuarto antihorario (X')</option><option value="2">media vuelta (X2)</option></select></label>
+  <button type="button" id="aa4b-undo">Quitar el último</button>
+  <button type="button" id="aa4b-clr">Limpiar</button>
+</div>
+<div class="ctls">
+  <label>Repetir la secuencia k veces <input type="range" id="aa4b-k" min="0" max="105" step="1" value="1"> <output id="aa4b-k-o"></output></label>
+</div>
+<div class="aa4b-chk">
+  <label><input type="radio" name="aa4b-v" value="col" checked> Colores del cubo</label>
+  <label><input type="radio" name="aa4b-v" value="cic"> Colorear por ciclo de la secuencia</label>
+  <label><input type="checkbox" id="aa4b-num"> Mostrar el número de cada posición</label>
+</div>
+<canvas id="aa4b-cv" role="img" aria-label="El cubo de Rubik desplegado en cruz, con las 48 pegatinas que se mueven coloreadas según el estado actual."></canvas>
+<p class="hint">Las caras están como en el desplegado del texto: U arriba, L F R B en fila, D abajo. Una pegatina del lugar i va a donde manda la permutación. Con «Colorear por ciclo» cada ciclo de la secuencia tiene su color; los puntos fijos quedan tenues.</p>
+<div class="readout texto" id="aa4b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El orden de R U en SymPy, con cuidado del orden de composición</h3></div><p>Vas a calcular con <code>sympy.combinatorics</code> el orden de <span class="math">RU</span> y de otras secuencias, y a ver que SymPy compone al revés que este curso. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>rubik.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Permutaciones y el cubo de Rubik con SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Ojo: en SymPy, p*q aplica primero p y después q, y numera desde 0.</span>
+<span class="ln">El texto del curso compone de derecha a izquierda y numera desde 1.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python rubik.py</span>
+<span class="ln">"""</span>
+<span class="ln">from math import lcm</span>
+<span class="ln"></span>
+<span class="ln">from sympy.combinatorics import Permutation, PermutationGroup</span>
+<span class="ln">from sympy.combinatorics.generators import rubik_cube_generators</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def ciclos(p):</span>
+<span class="ln">    """Los ciclos de p como en el texto (desde 1)."""</span>
+<span class="ln">    return [[i + 1 for i in c] for c in p.cyclic_form]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 1. La convención, con dos transposiciones de S_3</span>
+<span class="ln">a = Permutation(0, 1)  # (1 2) del texto</span>
+<span class="ln">b = Permutation(0, 2)  # (1 3) del texto</span>
+<span class="ln">print("SymPy a*b (primero a):", ciclos(a * b), "  b*a:", ciclos(b * a))</span>
+<span class="ln">print("Texto (1 2)(1 3) = primero (1 3) = SymPy b*a:", ciclos(b * a))</span>
+<span class="ln"></span>
+<span class="ln"># 2. El cubo: giros U, L, F, R, B, D numerados como en GAP (desde 0 en SymPy)</span>
+<span class="ln">U, L, F, R, B, D = rubik_cube_generators()</span>
+<span class="ln">print("U en ciclos:", ciclos(U))</span>
+<span class="ln">print("U tiene", U.cycle_structure.get(4), "ciclos de longitud 4")</span>
+<span class="ln"></span>
+<span class="ln">g = R * U  # SymPy: primero R, después U; es lo mismo que mueve la mano</span>
+<span class="ln">estructura = g.cycle_structure</span>
+<span class="ln">print("estructura de R U (longitud: cuántos):", estructura)</span>
+<span class="ln">print("orden de R U:", g.order(), "  mcm de las longitudes:", lcm(*estructura))</span>
+<span class="ln"></span>
+<span class="ln">for nombre, h in [("R U2 D' B D'", R * U**2 * D**-1 * B * D**-1),</span>
+<span class="ln">                  ("R U R' U'", R * U * R**-1 * U**-1)]:</span>
+<span class="ln">    print("orden de", nombre, "=", h.order())</span>
+<span class="ln"></span>
+<span class="ln">print("orden del grupo del cubo:", PermutationGroup([U, L, F, R, B, D]).order())</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 39 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python rubik.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 rubik.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">SymPy a*b (primero a): [[1, 2, 3]]   b*a: [[1, 3, 2]]</span>
+<span class="ln">Texto (1 2)(1 3) = primero (1 3) = SymPy b*a: [[1, 3, 2]]</span>
+<span class="ln">U en ciclos: [[1, 3, 8, 6], [2, 5, 7, 4], [9, 33, 25, 17], [10, 34, 26, 18], [11, 35, 27, 19]]</span>
+<span class="ln">U tiene 5 ciclos de longitud 4</span>
+<span class="ln">estructura de R U (longitud: cuántos): {15: 1, 7: 2, 3: 1, 1: 16}</span>
+<span class="ln">orden de R U: 105   mcm de las longitudes: 105</span>
+<span class="ln">orden de R U2 D' B D' = 1260</span>
+<span class="ln">orden de R U R' U' = 6</span>
+<span class="ln">orden del grupo del cubo: 43252003274489856000</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el orden de <span class="math">RU</span> es <span class="math">105</span>, el mínimo común múltiplo de las longitudes de ciclos <span class="math">15,7,7,3</span> (la longitud <span class="math">1</span> no aporta); <span class="math">U</span> es producto de cinco ciclos de longitud <span class="math">4</span>, y <span class="math">R\,U\,R'\,U'</span> tiene orden <span class="math">6</span>. La secuencia <span class="math">R\,U^2\,D'\,B\,D'</span> llega a orden <span class="math">1260</span>, el mayor orden que alcanza un elemento del grupo del cubo. SymPy calcula el orden del grupo sin recorrer sus elementos (con el algoritmo de Schreier-Sims). Y <span class="math">(1\ 2)(1\ 3)</span> del texto es <code>b*a</code> en SymPy.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En <span class="math">S_4</span> sean <span class="math">\sigma=(1\ 2\ 3)</span> y <span class="math">\tau=(3\ 4)</span>. Calcula <span class="math">\sigma\tau</span> y <span class="math">\tau\sigma</span> en ciclos, su orden y su signo.</p></div><details class="pista"><summary>Pista</summary><p>En <span class="math">\sigma\tau</span> aplica primero <span class="math">\tau</span>. Sigue cada número del <span class="math">1</span> al <span class="math">4</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sigma\tau</span>: <span class="math">1\mapsto1\mapsto2</span>, <span class="math">2\mapsto2\mapsto3</span>, <span class="math">3\mapsto4\mapsto4</span>, <span class="math">4\mapsto3\mapsto1</span>: <span class="math">\sigma\tau=(1\ 2\ 3\ 4)</span>. <span class="math">\tau\sigma</span>: <span class="math">1\mapsto2</span>, <span class="math">2\mapsto3\mapsto4</span>, <span class="math">4\mapsto3</span>, <span class="math">3\mapsto1</span>: <span class="math">(1\ 2\ 4\ 3)</span>. Ambas tienen orden <span class="math">4</span> y signo <span class="math">(-1)^{3}=-1</span> (par$\cdot$impar <span class="math">=</span> impar).</p></details><div class="ejercicio" id="c04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántos elementos de orden <span class="math">6</span> tiene <span class="math">S_5</span>? ¿Y de orden <span class="math">5</span>?</p></div><details class="pista"><summary>Pista</summary><p>Orden <span class="math">6</span> exige ciclos de longitudes <span class="math">3</span> y <span class="math">2</span> disjuntos. Cuenta las elecciones de los números de cada ciclo.</p></details><details class="solucion"><summary>Solución</summary><p>Orden <span class="math">6</span>: tipo <span class="math">(3,2)</span>. Se eligen los <span class="math">3</span> números del ciclo largo (<span class="math">\binom53=10</span>), que se ordenan en <span class="math">2</span> ciclos distintos, y los <span class="math">2</span> restantes forman la transposición: <span class="math">10\cdot2=20</span>. Orden <span class="math">5</span>: los <span class="math">5</span>-ciclos, <span class="math">4!=24</span>.</p></details><div class="ejercicio" id="c04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula las clases de conjugación de <span class="math">S_4</span> (con sus tamaños) usando <a class="ref" href="#c04-conj-ciclos">Proposición 4.5</a>. Comprueba que los tamaños suman <span class="math">24</span>.</p></div><details class="pista"><summary>Pista</summary><p>Una clase por cada tipo de ciclos. Cuenta cuántas permutaciones hay de cada tipo.</p></details><details class="solucion"><summary>Solución</summary><p>Tipos: <span class="math">\mathrm{id}</span> (<span class="math">1</span>); transposiciones (<span class="math">\binom42=6</span>); dos transposiciones disjuntas (<span class="math">3</span>); ciclos de longitud <span class="math">3</span> (<span class="math">4\cdot2=8</span>); ciclos de longitud <span class="math">4</span> (<span class="math">3!=6</span>). Cinco clases con <span class="math">1+6+3+8+6=24</span>. Es la figura de <span class="math">S_4</span> por tipo.</p></details><div class="ejercicio" id="c04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Escribe <span class="math">(1\ 2\ 3\ 4\ 5\ 6)</span> como producto de transposiciones. ¿Puede escribirse con <span class="math">4</span>? ¿Y con <span class="math">7</span>?</p></div><details class="pista"><summary>Pista</summary><p>Mira la paridad y el mínimo <span class="math">n-c(\sigma)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(1\ 6)(1\ 5)(1\ 4)(1\ 3)(1\ 2)</span>, cinco transposiciones. El mínimo es <span class="math">6-1=5</span>, así que con <span class="math">4</span> no; y por <a class="ref" href="#c04-signo">Teorema 4.9</a> la cantidad siempre es impar. Con <span class="math">7</span> sí: se añade <span class="math">(1\ 2)(1\ 2)=\mathrm{id}</span> y salen <span class="math">5+2=7</span>.</p></details><div class="ejercicio" id="c04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Cuántos ciclos de longitud <span class="math">3</span> hay en <span class="math">S_5</span>? ¿Cuántos subgrupos de orden <span class="math">3</span> generan, y cuáles ciclos generan el mismo subgrupo?</p></div><details class="pista"><summary>Pista</summary><p>Un ciclo de longitud <span class="math">3</span> se elige con tres números y un orden cíclico. ¿Qué otro ciclo está en <span class="math">\langle(a\ b\ c)\rangle</span>?</p></details><details class="solucion"><summary>Solución</summary><p>Se eligen los tres números (<span class="math">\binom53=10</span>) y para cada trío hay dos ciclos, <span class="math">(a\ b\ c)</span> y <span class="math">(a\ c\ b)</span>: en total <span class="math">20</span>. El subgrupo <span class="math">\langle(a\ b\ c)\rangle=\{\mathrm{id},(a\ b\ c),(a\ c\ b)\}</span> tiene orden <span class="math">3</span> y contiene exactamente dos ciclos de longitud <span class="math">3</span>, un ciclo y su inverso. Por eso cada trío de números da un subgrupo y los <span class="math">20</span> ciclos generan <span class="math">20/2=10</span> subgrupos de orden <span class="math">3</span>.</p></details><div class="ejercicio" id="c04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa el teorema de Cayley para realizar <span class="math">V_4=\{e,a,b,c\}</span> como un subgrupo de <span class="math">S_4</span> y compruébalo contra la tabla.</p></div><details class="pista"><summary>Pista</summary><p>Numera <span class="math">e,a,b,c</span> como <span class="math">1,2,3,4</span> y lee las filas de la tabla.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\lambda_a=(1\ 2)(3\ 4)</span>, <span class="math">\lambda_b=(1\ 3)(2\ 4)</span>, <span class="math">\lambda_c=(1\ 4)(2\ 3)</span>, con <span class="math">\mathrm{id}</span>: es el subgrupo de <span class="math">S_4</span> que ya vimos dentro de <span class="math">A_4</span>. Se comprueba, por ejemplo, <span class="math">\lambda_a\lambda_b=(1\ 4)(2\ 3)=\lambda_c</span> y <span class="math">ab=c</span>.</p></details><div class="ejercicio" id="c04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Cada giro de cara del cubo es producto de cinco ciclos de longitud <span class="math">4</span>. ¿Cuál es el signo de un giro como permutación de las <span class="math">48</span> pegatinas, cuál el de <span class="math">RU</span>, y por qué <span class="math">RU</span> no puede ser un intercambio de dos pegatinas?</p></div><details class="pista"><summary>Pista</summary><p>Un ciclo de longitud <span class="math">\ell</span> tiene signo <span class="math">(-1)^{\ell-1}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Un <span class="math">4</span>-ciclo es impar, y cinco impares dan <span class="math">(-1)^5=-1</span>: cada giro es impar. <span class="math">RU</span> es producto de dos impares: par. Una transposición es impar, y por eso <span class="math">RU</span> (par) nunca es un intercambio de dos pegatinas; sus ciclos son de longitudes <span class="math">15,7,7,3</span>, todos de longitud impar, otra forma de ver que es par.</p></details><div class="ejercicio" id="c04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">S_n</span> está generado por <span class="math">(1\ 2)</span> y <span class="math">(1\ 2\ \dots\ n)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Conjuga <span class="math">(1\ 2)</span> por potencias de <span class="math">\gamma=(1\ 2\ \dots\ n)</span> con <a class="ref" href="#c04-conj-ciclos">Proposición 4.5</a> y usa <a class="ref" href="#c04-adyacentes">Corolario 4.7</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\gamma(1\ 2)\gamma^{-1}=(\gamma(1)\ \gamma(2))=(2\ 3)</span>, y en general <span class="math">\gamma^{i-1}(1\ 2)\gamma^{-(i-1)}=(i\ i{+}1)</span>. El subgrupo generado contiene todas las transposiciones de vecinos y es <span class="math">S_n</span> por <a class="ref" href="#c04-adyacentes">Corolario 4.7</a>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Calcula conmigo y verifica</h3></div><div class="code-copia"><pre><code>Dame tres pares de permutaciones de $S_5$ en notación de ciclos. Para cada par voy a calcular a mano $\sigma\tau$ (primero $\tau$), su orden y su signo, y tú me dices si acerté sin darme el resultado antes. Si me equivoco, pídeme que siga un número por las dos permutaciones, paso por paso, y luego verifica con `sympy.combinatorics` recordándome que ahí `p*q` aplica primero `p`.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi ciclo del cubo</h3></div><div class="code-copia"><pre><code>Voy a elegir una secuencia de tres giros del cubo de Rubik (como $R\,U\,F'$). Ayúdame a razonar, sin darme la respuesta, cuántas veces hay que repetirla para volver al inicio: ¿qué tengo que calcular? ¿Por qué el orden es un mcm? Después dime cómo comprobarlo con SymPy usando `rubik_cube_generators`.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Toda simetría finita se puede escribir como una permutación, y su orden sale de sus ciclos.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cómo se compone en este curso?</summary><p>De derecha a izquierda: <span class="math">\sigma\tau</span> es primero <span class="math">\tau</span> y después <span class="math">\sigma</span> (SymPy lo hace al revés).</p></details><details><summary>¿Cuántos elementos tiene <span class="math">S_n</span>?</summary><p><span class="math">n!</span>.</p></details><details><summary>¿Cómo se calcula el orden de una permutación?</summary><p>Con el mcm de las longitudes de sus ciclos disjuntos.</p></details><details><summary>¿Por qué <span class="math">(1\ 2\ 3)(4\ 5)</span> tiene orden <span class="math">6</span> y signo <span class="math">-1</span>?</summary><p>Orden <span class="math">\operatorname{mcm}(3,2)=6</span>; signo <span class="math">(-1)^{2}\cdot(-1)^{1}=-1</span>.</p></details><details><summary>¿Qué cambia en el número de ciclos al multiplicar por una transposición?</summary><p>Aumenta o disminuye en uno (se parte o se funde un ciclo), y por eso el signo está bien definido.</p></details><details><summary>¿Qué es <span class="math">A_n</span> y cuántos elementos tiene?</summary><p>El núcleo del signo, las permutaciones pares; <span class="math">n!/2</span>.</p></details><details><summary>¿Qué afirma el teorema de Cayley?</summary><p>Que todo grupo de orden <span class="math">n</span> es isomorfo a un subgrupo de <span class="math">S_n</span>, por la acción <span class="math">x\mapsto gx</span>.</p></details><details><summary>¿Qué relaciona <span class="math">P_\sigma</span> con el signo?</summary><p><span class="math">\det P_\sigma=\operatorname{sgn}\sigma</span>.</p></details><details><summary>¿Por qué <span class="math">RU</span> en el cubo tiene orden <span class="math">105</span>?</summary><p>Sus ciclos tienen longitudes <span class="math">15,7,7,3</span> y <span class="math">\operatorname{mcm}=105</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el algoritmo de Schreier-Sims y cómo calcula el orden de un grupo de permutaciones con generadores, sin listar sus elementos?<small>Pista: busca «Schreier-Sims algorithm stabilizer chain».</small></li><li>¿Qué es una representación de un grupo y cómo se descompone la representación regular de Cayley en piezas irreducibles?<small>Pista: busca «regular representation irreducible decomposition».</small></li><li>¿Por qué <span class="math">A_n</span> es simple para <span class="math">n\ge5</span> y qué tiene que ver con que la ecuación de quinto grado no se resuelva con radicales?<small>Pista: busca «alternating group simple n≥5».</small></li><li>¿Qué es el índice de ciclos de un grupo de permutaciones y cómo cuenta objetos «salvo simetría»?<small>Pista: busca «cycle index Pólya enumeration».</small></li><li>¿Cuántas posiciones del cubo requieren exactamente <span class="math">20</span> giros y qué es la métrica de cuartos de vuelta?<small>Pista: busca «God's number quarter turn metric».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Symmetric_group" target="_blank" rel="noopener">Symmetric group <small>ciclos, signo, clases de conjugación y generadores, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cayley%27s_theorem" target="_blank" rel="noopener">Cayley's theorem <small>enunciado, prueba e historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Permutation_matrix" target="_blank" rel="noopener">Permutation matrix <small>definición y propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Rubik%27s_Cube_group" target="_blank" rel="noopener">Rubik's Cube group <small>el grupo del cubo, su orden y sus subgrupos, en inglés</small></a><a class="vid" href="https://www.gap-system.org/Doc/Examples/rubik.html" target="_blank" rel="noopener">Ejemplo del cubo de Rubik en GAP <small>la numeración de las 48 pegatinas y los giros como permutaciones, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/combinatorics/permutations.html" target="_blank" rel="noopener">Permutaciones en SymPy <small>documentación de <code>Permutation</code>, en inglés</small></a><a class="vid" href="https://www.cube20.org/" target="_blank" rel="noopener">God's Number is 20 <small>la demostración de 2010 y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/15_Puzzle" target="_blank" rel="noopener">15 puzzle <small>por qué la mitad de las posiciones son imposibles, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const rnd=mulberry32(2024);
+  const n=6,COL=['--accent','--c-apl','--good','--c-fis','--c-tra','--c-red'];
+  let s=[1,2,0,4,3,5],pos=[],drag=null,mx=0,my=0;
+  const mcd=(a,b)=>b?mcd(b,a%b):a,mcm=(a,b)=>a/mcd(a,b)*b;
+  const ciclos=p=>{const v=[],o=[];for(let i=0;i<n;i++){if(v[i])continue;const c=[];let j=i;while(!v[j]){v[j]=1;c.push(j);j=p[j];}o.push(c);}return o;};
+  const txt=p=>{const c=ciclos(p).filter(x=>x.length>1);return c.length?c.map(x=>'('+x.map(i=>i+1).join(' ')+')').join(''):'id';};
+  const comp=(p,q)=>q.map(x=>p[x]);
+  const inv=p=>{const r=[];p.forEach((y,x)=>r[y]=x);return r;};
+  const pot=(p,k)=>{let r=[...Array(n).keys()],b=k<0?inv(p):p;for(let i=0;i<Math.abs(k);i++)r=comp(b,r);return r;};
+  const ord=p=>ciclos(p).reduce((a,c)=>mcm(a,c.length),1);
+  function poner(i,j){const k=s.indexOf(j);if(k>=0&&k!==i)s[k]=s[i];s[i]=j;}
+  function selects(){const c=$('#aa4a-sel');c.innerHTML='';
+    for(let i=0;i<n;i++){const l=document.createElement('label');l.appendChild(document.createTextNode('σ('+(i+1)+') = '));const e=document.createElement('select');e.setAttribute('aria-label','imagen de '+(i+1));
+      for(let j=0;j<n;j++){const o=document.createElement('option');o.value=j;o.textContent=j+1;e.appendChild(o);}
+      e.value=s[i];e.addEventListener('change',()=>{poner(i,+e.value);leer();});l.appendChild(e);c.appendChild(l);}}
+  const cic0=()=>{const c=[];ciclos(s).forEach((cy,k)=>cy.forEach(i=>c[i]=cy.length>1?k:-1));return c;};
+  const arrow=(ctx,x1,y1,x2,y2,bend,color)=>{const mx_=(x1+x2)/2,my_=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,cx=mx_-dy/L*bend,cy=my_+dx/L*bend;
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.4;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(cx,cy,x2,y2);ctx.stroke();
+    const a=Math.atan2(y2-cy,x2-cx);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a-0.4),y2-10*Math.sin(a-0.4));ctx.lineTo(x2-10*Math.cos(a+0.4),y2-10*Math.sin(a+0.4));ctx.closePath();ctx.fill();};
+  const dib=canvasWidget($('#aa4a-cv'),w=>w<520?0.9:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const R=Math.min(w,h)*0.36,cx=w/2,cy=h/2,nr=Math.max(15,Math.min(22,w*0.05));
+    pos=[];for(let i=0;i<n;i++){const a=-Math.PI/2+2*Math.PI*i/n;pos[i]=[cx+R*Math.cos(a),cy+R*Math.sin(a)];}
+    const col=cic0();
+    for(let i=0;i<n;i++){const j=s[i];if(j===i)continue;const [x1,y1]=pos[i],[x2,y2]=pos[j],L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+      arrow(ctx,x1+ux*nr,y1+uy*nr,x2-ux*(nr+3),y2-uy*(nr+3),L*(s[j]===i?0.2:0.1),tok(COL[col[i]%6]));}
+    if(drag!==null){ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(pos[drag][0],pos[drag][1]);ctx.lineTo(mx,my);ctx.stroke();ctx.setLineDash([]);}
+    for(let i=0;i<n;i++){const [x,y]=pos[i],c=col[i];ctx.beginPath();ctx.arc(x,y,nr,0,Math.PI*2);ctx.fillStyle=c<0?tok('--card'):rgba(COL[c%6],0.3);ctx.fill();
+      ctx.lineWidth=2.2;ctx.strokeStyle=c<0?tok('--muted'):tok(COL[c%6]);if(c<0)ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=tok('--ink');ctx.font='700 '+Math.round(nr*0.85)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),x,y+1);
+      if(drag===i){ctx.strokeStyle=tok('--warm');ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(x,y,nr+4,0,Math.PI*2);ctx.stroke();}}
+  });
+  const cv=$('#aa4a-cv');cv.style.touchAction='none';
+  const near=(x,y)=>{let b=null,bd=26*26;pos.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;b=i;}});return b;};
+  const xy=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+  let sx=0,sy=0;
+  cv.addEventListener('pointerdown',ev=>{const [x,y]=xy(ev);const i=near(x,y);if(i!==null){drag=i;mx=x;my=y;sx=x;sy=y;cv.setPointerCapture(ev.pointerId);dib();}});
+  cv.addEventListener('pointermove',ev=>{if(drag===null)return;[mx,my]=xy(ev);dib();});
+  cv.addEventListener('pointerup',ev=>{if(drag===null)return;const [x,y]=xy(ev),j=near(x,y),i=drag;drag=null;
+    if(j!==null&&(j!==i||Math.hypot(x-sx,y-sy)>10)){poner(i,j);}leer();});
+  cv.addEventListener('pointercancel',()=>{drag=null;dib();});
+  function leer(){
+    for(let i=0;i<n;i++){const e=$('#aa4a-sel').querySelectorAll('select')[i];e.value=s[i];}
+    const k=+$('#aa4a-k').value;$('#aa4a-k-o').textContent=String(k).replace('-','−');
+    const cy=ciclos(s),c=cy.length,o=ord(s),sg=((n-c)%2===0)?1:-1;
+    const lon=cy.map(x=>x.length).sort((a,b)=>b-a);
+    const R=[];
+    R.push('<span class="big">σ = '+txt(s)+'</span>');
+    R.push('<span>Dos filas:  1 2 3 4 5 6  /  '+s.map(x=>x+1).join(' ')+'.  Longitudes de los ciclos (con los puntos fijos): '+lon.join(', ')+'.</span>');
+    R.push('<span>Orden = mcm('+lon.join(', ')+') = '+o+'.  Ciclos c = '+c+';  signo = (−1)^(n − c) = (−1)^'+(n-c)+' = '+(sg>0?'+1 (par)':'−1 (impar)')+';  mínimo de transposiciones: n − c = '+(n-c)+'.</span>');
+    const L=[];for(let i=1;i<=o;i++)L.push('σ'+(i>1?'<sup>'+i+'</sup>':'')+' = '+txt(pot(s,i)));
+    R.push('<span>Potencias: '+L.join(';  ')+'.</span>');
+    R.push('<span class="ok">σ<sup>'+String(k).replace('-','−')+'</sup> = '+txt(pot(s,k))+'  (como σ tiene orden '+o+', es σ<sup>'+(((k%o)+o)%o)+'</sup>).</span>');
+    $('#aa4a-out').innerHTML=R.join('');dib();}
+  $('#aa4a-k').addEventListener('input',leer);
+  $('#aa4a-id').addEventListener('click',()=>{s=[0,1,2,3,4,5];leer();});
+  $('#aa4a-ej1').addEventListener('click',()=>{s=[1,2,0,4,3,5];leer();});
+  $('#aa4a-ej2').addEventListener('click',()=>{s=[1,2,3,4,5,0];leer();});
+  $('#aa4a-inv').addEventListener('click',()=>{s=inv(s);leer();});
+  $('#aa4a-rnd').addEventListener('click',()=>{const a=[0,1,2,3,4,5];for(let i=5;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}s=a;leer();});
+  selects();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const rnd=mulberry32(31);
+  const n=6;
+  let ini,a,hist=[],selc=null,pasos=0,tabla={};
+  const ciclos=p=>{const v=[],o=[];for(let i=0;i<n;i++){if(v[i])continue;const c=[];let j=i;while(!v[j]){v[j]=1;c.push(j);j=p[j];}o.push(c);}return o;};
+  const txt=p=>{const c=ciclos(p).filter(x=>x.length>1);return c.length?c.map(x=>'('+x.map(i=>i+1).join(' ')+')').join(''):'id';};
+  const nc=p=>ciclos(p).length;
+  const signo=p=>((n-nc(p))%2===0)?1:-1;
+  const inversiones=p=>{let k=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(p[i]>p[j])k++;return k;};
+  const ok=p=>p.every((x,i)=>x===i);
+  const barajar=()=>{const x=[...Array(n).keys()];do{for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[x[i],x[j]]=[x[j],x[i]];}}while(ok(x));return x;};
+  function nueva(){ini=barajar();reiniciar();}
+  function reiniciar(){a=ini.slice();hist=[];selc=null;pasos=0;tabla={};leer();}
+  function pintar(){const f=$('#aa4c-f');f.innerHTML='';const p=$('#aa4c-p');p.innerHTML='';
+    a.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='aa4c-c'+(v===i?' aa4c-ok':'')+(selc===i?' aa4c-sel':'');b.textContent=v+1;
+      b.setAttribute('aria-label','carta '+(v+1)+' en el lugar '+(i+1)+(selc===i?', elegida':''));
+      b.addEventListener('click',()=>{if(selc===null){selc=i;}else if(selc===i){selc=null;}else{inter(selc,i);selc=null;}leer();});f.appendChild(b);
+      const s=document.createElement('span');s.textContent='lugar '+(i+1);p.appendChild(s);});}
+  function inter(i,j){[a[i],a[j]]=[a[j],a[i]];hist.push([i,j]);pasos++;}
+  function auto(modo){let k=0;
+    if(modo==='bur'){let ch=true;while(ch){ch=false;for(let i=0;i<n-1;i++)if(a[i]>a[i+1]){[a[i],a[i+1]]=[a[i+1],a[i]];hist.push([i,i+1]);pasos++;k++;ch=true;}}}
+    else{for(let i=0;i<n;i++)if(a[i]!==i){const j=a.indexOf(i);[a[i],a[j]]=[a[j],a[i]];hist.push([i,j]);pasos++;k++;}}
+    tabla[modo]=k;selc=null;leer();}
+  function leer(){
+    pintar();
+    const sg=signo(a),si=signo(ini);
+    const inv0=hist.length?'':'';
+    const R=[];
+    R.push('<span class="big">Pasos hechos: '+pasos+' ('+(pasos%2?'impar':'par')+').  Fila actual = '+txt(a)+', con '+nc(a)+' ciclos: signo '+(sg>0?'+1':'−1')+'.</span>');
+    R.push('<span>Fila inicial = '+txt(ini)+', signo '+(si>0?'+1':'−1')+'.  Siempre: (−1)^pasos · signo(actual) = '+((pasos%2?-1:1)*sg>0?'+1':'−1')+' = signo(inicial) = '+(si>0?'+1':'−1')+'.  Cada intercambio cambia el número de ciclos en uno.</span>');
+    if(ok(a))R.push('<span class="ok">¡Ordenada con '+pasos+' pasos! La fila inicial era '+(si>0?'par':'impar')+' y tus pasos son '+(pasos%2?'impares':'pares')+': '+((pasos%2===0)===(si>0)?'coinciden, como asegura el teorema.':'')+' Otra estrategia puede usar otra cantidad de pasos, pero nunca de otra paridad.</span>');
+    else R.push('<span>Mínimo de pasos desde aquí: n − ciclos = '+(n-nc(a))+'.  Con burbuja harían falta '+inversiones(a)+' (las inversiones).  Ambos tienen la paridad de la fila actual.</span>');
+    $('#aa4c-out').innerHTML=R.join('');
+    const T=$('#aa4c-tab');const inv=inversiones(ini),mn=n-nc(ini);
+    T.innerHTML='<tr><th>Estrategia (desde la fila inicial)</th><th>pasos</th><th>paridad</th></tr>'+
+      '<tr><td>burbuja (intercambios de vecinos)</td><td>'+inv+'</td><td>'+(inv%2?'impar':'par')+'</td></tr>'+
+      '<tr><td>por ciclos (el mínimo, n − ciclos)</td><td>'+mn+'</td><td>'+(mn%2?'impar':'par')+'</td></tr>'+
+      '<tr><td>la tuya (ahora)</td><td>'+(ok(a)?pasos:'—')+'</td><td>'+(ok(a)?(pasos%2?'impar':'par'):'—')+'</td></tr>';}
+  $('#aa4c-undo').addEventListener('click',()=>{const h=hist.pop();if(h){[a[h[0]],a[h[1]]]=[a[h[1]],a[h[0]]];pasos--;}selc=null;leer();});
+  $('#aa4c-reset').addEventListener('click',reiniciar);
+  $('#aa4c-bur').addEventListener('click',()=>auto('bur'));
+  $('#aa4c-sel').addEventListener('click',()=>auto('sel'));
+  $('#aa4c-new').addEventListener('click',nueva);
+  ini=[2,0,4,1,5,3];reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const PAL=['--c-enl','--c-red','--c-apl','--c-tra','--c-fis','--accent','--warm','--muted'];
+  // grupos: nombres y tabla T[i][j] = índice de i·j
+  const desdePerms=(P,nom)=>{const key=p=>p.join(''),idx=p=>P.findIndex(e=>key(e)===key(p));const comp=(p,q)=>q.map(x=>p[x]);
+    return {nom:P.map(nom),T:P.map(p=>P.map(q=>idx(comp(p,q))))};};
+  const cic=p=>{const v=[],o=[];for(let i=0;i<p.length;i++){if(v[i]||p[i]===i){v[i]=1;continue;}const c=[];let j=i;while(!v[j]){v[j]=1;c.push(j+1);j=p[j];}o.push('('+c.join('')+')');}return o.join('')||'e';};
+  const modular=(n,nom)=>({nom:[...Array(n).keys()].map(nom),T:[...Array(n).keys()].map(i=>[...Array(n).keys()].map(j=>(i+j)%n))});
+  const S3=desdePerms([[0,1,2],[1,0,2],[0,2,1],[2,1,0],[1,2,0],[2,0,1]],cic);
+  const r1=[1,2,3,0],s_=[3,2,1,0],comp=(p,q)=>q.map(x=>p[x]),r2=comp(r1,r1),r3=comp(r1,r2);
+  const D4perms=[[0,1,2,3],r1,r2,r3,s_,comp(r1,s_),comp(r2,s_),comp(r3,s_)],D4n=['e','r','r²','r³','s','rs','r²s','r³s'];
+  const D4=desdePerms(D4perms,p=>D4n[D4perms.findIndex(e=>e.join('')===p.join(''))]);
+  const GR={
+    z4:modular(4,i=>String(i)),
+    z6:modular(6,i=>String(i)),
+    v4:{nom:['e','a','b','c'],T:[0,1,2,3].map(i=>[0,1,2,3].map(j=>i^j))},
+    u8:(()=>{const e=[1,3,5,7];return {nom:e.map(String),T:e.map(a=>e.map(b=>e.indexOf(a*b%8)))};})(),
+    s3:S3,d4:D4
+  };
+  let G=GR.s3,g=1,h=2;
+  let pos=[];
+  const ciclosDe=p=>{const v=[],o=[];for(let i=0;i<p.length;i++){if(v[i])continue;const c=[];let j=i;while(!v[j]){v[j]=1;c.push(j);j=p[j];}o.push(c);}return o;};
+  const txt=p=>{const c=ciclosDe(p).filter(x=>x.length>1);return c.length?c.map(x=>'('+x.map(i=>G.nom[i]).join(' ')+')').join(''):'id';};
+  const lam=i=>G.T[i];
+  function llenar(){const n=G.nom.length;
+    ['#aa4d-g','#aa4d-h'].forEach((id,k)=>{const s=$(id);s.innerHTML='';G.nom.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m;s.appendChild(o);});s.value=k?h:g;});
+    leer();}
+  function tabla(){const n=G.nom.length;let t='<tr><th>·</th>'+G.nom.map(m=>'<th>'+m+'</th>').join('')+'</tr>';
+    for(let i=0;i<n;i++)t+='<tr class="'+(i===g?'aa4d-fg':'')+(i===h&&h!==g?' aa4d-fh':'')+'"><th>'+G.nom[i]+'</th>'+G.T[i].map(v=>'<td class="aa4d-c'+(v%8)+'">'+G.nom[v]+'</td>').join('')+'</tr>';
+    $('#aa4d-t').innerHTML=t;}
+  const flecha=(ctx,x1,y1,x2,y2,bend,color)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,cx=mx-dy/L*bend,cy=my+dx/L*bend;
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(cx,cy,x2,y2);ctx.stroke();
+    const a=Math.atan2(y2-cy,x2-cx);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-9*Math.cos(a-0.4),y2-9*Math.sin(a-0.4));ctx.lineTo(x2-9*Math.cos(a+0.4),y2-9*Math.sin(a+0.4));ctx.closePath();ctx.fill();};
+  const dib=canvasWidget($('#aa4d-cv'),1,(ctx,w,h_)=>{
+    ctx.clearRect(0,0,w,h_);const n=G.nom.length,R=Math.min(w,h_)*0.36,cx=w/2,cy=h_/2,nr=Math.max(13,Math.min(19,w*0.05));
+    pos=[];for(let i=0;i<n;i++){const a=-Math.PI/2+2*Math.PI*i/n;pos[i]=[cx+R*Math.cos(a),cy+R*Math.sin(a)];}
+    const L=lam(g);
+    for(let x=0;x<n;x++){const y=L[x];if(y===x)continue;const [x1,y1]=pos[x],[x2,y2]=pos[y],d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;
+      flecha(ctx,x1+ux*nr,y1+uy*nr,x2-ux*(nr+2),y2-uy*(nr+2),d*(L[y]===x?0.2:0.1),tok('--accent'));}
+    for(let x=0;x<n;x++){const [px,py]=pos[x];ctx.beginPath();ctx.arc(px,py,nr,0,Math.PI*2);ctx.fillStyle=rgba(PAL[x%8],0.34);ctx.fill();ctx.lineWidth=L[x]===x?3.5:1.6;ctx.strokeStyle=L[x]===x?tok('--good'):tok(PAL[x%8]);ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='700 '+Math.max(9,Math.min(14,G.nom[x].length>3?nr*0.56:nr*0.72))+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(G.nom[x],px,py+1);}
+  });
+  function leer(){
+    const n=G.nom.length;tabla();
+    const Lg=lam(g),Lh=lam(h),gh=G.T[g][h],Lgh=lam(gh),comp_=Lh.map(x=>Lg[x]);
+    const igual=comp_.every((v,i)=>v===Lgh[i]);
+    const todas=G.T.map(r=>r.slice()),
+          cerr=todas.every(p=>todas.every(q=>{const c=q.map(x=>p[x]);return todas.some(r=>r.every((v,i)=>v===c[i]));}));
+    const R=[];
+    R.push('<span class="big">λ_'+G.nom[g]+' = '+txt(Lg)+'  (la fila de '+G.nom[g]+' de la tabla, leída como permutación de {'+G.nom.join(', ')+'}).</span>');
+    R.push('<span>λ_'+G.nom[h]+' = '+txt(Lh)+'.  g·h = '+G.nom[g]+'·'+G.nom[h]+' = '+G.nom[gh]+', y λ_'+G.nom[gh]+' = '+txt(Lgh)+'.</span>');
+    R.push('<span class="'+(igual?'ok':'warn')+'">Se aplica primero λ_'+G.nom[h]+' y después λ_'+G.nom[g]+': x ↦ '+G.nom[g]+'·('+G.nom[h]+'·x). Resultado '+txt(comp_)+(igual?' = λ_'+G.nom[gh]+': λ_g ∘ λ_h = λ_(gh).':' ≠ λ_'+G.nom[gh]+' (esto no debería pasar).')+'</span>');
+    R.push('<span>Las '+n+' permutaciones λ son distintas entre sí (la imagen de e es g: λ_g(e) = g), y el conjunto '+(cerr?'es cerrado por composición: un subgrupo de S<sub>'+n+'</sub> isomorfo al grupo.':'no es cerrado (error).')+'</span>');
+    $('#aa4d-out').innerHTML=R.join('');dib();}
+  $('#aa4d-gr').addEventListener('change',()=>{G=GR[$('#aa4d-gr').value];g=Math.min(1,G.nom.length-1);h=Math.min(2,G.nom.length-1);llenar();});
+  $('#aa4d-g').addEventListener('change',e=>{g=+e.target.value;leer();});
+  $('#aa4d-h').addEventListener('change',e=>{h=+e.target.value;leer();});
+  const cv=$('#aa4d-cv');cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let b=-1,bd=900;pos.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;b=i;}});if(b>=0){g=b;$('#aa4d-g').value=g;leer();}});
+  llenar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const rnd=mulberry32(77);
+  let n=3,S=[1,2,0],T=[1,0,2],V=[3,5,7,2];
+  const mn=v=>String(v).replace('-','−');
+  const ciclos=(p)=>{const v=[],o=[];for(let i=0;i<p.length;i++){if(v[i])continue;const c=[];let j=i;while(!v[j]){v[j]=1;c.push(j);j=p[j];}o.push(c);}return o;};
+  const txt=p=>{const c=ciclos(p).filter(x=>x.length>1);return c.length?c.map(x=>'('+x.map(i=>i+1).join(' ')+')').join(''):'id';};
+  const comp=(p,q)=>q.map(x=>p[x]);
+  const P=p=>p.map((_,i)=>p.map((_,j)=>p[j]===i?1:0)); // entrada (i,j) = 1 si i = p(j)
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,x,k)=>s+x*B[k][j],0)));
+  const det=M=>{if(M.length===1)return M[0][0];let d=0;for(let j=0;j<M.length;j++){const m=M.slice(1).map(r=>r.filter((_,k)=>k!==j));d+=(j%2?-1:1)*M[0][j]*det(m);}return d;};
+  const eq=(A,B)=>A.every((r,i)=>r.every((x,j)=>x===B[i][j]));
+  const mhtml=(M,cls)=>'<span class="aa4e-m" style="grid-template-columns:repeat('+M[0].length+',auto)">'+M.map((r,i)=>r.map((x,j)=>'<span class="'+(cls?cls(i,j,x):'')+'">'+mn(x)+'</span>').join('')).join('')+'</span>';
+  const col=v=>v.map(x=>[x]);
+  function poner(p,i,j){const k=p.indexOf(j);if(k>=0&&k!==i)p[k]=p[i];p[i]=j;}
+  function crear(){
+    [['#aa4e-s',S,'σ'],['#aa4e-tt',T,'τ']].forEach(([id,p,nom])=>{const c=$(id);c.innerHTML='';
+      for(let i=0;i<n;i++){const l=document.createElement('label');l.appendChild(document.createTextNode(nom+'('+(i+1)+') = '));const e=document.createElement('select');e.setAttribute('aria-label','imagen de '+(i+1)+' por '+nom);
+        for(let j=0;j<n;j++){const o=document.createElement('option');o.value=j;o.textContent=j+1;e.appendChild(o);}e.value=p[i];e.addEventListener('change',()=>{poner(p,i,+e.value);leer();});l.appendChild(e);c.appendChild(l);}});
+    const c=$('#aa4e-v');c.innerHTML='';const lb=document.createElement('label');lb.textContent='Vector x = ';c.appendChild(lb);
+    for(let i=0;i<n;i++){const e=document.createElement('input');e.type='number';e.step=1;e.min=-99;e.max=99;e.value=V[i];e.setAttribute('aria-label','coordenada '+(i+1));
+      e.addEventListener('input',()=>{const v=parseInt(e.value,10);if(Number.isFinite(v)){V[i]=v;leer();}});c.appendChild(e);}
+  }
+  function leer(){
+    [['#aa4e-s',S],['#aa4e-tt',T]].forEach(([id,p])=>$(id).querySelectorAll('select').forEach((e,i)=>e.value=p[i]));
+    const v=V.slice(0,n),Ps=P(S),Pt=P(T),ST=comp(S,T),Pst=P(ST),prod=mmul(Ps,Pt);
+    const w=mmul(Ps,col(v)).map(r=>r[0]);
+    $('#aa4e-e1').innerHTML=mhtml(Ps,(i,j,x)=>x?'aa4e-u':'')+'<span class="aa4e-op">·</span>'+mhtml(col(v),()=>'aa4e-n')+'<span class="aa4e-op">=</span>'+mhtml(col(w),()=>'aa4e-g');
+    $('#aa4e-e2').innerHTML=mhtml(Ps,(i,j,x)=>x?'aa4e-u':'')+'<span class="aa4e-op">·</span>'+mhtml(Pt,(i,j,x)=>x?'aa4e-v':'')+'<span class="aa4e-op">=</span>'+mhtml(prod,(i,j,x)=>x?'aa4e-g':'')+'<span class="aa4e-op">=</span><span>P<sub>στ</sub></span>'+mhtml(Pst,(i,j,x)=>x?'aa4e-g':'');
+    const ds=det(Ps),dt=det(Pt),sg=p=>((n-ciclos(p).length)%2===0)?1:-1;
+    const R=[];
+    R.push('<span class="big">σ = '+txt(S)+',  τ = '+txt(T)+',  στ = '+txt(ST)+'  (primero τ, después σ).</span>');
+    R.push('<span>P<sub>σ</sub>x = ('+w.map(mn).join(', ')+'): la coordenada '+v.map((x,j)=>mn(x)+' (lugar '+(j+1)+') pasa al lugar '+(S[j]+1)).join(';  ')+'.</span>');
+    R.push('<span class="'+(eq(prod,Pst)?'ok':'warn')+'">P<sub>σ</sub>P<sub>τ</sub> '+(eq(prod,Pst)?'=':'≠')+' P<sub>στ</sub>: '+(eq(prod,Pst)?'el producto de matrices es la matriz de la composición.':'¡no coinciden!')+'</span>');
+    R.push('<span>det P<sub>σ</sub> = '+mn(ds)+' = sgn σ = '+(sg(S)>0?'+1':'−1')+';  det P<sub>τ</sub> = '+mn(dt)+' = sgn τ = '+(sg(T)>0?'+1':'−1')+';  det P<sub>στ</sub> = '+mn(det(Pst))+' = '+mn(ds)+' · '+mn(dt)+'.  Además P<sub>σ</sub>ᵀP<sub>σ</sub> '+(eq(mmul(Ps[0].map((_,j)=>Ps.map(r=>r[j])),Ps),P([...Array(n).keys()]))?'= I.':'≠ I.')+'</span>');
+    $('#aa4e-out').innerHTML=R.join('');}
+  $('#aa4e-n').addEventListener('change',e=>{n=+e.target.value;S=[...Array(n).keys()].map(i=>(i+1)%n);T=[...Array(n).keys()];[T[0],T[1]]=[T[1],T[0]];crear();leer();});
+  $('#aa4e-rnd').addEventListener('click',()=>{const f=()=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};S=f();T=f();crear();leer();});
+  $('#aa4e-ej').addEventListener('click',()=>{n=+$('#aa4e-n').value;S=[...Array(n).keys()].map(i=>i<3?(i+1)%3:i);T=[...Array(n).keys()];[T[0],T[1]]=[T[1],T[0]];crear();leer();});
+  crear();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const CIC={
+    U:[[1,3,8,6],[2,5,7,4],[9,33,25,17],[10,34,26,18],[11,35,27,19]],
+    L:[[1,17,41,40],[4,20,44,37],[6,22,46,35],[9,11,16,14],[10,13,15,12]],
+    F:[[6,25,43,16],[7,28,42,13],[8,30,41,11],[17,19,24,22],[18,21,23,20]],
+    R:[[3,38,43,19],[5,36,45,21],[8,33,48,24],[25,27,32,30],[26,29,31,28]],
+    B:[[1,14,48,27],[2,12,47,29],[3,9,46,32],[33,35,40,38],[34,37,39,36]],
+    D:[[14,22,30,38],[15,23,31,39],[16,24,32,40],[41,43,48,46],[42,45,47,44]]
+  };
+  const idp=()=>{const p=[0];for(let i=1;i<=48;i++)p[i]=i;return p;};
+  const GEN={};Object.keys(CIC).forEach(k=>{const p=idp();CIC[k].forEach(c=>c.forEach((a,i)=>p[a]=c[(i+1)%c.length]));GEN[k]=p;});
+  const comp=(p,q)=>q.map(x=>x===0?0:p[x]);   // p∘q: primero q
+  const inv=p=>{const r=[0];p.forEach((y,x)=>{if(x)r[y]=x;});return r;};
+  const mcd=(a,b)=>b?mcd(b,a%b):a,mcm=(a,b)=>a/mcd(a,b)*b;
+  const CARAS='ULFRBD',CF=[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],RC=[[0,0],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1],[2,2]];
+  const COLF=['--c-fis','--c-enl','--c-red','--c-apl','--c-tra','--ink'];
+  const cara=n=>Math.floor((n-1)/8);
+  const CC=['--accent','--c-apl','--good','--c-fis','--c-tra','--c-red','--warm','--c-enl'];
+  let toks=['R','U'],err='';
+  function analizar(txt){const t=txt.replace(/[’‘´`]/g,"'").trim();const out=[];err='';
+    if(!t)return out;for(const w of t.split(/\s+/)){const m=/^([ULFRBD])(2|')?$/.exec(w);if(!m){err='No entiendo «'+w+'»: usa U, L, F, R, B o D, con \' (antihorario) o 2 (media vuelta).';return out;}out.push(w);}
+    return out;}
+  const mov=w=>{const p=GEN[w[0]];if(w[1]==="'")return inv(p);if(w[1]==='2')return comp(p,p);return p;};
+  const secuencia=()=>{let P=idp();toks.forEach(w=>{P=comp(mov(w),P);});return P;};
+  const potencia=(P,k)=>{const R=idp(),vis=[];for(let i=1;i<=48;i++){if(vis[i])continue;const c=[];let j=i;while(!vis[j]){vis[j]=1;c.push(j);j=P[j];}
+      c.forEach((x,t)=>R[x]=c[(t+k)%c.length]);}return R;};
+  const ciclosDe=P=>{const vis=[],o=[];for(let i=1;i<=48;i++){if(vis[i]||P[i]===i){vis[i]=1;continue;}const c=[];let j=i;while(!vis[j]){vis[j]=1;c.push(j);j=P[j];}o.push(c);}return o;};
+  let est=null;
+  const posRC=n=>{const f=cara(n),[fc,fr]=CF[f],[r,c]=RC[(n-1)%8];return [fc*3+c,fr*3+r];};
+  const dib=canvasWidget($('#aa4b-cv'),w=>(9*((w-8)/12)+8)/w,(ctx,w,h)=>{
+    if(!est)return;
+    ctx.clearRect(0,0,w,h);const cs=(w-8)/12,ox=4,oy=4;
+    const modo=document.querySelector('[name="aa4b-v"]:checked').value,num=$('#aa4b-num').checked;
+    const P=est.P,Pk=est.Pk,cidx=[];est.cic.forEach((c,i)=>c.forEach(x=>cidx[x]=i));
+    // centros
+    CARAS.split('').forEach((ch,f)=>{const [fc,fr]=CF[f],x=ox+(fc*3+1)*cs,y=oy+(fr*3+1)*cs;
+      ctx.fillStyle=rgba(COLF[f],0.12);ctx.fillRect(x+1,y+1,cs-2,cs-2);ctx.strokeStyle=tok(COLF[f]);ctx.lineWidth=1;ctx.strokeRect(x+1,y+1,cs-2,cs-2);
+      ctx.fillStyle=tok('--ink');ctx.font='700 '+Math.round(cs*0.42)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,x+cs/2,y+cs/2+1);});
+    // pegatinas: en la posición pos está la pegatina est.at[pos]
+    for(let pos=1;pos<=48;pos++){const [c,r]=posRC(pos),x=ox+c*cs,y=oy+r*cs,st=est.at[pos],f=cara(st);
+      if(modo==='col'){ctx.fillStyle=rgba(COLF[f],f===5?0.28:0.62);}
+      else{const ci=cidx[pos];ctx.fillStyle=ci===undefined?rgba('--muted',0.1):rgba(CC[ci%8],0.62);}
+      ctx.fillRect(x+1,y+1,cs-2,cs-2);
+      ctx.strokeStyle=modo==='col'?tok(COLF[f]):(cidx[pos]===undefined?tok('--line'):tok(CC[cidx[pos]%8]));ctx.lineWidth=1.2;ctx.strokeRect(x+1,y+1,cs-2,cs-2);
+      if(num){ctx.fillStyle=tok('--ink');ctx.font='600 '+Math.max(8,Math.round(cs*0.32))+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(pos),x+cs/2,y+cs/2+1);}}
+  });
+  function calcular(){
+    toks=analizar($('#aa4b-q').value);
+    const P=secuencia(),cic=ciclosDe(P),o=cic.reduce((a,c)=>mcm(a,c.length),1);
+    const k=Math.min(+$('#aa4b-k').value,o);$('#aa4b-k').max=Math.max(o,1);
+    const Pk=potencia(P,k),at=[0];for(let i=1;i<=48;i++)at[Pk[i]]=i;
+    est={P,Pk,cic,o,at,k};
+    $('#aa4b-k').value=k;$('#aa4b-k-o').textContent=k;
+    const lon=cic.map(c=>c.length).sort((a,b)=>b-a),mov=cic.reduce((s,c)=>s+c.length,0);
+    const par=lon.reduce((s,l)=>s+l-1,0)%2===0;
+    const R=[];
+    if(err)R.push('<span class="warn big">'+err+'</span>');
+    R.push('<span class="big">Secuencia: '+(toks.length?toks.join(' '):'(vacía: la identidad)')+'  ('+toks.length+' giros).</span>');
+    R.push('<span>Como permutación de las 48 posiciones tiene '+cic.length+' ciclos de longitudes '+(lon.length?lon.join(', '):'—')+' ('+mov+' pegatinas se mueven y '+(48-mov)+' quedan fijas). Es una permutación '+(par?'par':'impar')+'.</span>');
+    R.push('<span class="ok">Orden = mcm('+(lon.length?lon.join(', '):'1')+') = '+o+': repetida '+o+' veces deja el cubo como estaba, y ninguna cantidad menor.  Ahora la has repetido k = '+k+' veces'+(k===o?': ¡de vuelta al inicio!':'.')+'</span>');
+    if(cic.length)R.push('<span class="aa4b-cic">Ciclos: '+cic.map(c=>'('+c.join(' ')+')').join('')+'</span>');
+    $('#aa4b-out').innerHTML=R.join('');dib();}
+  const bt=$('#aa4b-btn');CARAS.split('').forEach(ch=>{const b=document.createElement('button');b.type='button';b.textContent=ch;b.setAttribute('aria-label','añadir el giro '+ch);
+    b.addEventListener('click',()=>{const q=$('#aa4b-q');q.value=(q.value.trim()+' '+ch+$('#aa4b-mod').value).trim();$('#aa4b-k').value=1;calcular();});bt.appendChild(b);});
+  $('#aa4b-q').addEventListener('input',()=>{$('#aa4b-k').value=1;calcular();});
+  $('#aa4b-pre').addEventListener('change',e=>{if(e.target.value){$('#aa4b-q').value=e.target.value;$('#aa4b-k').value=1;calcular();}e.target.value='';});
+  $('#aa4b-undo').addEventListener('click',()=>{const t=$('#aa4b-q').value.trim().split(/\s+/);t.pop();$('#aa4b-q').value=t.join(' ');$('#aa4b-k').value=1;calcular();});
+  $('#aa4b-clr').addEventListener('click',()=>{$('#aa4b-q').value='';$('#aa4b-k').value=0;calcular();});
+  $('#aa4b-k').addEventListener('input',calcular);
+  document.querySelectorAll('[name="aa4b-v"]').forEach(r=>r.addEventListener('change',()=>dib()));
+  $('#aa4b-num').addEventListener('change',()=>dib());
+  calcular();
+})();
+</script>
+</body>
+</html>

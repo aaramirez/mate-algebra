@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homomorfismos · Álgebra abstracta · Álgebra abstracta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Grupos, anillos y cuerpos: subgrupos y el teorema de Lagrange, cocientes y homomorfismos, el grupo simétrico y las acciones, ideales y dominios de factorización única, anillos de polinomios, extensiones de cuerpos, cuerpos finitos y la imposibilidad de duplicar el cubo y trisecar el ángulo con regla y compás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="homomorfismos">
+<header class="topbar"><a class="brand" href="index.html">Álgebra <b>abstracta</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 14</span><h1>Homomorfismos e isomorfismos</h1><p class="lede">¿Cuándo dos grupos son «el mismo» aunque sus elementos tengan otros nombres? Las funciones que respetan la operación lo deciden: el logaritmo vuelve productos en sumas, un reloj de doce horas se pliega sobre uno de cuatro, el determinante convierte matrices en números. Este capítulo estudia esas funciones, demuestra que su núcleo siempre es normal y que el cociente por el núcleo reproduce la imagen (el primer teorema de isomorfismo), y termina de clasificar los grupos más sencillos: los cíclicos.</p><p class="descargas"><a href="03-homomorfismos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Homomorfismos: funciones que respetan la operación</h2><div class="prose"><p>Dos fotografías antes de la definición. Con logaritmos, multiplicar y luego mirar el logaritmo da lo mismo que mirar los logaritmos y sumarlos: <span class="math">\log(ab)=\log a+\log b</span>. Con relojes, sumar horas en un reloj de <span class="math">12</span> y luego leer solo el reloj de <span class="math">4</span> (el resto al dividir entre <span class="math">4</span>) da lo mismo que leer los dos sumandos en el reloj de <span class="math">4</span> y sumar allí. En ambos casos una función <b>respeta la operación</b>: da igual operar antes o después de traducir.</p></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 340" role="img" aria-label="Un homomorfismo respeta la operación. A la izquierda, un cuadrado de dos caminos: partir del par a, b, multiplicar en G y luego aplicar f llega al mismo lugar que aplicar f a cada uno y multiplicar en H. A la derecha, dos casos: el logaritmo, donde cien por mil igual a cien mil tiene logaritmo cinco, que es dos más tres; y los relojes, donde cinco más nueve igual a catorce, congruente con dos módulo doce, tiene resto dos módulo cuatro, que es uno más uno.">
+<defs><marker id="m03-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m03-d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">UN HOMOMORFISMO RESPETA LA OPERACIÓN: DOS CAMINOS, UN RESULTADO</text>
+<rect x="30" y="78" width="150" height="44" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="105" y="104.5" class="t t-mono" text-anchor="middle">(a, b)</text>
+<rect x="270" y="78" width="130" height="44" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="335" y="104.5" class="t t-mono" text-anchor="middle">ab</text>
+<rect x="30" y="228" width="150" height="44" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="105" y="254.5" class="t t-mono" text-anchor="middle">(f(a), f(b))</text>
+<rect x="260" y="228" width="150" height="44" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="335" y="254.5" class="t t-s t-mono" text-anchor="middle">f(ab) = f(a)f(b)</text>
+<path d="M180 100L270 100" marker-end="url(#m03-d1-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<text x="225" y="86" class="t t-s" text-anchor="middle">multiplicar en G</text>
+<path d="M180 250L260 250" marker-end="url(#m03-d1-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<text x="220" y="276" class="t t-s" text-anchor="middle">multiplicar en H</text>
+<path d="M105 124L105 226" marker-end="url(#m03-d1-warm)" style="fill:none;stroke:var(--warm);stroke-width:2.2"/>
+<text x="112" y="180" class="t t-s" text-anchor="start">f en cada uno</text>
+<path d="M335 124L335 226" marker-end="url(#m03-d1-warm)" style="fill:none;stroke:var(--warm);stroke-width:2.2"/>
+<text x="345" y="180" class="t t-b" text-anchor="start">f</text>
+<rect x="450" y="50" width="235" height="120" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="567" y="74" class="t t-b" text-anchor="middle">El logaritmo</text>
+<text x="567" y="98" class="t t-s t-mono" text-anchor="middle">100 · 1000 = 100 000 ↦ 5</text>
+<text x="567" y="115" class="t t-s t-mono" text-anchor="middle">100 ↦ 2,  1000 ↦ 3</text>
+<text x="567" y="132" class="t t-s t-mono" text-anchor="middle">2 + 3 = 5</text>
+<rect x="450" y="190" width="235" height="120" rx="8" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="567" y="214" class="t t-b" text-anchor="middle">Los relojes (12 → 4)</text>
+<text x="567" y="238" class="t t-s t-mono" text-anchor="middle">5 + 9 = 14 ≡ 2 (mód 12) ↦ 2</text>
+<text x="567" y="255" class="t t-s t-mono" text-anchor="middle">5 ↦ 1,  9 ↦ 1</text>
+<text x="567" y="272" class="t t-s t-mono" text-anchor="middle">1 + 1 = 2</text>
+</svg></div><figcaption><b>Operar antes o después de traducir.</b> Un homomorfismo <span class="math">f</span> hace que los dos caminos del cuadrado lleguen al mismo lugar: multiplicar en <span class="math">G</span> y traducir, o traducir y multiplicar en <span class="math">H</span>. Abajo, el ejemplo del logaritmo; a la derecha, el de los relojes.</figcaption></figure><div class="enunciado enunciado-definicion" id="c03-homomorfismo"><p class="enunciado-t"><b>Definición 3.1</b> <span class="nombre">(homomorfismo)</span></p><p>Sean <span class="math">G</span> y <span class="math">H</span> grupos. Un <b>homomorfismo</b> (<i>homomorphism</i>) es una función <span class="math">f\colon G\to H</span> tal que <span class="math">f(ab)=f(a)f(b)</span> para todos <span class="math">a,b\in G</span>. En notación aditiva: <span class="math">f(a+b)=f(a)+f(b)</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c03-ej-homs"><p class="enunciado-t"><b>Ejemplo 3.2</b> <span class="nombre">(homomorfismos y no homomorfismos)</span></p><p>Son homomorfismos: <span class="math">\mathbb Z/12\mathbb Z\to\mathbb Z/4\mathbb Z</span>, <span class="math">x\mapsto x\bmod4</span> (está bien definida porque <span class="math">4\mid12</span>: dos representantes de una clase mod <span class="math">12</span> difieren en un múltiplo de <span class="math">12</span>, también de <span class="math">4</span>); <span class="math">\mathbb Z\to\mathbb Z/n\mathbb Z</span>, <span class="math">k\mapsto k\bmod n</span>; <span class="math">\exp\colon(\mathbb R,+)\to(\mathbb R_{&gt;0},\cdot)</span>; <span class="math">\det\colon GL_2(\mathbb R)\to\mathbb R^\times</span>, porque <span class="math">\det(AB)=\det A\det B</span>; y la función constante <span class="math">e</span>.</p><p>No lo son: <span class="math">x\mapsto x+1</span> en <span class="math">\mathbb Z</span> (manda <span class="math">0</span> a <span class="math">1</span>); <span class="math">x\mapsto x^2</span> de <span class="math">(\mathbb Z,+)</span> en sí mismo, pues <span class="math">(1+1)^2=4\ne1+1</span>; y <span class="math">x\mapsto x\bmod5</span> desde <span class="math">\mathbb Z/12\mathbb Z</span>, que ni siquiera está bien definida: <span class="math">0</span> y <span class="math">12</span> son la misma clase y sus restos mod <span class="math">5</span> son <span class="math">0</span> y <span class="math">2</span>.</p></div><div class="enunciado enunciado-proposicion" id="c03-propiedades"><p class="enunciado-t"><b>Proposición 3.3</b> <span class="nombre">(lo que hereda un homomorfismo)</span></p><p>Sea <span class="math">f\colon G\to H</span> un homomorfismo. Entonces <span class="math">f(e)=e</span>, <span class="math">f(a^{-1})=f(a)^{-1}</span> y <span class="math">f(a^k)=f(a)^k</span>. La composición de homomorfismos es un homomorfismo; la imagen de un subgrupo es un subgrupo; y <span class="math">\operatorname{ord}(f(a))</span> divide a <span class="math">\operatorname{ord}(a)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-propiedades">Proposición 3.3</a></summary><p>De <span class="math">f(e)=f(ee)=f(e)f(e)</span> se cancela <span class="math">f(e)</span> (<a class="ref" href="01-grupos.html#c01-consecuencias">Teorema 1.5</a>) y queda <span class="math">f(e)=e</span>. Luego <span class="math">f(a)f(a^{-1})=f(aa^{-1})=e</span>, así que <span class="math">f(a^{-1})=f(a)^{-1}</span>; las potencias salen por inducción. Si <span class="math">a^m=e</span> entonces <span class="math">f(a)^m=f(a^m)=e</span>, y el orden de <span class="math">f(a)</span> divide a <span class="math">m</span>. La composición y la imagen de un subgrupo <span class="math">K</span> se comprueban con el criterio <span class="math">xy^{-1}\in K</span> (<a class="ref" href="01-grupos.html#c01-criterio">Teorema 1.10</a>): <span class="math">f(a)f(b)^{-1}=f(ab^{-1})</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un hecho que conviene tener a mano: un homomorfismo desde un grupo cíclico queda determinado por la imagen del generador, y esa imagen no puede ser cualquiera.</p></div><div class="enunciado enunciado-proposicion" id="c03-desde-ciclico"><p class="enunciado-t"><b>Proposición 3.4</b> <span class="nombre">(homomorfismos desde Z/n)</span></p><p>Sea <span class="math">H</span> un grupo y <span class="math">n\ge1</span>. Para cada <span class="math">h\in H</span> con <span class="math">h^n=e</span> existe un único homomorfismo <span class="math">f\colon\mathbb Z/n\mathbb Z\to H</span> con <span class="math">f(1)=h</span>, a saber <span class="math">f(x)=h^x</span>; y todo homomorfismo es de esa forma.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-desde-ciclico">Proposición 3.4</a></summary><p>Si <span class="math">f(1)=h</span>, entonces <span class="math">f(x)=f(1+\dots+1)=h^x</span> y además <span class="math">h^n=f(n)=f(0)=e</span>: eso fuerza la forma y la condición. Recíprocamente, si <span class="math">h^n=e</span>, <span class="math">x\mapsto h^x</span> no depende del representante de <span class="math">x</span> módulo <span class="math">n</span> (cambiar <span class="math">x</span> por <span class="math">x+n</span> multiplica por <span class="math">h^n=e</span>) y cumple <span class="math">h^{x+y}=h^xh^y</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con esto, a <span class="math">\mathbb Z/4\mathbb Z</span> hay cuatro homomorfismos desde <span class="math">\mathbb Z/12\mathbb Z</span> (en aditivo, <span class="math">12k=0</span> vale para todo <span class="math">k</span>) y a <span class="math">\mathbb Z/5\mathbb Z</span> solo el trivial (<span class="math">12k\equiv0\bmod5</span> obliga <span class="math">k=0</span>).</p></div><figure class="fig fig-comparacion" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 400" role="img" aria-label="Plegar el reloj de doce horas sobre el de cuatro. A la izquierda, un reloj con los números de cero a once, coloreados según su resto al dividir entre cuatro. A la derecha, un reloj de cuatro números. Una flecha dice que cada hora x va a x módulo cuatro. Abajo, las cuatro fibras: cero, cuatro y ocho van al cero; uno, cinco y nueve al uno; dos, seis y diez al dos; tres, siete y once al tres.">
+<defs><marker id="m03-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">DEL RELOJ DE 12 AL RELOJ DE 4: CADA HORA VA A SU RESTO MÓDULO 4</text>
+<text x="170" y="50" class="t t-b" text-anchor="middle">Reloj de 12   (ℤ/12ℤ)</text>
+<text x="540" y="50" class="t t-b" text-anchor="middle">Reloj de 4   (ℤ/4ℤ)</text>
+<circle cx="170" cy="172" r="104" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="170" cy="68" r="15" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="170" y="72.5" class="t t-b t-mono t-s" text-anchor="middle">0</text>
+<circle cx="222" cy="81.9334" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="222" y="86.4334" class="t t-b t-mono t-s" text-anchor="middle">1</text>
+<circle cx="260.067" cy="120" r="15" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="260.067" y="124.5" class="t t-b t-mono t-s" text-anchor="middle">2</text>
+<circle cx="274" cy="172" r="15" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/>
+<text x="274" y="176.5" class="t t-b t-mono t-s" text-anchor="middle">3</text>
+<circle cx="260.067" cy="224" r="15" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="260.067" y="228.5" class="t t-b t-mono t-s" text-anchor="middle">4</text>
+<circle cx="222" cy="262.067" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="222" y="266.567" class="t t-b t-mono t-s" text-anchor="middle">5</text>
+<circle cx="170" cy="276" r="15" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="170" y="280.5" class="t t-b t-mono t-s" text-anchor="middle">6</text>
+<circle cx="118" cy="262.067" r="15" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/>
+<text x="118" y="266.567" class="t t-b t-mono t-s" text-anchor="middle">7</text>
+<circle cx="79.9334" cy="224" r="15" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="79.9334" y="228.5" class="t t-b t-mono t-s" text-anchor="middle">8</text>
+<circle cx="66" cy="172" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="66" y="176.5" class="t t-b t-mono t-s" text-anchor="middle">9</text>
+<circle cx="79.9334" cy="120" r="15" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="79.9334" y="124.5" class="t t-b t-mono t-s" text-anchor="middle">10</text>
+<circle cx="118" cy="81.9334" r="15" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/>
+<text x="118" y="86.4334" class="t t-b t-mono t-s" text-anchor="middle">11</text>
+<circle cx="540" cy="172" r="62" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<circle cx="540" cy="110" r="17" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="540" y="114.5" class="t t-b t-mono" text-anchor="middle">0</text>
+<circle cx="602" cy="172" r="17" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="602" y="176.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="540" cy="234" r="17" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="540" y="238.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="478" cy="172" r="17" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/>
+<text x="478" y="176.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<path d="M300 172L410 172" marker-end="url(#m03-d2-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<text x="355" y="156" class="t t-s t-mono" text-anchor="middle">x ↦ x mód 4</text>
+<text x="355" y="194" class="t t-s t-m" text-anchor="middle">núcleo {0, 4, 8}</text>
+<rect x="25" y="306" width="158" height="40" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="104" y="322" class="t t-s t-mono" text-anchor="middle">fibra {0, 4, 8}</text>
+<text x="104" y="338" class="t t-s t-mono t-b" text-anchor="middle">↦ 0</text>
+<rect x="193" y="306" width="158" height="40" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="272" y="322" class="t t-s t-mono" text-anchor="middle">fibra {1, 5, 9}</text>
+<text x="272" y="338" class="t t-s t-mono t-b" text-anchor="middle">↦ 1</text>
+<rect x="361" y="306" width="158" height="40" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="440" y="322" class="t t-s t-mono" text-anchor="middle">fibra {2, 6, 10}</text>
+<text x="440" y="338" class="t t-s t-mono t-b" text-anchor="middle">↦ 2</text>
+<rect x="529" y="306" width="158" height="40" rx="8" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4"/>
+<text x="608" y="322" class="t t-s t-mono" text-anchor="middle">fibra {3, 7, 11}</text>
+<text x="608" y="338" class="t t-s t-mono t-b" text-anchor="middle">↦ 3</text>
+<text x="350" y="380" class="t t-s" text-anchor="middle">5 + 9 = 14 ≡ 2 en el reloj grande, y 2 ↦ 2; leer primero: 5 ↦ 1, 9 ↦ 1, y 1 + 1 = 2.</text>
+</svg></div><figcaption><b>Plegar el reloj de 12 sobre el de 4.</b> Cada hora <span class="math">x</span> va al resto de <span class="math">x</span> entre 4. Los colores muestran las cuatro fibras (<i>fibers</i>: los elementos que van al mismo punto): <span class="math">\{0,4,8\}</span>, <span class="math">\{1,5,9\}</span>, <span class="math">\{2,6,10\}</span> y <span class="math">\{3,7,11\}</span>. Sumar <span class="math">5+9=14\equiv2</span> en el reloj grande y leer: <span class="math">2</span>; leer primero (<span class="math">1</span> y <span class="math">1</span>) y sumar: <span class="math">2</span>.</figcaption></figure><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Respeta la operación? Define una función de <span class="math">\mathbb Z/12\mathbb Z</span> en <span class="math">\mathbb Z/4\mathbb Z</span> y prueba pares</h3></div><p class="hint">Elige una regla (o llena la tabla a mano) y un par <span class="math">a,b</span>. El laboratorio compara <span class="math">f(a+b)</span> con <span class="math">f(a)+f(b)</span>, marca en la cuadrícula de las <span class="math">144</span> parejas las que fallan y señala la primera.</p><style>
+[id="03-lab-2"] .aa3b-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:640px){[id="03-lab-2"] .aa3b-par{grid-template-columns:minmax(0,1fr)}}
+[id="03-lab-2"] .aa3b-par canvas{min-width:0;max-width:100%}
+[id="03-lab-2"] .aa3b-cap{font:700 .82rem var(--f-display);color:var(--muted);margin:0 0 4px}
+[id="03-lab-2"] .aa3b-tab{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px}
+@media (max-width:520px){[id="03-lab-2"] .aa3b-tab{grid-template-columns:repeat(4,minmax(0,1fr))}}
+[id="03-lab-2"] .aa3b-tab label{display:grid;gap:2px;font:600 .74rem var(--f-mono);color:var(--muted)}
+[id="03-lab-2"] .aa3b-tab select{width:100%;padding:3px 2px}
+[id="03-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Regla para f
+    <select id="aa3b-r">
+      <option value="lin" selected>f(x) = k·x + c (mód 4)</option>
+      <option value="sq">f(x) = x² (mód 4)</option>
+      <option value="fl">f(x) = parte entera de x/3</option>
+      <option value="tab">tabla a mano</option>
+    </select></label>
+  <label>k <select id="aa3b-k"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+  <label>c <select id="aa3b-c"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
+</div>
+<div class="aa3b-tab" id="aa3b-tab" role="group" aria-label="Valor de f en cada hora del reloj de 12"></div>
+<div class="ctls">
+  <label>Primer sumando a <input type="range" id="aa3b-a" min="0" max="11" step="1" value="5"> <output id="aa3b-a-o"></output></label>
+  <label>Segundo sumando b <input type="range" id="aa3b-b" min="0" max="11" step="1" value="9"> <output id="aa3b-b-o"></output></label>
+</div>
+<div class="btns">
+  <button type="button" id="aa3b-first">Ir al primer par que falla</button>
+  <button type="button" id="aa3b-rnd">Un par al azar</button>
+</div>
+<div class="aa3b-par">
+  <div><p class="aa3b-cap">Los dos relojes: suma antes de f o después de f</p>
+    <canvas id="aa3b-cv" role="img" aria-label="Dos relojes. A la izquierda el de doce con los sumandos a, b y su suma. A la derecha el de cuatro con f de la suma y la suma de las imágenes."></canvas></div>
+  <div><p class="aa3b-cap">Las 144 parejas (a, b): verde cumple, rojo falla. Toca una para elegirla</p>
+    <canvas id="aa3b-gr" role="img" aria-label="Cuadrícula de doce por doce con las parejas que cumplen y las que no."></canvas></div>
+</div>
+<div class="legend"><span><i style="background:var(--accent)"></i>a</span><span><i style="background:var(--c-apl)"></i>b</span><span><i style="background:var(--good)"></i>f(a) + f(b) (en el reloj de 4)</span><span><i style="background:var(--warm)"></i>f(a + b)</span></div>
+<p class="hint">Cambia la regla o las casillas de la tabla y elige un par con los deslizadores o tocando la cuadrícula. f es un homomorfismo solo si todas las parejas son verdes.</p>
+<div class="readout texto" id="aa3b-out" aria-live="polite"></div></div></section>
+<section><h2>Núcleo e imagen; el núcleo es normal</h2><div class="prose"><p>Si <span class="math">f</span> mete en un solo punto a muchos elementos, ¿cuáles? Los que se pierden en el neutro son el rasgo principal de <span class="math">f</span>.</p></div><div class="enunciado enunciado-definicion" id="c03-nucleo-def"><p class="enunciado-t"><b>Definición 3.5</b> <span class="nombre">(núcleo e imagen)</span></p><p>Para un homomorfismo <span class="math">f\colon G\to H</span>, el <b>núcleo</b> (<i>kernel</i>) es <span class="math">\ker f=\{a\in G: f(a)=e\}</span> y la <b>imagen</b> (<i>image</i>) es <span class="math">\operatorname{Im}f=\{f(a):a\in G\}</span>.</p></div><div class="enunciado enunciado-teorema" id="c03-nucleo"><p class="enunciado-t"><b>Teorema 3.6</b> <span class="nombre">(el núcleo es normal)</span></p><p>Sea <span class="math">f\colon G\to H</span> un homomorfismo. Entonces:</p><p>(a) <span class="math">\ker f</span> es un subgrupo <b>normal</b> de <span class="math">G</span> e <span class="math">\operatorname{Im}f</span> es un subgrupo de <span class="math">H</span>.</p><p>(b) <span class="math">f(a)=f(b)</span> si y solo si <span class="math">b\in a\ker f</span>: las fibras <span class="math">f^{-1}(h)</span> son las clases laterales del núcleo.</p><p>(c) <span class="math">f</span> es inyectivo si y solo si <span class="math">\ker f=\{e\}</span>.</p></div><div class="prose"><p>La idea: si <span class="math">x</span> se pierde en <span class="math">e</span>, conjugarlo por <span class="math">g</span> (la <b>conjugación</b> (<i>conjugation</i>), <span class="math">x\mapsto gxg^{-1}</span>) lo deja perdido en <span class="math">e</span>; y <span class="math">f(a)=f(b)</span> se reescribe como «<span class="math">a^{-1}b</span> se pierde».</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-nucleo">Teorema 3.6</a></summary><p>(a) <span class="math">f(e)=e</span>, y si <span class="math">f(x)=f(y)=e</span> entonces <span class="math">f(xy^{-1})=e</span>: es subgrupo (<a class="ref" href="01-grupos.html#c01-criterio">Teorema 1.10</a>). Para <span class="math">g\in G</span> y <span class="math">x\in\ker f</span>: <span class="math">f(gxg^{-1})=f(g)\,e\,f(g)^{-1}=e</span>, así que <span class="math">g(\ker f)g^{-1}\subseteq\ker f</span> y el núcleo es normal (<a class="ref" href="02-lagrange-y-cocientes.html#c02-normal-equiv">Proposición 2.10</a>, condición 3). La imagen es subgrupo por <a class="ref" href="#c03-propiedades">Proposición 3.3</a>.</p><p>(b) <span class="math">f(a)=f(b)\iff f(a^{-1}b)=e\iff a^{-1}b\in\ker f\iff b\in a\ker f</span>.</p><p>(c) Si <span class="math">f</span> es inyectivo, solo <span class="math">e</span> va a <span class="math">e</span>. Recíprocamente, si <span class="math">\ker f=\{e\}</span> y <span class="math">f(a)=f(b)</span>, por (b) <span class="math">b\in a\{e\}</span>, o sea <span class="math">b=a</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">\mathbb Z/12\mathbb Z\to\mathbb Z/4\mathbb Z</span> el núcleo es <span class="math">\{0,4,8\}</span> y las cuatro fibras son sus traslaciones (la figura del reloj plegado). El determinante tiene núcleo <span class="math">SL_2(\mathbb R)</span>, las matrices de determinante <span class="math">1</span>; el signo de una permutación, que define el <a href="04-grupo-simetrico.html">capítulo 4</a>, tiene núcleo <span class="math">A_n</span>. En el caso finito, las fibras reparten el grupo en bloques del mismo tamaño y, con Lagrange (<a class="ref" href="02-lagrange-y-cocientes.html#c02-lagrange">Teorema 2.4</a>), <span class="math">|G|=|\ker f|\cdot|\operatorname{Im}f|</span>.</p></div><figure class="fig fig-esquema" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 390" role="img" aria-label="El núcleo y las fibras de un homomorfismo. A la izquierda, el grupo G dividido en cuatro bandas del mismo tamaño: el núcleo N, que es la fibra del neutro, y las clases laterales aN, bN y cN. A la derecha, el grupo H con los puntos e, f de a, f de b, f de c y otro punto fuera de la imagen. Cada banda va a un solo punto; la banda del núcleo va al neutro.">
+<defs><marker id="m03-d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m03-d3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="m03-d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m03-d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">EL NÚCLEO Y LAS FIBRAS: CADA CLASE LATERAL SE APLASTA EN UN PUNTO</text>
+<rect x="40" y="50" width="250" height="262" rx="12" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="165" y="44" class="t t-b" text-anchor="middle">G</text>
+<rect x="470" y="50" width="190" height="316" rx="12" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="565" y="44" class="t t-b" text-anchor="middle">H</text>
+<rect x="52" y="60" width="226" height="54" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="165" y="81" class="t t-b t-s" text-anchor="middle">N = ker f</text>
+<circle cx="110" cy="98" r="5" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<circle cx="165" cy="98" r="5" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<circle cx="220" cy="98" r="5" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<circle cx="565" cy="92" r="15" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="565" y="96.5" class="t t-s t-mono" text-anchor="middle">e</text>
+<path d="M278 87L548 92" marker-end="url(#m03-d3-good)" style="fill:none;stroke:var(--good);stroke-width:2.2"/>
+<rect x="52" y="122" width="226" height="54" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="165" y="143" class="t t-b t-s" text-anchor="middle">aN</text>
+<circle cx="110" cy="160" r="5" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="165" cy="160" r="5" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="220" cy="160" r="5" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.6"/>
+<circle cx="565" cy="154" r="15" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="565" y="158.5" class="t t-s t-mono" text-anchor="middle">f(a)</text>
+<path d="M278 149L548 154" marker-end="url(#m03-d3-red)" style="fill:none;stroke:var(--c-red);stroke-width:2.2"/>
+<rect x="52" y="184" width="226" height="54" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="165" y="205" class="t t-b t-s" text-anchor="middle">bN</text>
+<circle cx="110" cy="222" r="5" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<circle cx="165" cy="222" r="5" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<circle cx="220" cy="222" r="5" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<circle cx="565" cy="216" r="15" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="565" y="220.5" class="t t-s t-mono" text-anchor="middle">f(b)</text>
+<path d="M278 211L548 216" marker-end="url(#m03-d3-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.2"/>
+<rect x="52" y="246" width="226" height="54" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="165" y="267" class="t t-b t-s" text-anchor="middle">cN</text>
+<circle cx="110" cy="284" r="5" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<circle cx="165" cy="284" r="5" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<circle cx="220" cy="284" r="5" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<circle cx="565" cy="278" r="15" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="565" y="282.5" class="t t-s t-mono" text-anchor="middle">f(c)</text>
+<path d="M278 273L548 278" marker-end="url(#m03-d3-tra)" style="fill:none;stroke:var(--c-tra);stroke-width:2.2"/>
+<text x="410" y="96" class="t t-b" text-anchor="middle">f</text>
+<circle cx="565" cy="334" r="15" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.6"/>
+<text x="565" y="338.5" class="t t-s t-mono t-m" text-anchor="middle">h</text>
+<text x="565" y="360" class="t t-s t-m" text-anchor="middle">h ∉ Im f: nada cae aquí</text>
+<rect x="500" y="66" width="130" height="236" rx="12" style="fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4"/>
+<text x="615" y="82" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">Im f</text>
+<text x="165" y="336" class="t t-s" text-anchor="middle">todas las fibras tienen |N| elementos</text>
+<text x="165" y="354" class="t t-s t-m" text-anchor="middle">la fibra de e es el núcleo; las demás son sus traslaciones</text>
+</svg></div><figcaption><b>Núcleo y fibras.</b> El homomorfismo <span class="math">f</span> aplasta cada clase lateral del núcleo en un solo punto de la imagen. La fibra sobre <span class="math">e</span> es el núcleo mismo; las demás son sus traslaciones, todas del mismo tamaño. Sobre un elemento de <span class="math">H</span> que no está en la imagen no cae nada.</figcaption></figure><div class="lab" id="03-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Las fibras del núcleo: mira las preimágenes de <span class="math">\mathbb Z\to\mathbb Z/n\mathbb Z</span></h3></div><p class="hint">Elige <span class="math">n</span> y un resto <span class="math">t</span>. La recta de enteros se colorea por resto; el núcleo <span class="math">n\mathbb Z</span> queda marcado y la fibra de <span class="math">t</span> se ve como el núcleo trasladado <span class="math">t</span> lugares. Dos enteros <span class="math">x,y</span> caen en la misma fibra justo cuando su diferencia está en el núcleo.</p><style>
+[id="03-lab-3"] canvas{max-width:100%}
+[id="03-lab-3"] .readout .big{display:block}
+</style>
+<div class="ctls">
+  <label>Módulo n (el homomorfismo ℤ → ℤ/nℤ) <input type="range" id="aa3c-n" min="2" max="12" step="1" value="5"> <output id="aa3c-n-o"></output></label>
+  <label>Resto t (la fibra que miras) <input type="range" id="aa3c-t" min="0" max="11" step="1" value="2"> <output id="aa3c-t-o"></output></label>
+  <label>Un entero x <input type="range" id="aa3c-x" min="-12" max="35" step="1" value="3"> <output id="aa3c-x-o"></output></label>
+  <label>Otro entero y <input type="range" id="aa3c-y" min="-12" max="35" step="1" value="13"> <output id="aa3c-y-o"></output></label>
+</div>
+<canvas id="aa3c-cv" role="img" aria-label="Los enteros de menos doce a treinta y cinco en cuatro filas de doce. Los múltiplos de n, el núcleo, están resaltados; la fibra de t, resaltada con otro color, son los mismos múltiplos trasladados t lugares."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>núcleo: múltiplos de n</span><span><i style="background:var(--c-apl)"></i>fibra de t (el núcleo trasladado t)</span><span><i style="background:var(--warm)"></i>x</span><span><i style="background:var(--good)"></i>y</span></div>
+<p class="hint">Mueve n y t: la fibra de t siempre tiene la forma del núcleo, corrida t lugares. Mueve x e y: caen en la misma fibra justo cuando su diferencia es un múltiplo de n.</p>
+<div class="readout texto" id="aa3c-out" aria-live="polite"></div></div><div class="prose"><p>Falta la otra mitad de la historia: ¿todo subgrupo normal es núcleo de algo? Sí, y de la función más natural.</p></div><div class="enunciado enunciado-proposicion" id="c03-normal-nucleo"><p class="enunciado-t"><b>Proposición 3.7</b> <span class="nombre">(los normales son exactamente los núcleos)</span></p><p>Un subgrupo <span class="math">N\le G</span> es normal si y solo si es el núcleo de algún homomorfismo. En ese caso, <span class="math">\pi\colon G\to G/N</span>, <span class="math">\pi(g)=gN</span>, es un homomorfismo sobreyectivo con <span class="math">\ker\pi=N</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-normal-nucleo">Proposición 3.7</a></summary><p>Un núcleo es normal por <a class="ref" href="#c03-nucleo">Teorema 3.6</a>. Si <span class="math">N</span> es normal, el producto del cociente es <span class="math">(aN)(bN)=abN</span> (<a class="ref" href="02-lagrange-y-cocientes.html#c02-cociente">Teorema 2.11</a>), de modo que <span class="math">\pi(ab)=\pi(a)\pi(b)</span>; <span class="math">\pi</span> es sobreyectiva y <span class="math">\pi(g)=N</span> (el neutro de <span class="math">G/N</span>) exactamente cuando <span class="math">g\in N</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por eso <span class="math">\langle s\rangle=\{e,s\}\le D_4</span>, que no es normal, no es núcleo de ningún homomorfismo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Comprobar homomorfismos por fuerza bruta y un cifrado que respeta el producto</h3></div><p>Vas a comprobar con Python cuáles reglas <span class="math">x\mapsto kx</span> son homomorfismos <span class="math">\mathbb Z/12\mathbb Z\to\mathbb Z/4\mathbb Z</span> y <span class="math">\mathbb Z/12\mathbb Z\to\mathbb Z/5\mathbb Z</span> y a ver el producto de dos cifrados de RSA (el cifrado de clave pública de Rivest, Shamir y Adleman, que se explica en <a href="https://aaramirez.github.io/criptografia/07-rsa.html" target="_blank" rel="noopener">Criptografía</a>). Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-abstracta</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-abstracta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>homs.py</code> dentro de <code>algebra-abstracta</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Homomorfismos por fuerza bruta y RSA de libro.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python homs.py</span>
+<span class="ln">"""</span>
+<span class="ln">def es_hom(n, m, k):</span>
+<span class="ln">    """¿x -&gt; k*x (mod m) respeta la suma de Z/n? Se prueban todas las parejas."""</span>
+<span class="ln">    f = lambda x: (k * x) % m</span>
+<span class="ln">    return all(f((a + b) % n) == (f(a) + f(b)) % m for a in range(n) for b in range(n))</span>
+<span class="ln"></span>
+<span class="ln">print("Z/12 -&gt; Z/4: valores k que dan homomorfismo:", [k for k in range(4) if es_hom(12, 4, k)])</span>
+<span class="ln">print("Z/12 -&gt; Z/5: valores k que dan homomorfismo:", [k for k in range(5) if es_hom(12, 5, k)])</span>
+<span class="ln">print("Z/6  -&gt; Z/9: valores k que dan homomorfismo:", [k for k in range(9) if es_hom(6, 9, k)])</span>
+<span class="ln"></span>
+<span class="ln"># El núcleo y las fibras de x -&gt; x mod 4 desde Z/12</span>
+<span class="ln">for t in range(4):</span>
+<span class="ln">    print("fibra de", t, ":", [x for x in range(12) if x % 4 == t])</span>
+<span class="ln"></span>
+<span class="ln"># RSA de libro con el ejemplo clásico n = 3233 = 61 * 53, e = 17, d = 2753</span>
+<span class="ln">n, e, d = 3233, 17, 2753</span>
+<span class="ln">m1, m2 = 7, 12</span>
+<span class="ln">c1, c2 = pow(m1, e, n), pow(m2, e, n)</span>
+<span class="ln">print("c1, c2 =", c1, c2, "  c1*c2 mod n =", c1 * c2 % n)</span>
+<span class="ln">print("descifrado del producto:", pow(c1 * c2 % n, d, n), "  m1*m2 =", m1 * m2)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 23 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python homs.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 homs.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Z/12 -&gt; Z/4: valores k que dan homomorfismo: [0, 1, 2, 3]</span>
+<span class="ln">Z/12 -&gt; Z/5: valores k que dan homomorfismo: [0]</span>
+<span class="ln">Z/6  -&gt; Z/9: valores k que dan homomorfismo: [0, 3, 6]</span>
+<span class="ln">fibra de 0 : [0, 4, 8]</span>
+<span class="ln">fibra de 1 : [1, 5, 9]</span>
+<span class="ln">fibra de 2 : [2, 6, 10]</span>
+<span class="ln">fibra de 3 : [3, 7, 11]</span>
+<span class="ln">c1, c2 = 2369 1730   c1*c2 mod n = 2159</span>
+<span class="ln">descifrado del producto: 84   m1*m2 = 84</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> de <span class="math">\mathbb Z/12\mathbb Z</span> a <span class="math">\mathbb Z/4\mathbb Z</span> hay cuatro homomorfismos (uno por cada <span class="math">f(1)=k</span>) y a <span class="math">\mathbb Z/5\mathbb Z</span> solo el trivial, porque <span class="math">12k\equiv0\bmod5</span> obliga a <span class="math">k=0</span>; de <span class="math">\mathbb Z/6\mathbb Z</span> a <span class="math">\mathbb Z/9\mathbb Z</span> hay tres (<span class="math">k</span> debe cumplir <span class="math">6k\equiv0\bmod9</span>, o sea <span class="math">k\in\{0,3,6\}</span>). Las fibras son las traslaciones del núcleo <span class="math">\{0,4,8\}</span>. Y multiplicar los cifrados <span class="math">2369</span> y <span class="math">1730</span> y descifrar da <span class="math">84=7\cdot12</span>: cifrar respeta el producto.</p></div></section>
+<section><h2>Isomorfismos: cuándo dos grupos son el mismo</h2><div class="enunciado enunciado-definicion" id="c03-isomorfismo"><p class="enunciado-t"><b>Definición 3.8</b> <span class="nombre">(isomorfismo)</span></p><p>Un <b>isomorfismo</b> (<i>isomorphism</i>) es un homomorfismo biyectivo. Dos grupos <span class="math">G</span> y <span class="math">H</span> son <b>isomorfos</b>, <span class="math">G\cong H</span>, si hay un isomorfismo <span class="math">G\to H</span>.</p></div><div class="prose"><p>Es la idea precisa de «el mismo grupo con otros nombres»: la biyección renombra los elementos y las tablas de Cayley (<a class="ref" href="01-grupos.html#c01-cayley">Definición 1.7</a>) coinciden. El inverso de un isomorfismo también lo es: si <span class="math">x=f(a)</span> y <span class="math">y=f(b)</span>, entonces <span class="math">f^{-1}(xy)=f^{-1}(f(ab))=ab=f^{-1}(x)f^{-1}(y)</span>. Con esto y <a class="ref" href="#c03-propiedades">Proposición 3.3</a>, <span class="math">\cong</span> es reflexiva, simétrica y transitiva: «ser isomorfos» agrupa a los grupos en tipos.</p></div><div class="enunciado enunciado-ejemplo" id="c03-ej-iso"><p class="enunciado-t"><b>Ejemplo 3.9</b> <span class="nombre">(dos tipos de orden 4 y otros isomorfismos)</span></p><p><span class="math">\exp\colon(\mathbb R,+)\to(\mathbb R_{&gt;0},\cdot)</span> es un isomorfismo, con inverso <span class="math">\ln</span>. También lo es <span class="math">\mathbb Z/6\mathbb Z\to\mathbb Z/2\mathbb Z\times\mathbb Z/3\mathbb Z</span>, <span class="math">x\mapsto(x\bmod2,\,x\bmod3)</span>: es homomorfismo; si <span class="math">x</span> va a <span class="math">(0,0)</span> entonces <span class="math">2\mid x</span> y <span class="math">3\mid x</span>, luego <span class="math">6\mid x</span>, así que es inyectivo, y ambos grupos tienen <span class="math">6</span> elementos. En cambio <span class="math">\mathbb Z/4\mathbb Z\not\cong V_4</span>: en <span class="math">\mathbb Z/4\mathbb Z</span> hay dos elementos de orden <span class="math">4</span> (el <span class="math">1</span> y el <span class="math">3</span>) y en <span class="math">V_4</span> todo elemento cumple <span class="math">x^2=e</span>.</p></div><div class="prose"><p>El último argumento es el método general: un isomorfismo conserva todo lo que se dice con la operación, y una propiedad así es un <b>invariante</b> (<i>invariant</i>) de isomorfismo.</p></div><div class="enunciado enunciado-proposicion" id="c03-invariantes"><p class="enunciado-t"><b>Proposición 3.10</b> <span class="nombre">(invariantes de isomorfismo)</span></p><p>Si <span class="math">G\cong H</span> entonces <span class="math">|G|=|H|</span>; <span class="math">G</span> es abeliano si y solo si <span class="math">H</span> lo es; <span class="math">G</span> es cíclico si y solo si <span class="math">H</span> lo es; y, para cada <span class="math">m</span>, <span class="math">G</span> y <span class="math">H</span> tienen la misma cantidad de elementos de orden <span class="math">m</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-invariantes">Proposición 3.10</a></summary><p>Sea <span class="math">f</span> el isomorfismo. Es biyectiva, así que <span class="math">|G|=|H|</span>. Si <span class="math">ab=ba</span> en <span class="math">G</span>, entonces <span class="math">f(a)f(b)=f(b)f(a)</span>, y como <span class="math">f</span> es sobre, <span class="math">H</span> es abeliano; con <span class="math">f^{-1}</span>, al revés. Por <a class="ref" href="#c03-propiedades">Proposición 3.3</a>, <span class="math">\operatorname{ord}(f(a))\mid\operatorname{ord}(a)</span>, y con <span class="math">f^{-1}</span> se tiene la divisibilidad contraria: <span class="math">f</span> conserva el orden de cada elemento, y como es biyectiva cuenta igual los de cada orden. Un generador va a un generador.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los invariantes sirven para <b>negar</b> isomorfismos. Para <b>afirmarlos</b> hay que dar la biyección. Con orden <span class="math">4</span> no hay nada más que decidir:</p></div><div class="enunciado enunciado-proposicion" id="c03-orden-4"><p class="enunciado-t"><b>Proposición 3.11</b> <span class="nombre">(grupos de orden 4)</span></p><p>Todo grupo de orden <span class="math">4</span> es isomorfo a <span class="math">\mathbb Z/4\mathbb Z</span> o a <span class="math">V_4</span>, y estos dos no son isomorfos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-orden-4">Proposición 3.11</a></summary><p>Por Lagrange (<a class="ref" href="02-lagrange-y-cocientes.html#c02-orden-divide">Corolario 2.5</a>) los órdenes posibles son <span class="math">1</span>, <span class="math">2</span> y <span class="math">4</span>. Si algún elemento tiene orden <span class="math">4</span>, el grupo es cíclico generado por él y es isomorfo a <span class="math">\mathbb Z/4\mathbb Z</span> (el teorema de la última sección lo precisa). Si no, todo <span class="math">x\ne e</span> tiene orden <span class="math">2</span>, o sea <span class="math">x=x^{-1}</span>. Sean <span class="math">a\ne b</span> no neutros: <span class="math">ab\ne e</span> (si no, <span class="math">b=a^{-1}=a</span>), <span class="math">ab\ne a</span>, <span class="math">ab\ne b</span>, así que <span class="math">c=ab</span> es el cuarto elemento y <span class="math">ba=(ab)^{-1}=c</span>: el grupo es <span class="math">\{e,a,b,c\}</span> con <span class="math">ab=ba=c</span>, etc.: la tabla de <span class="math">V_4</span>. Que no son isomorfos lo muestran los elementos de orden <span class="math">4</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 700 352" role="img" aria-label="Una biyección entre los enteros módulo cuatro y el grupo de Klein que rompe un producto. A la izquierda, la función f renombra cero, uno, dos y tres como e, a, b y c. A la derecha, el producto uno más uno se calcula por dos caminos. Operar primero da dos y luego f de dos es b. Traducir primero da a y a, y luego a por a es e. Como b no es igual a e, la función no respeta el producto. Ninguna biyección puede respetarlo, porque uno de los grupos tiene elementos de orden cuatro y el otro no.">
+<defs><marker id="m03-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m03-d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">UNA BIYECCIÓN QUE ROMPE UN PRODUCTO</text>
+<text x="75" y="58" class="t t-b" text-anchor="middle">ℤ/4ℤ</text>
+<text x="265" y="58" class="t t-b" text-anchor="middle">V₄</text>
+<text x="170" y="79" class="t t-b t-mono" text-anchor="middle">f</text>
+<rect x="40" y="66" width="70" height="34" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="75" y="88" class="t t-mono t-b" text-anchor="middle">0</text>
+<rect x="230" y="66" width="70" height="34" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="265" y="88" class="t t-mono t-b" text-anchor="middle">e</text>
+<path d="M112 83L226 83" marker-end="url(#m03-d4-accent)" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<rect x="40" y="110" width="70" height="34" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="75" y="132" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="230" y="110" width="70" height="34" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="265" y="132" class="t t-mono t-b" text-anchor="middle">a</text>
+<path d="M112 127L226 127" marker-end="url(#m03-d4-accent)" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<rect x="40" y="154" width="70" height="34" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="75" y="176" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="230" y="154" width="70" height="34" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="265" y="176" class="t t-mono t-b" text-anchor="middle">b</text>
+<path d="M112 171L226 171" marker-end="url(#m03-d4-accent)" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<rect x="40" y="198" width="70" height="34" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="75" y="220" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="230" y="198" width="70" height="34" rx="6" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="265" y="220" class="t t-mono t-b" text-anchor="middle">c</text>
+<path d="M112 215L226 215" marker-end="url(#m03-d4-accent)" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<text x="170" y="258" class="t t-s t-mono" text-anchor="middle">f(0)=e  f(1)=a</text>
+<text x="170" y="274" class="t t-s t-mono" text-anchor="middle">f(2)=b  f(3)=c</text>
+<rect x="485" y="46" width="80" height="38" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="525" y="70" class="t t-mono t-b" text-anchor="middle">1 y 1</text>
+<text x="440" y="119" class="t t-s t-b" text-anchor="middle">Operar, luego traducir</text>
+<text x="610" y="119" class="t t-s t-b" text-anchor="middle">Traducir, luego operar</text>
+<path d="M500 86L462 102" marker-end="url(#m03-d4-accent)" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<path d="M550 86L588 102" marker-end="url(#m03-d4-accent)" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<rect x="365" y="124" width="150" height="40" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="440" y="149" class="t t-mono t-b" text-anchor="middle">1 + 1 = 2</text>
+<rect x="365" y="196" width="150" height="40" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="440" y="221" class="t t-mono t-b" text-anchor="middle">f(2) = b</text>
+<rect x="535" y="124" width="150" height="40" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="610" y="149" class="t t-mono t-b" text-anchor="middle">f(1), f(1) = a, a</text>
+<rect x="535" y="196" width="150" height="40" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="610" y="221" class="t t-mono t-b" text-anchor="middle">a · a = e</text>
+<path d="M440 166L440 192" marker-end="url(#m03-d4-accent)" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<path d="M610 166L610 192" marker-end="url(#m03-d4-accent)" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<path d="M440 238L500 268" marker-end="url(#m03-d4-warm)" style="fill:none;stroke:var(--warm);stroke-width:2"/>
+<path d="M610 238L550 268" marker-end="url(#m03-d4-warm)" style="fill:none;stroke:var(--warm);stroke-width:2"/>
+<rect x="465" y="272" width="120" height="38" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.8"/>
+<text x="525" y="296" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">b ≠ e</text>
+<text x="350" y="338" class="t t-s t-m" text-anchor="middle">Esta f falla, y ninguna otra sirve: ℤ/4ℤ tiene elementos de orden 4 y V₄ no.</text>
+</svg></div><figcaption><b>Una biyección que rompe un producto.</b> A la izquierda, la biyección <span class="math">f</span> que renombra <span class="math">0,1,2,3</span> como <span class="math">e,a,b,c</span>. A la derecha, el producto <span class="math">1+1</span> por los dos caminos: operar y luego traducir da <span class="math">b</span>; traducir y luego operar da <span class="math">e</span>. Como <span class="math">b\ne e</span>, esta <span class="math">f</span> no es un homomorfismo, y ninguna biyección puede serlo: <span class="math">\mathbb Z/4\mathbb Z</span> tiene elementos de orden <span class="math">4</span> y <span class="math">V_4</span> no.</figcaption></figure><figure class="fig fig-flujo" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 460" role="img" aria-label="Diagrama de flujo para decidir si dos grupos son isomorfos. Se comprueba si tienen el mismo orden, si ambos son o no son abelianos, si tienen la misma cantidad de elementos de cada orden y si coinciden otros invariantes como el centro. Si cualquiera falla, no son isomorfos. Si todos pasan, hay que construir la biyección y comprobar que respeta la operación.">
+<defs><marker id="m03-d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m03-d5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">¿SON ISOMORFOS G Y H? DE LA PRUEBA MÁS BARATA A LA MÁS CARA</text>
+<rect x="450" y="50" width="230" height="326" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="565" y="78" class="t t-b" text-anchor="middle" style="fill:var(--warm)">NO son isomorfos</text>
+<text x="565" y="104" class="t t-s" text-anchor="middle">Un solo invariante distinto</text>
+<text x="565" y="121" class="t t-s" text-anchor="middle">lo prueba, sin construir</text>
+<text x="565" y="138" class="t t-s" text-anchor="middle">ninguna función.</text>
+<rect x="30" y="53" width="320" height="54" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="190" y="84.5" class="t t-s" text-anchor="middle">¿Tienen el mismo orden |G| = |H|?</text>
+<path d="M350 80L450 80" marker-end="url(#m03-d5-warm)" style="fill:none;stroke:var(--warm);stroke-width:1.8"/>
+<text x="400" y="74" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<path d="M190 107L190 133" marker-end="url(#m03-d5-good)" style="fill:none;stroke:var(--good);stroke-width:1.8"/>
+<text x="202" y="124" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="30" y="133" width="320" height="54" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="190" y="164.5" class="t t-s" text-anchor="middle">¿Los dos son abelianos, o ninguno?</text>
+<path d="M350 160L450 160" marker-end="url(#m03-d5-warm)" style="fill:none;stroke:var(--warm);stroke-width:1.8"/>
+<text x="400" y="154" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<path d="M190 187L190 213" marker-end="url(#m03-d5-good)" style="fill:none;stroke:var(--good);stroke-width:1.8"/>
+<text x="202" y="204" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="30" y="213" width="320" height="54" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="190" y="236.5" class="t t-s" text-anchor="middle">¿Mismos números de elementos</text>
+<text x="190" y="252.5" class="t t-s" text-anchor="middle">de cada orden?</text>
+<path d="M350 240L450 240" marker-end="url(#m03-d5-warm)" style="fill:none;stroke:var(--warm);stroke-width:1.8"/>
+<text x="400" y="234" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<path d="M190 267L190 293" marker-end="url(#m03-d5-good)" style="fill:none;stroke:var(--good);stroke-width:1.8"/>
+<text x="202" y="284" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="30" y="293" width="320" height="54" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="190" y="316.5" class="t t-s" text-anchor="middle">¿Mismo centro y mismo número</text>
+<text x="190" y="332.5" class="t t-s" text-anchor="middle">de subgrupos de cada orden?</text>
+<path d="M350 320L450 320" marker-end="url(#m03-d5-warm)" style="fill:none;stroke:var(--warm);stroke-width:1.8"/>
+<text x="400" y="314" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<path d="M190 347L190 389" marker-end="url(#m03-d5-good)" style="fill:none;stroke:var(--good);stroke-width:1.8"/>
+<text x="202" y="372" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<rect x="30" y="392" width="320" height="56" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="190" y="416.5" class="t t-s" text-anchor="middle">Construir una biyección f y</text>
+<text x="190" y="432.5" class="t t-s" text-anchor="middle">comprobar f(ab) = f(a)f(b)</text>
+<path d="M350 420L450 420" marker-end="url(#m03-d5-good)" style="fill:none;stroke:var(--good);stroke-width:1.8"/>
+<rect x="450" y="398" width="230" height="44" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="565" y="424.5" class="t t-b" text-anchor="middle">G ≅ H</text>
+</svg></div><figcaption><b>¿Son isomorfos?</b> Se prueban los invariantes de más barato a más caro. Un solo fallo prueba que no lo son; si todos pasan, hay que <i>construir</i> la biyección (y comprobar <span class="math">f(ab)=f(a)f(b)</span>) o encontrar un invariante nuevo.</figcaption></figure><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Isomorfos? Compara las tablas de Cayley de dos grupos de orden 4 y busca una biyección que las haga coincidir</h3></div><p class="hint">Elige dos grupos y una biyección (a mano o con «Probar las 24»). Las tablas se pintan por el elemento al que va cada resultado; si coinciden en color, la biyección es un isomorfismo. Si no, el laboratorio muestra el primer producto que se rompe.</p><style>
+[id="03-lab-1"] .aa3a-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:640px){[id="03-lab-1"] .aa3a-par{grid-template-columns:minmax(0,1fr)}}
+[id="03-lab-1"] .aa3a-cap{font:700 .82rem var(--f-display);color:var(--muted);margin:0 0 4px}
+[id="03-lab-1"] .aa3a-tb{border-collapse:separate;border-spacing:3px;font-family:var(--f-mono);font-size:.9rem;max-width:100%}
+[id="03-lab-1"] .aa3a-tb th{color:var(--muted);font-weight:700;padding:2px 4px;text-align:center}
+[id="03-lab-1"] .aa3a-tb td{min-width:2.3em;text-align:center;padding:6px 3px;border-radius:6px;border:2px solid transparent;font-weight:600}
+[id="03-lab-1"] .aa3a-tb td.aa3a-x{border-color:var(--warm)}
+[id="03-lab-1"] .aa3a-c0{background:color-mix(in srgb,var(--c-enl) 38%,var(--card))}
+[id="03-lab-1"] .aa3a-c1{background:color-mix(in srgb,var(--c-red) 34%,var(--card))}
+[id="03-lab-1"] .aa3a-c2{background:color-mix(in srgb,var(--c-apl) 34%,var(--card))}
+[id="03-lab-1"] .aa3a-c3{background:color-mix(in srgb,var(--c-tra) 34%,var(--card))}
+[id="03-lab-1"] .aa3a-sel{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+[id="03-lab-1"] .aa3a-sel label{display:flex;align-items:center;gap:6px;font:600 .85rem var(--f-mono);color:var(--ink)}
+[id="03-lab-1"] .aa3a-sel select{width:auto}
+[id="03-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grupo G (la fuente)
+    <select id="aa3a-g"><option value="z4" selected>ℤ/4ℤ con la suma</option><option value="v4">V₄ (grupo de Klein)</option></select></label>
+  <label>Grupo H (el destino)
+    <select id="aa3a-h"><option value="z4">ℤ/4ℤ con la suma</option><option value="v4" selected>V₄ (grupo de Klein)</option></select></label>
+</div>
+<div class="aa3a-sel" id="aa3a-sel" role="group" aria-label="Imagen de cada elemento de G"></div>
+<div class="btns">
+  <button type="button" id="aa3a-all">Probar las 24 biyecciones</button>
+  <button type="button" id="aa3a-iso">Poner un isomorfismo (si hay)</button>
+  <button type="button" id="aa3a-rnd">Una biyección al azar</button>
+</div>
+<div class="aa3a-par">
+  <div><p class="aa3a-cap" id="aa3a-cg">Tabla de G, cada resultado con el color de su imagen f</p><table class="aa3a-tb" id="aa3a-tg" aria-labelledby="aa3a-cg"></table></div>
+  <div><p class="aa3a-cap" id="aa3a-ch">Tabla de H, con filas y columnas en el orden de f</p><table class="aa3a-tb" id="aa3a-th" aria-labelledby="aa3a-ch"></table></div>
+</div>
+<p class="hint">Elige a qué elemento de H manda f cada elemento de G (si repites uno, se intercambian para que f siga siendo biyección). Si f es un isomorfismo, las dos tablas quedan con los mismos colores celda por celda. Un borde rojo marca un producto que f no respeta.</p>
+<div class="readout texto" id="aa3a-out" aria-live="polite"></div></div></section>
+<section><h2>El primer teorema de isomorfismo, con demostración, y los otros dos</h2><div class="prose"><p>Un homomorfismo hace dos cosas: junta los elementos que no distingue (las fibras) y luego pone esas fibras en <span class="math">H</span>. El primer teorema dice que lo segundo es un isomorfismo.</p></div><div class="enunciado enunciado-teorema" id="c03-primer-iso"><p class="enunciado-t"><b>Teorema 3.12</b> <span class="nombre">(primer teorema de isomorfismo)</span></p><p>Sea <span class="math">f\colon G\to H</span> un homomorfismo y <span class="math">N=\ker f</span>. Entonces <span class="math">\bar f\colon G/N\to\operatorname{Im}f</span>, <span class="math">\bar f(aN)=f(a)</span>, está bien definida y es un isomorfismo: <span class="math">G/\ker f\cong\operatorname{Im}f</span>.</p></div><div class="prose"><p>La idea: la fibra de <span class="math">f(a)</span> es la clase lateral <span class="math">aN</span> (<a class="ref" href="#c03-nucleo">Teorema 3.6</a>); mandar la clase a ese valor común es la única forma de factorizar.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-primer-iso">Teorema 3.12</a></summary><p><i>Bien definida:</i> si <span class="math">aN=bN</span> entonces <span class="math">a^{-1}b\in N</span>, o sea <span class="math">f(a)=f(b)</span>. <i>Homomorfismo:</i> <span class="math">\bar f(aN\cdot bN)=\bar f(abN)=f(ab)=f(a)f(b)=\bar f(aN)\bar f(bN)</span>. <i>Inyectiva:</i> si <span class="math">\bar f(aN)=e</span> entonces <span class="math">a\in N</span>, y <span class="math">aN=N</span> es el neutro de <span class="math">G/N</span> (<a class="ref" href="#c03-nucleo">Teorema 3.6</a>, (c)). <i>Sobreyectiva sobre la imagen:</i> <span class="math">f(a)=\bar f(aN)</span>. En suma, <span class="math">f=\iota\circ\bar f\circ\pi</span>, con <span class="math">\pi</span> la proyección y <span class="math">\iota</span> la inclusión de <span class="math">\operatorname{Im}f</span> en <span class="math">H</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 700 450" role="img" aria-label="El primer teorema de isomorfismo como un triángulo. Arriba, f va de G a H. Abajo, G pasa al cociente G sobre el núcleo por la proyección pi, el cociente se identifica con la imagen mediante el isomorfismo f barra, y la imagen se incluye en H. Abajo, el ejemplo de D cuatro en Z dos por Z dos, con las cuatro fibras: e y r al cuadrado van a cero cero; r y r al cubo a uno cero; s y r al cuadrado s a cero uno; r s y r al cubo s a uno uno.">
+<defs><marker id="m03-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m03-d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m03-d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m03-d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">EL PRIMER TEOREMA: TODO HOMOMORFISMO SE FACTORIZA EN TRES PASOS</text>
+<rect x="40" y="58" width="100" height="44" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="90" y="84.5" class="t t-b" text-anchor="middle">G</text>
+<rect x="560" y="58" width="100" height="44" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="610" y="84.5" class="t t-b" text-anchor="middle">H</text>
+<path d="M142 80L556 80" marker-end="url(#m03-d6-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<text x="350" y="66" class="t t-b" text-anchor="middle">f</text>
+<rect x="160" y="168" width="140" height="44" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="230" y="194.5" class="t t-b" text-anchor="middle">G/ker f</text>
+<rect x="380" y="168" width="120" height="44" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="440" y="194.5" class="t t-b" text-anchor="middle">Im f</text>
+<path d="M110 104L205 168" marker-end="url(#m03-d6-warm)" style="fill:none;stroke:var(--warm);stroke-width:2.2"/>
+<text x="116" y="150" class="t t-s" text-anchor="end">π (sobre)</text>
+<path d="M302 190L378 190" marker-end="url(#m03-d6-good)" style="fill:none;stroke:var(--good);stroke-width:2.4"/>
+<text x="340" y="176" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">f̄  (≅)</text>
+<path d="M502 174L590 104" marker-end="url(#m03-d6-muted)" style="fill:none;stroke:var(--muted);stroke-width:2.2"/>
+<text x="580" y="150" class="t t-s" text-anchor="start">ι (inclusión)</text>
+<text x="350" y="236" class="t t-s t-m" text-anchor="middle">f̄(aN) = f(a): la clase aN es la fibra de f(a)</text>
+<rect x="30" y="262" width="640" height="168" rx="12" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="350" y="286" class="t t-s t-b" text-anchor="middle">Ejemplo: D₄ → ℤ/2ℤ × ℤ/2ℤ,   rⁱsʲ ↦ (i mód 2, j mód 2),   núcleo = {e, r²}</text>
+<rect x="45" y="306" width="140" height="56" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="115" y="328" class="t t-s t-mono" text-anchor="middle">{e, r²}</text>
+<text x="115" y="348" class="t t-s t-mono t-b" text-anchor="middle">↦ (0, 0)</text>
+<rect x="201" y="306" width="140" height="56" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="271" y="328" class="t t-s t-mono" text-anchor="middle">{r, r³}</text>
+<text x="271" y="348" class="t t-s t-mono t-b" text-anchor="middle">↦ (1, 0)</text>
+<rect x="357" y="306" width="140" height="56" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="427" y="328" class="t t-s t-mono" text-anchor="middle">{s, r²s}</text>
+<text x="427" y="348" class="t t-s t-mono t-b" text-anchor="middle">↦ (0, 1)</text>
+<rect x="513" y="306" width="140" height="56" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="583" y="328" class="t t-s t-mono" text-anchor="middle">{rs, r³s}</text>
+<text x="583" y="348" class="t t-s t-mono t-b" text-anchor="middle">↦ (1, 1)</text>
+<text x="350" y="392" class="t t-s" text-anchor="middle">D₄/⟨r²⟩ tiene 8/2 = 4 elementos, uno por fibra,</text>
+<text x="350" y="412" class="t t-s" text-anchor="middle">y es isomorfo a ℤ/2ℤ × ℤ/2ℤ ≅ V₄</text>
+</svg></div><figcaption><b>El primer teorema como un triángulo.</b> Cualquier <span class="math">f</span> se factoriza en tres pasos: proyectar al cociente (<span class="math">\pi</span>, sobre), identificar las fibras con la imagen (<span class="math">\bar f</span>, isomorfismo) y meter la imagen en <span class="math">H</span> (<span class="math">\iota</span>, inclusión). Abajo, el caso <span class="math">D_4\to V_4</span> del ejemplo.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c03-ej-primer"><p class="enunciado-t"><b>Ejemplo 3.13</b> <span class="nombre">(tres cocientes ya conocidos)</span></p><p>(1) <span class="math">\det\colon GL_2(\mathbb R)\to\mathbb R^\times</span> es sobre (<span class="math">\operatorname{diag}(t,1)</span> tiene determinante <span class="math">t</span>) y su núcleo es <span class="math">SL_2(\mathbb R)</span>: <span class="math">GL_2(\mathbb R)/SL_2(\mathbb R)\cong\mathbb R^\times</span>. (2) <span class="math">z\mapsto|z|</span> de <span class="math">\mathbb C^\times</span> en <span class="math">\mathbb R_{&gt;0}</span> tiene por núcleo la circunferencia unitaria. (3) Todo elemento de <span class="math">D_4</span> se escribe de forma única <span class="math">r^is^j</span> con <span class="math">0\le i&lt;4</span>, <span class="math">j\in\{0,1\}</span>, y como <span class="math">sr^k=r^{-k}s</span>, el producto es <span class="math">r^is^j\cdot r^ks^l=r^{\,i+(-1)^jk}s^{\,j+l}</span>. Por eso <span class="math">h(r^is^j)=(i\bmod2,\ j\bmod2)\in\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z</span> es un homomorfismo (el signo de <span class="math">k</span> no importa mod <span class="math">2</span>), sobre, con núcleo <span class="math">\{e,r^2\}</span>. Resultado: <span class="math">D_4/\langle r^2\rangle\cong\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z\cong V_4</span>.</p></div><div class="prose"><p>Una consecuencia directa: <span class="math">|\operatorname{Im}f|</span> divide a <span class="math">|G|</span> (es <span class="math">|G|/|\ker f|</span>) y a <span class="math">|H|</span> (Lagrange en <span class="math">H</span>). Así, un homomorfismo <span class="math">\mathbb Z/12\mathbb Z\to\mathbb Z/5\mathbb Z</span> tiene imagen de orden que divide a <span class="math">\operatorname{mcd}(12,5)=1</span>: es trivial.</p><p>Los otros dos teoremas son el mismo argumento aplicado a dos funciones elegidas con astucia.</p></div><div class="enunciado enunciado-teorema" id="c03-segundo-tercero"><p class="enunciado-t"><b>Teorema 3.14</b> <span class="nombre">(segundo y tercer teoremas de isomorfismo)</span></p><p>(a) Si <span class="math">H\le G</span> y <span class="math">N\trianglelefteq G</span>, entonces <span class="math">HN=\{hn\}</span> es un subgrupo de <span class="math">G</span>, <span class="math">H\cap N\trianglelefteq H</span> y <span class="math">HN/N\cong H/(H\cap N)</span>.</p><p>(b) Si <span class="math">M\subseteq N</span> son subgrupos normales de <span class="math">G</span>, entonces <span class="math">N/M\trianglelefteq G/M</span> y <span class="math">(G/M)/(N/M)\cong G/N</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-segundo-tercero">Teorema 3.14</a></summary><p>(a) <span class="math">HN</span> es cerrado: <span class="math">(h_1n_1)(h_2n_2)=h_1h_2\,(h_2^{-1}n_1h_2)\,n_2\in HN</span> por la normalidad de <span class="math">N</span>; y <span class="math">(hn)^{-1}=h^{-1}(hn^{-1}h^{-1})\in HN</span>. Además <span class="math">N\trianglelefteq HN</span>. La función <span class="math">H\to HN/N</span>, <span class="math">x\mapsto xN</span>, es la restricción de la proyección: es homomorfismo, es sobre porque <span class="math">(hn)N=hN</span>, y su núcleo es <span class="math">H\cap N</span>. El primer teorema da todo.</p><p>(b) <span class="math">\psi\colon G/M\to G/N</span>, <span class="math">gM\mapsto gN</span>, está bien definida porque <span class="math">M\subseteq N</span>; es homomorfismo y sobre. Su núcleo es <span class="math">\{gM:g\in N\}=N/M</span>. El primer teorema da las dos afirmaciones.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c03-ej-segundo"><p class="enunciado-t"><b>Ejemplo 3.15</b> <span class="nombre">(los teoremas en Z)</span></p><p>Con <span class="math">G=\mathbb Z</span>, <span class="math">H=4\mathbb Z</span>, <span class="math">N=6\mathbb Z</span>: <span class="math">HN=2\mathbb Z</span> y <span class="math">H\cap N=12\mathbb Z</span>, y el segundo teorema dice <span class="math">2\mathbb Z/6\mathbb Z\cong4\mathbb Z/12\mathbb Z</span>: dos grupos de orden <span class="math">3</span>. Con <span class="math">M=12\mathbb Z\subseteq N=4\mathbb Z</span>, el tercero da <span class="math">(\mathbb Z/12\mathbb Z)/(4\mathbb Z/12\mathbb Z)\cong\mathbb Z/4\mathbb Z</span>: es el reloj plegado del principio, con núcleo <span class="math">\{0,4,8\}=4\mathbb Z/12\mathbb Z</span>.</p></div><figure class="fig fig-esquema" id="03-diagrama-7"><div class="lienzo"><svg viewBox="0 0 700 400" role="img" aria-label="Los otros dos teoremas de isomorfismo con números en los enteros. A la izquierda, el diamante del segundo teorema: arriba H N igual a dos Z; en medio H igual a cuatro Z y N igual a seis Z; abajo la intersección, doce Z. Los cocientes de dos Z entre seis Z y de cuatro Z entre doce Z son isomorfos, ambos de orden tres. A la derecha, la torre del tercer teorema: Z contiene a cuatro Z, que contiene a doce Z; el cociente de Z entre doce Z módulo cuatro Z entre doce Z es isomorfo a Z entre cuatro Z.">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">SEGUNDO Y TERCER TEOREMAS, CON NÚMEROS EN ℤ</text>
+<text x="170" y="54" class="t t-b" text-anchor="middle">Segundo: el diamante</text>
+<text x="530" y="54" class="t t-b" text-anchor="middle">Tercero: la torre</text>
+<rect x="95" y="81" width="150" height="38" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="170" y="104.5" class="t t-mono t-b" text-anchor="middle">HN = 2ℤ</text>
+<rect x="15" y="181" width="110" height="38" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="70" y="204.5" class="t t-mono t-b" text-anchor="middle">H = 4ℤ</text>
+<rect x="215" y="181" width="110" height="38" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="270" y="204.5" class="t t-mono t-b" text-anchor="middle">N = 6ℤ</text>
+<rect x="90" y="281" width="160" height="38" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="170" y="304.5" class="t t-mono t-b" text-anchor="middle">H∩N = 12ℤ</text>
+<path d="M135 119L90 181" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M205 119L250 181" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<path d="M80 219L140 281" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<path d="M260 219L200 281" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="262" y="142" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">HN/N</text>
+<text x="14" y="256" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">H/(H∩N)</text>
+<text x="170" y="346" class="t t-s t-mono" text-anchor="middle">HN/N ≅ H/(H∩N)</text>
+<text x="170" y="366" class="t t-s t-mono t-m" text-anchor="middle">2ℤ/6ℤ ≅ 4ℤ/12ℤ  (orden 3)</text>
+<rect x="455" y="81" width="130" height="38" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="520" y="104.5" class="t t-mono t-b" text-anchor="middle">G = ℤ</text>
+<rect x="455" y="181" width="130" height="38" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="520" y="204.5" class="t t-mono t-b" text-anchor="middle">N = 4ℤ</text>
+<rect x="455" y="281" width="130" height="38" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="520" y="304.5" class="t t-mono t-b" text-anchor="middle">M = 12ℤ</text>
+<path d="M520 119L520 181" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M520 219L520 281" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M600 100 Q620 150 600 200" style="fill:none;stroke:var(--warm);stroke-width:2"/>
+<text x="612" y="154" class="t t-s t-mono" text-anchor="start">G/N = ℤ/4ℤ</text>
+<path d="M600 200 Q620 250 600 300" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<text x="612" y="254" class="t t-s t-mono" text-anchor="start">N/M (orden 3)</text>
+<path d="M440 100 Q410 200 440 300" style="fill:none;stroke:var(--good);stroke-width:2"/>
+<text x="404" y="200" class="t t-s t-mono" text-anchor="end">G/M</text>
+<text x="404" y="216" class="t t-s t-mono" text-anchor="end">= ℤ/12ℤ</text>
+<text x="520" y="346" class="t t-s t-mono" text-anchor="middle">(G/M) / (N/M) ≅ G/N</text>
+<text x="520" y="366" class="t t-s t-mono t-m" text-anchor="middle">ℤ/12ℤ módulo {0, 4, 8} ≅ ℤ/4ℤ</text>
+</svg></div><figcaption><b>Los otros dos teoremas.</b> A la izquierda, el «diamante» del segundo: el cociente por <span class="math">N</span> visto desde <span class="math">HN</span> es lo mismo que <span class="math">H</span> visto módulo la parte que comparte con <span class="math">N</span>. A la derecha, el tercero: dividir en dos tiempos (<span class="math">M</span> y luego <span class="math">N/M</span>) es dividir una vez por <span class="math">N</span>. Números del ejemplo en <span class="math">\mathbb Z</span>.</figcaption></figure><div class="lab" id="03-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El determinante como homomorfismo: agrupa las matrices invertibles <span class="math">2\times2</span> por su determinante</h3></div><p class="hint">Elige dos matrices <span class="math">A</span> y <span class="math">B</span>. Se dibuja el paralelogramo que cada una hace con el cuadrado unidad, y el producto <span class="math">AB</span> en la recta de <span class="math">\mathbb R^\times</span>. El botón «Otra de la misma fibra» multiplica <span class="math">A</span> por una matriz de <span class="math">SL_2</span>: cambia la matriz, no el determinante.</p><style>
+[id="03-lab-4"] .aa3d-fila{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:4px 0}
+[id="03-lab-4"] .aa3d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="03-lab-4"] .aa3d-ed{display:inline-grid;grid-template-columns:repeat(2,auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;vertical-align:middle}
+[id="03-lab-4"] .aa3d-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="03-lab-4"] .aa3d-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:640px){[id="03-lab-4"] .aa3d-par{grid-template-columns:minmax(0,1fr)}}
+[id="03-lab-4"] .aa3d-par canvas,[id="03-lab-4"] canvas{min-width:0;max-width:100%}
+[id="03-lab-4"] .aa3d-cap{font:700 .82rem var(--f-display);color:var(--muted);margin:0 0 4px}
+[id="03-lab-4"] .readout .big{display:block}
+</style>
+<div class="aa3d-fila">
+  <b>A =</b><span class="aa3d-ed" id="aa3d-ea" role="group" aria-label="Entradas de la matriz A"></span>
+  <b>B =</b><span class="aa3d-ed" id="aa3d-eb" role="group" aria-label="Entradas de la matriz B"></span>
+</div>
+<div class="btns">
+  <button type="button" id="aa3d-fib">Otra de la misma fibra que A</button>
+  <button type="button" id="aa3d-sw">Intercambiar A y B</button>
+  <button type="button" id="aa3d-rnd">Dos matrices al azar</button>
+</div>
+<div class="aa3d-par">
+  <div><p class="aa3d-cap">Lo que A, B y AB hacen al cuadrado unidad (su área con signo es el determinante)</p>
+    <canvas id="aa3d-cv" role="img" aria-label="Paralelogramos que son la imagen del cuadrado unidad bajo A, B y AB."></canvas></div>
+  <div><p class="aa3d-cap">Los determinantes en ℝˣ (el 0 no está): det(AB) = det A · det B</p>
+    <canvas id="aa3d-ln" role="img" aria-label="Recta real con los determinantes de A, B y AB marcados."></canvas></div>
+</div>
+<p class="aa3d-cap" id="aa3d-cf">La fibra de det A: matrices distintas con el mismo determinante (misma área)</p>
+<canvas id="aa3d-fb" role="img" aria-labelledby="aa3d-cf"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>A</span><span><i style="background:var(--c-apl)"></i>B</span><span><i style="background:var(--good)"></i>AB</span></div>
+<p class="hint">Cambia las entradas (enteros). Las matrices de la tercera figura son A·S con S en SL₂: ninguna es igual a A, pero todas tienen su determinante. El botón «Otra de la misma fibra» se desactiva si det A = 0. El cociente GL₂/SL₂ pone cada fibra en correspondencia con un número real no nulo.</p>
+<div class="readout texto" id="aa3d-out" aria-live="polite"></div></div></section>
+<section><h2>Conjugación y automorfismos internos</h2><div class="prose"><p>Hay isomorfismos de un grupo en sí mismo. Con ellos el grupo «se mira en el espejo» sin cambiar.</p></div><div class="enunciado enunciado-definicion" id="c03-conjugacion"><p class="enunciado-t"><b>Definición 3.16</b> <span class="nombre">(automorfismos y conjugación)</span></p><p>Un <b>automorfismo</b> (<i>automorphism</i>) de <span class="math">G</span> es un isomorfismo <span class="math">G\to G</span>; forman un grupo <span class="math">\operatorname{Aut}(G)</span> con la composición. Para <span class="math">g\in G</span>, la <b>conjugación</b> por <span class="math">g</span> es <span class="math">c_g(x)=gxg^{-1}</span>, y <span class="math">\operatorname{Inn}(G)=\{c_g:g\in G\}</span> es el conjunto de los <b>automorfismos internos</b> (<i>inner automorphisms</i>).</p></div><div class="enunciado enunciado-proposicion" id="c03-conj-aut"><p class="enunciado-t"><b>Proposición 3.17</b> <span class="nombre">(la conjugación es un automorfismo)</span></p><p>(a) <span class="math">c_g\in\operatorname{Aut}(G)</span>, y <span class="math">g\mapsto c_g</span> es un homomorfismo <span class="math">G\to\operatorname{Aut}(G)</span> con núcleo el centro <span class="math">Z(G)</span>.</p><p>(b) Por tanto <span class="math">\operatorname{Inn}(G)\cong G/Z(G)</span>, y <span class="math">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span>.</p><p>(c) <span class="math">N\le G</span> es normal si y solo si <span class="math">c_g(N)=N</span> para todo <span class="math">g</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-conj-aut">Proposición 3.17</a></summary><p>(a) <span class="math">c_g(xy)=gxyg^{-1}=(gxg^{-1})(gyg^{-1})</span>; <span class="math">c_g\circ c_h=c_{gh}</span> y <span class="math">c_e=\mathrm{id}</span>, así que <span class="math">c_g</span> es biyectiva con inverso <span class="math">c_{g^{-1}}</span> y <span class="math">g\mapsto c_g</span> es homomorfismo. Su núcleo: <span class="math">c_g=\mathrm{id}\iff gxg^{-1}=x</span> para todo <span class="math">x\iff g\in Z(G)</span>.</p><p>(b) El primer teorema da <span class="math">G/Z(G)\cong\operatorname{Inn}(G)</span>. Si <span class="math">\alpha\in\operatorname{Aut}(G)</span>, <span class="math">\alpha c_g\alpha^{-1}(x)=\alpha(g\,\alpha^{-1}(x)\,g^{-1})=\alpha(g)\,x\,\alpha(g)^{-1}</span>, o sea <span class="math">\alpha c_g\alpha^{-1}=c_{\alpha(g)}\in\operatorname{Inn}(G)</span>.</p><p>(c) <span class="math">c_g(N)=N</span> para todo <span class="math">g</span> es exactamente <span class="math">gNg^{-1}=N</span>, la definición de normal (<a class="ref" href="02-lagrange-y-cocientes.html#c02-normal">Definición 2.9</a>) y su variante con <span class="math">\subseteq</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c03-ej-conj"><p class="enunciado-t"><b>Ejemplo 3.18</b> <span class="nombre">(conjugar en D₄)</span></p><p>En <span class="math">D_4</span> (con <span class="math">sr=r^{-1}s</span>), <span class="math">c_r(s)=rsr^{-1}=r\,(sr^{-1})=r\,(rs)=r^2s</span>, y <span class="math">c_r(rs)=r^3s</span>; <span class="math">c_r</span> fija <span class="math">e,r,r^2,r^3</span>. Con <span class="math">c_s(r)=srs^{-1}=r^{-1}</span>: <span class="math">c_s</span> intercambia <span class="math">r</span> y <span class="math">r^3</span>. Las órbitas de las conjugaciones, sus <b>clases de conjugación</b> (<i>conjugacy classes</i>), son <span class="math">\{e\},\ \{r^2\},\ \{r,r^3\},\ \{s,r^2s\},\ \{rs,r^3s\}</span>, con <span class="math">8=1+1+2+2+2</span> (la ecuación de clases del <a href="05-acciones-de-grupos.html">capítulo 5</a>). Los elementos que <span class="math">c_g</span> fija son los que conmutan con <span class="math">g</span> y forman el <b>centralizador</b> (<i>centralizer</i>) <span class="math">C_G(g)</span> (por ejemplo, <span class="math">C_{D_4}(r)=\langle r\rangle</span>). Los que <b>todas</b> las conjugaciones fijan son el centro <span class="math">Z(D_4)=\{e,r^2\}</span>, y <span class="math">\operatorname{Inn}(D_4)\cong D_4/\{e,r^2\}\cong V_4</span> por <a class="ref" href="#c03-ej-primer">Ejemplo 3.13</a>. También <span class="math">\operatorname{Aut}(V_4)</span> tiene seis elementos: cualquier permutación de <span class="math">a,b,c</span> (que fija <span class="math">e</span>) respeta la tabla, y <span class="math">\operatorname{Aut}(V_4)\cong S_3</span>.</p></div><figure class="fig fig-mapa" id="03-diagrama-8"><div class="lienzo"><svg viewBox="0 0 700 312" role="img" aria-label="Conjugación en D cuatro. Los ocho elementos agrupados por clase de conjugación: e; r al cuadrado; r y r al cubo; s y r al cuadrado s; r s y r al cubo s. Flechas arriba: la conjugación por r intercambia s con r al cuadrado s, y r s con r al cubo s. Flechas punteadas abajo: la conjugación por s intercambia r con r al cubo, y r s con r al cubo s. Los elementos e y r al cuadrado, el centro, quedan fijos por todas.">
+<defs><marker id="m03-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m03-d8-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">LAS CLASES DE CONJUGACIÓN DE D₄ Y DOS CONJUGACIONES</text>
+<g transform="translate(0,-34)">
+<rect x="22" y="108" width="80" height="64" rx="10" style="fill:none;stroke:var(--good);stroke-width:1.3;stroke-dasharray:5 4"/>
+<rect x="104" y="108" width="80" height="64" rx="10" style="fill:none;stroke:var(--good);stroke-width:1.3;stroke-dasharray:5 4"/>
+<rect x="206" y="108" width="126" height="64" rx="10" style="fill:none;stroke:var(--c-red);stroke-width:1.3;stroke-dasharray:5 4"/>
+<rect x="370" y="108" width="126" height="64" rx="10" style="fill:none;stroke:var(--c-apl);stroke-width:1.3;stroke-dasharray:5 4"/>
+<rect x="534" y="108" width="126" height="64" rx="10" style="fill:none;stroke:var(--c-tra);stroke-width:1.3;stroke-dasharray:5 4"/>
+<rect x="30" y="120" width="56" height="40" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="58" y="145" class="t t-mono t-b" text-anchor="middle">e</text>
+<rect x="112" y="120" width="56" height="40" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="140" y="145" class="t t-mono t-b" text-anchor="middle">r²</text>
+<rect x="214" y="120" width="56" height="40" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="242" y="145" class="t t-mono t-b" text-anchor="middle">r</text>
+<rect x="276" y="120" width="56" height="40" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="304" y="145" class="t t-mono t-b" text-anchor="middle">r³</text>
+<rect x="378" y="120" width="56" height="40" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="406" y="145" class="t t-mono t-b" text-anchor="middle">s</text>
+<rect x="440" y="120" width="56" height="40" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="468" y="145" class="t t-mono t-b" text-anchor="middle">r²s</text>
+<rect x="542" y="120" width="56" height="40" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="570" y="145" class="t t-mono t-b" text-anchor="middle">rs</text>
+<rect x="604" y="120" width="56" height="40" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="632" y="145" class="t t-mono t-b" text-anchor="middle">r³s</text>
+<text x="91" y="214" class="t t-s t-m" text-anchor="middle">centro Z(D₄): fijos por todas</text>
+<text x="269" y="214" class="t t-s t-m" text-anchor="middle">clase de r</text>
+<text x="433" y="214" class="t t-s t-m" text-anchor="middle">clase de s</text>
+<text x="597" y="214" class="t t-s t-m" text-anchor="middle">clase de rs</text>
+<path d="M406 118Q437 56 468 118" marker-end="url(#m03-d8-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M468 118Q437 56 406 118" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M570 118Q601 56 632 118" marker-end="url(#m03-d8-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M632 118Q601 56 570 118" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M242 162Q273 224 304 162" marker-end="url(#m03-d8-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:6 4"/>
+<path d="M304 162Q273 224 242 162" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:6 4"/>
+<path d="M570 162Q601 224 632 162" marker-end="url(#m03-d8-apl)" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:6 4"/>
+<path d="M632 162Q601 224 570 162" style="fill:none;stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:6 4"/>
+<path d="M60 262L110 262" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<text x="120" y="266" class="t t-s" text-anchor="start">c_r: x ↦ r x r⁻¹  (s ↔ r²s, rs ↔ r³s; e, r, r², r³ fijos)</text>
+<path d="M60 290L110 290" style="fill:none;stroke:var(--c-apl);stroke-width:2.4;stroke-dasharray:6 4"/>
+<text x="120" y="294" class="t t-s" text-anchor="start">c_s: x ↦ s x s⁻¹  (r ↔ r³, rs ↔ r³s; e, r², s, r²s fijos)</text>
+</g>
+</svg></div><figcaption><b>Conjugar en <span class="math">D_4</span>.</b> Los ocho elementos, agrupados por clase de conjugación; las flechas de arriba son <span class="math">c_r</span> (intercambia <span class="math">s\leftrightarrow r^2s</span> y <span class="math">rs\leftrightarrow r^3s</span>); las punteadas de abajo, <span class="math">c_s</span> (intercambia <span class="math">r\leftrightarrow r^3</span> y <span class="math">rs\leftrightarrow r^3s</span>). Los elementos del centro quedan fijos por todas.</figcaption></figure><div class="lab" id="03-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Conjugar: elige <span class="math">g</span> y mira cómo <span class="math">x\mapsto gxg^{-1}</span> permuta los elementos de las simetrías del cuadrado</h3></div><p class="hint">Los ocho elementos de <span class="math">D_4</span> en un círculo; las flechas muestran adónde manda <span class="math">x</span> la conjugación por <span class="math">g</span>. Los elementos fijos son el centralizador de <span class="math">g</span>; los del centro quedan fijos para cualquier <span class="math">g</span>.</p><style>
+[id="03-lab-5"] .aa3e-par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;align-items:start}
+@media (max-width:640px){[id="03-lab-5"] .aa3e-par{grid-template-columns:minmax(0,1fr)}}
+[id="03-lab-5"] canvas{min-width:0;max-width:100%}
+[id="03-lab-5"] .aa3e-cap{font:700 .82rem var(--f-display);color:var(--muted);margin:0 0 4px}
+[id="03-lab-5"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Elemento g con que se conjuga
+    <select id="aa3e-g"></select></label>
+</div>
+<div class="aa3e-par">
+  <div><p class="aa3e-cap">El cuadrado movido por g</p>
+    <canvas id="aa3e-sq" role="img" aria-label="El cuadrado con sus cuatro vértices numerados después de aplicar g."></canvas></div>
+  <div><p class="aa3e-cap">La conjugación x ↦ g x g⁻¹ sobre los ocho elementos</p>
+    <canvas id="aa3e-cv" role="img" aria-label="Los ocho elementos de D cuatro en círculo con flechas de cada elemento a su conjugado por g. Los elementos fijos están rodeados de verde."></canvas></div>
+</div>
+<div class="legend"><span><i style="background:var(--good)"></i>centro (fijo para todo g)</span><span><i style="background:var(--c-red)"></i>{r, r³}</span><span><i style="background:var(--c-apl)"></i>{s, r²s}</span><span><i style="background:var(--c-tra)"></i>{rs, r³s}</span><span><i style="background:var(--accent)"></i>g</span></div>
+<p class="hint">Elige g en la lista o toca un elemento del círculo. Un elemento sin flecha (rodeado en verde) queda fijo: conmuta con g. Los del centro quedan fijos para cualquier g.</p>
+<div class="readout texto" id="aa3e-out" aria-live="polite"></div></div></section>
+<section><h2>Clasificar los grupos cíclicos: todos son Z o Z/nZ</h2><div class="prose"><p>Con el primer teorema se cierra lo que dejamos pendiente en el <a href="01-grupos.html">capítulo 1</a>: hay solo un grupo cíclico de cada tamaño.</p></div><div class="enunciado enunciado-teorema" id="c03-ciclicos"><p class="enunciado-t"><b>Teorema 3.19</b> <span class="nombre">(clasificación de los grupos cíclicos)</span></p><p>Sea <span class="math">G=\langle g\rangle</span> cíclico. Si <span class="math">g</span> tiene orden infinito, <span class="math">G\cong\mathbb Z</span>. Si <span class="math">g</span> tiene orden <span class="math">n</span>, <span class="math">G\cong\mathbb Z/n\mathbb Z</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-ciclicos">Teorema 3.19</a></summary><p>La función <span class="math">f\colon\mathbb Z\to G</span>, <span class="math">f(k)=g^k</span>, es un homomorfismo (<span class="math">g^{k+l}=g^kg^l</span>) y sobre, pues <span class="math">G=\langle g\rangle</span>. Su núcleo es un subgrupo de <span class="math">\mathbb Z</span>, de la forma <span class="math">m\mathbb Z</span> con <span class="math">m\ge0</span> (<a class="ref" href="01-grupos.html#c01-subgrupos-ciclico">Teorema 1.16</a>). Si <span class="math">m=0</span>, <span class="math">f</span> es inyectiva y <span class="math">G\cong\mathbb Z</span>. Si <span class="math">m&gt;0</span>, el primer teorema da <span class="math">G\cong\mathbb Z/m\mathbb Z</span>, y <span class="math">m</span> es el menor <span class="math">k&gt;0</span> con <span class="math">g^k=e</span>, es decir, <span class="math">m=\operatorname{ord}(g)=n</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos cíclicos del mismo orden son isomorfos; en particular todo grupo de orden primo <span class="math">p</span> (<a class="ref" href="02-lagrange-y-cocientes.html#c02-orden-primo">Corolario 2.6</a>) es <span class="math">\mathbb Z/p\mathbb Z</span>. Y los cíclicos se pueden <i>multiplicar</i> igual que los números:</p></div><div class="enunciado enunciado-proposicion" id="c03-aut-ciclico"><p class="enunciado-t"><b>Proposición 3.20</b> <span class="nombre">(automorfismos de Z/n y producto de cíclicos)</span></p><p>(a) <span class="math">\operatorname{Aut}(\mathbb Z/n\mathbb Z)\cong(\mathbb Z/n\mathbb Z)^\times</span>, con <span class="math">\varphi(n)</span> elementos.</p><p>(b) Si <span class="math">\operatorname{mcd}(m,n)=1</span>, entonces <span class="math">\mathbb Z/mn\mathbb Z\cong\mathbb Z/m\mathbb Z\times\mathbb Z/n\mathbb Z</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-aut-ciclico">Proposición 3.20</a></summary><p>(a) Un homomorfismo <span class="math">f</span> de <span class="math">\mathbb Z/n\mathbb Z</span> en sí mismo es <span class="math">f(x)=ux</span> con <span class="math">u=f(1)</span>. Es biyectivo si y solo si <span class="math">u</span> genera <span class="math">\mathbb Z/n\mathbb Z</span>, es decir, <span class="math">\operatorname{mcd}(u,n)=1</span> (el orden de <span class="math">u</span> es <span class="math">n/\operatorname{mcd}(u,n)</span>), o sea <span class="math">u\in(\mathbb Z/n\mathbb Z)^\times</span>. Además <span class="math">f_u\circ f_v=f_{uv}</span>, y <span class="math">u\mapsto f_u</span> es un isomorfismo.</p><p>(b) <span class="math">x\mapsto(x\bmod m,\ x\bmod n)</span> es homomorfismo; si <span class="math">x</span> va a <span class="math">(0,0)</span>, <span class="math">m\mid x</span> y <span class="math">n\mid x</span>, y como <span class="math">\operatorname{mcd}=1</span>, <span class="math">mn\mid x</span>: es inyectivo, y ambos lados tienen <span class="math">mn</span> elementos.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La parte (b) es el teorema chino del resto de <a href="https://aaramirez.github.io/matematicas-discretas/13-congruencias.html" target="_blank" rel="noopener">Matemáticas discretas</a> dicho como isomorfismo, y explica que <span class="math">\mathbb Z/4\mathbb Z\not\cong\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z</span>: <span class="math">\operatorname{mcd}(2,2)=2</span>. Con (a): <span class="math">\operatorname{Aut}(\mathbb Z/12\mathbb Z)\cong\{1,5,7,11\}</span> con el producto mod <span class="math">12</span>, un grupo en el que cada elemento cumple <span class="math">u^2=1</span>: es <span class="math">V_4</span>.</p></div><figure class="fig fig-esquema" id="03-diagrama-9"><div class="lienzo"><svg viewBox="0 0 700 380" role="img" aria-label="Los grupos cíclicos son cocientes de Z. A la izquierda, el homomorfismo que manda k a g a la k lleva Z sobre el grupo generado por g; si g tiene orden infinito el núcleo es cero y el grupo es Z; si tiene orden n el núcleo es n Z y el grupo es Z módulo n Z. A la derecha, los cuatro automorfismos de Z módulo doce, multiplicar por uno, cinco, siete u once, como permutaciones de los generadores uno, cinco, siete y once: forman el grupo de Klein.">
+<defs><marker id="m03-d9-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b k-red" text-anchor="start">TODO GRUPO CÍCLICO ES UN COCIENTE DE ℤ</text>
+<rect x="120" y="64" width="120" height="40" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="180" y="88.5" class="t t-b" text-anchor="middle">ℤ</text>
+<text x="180" y="134" class="t t-s t-mono" text-anchor="middle">k ↦ gᵏ  (sobre ⟨g⟩)</text>
+<path d="M130 108L90 178" marker-end="url(#m03-d9-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M230 108L270 178" marker-end="url(#m03-d9-accent)" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<rect x="10" y="182" width="160" height="84" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="90" y="209.5" class="t t-s t-mono" text-anchor="middle">ord g = ∞</text>
+<text x="90" y="228.5" class="t t-s t-mono" text-anchor="middle">núcleo {0}</text>
+<text x="90" y="247.5" class="t t-s t-mono" text-anchor="middle">⟨g⟩ ≅ ℤ</text>
+<rect x="190" y="182" width="160" height="84" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="270" y="209.5" class="t t-s t-mono" text-anchor="middle">ord g = n</text>
+<text x="270" y="228.5" class="t t-s t-mono" text-anchor="middle">núcleo nℤ</text>
+<text x="270" y="247.5" class="t t-s t-mono" text-anchor="middle">⟨g⟩ ≅ ℤ/nℤ</text>
+<text x="180" y="296" class="t t-s t-m" text-anchor="middle">primer teorema: ℤ/ker ≅ ⟨g⟩</text>
+<text x="180" y="330" class="t t-s t-b" text-anchor="middle">un solo grupo cíclico por tamaño</text>
+<rect x="400" y="52" width="280" height="288" rx="12" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="540" y="76" class="t t-s t-b" text-anchor="middle">Aut(ℤ/12ℤ) ≅ (ℤ/12ℤ)ˣ = {1, 5, 7, 11}</text>
+<text x="540" y="98" class="t t-s t-m" text-anchor="middle">multiplicar por u permuta los generadores</text>
+<rect x="420" y="114" width="240" height="38" rx="8" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="436" y="138" class="t t-s t-mono t-b" text-anchor="start">u = 1</text>
+<text x="650" y="138" class="t t-s t-mono" text-anchor="end">id</text>
+<rect x="420" y="160" width="240" height="38" rx="8" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="436" y="184" class="t t-s t-mono t-b" text-anchor="start">u = 5</text>
+<text x="650" y="184" class="t t-s t-mono" text-anchor="end">(1 5)(7 11)</text>
+<rect x="420" y="206" width="240" height="38" rx="8" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="436" y="230" class="t t-s t-mono t-b" text-anchor="start">u = 7</text>
+<text x="650" y="230" class="t t-s t-mono" text-anchor="end">(1 7)(5 11)</text>
+<rect x="420" y="252" width="240" height="38" rx="8" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="436" y="276" class="t t-s t-mono t-b" text-anchor="start">u = 11</text>
+<text x="650" y="276" class="t t-s t-mono" text-anchor="end">(1 11)(5 7)</text>
+<text x="540" y="316" class="t t-s" text-anchor="middle">u² = 1 en los cuatro: es el grupo de Klein V₄</text>
+</svg></div><figcaption><b>Todo cíclico es un cociente de <span class="math">\mathbb Z</span>.</b> El homomorfismo <span class="math">k\mapsto g^k</span> lleva <span class="math">\mathbb Z</span> sobre <span class="math">\langle g\rangle</span>. Su núcleo <span class="math">m\mathbb Z</span> decide el tipo: <span class="math">m=0</span> da <span class="math">\mathbb Z</span>; <span class="math">m=n&gt;0</span> da <span class="math">\mathbb Z/n\mathbb Z</span>. A la derecha, los automorfismos de <span class="math">\mathbb Z/12\mathbb Z</span> (multiplicar por <span class="math">1,5,7,11</span>) como permutaciones de los generadores.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Cifrado homomórfico</b> (<i>homomorphic encryption</i>)<b>: calcular sin abrir.</b> El RSA «de libro» respeta productos: con <span class="math">c=m^e\bmod N</span>, <span class="math">c_1c_2\equiv(m_1m_2)^e</span>, así que multiplicar dos cifrados cifra el producto (por eso mismo es maleable, <i>malleable</i>: se puede alterar un cifrado sin conocer la clave, y no se usa tal cual). El esquema de Paillier (1999) respeta sumas: el producto de dos cifrados descifra a la suma de los mensajes. Desde el esquema de Craig Gentry (2009) hay cifrado <i>totalmente</i> homomórfico (<i>fully homomorphic encryption</i>), que admite sumas y productos; bibliotecas abiertas como OpenFHE y Microsoft SEAL (<i>Simple Encrypted Arithmetic Library</i>) lo implementan, y se estudia para votar o para analizar datos médicos sin descifrarlos. Todo parte de la misma idea de este capítulo: una función que respeta la operación. Los detalles de RSA están en <a href="https://aaramirez.github.io/criptografia/07-rsa.html" target="_blank" rel="noopener">Criptografía</a>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c03-ejr-1"><p class="enunciado-t"><b>Ejercicio 3.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sea <span class="math">f\colon\mathbb Z\to\mathbb Z</span>, <span class="math">f(x)=3x</span>. Comprueba que es un homomorfismo, halla <span class="math">\ker f</span> e <span class="math">\operatorname{Im}f</span>, y di si <span class="math">\mathbb Z\cong3\mathbb Z</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para el último, ¿es <span class="math">f</span> sobre <span class="math">3\mathbb Z</span>?</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f(x+y)=3x+3y</span>. El núcleo es <span class="math">\{0\}</span> y la imagen es <span class="math">3\mathbb Z</span>. Entonces <span class="math">f\colon\mathbb Z\to3\mathbb Z</span> es biyectivo y un homomorfismo: <span class="math">\mathbb Z\cong3\mathbb Z</span>, aunque <span class="math">3\mathbb Z\subsetneq\mathbb Z</span>.</p></details><div class="ejercicio" id="c03-ejr-2"><p class="enunciado-t"><b>Ejercicio 3.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántos homomorfismos hay de <span class="math">\mathbb Z/6\mathbb Z</span> en <span class="math">\mathbb Z/9\mathbb Z</span>? Da el núcleo de cada uno.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">f</span> queda determinado por <span class="math">f(1)=k</span>, que debe cumplir <span class="math">6k=0</span> en <span class="math">\mathbb Z/9\mathbb Z</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">6k\equiv0\pmod9</span> equivale a <span class="math">3\mid2k</span>, o sea <span class="math">3\mid k</span>: <span class="math">k\in\{0,3,6\}</span>, tres homomorfismos. Con <span class="math">k=0</span> el núcleo es todo; con <span class="math">k=3</span> o <span class="math">6</span> (de orden <span class="math">3</span> en <span class="math">\mathbb Z/9\mathbb Z</span>) el núcleo es <span class="math">\{0,3\}</span>.</p></details><div class="ejercicio" id="c03-ejr-3"><p class="enunciado-t"><b>Ejercicio 3.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\mathbb Z/8\mathbb Z</span>, <span class="math">\mathbb Z/2\mathbb Z\times\mathbb Z/4\mathbb Z</span> y <span class="math">(\mathbb Z/2\mathbb Z)^3</span> son tres grupos de orden <span class="math">8</span> no isomorfos entre sí.</p></div><details class="pista"><summary>Pista</summary><p>Cuenta cuántos elementos de cada orden hay, o mira el mayor orden que aparece.</p></details><details class="solucion"><summary>Solución</summary><p>En <span class="math">\mathbb Z/8\mathbb Z</span> hay elementos de orden <span class="math">8</span> (el <span class="math">1</span>). En <span class="math">\mathbb Z/2\mathbb Z\times\mathbb Z/4\mathbb Z</span> el orden de <span class="math">(a,b)</span> es <span class="math">\operatorname{mcm}</span> de los órdenes, a lo más <span class="math">4</span>, y llega a <span class="math">4</span>. En <span class="math">(\mathbb Z/2\mathbb Z)^3</span> todo elemento cumple <span class="math">2x=0</span>. Los mayores órdenes (<span class="math">8</span>, <span class="math">4</span>, <span class="math">2</span>) son distintos: por <a class="ref" href="#c03-invariantes">Proposición 3.10</a> no son isomorfos.</p></details><div class="ejercicio" id="c03-ejr-4"><p class="enunciado-t"><b>Ejercicio 3.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">z\mapsto|z|</span> es un homomorfismo <span class="math">\mathbb C^\times\to\mathbb R_{&gt;0}</span> y usa el primer teorema para identificar <span class="math">\mathbb C^\times/S^1</span>, con <span class="math">S^1</span> la circunferencia unitaria.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">|zw|=|z||w|</span>. ¿Es sobre? ¿Cuál es el núcleo?</p></details><details class="solucion"><summary>Solución</summary><p>Es homomorfismo por <span class="math">|zw|=|z||w|</span>; es sobre (<span class="math">|r|=r</span> para <span class="math">r&gt;0</span>) y su núcleo es <span class="math">\{z:|z|=1\}=S^1</span>. Por <a class="ref" href="#c03-primer-iso">Teorema 3.12</a>, <span class="math">\mathbb C^\times/S^1\cong\mathbb R_{&gt;0}</span>.</p></details><div class="ejercicio" id="c03-ejr-5"><p class="enunciado-t"><b>Ejercicio 3.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que todo homomorfismo <span class="math">f\colon G\to H</span> con <span class="math">|G|=15</span> y <span class="math">|H|=8</span> es trivial. ¿Y si <span class="math">|H|=5</span>? Da un ejemplo no trivial.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">|\operatorname{Im}f|</span> divide a <span class="math">|G|</span> y a <span class="math">|H|</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">|H|=8</span>, <span class="math">|\operatorname{Im}f|</span> divide a <span class="math">\operatorname{mcd}(15,8)=1</span>, y <span class="math">f</span> es trivial. Con <span class="math">|H|=5</span>, <span class="math">\operatorname{mcd}=5</span>: <span class="math">\mathbb Z/15\mathbb Z\to\mathbb Z/5\mathbb Z</span>, <span class="math">x\mapsto x\bmod5</span> es sobre y no trivial.</p></details><div class="ejercicio" id="c03-ejr-6"><p class="enunciado-t"><b>Ejercicio 3.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\operatorname{Aut}(\mathbb Z/7\mathbb Z)</span> y demuestra que es cíclico, con la tabla de potencias de <span class="math">3</span> módulo <span class="math">7</span> de Matemáticas discretas (<span class="math">3,2,6,4,5,1</span>).</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#c03-aut-ciclico">Proposición 3.20</a> y busca un elemento de orden <span class="math">6</span> en <span class="math">(\mathbb Z/7\mathbb Z)^\times</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Aut}(\mathbb Z/7\mathbb Z)\cong(\mathbb Z/7\mathbb Z)^\times=\{1,\dots,6\}</span> con el producto, de orden <span class="math">6</span>. Las potencias de <span class="math">3</span> recorren <span class="math">3,2,6,4,5,1</span>: <span class="math">3</span> tiene orden <span class="math">6</span> y genera, así que el grupo es cíclico y <span class="math">\cong\mathbb Z/6\mathbb Z</span>.</p></details><div class="ejercicio" id="c03-ejr-7"><p class="enunciado-t"><b>Ejercicio 3.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Deduce de <a class="ref" href="02-lagrange-y-cocientes.html#c02-ejr-7">Ejercicio 2.7</a> que si <span class="math">\operatorname{Inn}(G)</span> es cíclico, entonces <span class="math">G</span> es abeliano. Demuestra también que <span class="math">\operatorname{Inn}(S_3)\cong S_3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Recuerda que <span class="math">\operatorname{Inn}(G)\cong G/Z(G)</span>. Para <span class="math">S_3</span>, ¿qué elemento conmuta con <span class="math">(1\ 2)</span> y con <span class="math">(1\ 2\ 3)</span>?</p></details><details class="solucion"><summary>Solución</summary><p>Como <span class="math">\operatorname{Inn}(G)\cong G/Z(G)</span> (<a class="ref" href="#c03-conj-aut">Proposición 3.17</a>), si es cíclico entonces <span class="math">G/Z(G)</span> es cíclico y <a class="ref" href="02-lagrange-y-cocientes.html#c02-ejr-7">Ejercicio 2.7</a> da que <span class="math">G</span> es abeliano. Para <span class="math">S_3</span>: una transposición no conmuta con la otra (<span class="math">(1\ 2)(2\ 3)\ne(2\ 3)(1\ 2)</span>) ni con un 3-ciclo, así que <span class="math">Z(S_3)=\{\mathrm{id}\}</span> y <span class="math">\operatorname{Inn}(S_3)\cong S_3/\{\mathrm{id}\}\cong S_3</span>.</p></details><div class="ejercicio" id="c03-ejr-8"><p class="enunciado-t"><b>Ejercicio 3.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\operatorname{Aut}(\mathbb Z/15\mathbb Z)</span> tiene <span class="math">8</span> elementos y es isomorfo a <span class="math">\mathbb Z/2\mathbb Z\times\mathbb Z/4\mathbb Z</span>.</p></div><details class="pista"><summary>Pista</summary><p>Aplica el inciso (b) de <a class="ref" href="#c03-aut-ciclico">Proposición 3.20</a> a <span class="math">(\mathbb Z/3\mathbb Z)\times(\mathbb Z/5\mathbb Z)</span> y estudia sus grupos de unidades.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\varphi(15)=8</span>. Por (b), <span class="math">x\mapsto(x\bmod3,\ x\bmod5)</span> es un isomorfismo aditivo <span class="math">\mathbb Z/15\mathbb Z\to\mathbb Z/3\mathbb Z\times\mathbb Z/5\mathbb Z</span>. También respeta el producto, porque <span class="math">xy\bmod3=(x\bmod3)(y\bmod3)</span> y lo mismo mod <span class="math">5</span> (es un isomorfismo de anillos), así que <span class="math">x</span> es unidad mod <span class="math">15</span> si y solo si lo es mod <span class="math">3</span> y mod <span class="math">5</span>, y <span class="math">(\mathbb Z/15\mathbb Z)^\times\cong(\mathbb Z/3\mathbb Z)^\times\times(\mathbb Z/5\mathbb Z)^\times</span>. El primero es <span class="math">\{1,2\}\cong\mathbb Z/2\mathbb Z</span> y el segundo es cíclico de orden <span class="math">4</span> (genera el <span class="math">2</span>: <span class="math">2,4,3,1</span>). Por (a), <span class="math">\operatorname{Aut}(\mathbb Z/15\mathbb Z)\cong\mathbb Z/2\mathbb Z\times\mathbb Z/4\mathbb Z</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi demostración del primer teorema</h3></div><div class="code-copia"><pre><code>Voy a escribirte mi demostración del primer teorema de isomorfismo sin mirar el capítulo. Revisa solo si cada paso está justificado: ¿probé que la función $\bar f$ está bien definida? ¿Que respeta la operación? ¿Que es inyectiva y sobre la imagen? Señálame el primer hueco sin darme la corrección y, si no hay, dime qué detalle es el que más suele olvidarse.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Isomorfos o no?</h3></div><div class="code-copia"><pre><code>Dame cinco parejas de grupos finitos de orden entre $6$ y $12$ (por ejemplo $\mathbb Z/6\mathbb Z$ y $S_3$, o $\mathbb Z/12\mathbb Z$ y $\mathbb Z/3\mathbb Z\times\mathbb Z/4\mathbb Z$), sin decirme la respuesta. Yo decido si son isomorfos; si digo que no, debo dar un invariante que lo pruebe (orden de elementos, abeliano, cíclico…); si digo que sí, la biyección. Corrígeme con un contraejemplo concreto cuando me equivoque.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un homomorfismo con núcleo <span class="math">N</span> identifica el grupo cociente <span class="math">G/N</span> con la imagen.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué condición define un homomorfismo?</summary><p><span class="math">f(ab)=f(a)f(b)</span> para todos <span class="math">a,b</span>; de ahí salen <span class="math">f(e)=e</span> y <span class="math">f(a^{-1})=f(a)^{-1}</span>.</p></details><details><summary>¿Qué son las fibras de <span class="math">f</span>?</summary><p>Las clases laterales del núcleo: <span class="math">f(a)=f(b)</span> si y solo si <span class="math">a^{-1}b\in\ker f</span>.</p></details><details><summary>¿Cuándo es <span class="math">f</span> inyectivo?</summary><p>Cuando <span class="math">\ker f=\{e\}</span>.</p></details><details><summary>¿Por qué el núcleo es normal?</summary><p>Porque <span class="math">f(gxg^{-1})=f(g)\,e\,f(g)^{-1}=e</span> si <span class="math">f(x)=e</span>.</p></details><details><summary>¿Cómo se prueba que dos grupos no son isomorfos?</summary><p>Con un invariante que difiera: orden, ser abeliano, cantidad de elementos de cada orden.</p></details><details><summary>¿Qué dice el primer teorema de isomorfismo?</summary><p><span class="math">G/\ker f\cong\operatorname{Im}f</span>.</p></details><details><summary>¿Qué es <span class="math">\operatorname{Inn}(G)</span> y a qué grupo es isomorfo?</summary><p>Las conjugaciones <span class="math">c_g</span>; <span class="math">G/Z(G)</span>.</p></details><details><summary>¿Cuáles son, salvo isomorfismo, los grupos cíclicos?</summary><p><span class="math">\mathbb Z</span> y <span class="math">\mathbb Z/n\mathbb Z</span> para cada <span class="math">n\ge1</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el grupo de automorfismos externos <span class="math">\operatorname{Out}(G)=\operatorname{Aut}(G)/\operatorname{Inn}(G)</span> y por qué <span class="math">S_6</span> tiene uno no trivial, caso único entre los <span class="math">S_n</span>?<small>Pista: busca «outer automorphism of S6».</small></li><li>¿Qué es el producto semidirecto y cómo <span class="math">D_4</span> y <span class="math">\mathbb Z/n\mathbb Z\rtimes\operatorname{Aut}(\mathbb Z/n\mathbb Z)</span> lo ilustran?<small>Pista: busca «semidirect product dihedral group».</small></li><li>¿Qué significa que una sucesión <span class="math">1\to N\to G\to Q\to1</span> sea «exacta» y qué dice el primer teorema sobre ella?<small>Pista: busca «short exact sequence of groups».</small></li><li>¿Cómo se llaman los homomorfismos que respetan la estructura en otras ramas (de anillos, de espacios vectoriales) y qué teorema de isomorfismo cumplen?<small>Pista: busca «isomorphism theorems rings modules».</small></li><li>¿Por qué el cifrado totalmente homomórfico es tan costoso, y qué es el «ruido» de un cifrado?<small>Pista: busca «fully homomorphic encryption noise bootstrapping».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Group_homomorphism" target="_blank" rel="noopener">Group homomorphism <small>definición, núcleo, imagen y ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Isomorphism_theorems" target="_blank" rel="noopener">Isomorphism theorems <small>los tres teoremas con sus diagramas y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Inner_automorphism" target="_blank" rel="noopener">Inner automorphism <small>conjugación, <span class="math">\operatorname{Inn}(G)</span> y <span class="math">\operatorname{Out}(G)</span>, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Paillier_cryptosystem" target="_blank" rel="noopener">Paillier cryptosystem <small>el cifrado que respeta sumas, en inglés</small></a><a class="vid" href="https://www.openfhe.org/" target="_blank" rel="noopener">OpenFHE <small>biblioteca abierta de cifrado totalmente homomórfico, en inglés</small></a><a class="vid" href="https://github.com/microsoft/SEAL" target="_blank" rel="noopener">Microsoft SEAL <small>otra biblioteca de cifrado homomórfico, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const rnd=mulberry32(11);
+  const REG={lin:x=>(+$('#aa3b-k').value*x+ +$('#aa3b-c').value)%4,sq:x=>(x*x)%4,fl:x=>Math.floor(x/3)};
+  let tab=[];for(let x=0;x<12;x++)tab[x]=x%4;
+  let a=5,b=9,geo=null;
+  const f=x=>tab[((x%12)+12)%12];
+  const ok=(p,q)=>f((p+q)%12)===(f(p)+f(q))%4;
+  const malos=()=>{const L=[];for(let p=0;p<12;p++)for(let q=0;q<12;q++)if(!ok(p,q))L.push([p,q]);return L;};
+  function llenar(){const r=$('#aa3b-r').value;if(r!=='tab')for(let x=0;x<12;x++)tab[x]=REG[r](x);
+    const c=$('#aa3b-tab');c.innerHTML='';
+    for(let x=0;x<12;x++){const l=document.createElement('label');l.textContent='f('+x+')';const s=document.createElement('select');s.setAttribute('aria-label','valor de f en '+x);
+      for(let v=0;v<4;v++){const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o);}
+      s.value=tab[x];s.addEventListener('change',()=>{tab[x]=+s.value;$('#aa3b-r').value='tab';leer();});l.appendChild(s);c.appendChild(l);}
+    leer();}
+  const dial=(ctx,cx,cy,R,n,marks)=>{
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
+    ctx.font='600 '+(n===12?11:13)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let k=0;k<n;k++){const ang=-Math.PI/2+2*Math.PI*k/n,x=cx+R*Math.cos(ang),y=cy+R*Math.sin(ang);
+      ctx.fillStyle=tok('--card');ctx.beginPath();ctx.arc(x,y,n===12?11:14,0,Math.PI*2);ctx.fill();ctx.strokeStyle=tok('--line');ctx.stroke();
+      ctx.fillStyle=tok('--muted');ctx.fillText(String(k),x,y);}
+    marks.forEach(m=>{const ang=-Math.PI/2+2*Math.PI*m.v/n,rr=R*(m.r||1),x=cx+rr*Math.cos(ang),y=cy+rr*Math.sin(ang);
+      if(m.ring){ctx.strokeStyle=tok(m.c);ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,(n===12?11:14)+4,0,Math.PI*2);ctx.stroke();}
+      else{ctx.fillStyle=tok(m.c);ctx.beginPath();ctx.arc(x,y,(n===12?11:14),0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(String(m.v),x,y);}});};
+  const drawRel=canvasWidget($('#aa3b-cv'),w=>w<520?0.8:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const R1=Math.min(w*0.2,h*0.34),R2=R1*0.62,cy=h*0.5,c1=w*0.25,c2=w*0.8;
+    const s=(a+b)%12;
+    ctx.font='700 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='center';
+    ctx.fillText('reloj de 12',c1,16);ctx.fillText('reloj de 4',c2,16);
+    dial(ctx,c1,cy,R1,12,[{v:a,c:'--accent'},{v:b,c:'--c-apl',r:0.74},{v:s,c:'--good',r:0.5}]);
+    const fa=f(a),fb=f(b),suma=(fa+fb)%4,fs=f(s);
+    dial(ctx,c2,cy,R2,4,[{v:suma,c:'--good'},{v:fs,c:'--warm',ring:true}]);
+    ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-display');
+    ctx.fillText('a + b = '+s,c1,h-10);ctx.fillText('f(a)+f(b) = '+suma+',  f(a+b) = '+fs,c2-6,h-10);
+    const x0=c1+R1+18,x1=c2-R2-24;
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x1,cy);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x1,cy);ctx.lineTo(x1-8,cy-5);ctx.lineTo(x1-8,cy+5);ctx.closePath();ctx.fillStyle=tok('--accent');ctx.fill();
+    ctx.fillStyle=tok('--accent');ctx.font='700 13px '+tok('--f-mono');ctx.fillText('f',(x0+x1)/2,cy-10);
+  });
+  const drawGr=canvasWidget($('#aa3b-gr'),1,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const m=22,cs=(Math.min(w,h)-m-4)/12;geo={m,cs};
+    ctx.font='600 10px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=tok('--muted');
+    for(let k=0;k<12;k++){ctx.fillText(String(k),m+k*cs+cs/2,10);ctx.fillText(String(k),10,m+k*cs+cs/2);}
+    const L=malos(),pr=L.length?L[0]:null;
+    for(let p=0;p<12;p++)for(let q=0;q<12;q++){
+      ctx.fillStyle=ok(p,q)?rgba('--good',0.34):rgba('--warm',0.5);ctx.fillRect(m+q*cs+1,m+p*cs+1,cs-2,cs-2);}
+    if(pr){ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.5;ctx.strokeRect(m+pr[1]*cs+1,m+pr[0]*cs+1,cs-2,cs-2);}
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=3;ctx.strokeRect(m+b*cs,m+a*cs,cs,cs);
+    ctx.fillStyle=tok('--muted');ctx.font='600 10px '+tok('--f-display');ctx.textAlign='left';
+  });
+  const gr=$('#aa3b-gr');gr.style.touchAction='none';gr.addEventListener('pointerdown',ev=>{
+    if(!geo)return;const r=gr.getBoundingClientRect(),x=ev.clientX-r.left-geo.m,y=ev.clientY-r.top-geo.m;
+    const q=Math.floor(x/geo.cs),p=Math.floor(y/geo.cs);if(p>=0&&p<12&&q>=0&&q<12){a=p;b=q;$('#aa3b-a').value=a;$('#aa3b-b').value=b;leer();}});
+  function leer(){
+    $('#aa3b-a-o').textContent=a;$('#aa3b-b-o').textContent=b;
+    const s=(a+b)%12,fa=f(a),fb=f(b),fs=f(s),sm=(fa+fb)%4,L=malos(),pr=L[0];
+    const R=[];
+    R.push('<span>f('+a+') = '+fa+',  f('+b+') = '+fb+',  a + b = '+s+' (mód 12),  f(a + b) = '+fs+',  f(a) + f(b) = '+sm+' (mód 4).</span>');
+    R.push(fs===sm?'<span class="ok">Esta pareja cumple: f(a + b) = f(a) + f(b).</span>':'<span class="warn">Esta pareja falla: f(a + b) = '+fs+' pero f(a) + f(b) = '+sm+'.</span>');
+    if(L.length){R.push('<span class="warn big">f NO es un homomorfismo: fallan '+L.length+' de las 144 parejas. La primera, en el orden de la cuadrícula, es a = '+pr[0]+', b = '+pr[1]+'.</span>');
+      if(f(0)!==0)R.push('<span>Pista: f(0) = '+f(0)+' ≠ 0, así que ya falla con a = b = 0 (un homomorfismo manda el neutro al neutro).</span>');}
+    else{const nuc=[];for(let x=0;x<12;x++)if(f(x)===0)nuc.push(x);const im=[...new Set(tab)].sort();
+      R.push('<span class="ok big">f ES un homomorfismo: las 144 parejas cumplen. f(x) = '+f(1)+'·x (mód 4); núcleo {'+nuc.join(', ')+'}, imagen {'+im.join(', ')+'}.</span>');
+      R.push('<span>Hay solo 4 homomorfismos de ℤ/12ℤ a ℤ/4ℤ, uno por cada valor de f(1).</span>');}
+    $('#aa3b-out').innerHTML=R.join('');
+    drawRel();drawGr();
+  }
+  $('#aa3b-a').addEventListener('input',e=>{a=+e.target.value;leer();});
+  $('#aa3b-b').addEventListener('input',e=>{b=+e.target.value;leer();});
+  $('#aa3b-r').addEventListener('change',llenar);
+  $('#aa3b-k').addEventListener('change',()=>{$('#aa3b-r').value='lin';llenar();});
+  $('#aa3b-c').addEventListener('change',()=>{$('#aa3b-r').value='lin';llenar();});
+  $('#aa3b-first').addEventListener('click',()=>{const L=malos();if(L.length){a=L[0][0];b=L[0][1];$('#aa3b-a').value=a;$('#aa3b-b').value=b;}leer();});
+  $('#aa3b-rnd').addEventListener('click',()=>{a=Math.floor(rnd()*12);b=Math.floor(rnd()*12);$('#aa3b-a').value=a;$('#aa3b-b').value=b;leer();});
+  llenar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const md=(x,n)=>((x%n)+n)%n;
+  const mn=-12,COLS=12,ROWS=4;
+  let n=5,t=2,x=3,y=13;
+  const sgn=v=>String(v).replace('-','−');
+  const dib=canvasWidget($('#aa3c-cv'),w=>(ROWS*(Math.min(54,w/COLS+8))+16)/w,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const cw=(w-8)/COLS,ch=(h-12)/ROWS;
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+      const v=mn+r*COLS+c,res=md(v,n),X=4+c*cw,Y=6+r*ch;
+      const ker=res===0,fib=res===t;
+      ctx.fillStyle=ker&&fib?rgba('--accent',0.45):ker?rgba('--accent',0.4):fib?rgba('--c-apl',0.4):tok('--card');
+      ctx.strokeStyle=ker?tok('--accent'):fib?tok('--c-apl'):tok('--line');ctx.lineWidth=ker||fib?2:1;
+      const rr=6;ctx.beginPath();ctx.moveTo(X+2+rr,Y+2);ctx.arcTo(X+cw-2,Y+2,X+cw-2,Y+ch-2,rr);ctx.arcTo(X+cw-2,Y+ch-2,X+2,Y+ch-2,rr);ctx.arcTo(X+2,Y+ch-2,X+2,Y+2,rr);ctx.arcTo(X+2,Y+2,X+cw-2,Y+2,rr);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=tok('--ink');ctx.font='700 '+Math.min(15,cw*0.42)+'px '+tok('--f-mono');
+      ctx.fillText(sgn(v),X+cw/2,Y+ch*0.38);
+      ctx.fillStyle=tok('--muted');ctx.font='600 '+Math.min(11,cw*0.3)+'px '+tok('--f-mono');ctx.fillText('↦'+res,X+cw/2,Y+ch*0.74);
+      if(v===x){ctx.strokeStyle=tok('--warm');ctx.lineWidth=3.5;ctx.strokeRect(X+0.5,Y+0.5,cw-1,ch-1);}
+      if(v===y){ctx.strokeStyle=tok('--good');ctx.lineWidth=3.5;ctx.strokeRect(X+4,Y+4,cw-8,ch-8);}
+    }
+  });
+  function leer(){
+    t=Math.min(t,n-1);$('#aa3c-t').max=n-1;$('#aa3c-t').value=t;
+    ['n','t','x','y'].forEach(k=>$('#aa3c-'+k+'-o').textContent=sgn(({n,t,x,y})[k]));
+    const nuc=[],fib=[];
+    for(let v=-2*n;v<=2*n+3;v++){if(md(v,n)===0)nuc.push(v);if(md(v,n)===t)fib.push(v);}
+    const cerca=a=>a.filter(v=>Math.abs(v)<=2.5*n).slice(0,7).map(sgn).join(', ');
+    const d=x-y,mis=md(d,n)===0;
+    const R=[];
+    R.push('<span class="big">Núcleo = nℤ = {…, '+cerca(nuc)+', …}.</span>');
+    R.push('<span>Fibra de '+t+' = {…, '+cerca(fib)+', …} = '+t+' + nℤ: el núcleo trasladado '+t+' lugares'+(t===0?' (la fibra del neutro es el propio núcleo)':'')+'. Hay '+n+' fibras distintas, una por resto, y todas son el mismo conjunto, trasladado.</span>');
+    R.push('<span>x = '+sgn(x)+' va a '+md(x,n)+';  y = '+sgn(y)+' va a '+md(y,n)+';  x − y = '+sgn(d)+(mis?' es múltiplo de '+n+': están en la misma fibra.':' no es múltiplo de '+n+': fibras distintas.')+'</span>');
+    $('#aa3c-out').innerHTML=R.join('');dib();}
+  $('#aa3c-n').addEventListener('input',e=>{n=+e.target.value;leer();});
+  $('#aa3c-t').addEventListener('input',e=>{t=+e.target.value;leer();});
+  $('#aa3c-x').addEventListener('input',e=>{x=+e.target.value;leer();});
+  $('#aa3c-y').addEventListener('input',e=>{y=+e.target.value;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const GR={
+    z4:{nom:'ℤ/4ℤ',el:['0','1','2','3'],op:(i,j)=>(i+j)%4},
+    v4:{nom:'V₄',el:['e','a','b','c'],op:(i,j)=>i^j}
+  };
+  const orden=(G,i)=>{let k=1,x=i;while(x!==0){x=G.op(x,i);k++;}return k;};
+  const ordenes=G=>G.el.map((_,i)=>orden(G,i));
+  let G=GR.z4,H=GR.v4,f=[0,1,2,3];
+  const rnd=mulberry32(7);
+  const perms=(()=>{const R=[];const rec=(a,u)=>{if(a.length===4){R.push(a.slice());return;}for(let i=0;i<4;i++)if(!u[i]){u[i]=1;a.push(i);rec(a,u);a.pop();u[i]=0;}};rec([],[]);return R;})();
+  const esIso=(F)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(F[G.op(i,j)]!==H.op(F[i],F[j]))return false;return true;};
+  function selects(){
+    const c=$('#aa3a-sel');c.innerHTML='';
+    G.el.forEach((n,i)=>{const lab=document.createElement('label');lab.appendChild(document.createTextNode('f('+n+') = '));
+      const s=document.createElement('select');s.setAttribute('aria-label','imagen de '+n);
+      H.el.forEach((m,k)=>{const o=document.createElement('option');o.value=k;o.textContent=m;s.appendChild(o);});
+      s.value=f[i];s.addEventListener('change',()=>{const nv=+s.value,old=f[i],j=f.indexOf(nv);if(j>=0&&j!==i)f[j]=old;f[i]=nv;pintar();});
+      lab.appendChild(s);c.appendChild(lab);});
+  }
+  function tabla(el,names,ord,cel){
+    let h='<tr><th></th>'+ord.map(i=>'<th>'+names[i]+'</th>').join('')+'</tr>';
+    ord.forEach((i,ri)=>{h+='<tr><th>'+names[i]+'</th>'+ord.map((j,cj)=>cel(i,j,ri,cj)).join('')+'</tr>';});
+    el.innerHTML=h;
+  }
+  function pintar(){
+    for(let i=0;i<4;i++)$('#aa3a-sel').querySelectorAll('select')[i].value=f[i];
+    const ordG=[0,1,2,3];
+    let malos=[],primero=null;
+    tabla($('#aa3a-tg'),G.el,ordG,(i,j)=>{const r=G.op(i,j),ok=f[r]===H.op(f[i],f[j]);
+      if(!ok){malos.push([i,j]);if(!primero)primero=[i,j];}
+      return '<td class="aa3a-c'+f[r]+(ok?'':' aa3a-x')+'">'+G.el[r]+'</td>';});
+    tabla($('#aa3a-th'),H.el,f,(a,b)=>{const r=H.op(a,b);return '<td class="aa3a-c'+r+'">'+H.el[r]+'</td>';});
+    const oG=ordenes(G),oH=ordenes(H);
+    const cnt=(o,k)=>o.filter(x=>x===k).length;
+    const L=[];
+    if(!malos.length){L.push('<span class="ok big">f es un isomorfismo: respeta los 16 productos. '+G.nom+' ≅ '+H.nom+'.</span>');}
+    else{const [i,j]=primero,r=G.op(i,j);
+      L.push('<span class="warn big">f no es un homomorfismo: falla en '+malos.length+' de los 16 productos.</span>');
+      L.push('<span>Primero que falla: '+G.el[i]+' · '+G.el[j]+' = '+G.el[r]+', pero f('+G.el[i]+') · f('+G.el[j]+') = '+H.el[f[i]]+' · '+H.el[f[j]]+' = '+H.el[H.op(f[i],f[j])]+' y f('+G.el[r]+') = '+H.el[f[r]]+'.</span>');}
+    L.push('<span>Elementos de G por orden (1, 2, 4): '+cnt(oG,1)+', '+cnt(oG,2)+', '+cnt(oG,4)+'.  Elementos de H: '+cnt(oH,1)+', '+cnt(oH,2)+', '+cnt(oH,4)+'.'+(cnt(oG,4)!==cnt(oH,4)||cnt(oG,2)!==cnt(oH,2)?'  Los conteos difieren: ninguna biyección puede ser isomorfismo.':'  Los conteos coinciden.')+'</span>');
+    $('#aa3a-out').innerHTML=L.join('');
+  }
+  function cambiar(){G=GR[$('#aa3a-g').value];H=GR[$('#aa3a-h').value];f=[0,1,2,3];selects();pintar();}
+  $('#aa3a-g').addEventListener('change',cambiar);$('#aa3a-h').addEventListener('change',cambiar);
+  $('#aa3a-all').addEventListener('click',()=>{const isos=perms.filter(esIso);
+    if(isos.length){f=isos[0].slice();}
+    pintar();
+    $('#aa3a-out').insertAdjacentHTML('afterbegin','<span class="big">De las 24 biyecciones de G a H, '+isos.length+(isos.length===1?' es isomorfismo':' son isomorfismos')+(isos.length?' (se muestra la primera).':'.')+'</span>');});
+  $('#aa3a-iso').addEventListener('click',()=>{const isos=perms.filter(esIso);if(isos.length){f=isos[Math.floor(rnd()*isos.length)].slice();}pintar();
+    if(!isos.length)$('#aa3a-out').insertAdjacentHTML('afterbegin','<span class="warn big">No existe ningún isomorfismo entre estos grupos.</span>');});
+  $('#aa3a-rnd').addEventListener('click',()=>{f=perms[Math.floor(rnd()*24)].slice();pintar();});
+  selects();pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const rnd=mulberry32(5);
+  const mn=v=>String(v).replace('-','−');
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const det=M=>M[0][0]*M[1][1]-M[0][1]*M[1][0];
+  const mm=(A,B)=>[[A[0][0]*B[0][0]+A[0][1]*B[1][0],A[0][0]*B[0][1]+A[0][1]*B[1][1]],[A[1][0]*B[0][0]+A[1][1]*B[1][0],A[1][0]*B[0][1]+A[1][1]*B[1][1]]];
+  const mtxt=M=>'['+mn(M[0][0])+' '+mn(M[0][1])+' ; '+mn(M[1][0])+' '+mn(M[1][1])+']';
+  let A=[[2,0],[1,1]],B=[[1,1],[-1,2]];
+  const ins={};
+  function crear(id,key){const c=$(id);c.innerHTML='';ins[key]=[];const M0=key==='A'?A:B;
+    for(let i=0;i<2;i++)for(let j=0;j<2;j++){const e=document.createElement('input');e.type='number';e.min=-9;e.max=9;e.step=1;e.value=M0[i][j];e.setAttribute('aria-label','entrada ('+(i+1)+','+(j+1)+') de '+key);
+      e.addEventListener('input',()=>{const v=parseInt(e.value,10);if(Number.isFinite(v)){(key==='A'?A:B)[i][j]=Math.max(-9,Math.min(9,v));leer();}});c.appendChild(e);ins[key].push(e);}}
+  function poner(){ins.A.forEach((e,k)=>{if(document.activeElement!==e)e.value=A[k>>1][k&1];});ins.B.forEach((e,k)=>{if(document.activeElement!==e)e.value=B[k>>1][k&1];});}
+  const poli=M=>[[0,0],[M[0][0],M[1][0]],[M[0][0]+M[0][1],M[1][0]+M[1][1]],[M[0][1],M[1][1]]];
+  function pintarPoli(ctx,F,M,c,fillA,lw){const P=poli(M);ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(F.X(p[0]),F.Y(p[1])):ctx.moveTo(F.X(p[0]),F.Y(p[1])));ctx.closePath();
+    ctx.fillStyle=rgba(c,fillA);ctx.fill();ctx.strokeStyle=tok(c);ctx.lineWidth=lw||2.5;ctx.stroke();}
+  function fibra(){const out=[A];[[1,0,1],[1,0,-1],[0,1,1],[0,1,-1],[1,0,2]].forEach(([u,l,k])=>{const S=u&&!l?[[1,k],[0,1]]:[[1,0],[k,1]];out.push(mm(A,S));});return out.slice(0,6);}
+  const dib=canvasWidget($('#aa3d-cv'),1,(ctx,w,h)=>{
+    const AB=mm(A,B);let m=2;[A,B,AB].forEach(M=>poli(M).forEach(p=>{m=Math.max(m,Math.abs(p[0]),Math.abs(p[1]));}));m=Math.ceil(m)+1;
+    const F=frame(ctx,w,h,{x0:-m,x1:m,y0:-m,y1:m,equal:true,etiqueta:v=>mn(Lab.short(v))});
+    F.clip();
+    ctx.setLineDash([6,5]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.strokeRect(F.X(0),F.Y(1),F.X(1)-F.X(0),F.Y(0)-F.Y(1));ctx.setLineDash([]);
+    pintarPoli(ctx,F,mm(A,B),'--good',0.2,2.5);pintarPoli(ctx,F,B,'--c-apl',0.18,2.5);pintarPoli(ctx,F,A,'--accent',0.18,2.5);
+    ctx.restore();
+  });
+  const dib2=canvasWidget($('#aa3d-ln'),w=>w<520?0.55:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const dA=det(A),dB=det(B),dC=dA*dB;
+    const M=Math.max(4,Math.abs(dA),Math.abs(dB),Math.abs(dC)),pad=22,X=v=>pad+(v+M)/(2*M)*(w-2*pad),y0=h*0.52;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pad,y0);ctx.lineTo(w-pad,y0);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    const raw=Math.max(1,2*M/6),mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(k=>k*mag).find(s=>s>=raw);for(let v=-Math.floor(M/st)*st;v<=M;v+=st){ctx.beginPath();ctx.moveTo(X(v),y0-4);ctx.lineTo(X(v),y0+4);ctx.stroke();ctx.fillText(mn(v),X(v),y0+8);}
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(0),y0-12);ctx.lineTo(X(0),y0+12);ctx.stroke();
+    const usados={};
+    [[dA,'--accent','A',0],[dB,'--c-apl','B',1],[dC,'--good','AB',2]].forEach(([v,c,t_,i])=>{
+      const k=String(v),n=usados[k]=(usados[k]||0)+1;
+      dot(ctx,X(v),y0,tok(c),7+(i===2?2:0));ctx.fillStyle=tok(c);ctx.textBaseline='bottom';ctx.textAlign='center';ctx.font='700 12px '+tok('--f-mono');
+      ctx.fillText('det '+t_+' = '+mn(v),Math.max(60,Math.min(w-60,X(v))),y0-14-(n-1)*0-i*17);});
+  });
+  const dib3=canvasWidget($('#aa3d-fb'),w=>w<520?0.8:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const L=fibra();let m=1;L.forEach(M=>poli(M).forEach(p=>{m=Math.max(m,Math.abs(p[0]),Math.abs(p[1]));}));
+    const cols=3,rows=Math.ceil(L.length/cols),cw=w/cols,ch=h/rows,s=Math.min(cw,ch-18)/(2*m+1);
+    L.forEach((M,k)=>{const cx=(k%cols)*cw+cw/2,cy=Math.floor(k/cols)*ch+(ch-16)/2;
+      const F={X:x=>cx+x*s,Y:y=>cy-y*s};
+      ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-m*s,cy);ctx.lineTo(cx+m*s,cy);ctx.moveTo(cx,cy-m*s);ctx.lineTo(cx,cy+m*s);ctx.stroke();
+      pintarPoli(ctx,F,M,k?'--accent':'--c-apl',0.2,2);
+      ctx.fillStyle=tok('--muted');ctx.font='600 '+(w<520?10:11)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText((k?'A·S ':'A ')+mtxt(M),cx,Math.floor(k/cols)*ch+ch-15);});
+  });
+  function leer(){
+    const dA=det(A),dB=det(B),AB=mm(A,B),dC=det(AB);
+    const R=[];
+    R.push('<span class="big">det A = '+mn(dA)+',  det B = '+mn(dB)+',  AB = '+mtxt(AB)+',  det(AB) = '+mn(dC)+'.</span>');
+    if(dA===0||dB===0)R.push('<span class="warn">Una de las dos tiene determinante 0: no es invertible, no está en GL₂(ℝ) y no entra en el homomorfismo. Cambia sus entradas.</span>');
+    else{R.push('<span class="ok">det A · det B = '+mn(dA)+' · '+mn(dB)+' = '+mn(dA*dB)+' = det(AB): el determinante respeta el producto.</span>');
+      const g=gcd(dB,dA),q=(dA<0?-1:1),num=q*dB/g,den=q*dA/g;
+      R.push('<span>det(A⁻¹B) = det B / det A = '+mn(num)+(den===1?'':'/'+den)+'. '+(dA===dB?'Es 1: A⁻¹B está en SL₂, así que A y B están en la misma fibra (la misma clase lateral de SL₂).':'No es 1: A⁻¹B no está en SL₂, así que A y B están en fibras distintas.')+'</span>');
+      R.push('<span>'+(dA<0?'det A < 0: A invierte la orientación (el cuadrado se da vuelta).':'det A > 0: A conserva la orientación.')+' El área del paralelogramo es '+Math.abs(dA)+'.</span>');}
+    $('#aa3d-out').innerHTML=R.join('');$('#aa3d-fib').disabled=dA===0;dib();dib2();dib3();poner();}
+  crear('#aa3d-ea','A');crear('#aa3d-eb','B');
+  $('#aa3d-fib').addEventListener('click',()=>{
+    const cand=[];[1,2,3,-1,-2,-3,4,-4,5,-5].forEach(k=>{cand.push(mm(A,[[1,k],[0,1]]));cand.push(mm(A,[[1,0],[k,1]]));});
+    const ok=cand.filter(M=>Math.max(...M.flat().map(Math.abs))<=9&&M.some((r,i)=>r.some((x,j)=>x!==A[i][j])));
+    if(!ok.length){leer();$('#aa3d-out').insertAdjacentHTML('afterbegin','<span class="warn">Ninguna matriz de la misma fibra cabe con entradas entre −9 y 9: A se queda como está.</span>');return;}
+    A=ok[Math.floor(rnd()*ok.length)];leer();syncRefs();});
+  $('#aa3d-sw').addEventListener('click',()=>{const T=A;A=B;B=T;leer();syncRefs();});
+  $('#aa3d-rnd').addEventListener('click',()=>{const r=()=>Math.floor(rnd()*7)-3;A=[[r(),r()],[r(),r()]];B=[[r(),r()],[r(),r()]];leer();syncRefs();});
+  function syncRefs(){}
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  // permutaciones de los vértices 0..3 (el vértice k del texto es k+1); p[x] = imagen de x; compone(p,q) = p∘q (primero q)
+  const comp=(p,q)=>q.map(x=>p[x]);
+  const inv=p=>{const r=[];p.forEach((y,x)=>r[y]=x);return r;};
+  const id=[0,1,2,3],r1=[1,2,3,0],s=[3,2,1,0];
+  const r2=comp(r1,r1),r3=comp(r1,r2);
+  const N=['e','r','r²','r³','s','rs','r²s','r³s'];
+  const E=[id,r1,r2,r3,s,comp(r1,s),comp(r2,s),comp(r3,s)];
+  const key=p=>p.join('');
+  const idx=p=>E.findIndex(e=>key(e)===key(p));
+  const cic=p=>{const v=[],o=[];for(let i=0;i<4;i++){if(v[i]||p[i]===i){v[i]=1;continue;}const c=[];let j=i;while(!v[j]){v[j]=1;c.push(j+1);j=p[j];}o.push('('+c.join(' ')+')');}return o.join('')||'id';};
+  const CLS=[['e'],['r²'],['r','r³'],['s','r²s'],['rs','r³s']];
+  const clsDe=i=>CLS.find(c=>c.includes(N[i]));
+  const COL=i=>{const c=N[i];return c==='e'||c==='r²'?'--good':(c==='r'||c==='r³')?'--c-red':(c==='s'||c==='r²s')?'--c-apl':'--c-tra';};
+  const orden=[0,2,1,3,4,6,5,7]; // e, r², r, r³, s, r²s, rs, r³s alrededor del círculo
+  let g=1;
+  const sel=$('#aa3e-g');N.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n+'  =  '+cic(E[i]);sel.appendChild(o);});sel.value=g;
+  const conj=(gi,xi)=>idx(comp(comp(E[gi],E[xi]),inv(E[gi])));
+  let pos=[];
+  const flecha=(ctx,x1,y1,x2,y2,bend,color)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,cx=mx-dy/L*bend,cy=my+dx/L*bend;
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(cx,cy,x2,y2);ctx.stroke();
+    const a=Math.atan2(y2-cy,x2-cx);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-9*Math.cos(a-0.4),y2-9*Math.sin(a-0.4));ctx.lineTo(x2-9*Math.cos(a+0.4),y2-9*Math.sin(a+0.4));ctx.closePath();ctx.fill();};
+  const dibCv=canvasWidget($('#aa3e-cv'),w=>w<420?1:0.78,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const R=Math.min(w,h)*0.36,cx=w/2,cy=h/2,nr=Math.max(13,Math.min(19,w*0.045));pos=[];
+    orden.forEach((el,k)=>{const a=-Math.PI/2+2*Math.PI*k/8;pos[el]=[cx+R*Math.cos(a),cy+R*Math.sin(a)];});
+    for(let x=0;x<8;x++){const y=conj(g,x);if(y===x)continue;const [x1,y1]=pos[x],[x2,y2]=pos[y];const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+      flecha(ctx,x1+ux*nr,y1+uy*nr,x2-ux*(nr+2),y2-uy*(nr+2),L*0.16,tok('--accent'));}
+    for(let x=0;x<8;x++){const [px,py]=pos[x],fijo=conj(g,x)===x;
+      ctx.beginPath();ctx.arc(px,py,nr,0,Math.PI*2);ctx.fillStyle=rgba(COL(x),0.32);ctx.fill();
+      ctx.lineWidth=fijo?3.5:1.5;ctx.strokeStyle=fijo?tok('--good'):tok(COL(x));ctx.stroke();
+      if(x===g){ctx.lineWidth=3;ctx.strokeStyle=tok('--accent');ctx.beginPath();ctx.arc(px,py,nr+5,0,Math.PI*2);ctx.stroke();}
+      ctx.fillStyle=tok('--ink');ctx.font='700 '+Math.max(11,nr*0.7)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(N[x],px,py+1);}
+  });
+  const cv=$('#aa3e-cv');cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=-1,bd=900;
+    pos.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;best=i;}});if(best>=0){g=best;sel.value=g;leer();}});
+  const dibSq=canvasWidget($('#aa3e-sq'),1,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const c=w/2,a=Math.min(w,h)*0.3;
+    const P=[[1,-1],[-1,-1],[-1,1],[1,1]].map(([x,y])=>[c+a*x,c+a*y]); // posiciones de los vértices 1..4 (y hacia abajo en pantalla)
+    ctx.setLineDash([6,5]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=rgba('--accent',0.16);ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();
+    const G=E[g];ctx.font='700 '+Math.max(12,w*0.06)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let k=0;k<4;k++){const [px,py]=P[G[k]];ctx.beginPath();ctx.arc(px,py,Math.max(12,w*0.055),0,Math.PI*2);ctx.fillStyle=k===0?tok('--warm'):tok('--card');ctx.fill();ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.stroke();
+      ctx.fillStyle=k===0?'#fff':tok('--ink');ctx.fillText(String(k+1),px,py+1);}
+    ctx.fillStyle=tok('--muted');ctx.font='600 11px '+tok('--f-display');ctx.fillText('el 1 (naranja) y los demás, donde g los manda',c,h-8);
+  });
+  function leer(){
+    const gi=g,fij=[],mov=[];for(let x=0;x<8;x++)(conj(gi,x)===x?fij:mov).push(x);
+    const cl=clsDe(gi),R=[];
+    R.push('<span class="big">g = '+N[gi]+' = '+cic(E[gi])+'.  Fijos por c_g (el centralizador de g): {'+fij.map(i=>N[i]).join(', ')+'}, '+fij.length+' elementos.</span>');
+    R.push('<span>'+N.map((n,x)=>n+' ↦ '+N[conj(gi,x)]).join(',  ')+'.</span>');
+    R.push('<span>Clase de conjugación de g: {'+cl.join(', ')+'}  (tamaño '+cl.length+').  Tamaño de la clase × tamaño del centralizador = '+cl.length+' · '+fij.length+' = '+(cl.length*fij.length)+' = |D₄|.</span>');
+    R.push('<span class="ok">El centro {e, r²} está siempre entre los fijos: '+(fij.includes(0)&&fij.includes(2)?'sí.':'¡no!')+'  '+(mov.length===0?'Para este g, c_g es la identidad.':'c_g mueve '+mov.length+' elementos.')+'</span>');
+    $('#aa3e-out').innerHTML=R.join('');dibCv();dibSq();}
+  sel.addEventListener('change',()=>{g=+sel.value;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>
