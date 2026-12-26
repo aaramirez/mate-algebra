@@ -67,7 +67,7 @@ La idea es geométrica: los múltiplos de $\beta$ forman una cuadrícula de cuad
 **Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-algebra/08-factorizacion-unica.html#c08-gauss-de).** Sean $\alpha,\beta\in\mathbb Z[i]$, $\beta\ne0$. En $\mathbb C$, $\alpha/\beta=x+yi$ con $x,y\in\mathbb Q$ (basta multiplicar por $\bar\beta/N(\beta)$). Se eligen enteros $m,n$ con $\lvert x-m\rvert\le\tfrac12$ y $\lvert y-n\rvert\le\tfrac12$, y se pone $q=m+ni\in\mathbb Z[i]$ y $r=\alpha-\beta q\in\mathbb Z[i]$. Entonces
 
 $$
-N(r)=N(\beta)\,\Bigl\lvert\tfrac\alpha\beta-q\Bigr\rvert^2=N(\beta)\bigl((x-m)^2+(y-n)^2\bigr)\le N(\beta)\Bigl(\tfrac14+\tfrac14\Bigr)=\tfrac12N(\beta)<N(\beta).\qquad\blacksquare
+N(r)=N(\beta)\,\Bigl\lvert\tfrac\alpha\beta-q\Bigr\rvert^2=N(\beta)\bigl((x-m)^2+(y-n)^2\bigr)\le N(\beta)\Bigl(\tfrac14+\tfrac14\Bigr)=\tfrac12N(\beta)<N(\beta).
 $$
 
 ∎

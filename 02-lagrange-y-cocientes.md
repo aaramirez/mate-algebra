@@ -50,7 +50,7 @@ Lo mismo vale para las clases a la derecha, con $ab^{-1}\in H$ en lugar de $a^{-
 
 La idea: $b\in aH$ quiere decir que $b$ es «$a$ más un elemento de $H$», y esa relación es simétrica y transitiva porque $H$ es un subgrupo.
 
-**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-particion).** (1) Si $aH=bH$, entonces $b=be\in bH=aH$, así que $b=ah$ y $a^{-1}b=h\in H$. Recíprocamente, si $a^{-1}b=h\in H$ entonces $b=ah$; para $x\in H$, $bx=a(hx)\in aH$, así que $bH\subseteq aH$, y como $a=bh^{-1}$, también $aH\subseteq bH$. Las tres afirmaciones $aH=bH$, $a^{-1}b\in H$ y $b\in aH$ son equivalentes porque $b\in aH$ significa $b=ah$ con $h\in H$. (2) Cada $g=ge\in gH$. Si $x\in aH\cap bH$, por (1) $aH=xH=bH$. (3) La función $H\to gH$, $h\mapsto gh$ es sobreyectiva por la definición de $gH$ e inyectiva por cancelación ([Teorema 1.5](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-consecuencias)). Para las clases a la derecha se razona igual por el otro lado. $\blacksquare$
+**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-particion).** (1) Si $aH=bH$, entonces $b=be\in bH=aH$, así que $b=ah$ y $a^{-1}b=h\in H$. Recíprocamente, si $a^{-1}b=h\in H$ entonces $b=ah$; para $x\in H$, $bx=a(hx)\in aH$, así que $bH\subseteq aH$, y como $a=bh^{-1}$, también $aH\subseteq bH$. Las tres afirmaciones $aH=bH$, $a^{-1}b\in H$ y $b\in aH$ son equivalentes porque $b\in aH$ significa $b=ah$ con $h\in H$. (2) Cada $g=ge\in gH$. Si $x\in aH\cap bH$, por (1) $aH=xH=bH$. (3) La función $H\to gH$, $h\mapsto gh$ es sobreyectiva por la definición de $gH$ e inyectiva por cancelación ([Teorema 1.5](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-consecuencias)). Para las clases a la derecha se razona igual por el otro lado.
 
 ∎
 
@@ -72,7 +72,7 @@ $$
 
 y en particular $|H|$ divide a $|G|$.
 
-**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-lagrange).** Por [Proposición 2.2](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-particion), $G$ es la unión disjunta de sus $[G:H]$ clases a la izquierda, y cada una tiene exactamente $|H|$ elementos. Al contar los elementos de $G$ pieza por pieza se obtiene $|G|=[G:H]\,|H|$. $\blacksquare$
+**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-lagrange).** Por [Proposición 2.2](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-particion), $G$ es la unión disjunta de sus $[G:H]$ clases a la izquierda, y cada una tiene exactamente $|H|$ elementos. Al contar los elementos de $G$ pieza por pieza se obtiene $|G|=[G:H]\,|H|$.
 
 ∎
 
@@ -84,13 +84,13 @@ En $D_4$, de orden 8, los subgrupos solo pueden tener orden 1, 2, 4 u 8: nunca 3
 
 **Corolario 2.5** (el orden de un elemento divide al del grupo). Si $G$ es finito y $g\in G$, entonces $\operatorname{ord}(g)$ divide a $|G|$, y $g^{|G|}=e$.
 
-**Demostración · [Corolario 2.5](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-orden-divide).** Por [Proposición 1.13](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-prop), $\langle g\rangle$ tiene exactamente $\operatorname{ord}(g)$ elementos y es un subgrupo de $G$, así que Lagrange da $\operatorname{ord}(g)\mid|G|$. Si $|G|=k\operatorname{ord}(g)$, entonces $g^{|G|}=(g^{\operatorname{ord}(g)})^k=e$. $\blacksquare$
+**Demostración · [Corolario 2.5](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-orden-divide).** Por [Proposición 1.13](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-prop), $\langle g\rangle$ tiene exactamente $\operatorname{ord}(g)$ elementos y es un subgrupo de $G$, así que Lagrange da $\operatorname{ord}(g)\mid|G|$. Si $|G|=k\operatorname{ord}(g)$, entonces $g^{|G|}=(g^{\operatorname{ord}(g)})^k=e$.
 
 ∎
 
 **Corolario 2.6** (orden primo implica cíclico). Si $|G|=p$ es primo, $G$ es cíclico y todo elemento $g\ne e$ es un generador. En particular, los grupos de orden primo son, en esencia, $\mathbb Z/p\mathbb Z$.
 
-**Demostración · [Corolario 2.6](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-orden-primo).** Sea $g\ne e$. Su orden divide a $p$ y es mayor que 1, así que vale $p$. Entonces $\langle g\rangle$ tiene $p$ elementos: es todo $G$. $\blacksquare$
+**Demostración · [Corolario 2.6](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-orden-primo).** Sea $g\ne e$. Su orden divide a $p$ y es mayor que 1, así que vale $p$. Entonces $\langle g\rangle$ tiene $p$ elementos: es todo $G$.
 
 ∎
 
@@ -98,7 +98,7 @@ Con eso se agota lo que Lagrange dice: *el orden de un subgrupo divide al del gr
 
 **Proposición 2.7** (A₄ no tiene subgrupo de orden 6). El grupo $A_4$ no tiene ningún subgrupo de orden 6.
 
-**Demostración · [Proposición 2.7](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-a4).** Supón que $H\le A_4$ tiene orden 6, de modo que $[A_4:H]=2$ y las clases a la izquierda son $H$ y $A_4\setminus H$. Se afirma que $g^2\in H$ para todo $g$. Si $g\in H$ es claro. Si $g\notin H$, entonces $gH=A_4\setminus H$; y $g^2=g\cdot g\in gH$ solo si $g\in H$, que no es el caso, así que $g^2\notin gH$ y por tanto $g^2\in H$. Ahora, cada 3-ciclo $c$ cumple $c^3=e$, de donde $c=c^4=(c^2)^2\in H$. Pero hay ocho 3-ciclos y $H$ solo tiene seis elementos: contradicción. $\blacksquare$
+**Demostración · [Proposición 2.7](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-a4).** Supón que $H\le A_4$ tiene orden 6, de modo que $[A_4:H]=2$ y las clases a la izquierda son $H$ y $A_4\setminus H$. Se afirma que $g^2\in H$ para todo $g$. Si $g\in H$ es claro. Si $g\notin H$, entonces $gH=A_4\setminus H$; y $g^2=g\cdot g\in gH$ solo si $g\in H$, que no es el caso, así que $g^2\notin gH$ y por tanto $g^2\in H$. Ahora, cada 3-ciclo $c$ cumple $c^3=e$, de donde $c=c^4=(c^2)^2\in H$. Pero hay ocho 3-ciclos y $H$ solo tiene seis elementos: contradicción.
 
 ∎
 
@@ -119,7 +119,7 @@ El grupo de las unidades $(\mathbb Z/n\mathbb Z)^\times$ del [capítulo 1](https
 **Teorema 2.8** (Fermat y Euler). 1. **Euler:** si $n\ge2$ y $\operatorname{mcd}(a,n)=1$, entonces $a^{\varphi(n)}\equiv1\pmod n$.
 2. **Pequeño teorema de Fermat:** si $p$ es primo y $p\nmid a$, entonces $a^{p-1}\equiv1\pmod p$. En consecuencia, $a^p\equiv a\pmod p$ para todo entero $a$.
 
-**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-fermat-euler).** (1) La clase de $a$ es un elemento del grupo $G=(\mathbb Z/n\mathbb Z)^\times$, de orden $\varphi(n)$. Por [Corolario 2.5](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-orden-divide), $a^{\varphi(n)}=e=1$ en $G$, que es $a^{\varphi(n)}\equiv1\pmod n$. (2) Si $p$ es primo, $\varphi(p)=p-1$ y se aplica (1). Si $p\mid a$, ambos lados de $a^p\equiv a$ son $0$ módulo $p$; si no, se multiplica $a^{p-1}\equiv1$ por $a$. $\blacksquare$
+**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-fermat-euler).** (1) La clase de $a$ es un elemento del grupo $G=(\mathbb Z/n\mathbb Z)^\times$, de orden $\varphi(n)$. Por [Corolario 2.5](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-orden-divide), $a^{\varphi(n)}=e=1$ en $G$, que es $a^{\varphi(n)}\equiv1\pmod n$. (2) Si $p$ es primo, $\varphi(p)=p-1$ y se aplica (1). Si $p\mid a$, ambos lados de $a^p\equiv a$ son $0$ módulo $p$; si no, se multiplica $a^{p-1}\equiv1$ por $a$.
 
 ∎
 
@@ -155,7 +155,7 @@ En $D_4$ las clases de $\langle r^2\rangle=\{e,r^2\}$ son $\{e,r^2\}$, $\{r,r^3\
 2. $gNg^{-1}=N$ para todo $g\in G$.
 3. $gng^{-1}\in N$ para todo $g\in G$ y todo $n\in N$.
 
-**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-normal-equiv).** (1)$\Rightarrow$(2): $gNg^{-1}=(gN)g^{-1}=(Ng)g^{-1}=N$. (2)$\Rightarrow$(3) es inmediato. (3)$\Rightarrow$(1): si $gn\in gN$, entonces $gn=(gng^{-1})g\in Ng$, así que $gN\subseteq Ng$. Aplicando (3) a $g^{-1}$, $g^{-1}ng\in N$ y $ng=g(g^{-1}ng)\in gN$, así que $Ng\subseteq gN$. $\blacksquare$
+**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-normal-equiv).** (1)$\Rightarrow$(2): $gNg^{-1}=(gN)g^{-1}=(Ng)g^{-1}=N$. (2)$\Rightarrow$(3) es inmediato. (3)$\Rightarrow$(1): si $gn\in gN$, entonces $gn=(gng^{-1})g\in Ng$, así que $gN\subseteq Ng$. Aplicando (3) a $g^{-1}$, $g^{-1}ng\in N$ y $ng=g(g^{-1}ng)\in gN$, así que $Ng\subseteq gN$.
 
 ∎
 
@@ -275,7 +275,7 @@ Si las clases de $N$ se pueden multiplicar entre sí, se puede hacer aritmética
 
 La idea: si se cambia $a$ por $a'=an_1$ y $b$ por $b'=bn_2$, el producto cambia a $a'b'=a\,n_1b\,n_2$, y la normalidad deja pasar $n_1$ al otro lado de $b$.
 
-**Demostración · [Teorema 2.11](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-cociente).** **Bien definido.** Sean $aN=a'N$ y $bN=b'N$, de modo que $a'=an_1$ y $b'=bn_2$ con $n_1,n_2\in N$. Entonces $a'b'=an_1bn_2=ab\,(b^{-1}n_1b)\,n_2$. Como $N$ es normal, $b^{-1}n_1b\in N$, y así $a'b'\in abN$: la clase $(ab)N$ no cambia. **Grupo.** La asociatividad viene de la de $G$: $((aN)(bN))(cN)=(abc)N=(aN)((bN)(cN))$. El neutro es $N=eN$ porque $(eN)(aN)=aN=(aN)(eN)$, y el inverso de $aN$ es $a^{-1}N$ porque $(aN)(a^{-1}N)=eN$. Los elementos de $G/N$ son las clases, y hay $[G:N]$. **Recíproco.** Si el producto está bien definido, sean $g\in G$ y $n\in N$. Como $nN=eN$, el producto de clases $(gN)(nN)(g^{-1}N)$ se puede calcular con el representante $n$ o con el representante $e$: con $n$ da $(gng^{-1})N$ y con $e$ da $(gg^{-1})N=N$. Entonces $(gng^{-1})N=N$, es decir, $gng^{-1}\in N$. Por [Proposición 2.10](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-normal-equiv), $N$ es normal. $\blacksquare$
+**Demostración · [Teorema 2.11](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-cociente).** **Bien definido.** Sean $aN=a'N$ y $bN=b'N$, de modo que $a'=an_1$ y $b'=bn_2$ con $n_1,n_2\in N$. Entonces $a'b'=an_1bn_2=ab\,(b^{-1}n_1b)\,n_2$. Como $N$ es normal, $b^{-1}n_1b\in N$, y así $a'b'\in abN$: la clase $(ab)N$ no cambia. **Grupo.** La asociatividad viene de la de $G$: $((aN)(bN))(cN)=(abc)N=(aN)((bN)(cN))$. El neutro es $N=eN$ porque $(eN)(aN)=aN=(aN)(eN)$, y el inverso de $aN$ es $a^{-1}N$ porque $(aN)(a^{-1}N)=eN$. Los elementos de $G/N$ son las clases, y hay $[G:N]$. **Recíproco.** Si el producto está bien definido, sean $g\in G$ y $n\in N$. Como $nN=eN$, el producto de clases $(gN)(nN)(g^{-1}N)$ se puede calcular con el representante $n$ o con el representante $e$: con $n$ da $(gng^{-1})N$ y con $e$ da $(gg^{-1})N=N$. Entonces $(gng^{-1})N=N$, es decir, $gng^{-1}\in N$. Por [Proposición 2.10](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-normal-equiv), $N$ es normal.
 
 ∎
 
@@ -305,7 +305,7 @@ La condición $a^{-1}b\in H$ de [Proposición 2.2](https://aaramirez.github.io/m
 2. Multiplicar por la izquierda la respeta: si $a\equiv b$ entonces $ca\equiv cb$.
 3. Es **compatible con el producto**, es decir, $a\equiv a'$ y $b\equiv b'$ implican $ab\equiv a'b'$, si y solo si $H$ es normal.
 
-**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-congruencia-prop).** (1) Por [Proposición 2.2](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-particion), $a\equiv b$ significa $aH=bH$, y la igualdad de clases es reflexiva, simétrica y transitiva; la clase de $a$ es $aH$. (2) $(ca)^{-1}(cb)=a^{-1}c^{-1}cb=a^{-1}b$. (3) Si $H$ es normal y $a'=ah_1$, $b'=bh_2$, entonces $a'b'=ab(b^{-1}h_1b)h_2\in abH$, como en [Teorema 2.11](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-cociente). Recíprocamente, si es compatible, para $g\in G$ y $h\in H$ se tiene $h\equiv e$; multiplicando por $g$ a la izquierda y por $g^{-1}$ a la derecha se llega a $ghg^{-1}\equiv gg^{-1}=e$, es decir, $ghg^{-1}\in H$. $\blacksquare$
+**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-congruencia-prop).** (1) Por [Proposición 2.2](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-particion), $a\equiv b$ significa $aH=bH$, y la igualdad de clases es reflexiva, simétrica y transitiva; la clase de $a$ es $aH$. (2) $(ca)^{-1}(cb)=a^{-1}c^{-1}cb=a^{-1}b$. (3) Si $H$ es normal y $a'=ah_1$, $b'=bh_2$, entonces $a'b'=ab(b^{-1}h_1b)h_2\in abH$, como en [Teorema 2.11](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-cociente). Recíprocamente, si es compatible, para $g\in G$ y $h\in H$ se tiene $h\equiv e$; multiplicando por $g$ a la izquierda y por $g^{-1}$ a la derecha se llega a $ghg^{-1}\equiv gg^{-1}=e$, es decir, $ghg^{-1}\in H$.
 
 ∎
 

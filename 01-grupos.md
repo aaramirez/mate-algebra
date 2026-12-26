@@ -69,7 +69,7 @@ Los tres axiomas parecen poco, pero alcanzan para que el cálculo con grupos fun
 
 La idea es siempre la misma: si dos objetos cumplen la misma propiedad, se comparan con un tercero. La regla $(ab)^{-1}=b^{-1}a^{-1}$ es la de los calcetines y los zapatos: te pones primero el calcetín y luego el zapato, y para deshacerlo se saca primero el zapato.
 
-**Demostración · [Teorema 1.5](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-consecuencias).** (1) Si $e$ y $e'$ son neutros, $e=ee'=e'$. (2) Si $b$ y $c$ son inversos de $a$, entonces $b=be=b(ac)=(ba)c=ec=c$. (3) La igualdad $a^{-1}a=aa^{-1}=e$ dice que $a$ es un inverso de $a^{-1}$, y por (2) es el único. Además $(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=aa^{-1}=e$, y de la misma manera $(b^{-1}a^{-1})(ab)=e$: por (2), $b^{-1}a^{-1}$ es el inverso de $ab$. (4) Si $ab=ac$, se multiplica por $a^{-1}$ a la izquierda: $b=a^{-1}(ab)=a^{-1}(ac)=c$; el otro caso es simétrico. (5) $a(a^{-1}b)=b$, así que $x=a^{-1}b$ es solución; si $ax=b$ también, $ax=a(a^{-1}b)$ y la cancelación da $x=a^{-1}b$. $\blacksquare$
+**Demostración · [Teorema 1.5](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-consecuencias).** (1) Si $e$ y $e'$ son neutros, $e=ee'=e'$. (2) Si $b$ y $c$ son inversos de $a$, entonces $b=be=b(ac)=(ba)c=ec=c$. (3) La igualdad $a^{-1}a=aa^{-1}=e$ dice que $a$ es un inverso de $a^{-1}$, y por (2) es el único. Además $(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=aa^{-1}=e$, y de la misma manera $(b^{-1}a^{-1})(ab)=e$: por (2), $b^{-1}a^{-1}$ es el inverso de $ab$. (4) Si $ab=ac$, se multiplica por $a^{-1}$ a la izquierda: $b=a^{-1}(ab)=a^{-1}(ac)=c$; el otro caso es simétrico. (5) $a(a^{-1}b)=b$, así que $x=a^{-1}b$ es solución; si $ax=b$ también, $ax=a(a^{-1}b)$ y la cancelación da $x=a^{-1}b$.
 
 ∎
 
@@ -123,7 +123,7 @@ La tabla de $\mathbb Z/4\mathbb Z$ y la de $V_4$ son los dos grupos de orden 4. 
 
 **Proposición 1.8** (la tabla es un cuadrado latino). En la tabla de Cayley de un grupo cada elemento aparece exactamente una vez en cada fila y una vez en cada columna. El grupo es abeliano si y solo si la tabla es simétrica respecto de la diagonal.
 
-**Demostración · [Proposición 1.8](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-latino).** En la fila de $a$ aparece $b$ exactamente cuando $ax=b$ para alguna columna $x$, y por [Teorema 1.5](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-consecuencias) esa ecuación tiene una única solución: $b$ aparece una vez. Con las columnas es igual, con $xa=b$. La entrada $(a,b)$ es $ab$ y la $(b,a)$ es $ba$; son iguales para todo par si y solo si la tabla es simétrica. $\blacksquare$
+**Demostración · [Proposición 1.8](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-latino).** En la fila de $a$ aparece $b$ exactamente cuando $ax=b$ para alguna columna $x$, y por [Teorema 1.5](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-consecuencias) esa ecuación tiene una única solución: $b$ aparece una vez. Con las columnas es igual, con $xa=b$. La entrada $(a,b)$ es $ab$ y la $(b,a)$ es $ba$; son iguales para todo par si y solo si la tabla es simétrica.
 
 ∎
 
@@ -151,7 +151,7 @@ Comprobar los tres axiomas cada vez es innecesario: asociatividad se hereda de $
 
 La idea: con $a=b$ sale el neutro, con $a=e$ salen los inversos y, con inversos, el producto.
 
-**Demostración · [Teorema 1.10](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-criterio).** ($\Rightarrow$) Si $H$ es subgrupo y $a,b\in H$, entonces $b^{-1}\in H$ y $ab^{-1}\in H$ por clausura. ($\Leftarrow$) Como $H\ne\varnothing$, hay un $a\in H$ y $e=aa^{-1}\in H$. Para $b\in H$, $b^{-1}=eb^{-1}\in H$. Para $a,b\in H$, $b^{-1}\in H$ y $ab=a(b^{-1})^{-1}\in H$. La asociatividad la hereda de $G$. Versión finita: si $a\in H$, las potencias $a,a^2,a^3,\dots$ están en $H$, que es finito, así que $a^i=a^j$ con $i<j$ y cancelando $a^{j-i}=e$. Entonces $e\in H$ y $a^{-1}=a^{j-i-1}\in H$ (si $j-i=1$, $a=e$ y $a^{-1}=e$). Con la clausura de $H$, el criterio se cumple. $\blacksquare$
+**Demostración · [Teorema 1.10](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-criterio).** ($\Rightarrow$) Si $H$ es subgrupo y $a,b\in H$, entonces $b^{-1}\in H$ y $ab^{-1}\in H$ por clausura. ($\Leftarrow$) Como $H\ne\varnothing$, hay un $a\in H$ y $e=aa^{-1}\in H$. Para $b\in H$, $b^{-1}=eb^{-1}\in H$. Para $a,b\in H$, $b^{-1}\in H$ y $ab=a(b^{-1})^{-1}\in H$. La asociatividad la hereda de $G$. Versión finita: si $a\in H$, las potencias $a,a^2,a^3,\dots$ están en $H$, que es finito, así que $a^i=a^j$ con $i<j$ y cancelando $a^{j-i}=e$. Entonces $e\in H$ y $a^{-1}=a^{j-i-1}\in H$ (si $j-i=1$, $a=e$ y $a^{-1}=e$). Con la clausura de $H$, el criterio se cumple.
 
 ∎
 
@@ -179,7 +179,7 @@ El orden de un producto no se deduce de los órdenes de los factores. En $D_4$, 
 
 **Proposición 1.13** (potencias y orden). Sea $g$ un elemento de orden finito $n$. Entonces $g^k=e$ si y solo si $n\mid k$. Por tanto $g^i=g^j$ si y solo si $n\mid i-j$, y $e,g,\dots,g^{n-1}$ son distintos y son todas las potencias de $g$. En un grupo finito todo elemento tiene orden finito.
 
-**Demostración · [Proposición 1.13](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-prop).** Se divide: $k=qn+t$ con $0\le t<n$. Entonces $g^k=(g^n)^qg^t=g^t$, que es $e$ solo si $t=0$, porque $n$ es el menor exponente positivo con $g^n=e$. Para $g^i=g^j$ se multiplica por $g^{-j}$ y se aplica lo anterior a $k=i-j$. Las potencias $g^0,\dots,g^{n-1}$ son distintas por esto, y cualquier otra, $g^k=g^t$ con $t$ el resto. Si $G$ es finito, las potencias $g,g^2,g^3,\dots$ se repiten: $g^i=g^j$ con $i<j$, así que $g^{j-i}=e$. $\blacksquare$
+**Demostración · [Proposición 1.13](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-prop).** Se divide: $k=qn+t$ con $0\le t<n$. Entonces $g^k=(g^n)^qg^t=g^t$, que es $e$ solo si $t=0$, porque $n$ es el menor exponente positivo con $g^n=e$. Para $g^i=g^j$ se multiplica por $g^{-j}$ y se aplica lo anterior a $k=i-j$. Las potencias $g^0,\dots,g^{n-1}$ son distintas por esto, y cualquier otra, $g^k=g^t$ con $t$ el resto. Si $G$ es finito, las potencias $g,g^2,g^3,\dots$ se repiten: $g^i=g^j$ con $i<j$, así que $g^{j-i}=e$.
 
 ∎
 
@@ -282,7 +282,7 @@ Los giros $\{e,r,r^2,r^3\}=\langle r\rangle$ son cíclicos; $\mathbb Z=\langle1\
 
 **Lema 1.15** (el orden de una potencia). Si $\operatorname{ord}(g)=n$ y $d=\operatorname{mcd}(n,k)$, entonces $\operatorname{ord}(g^k)=n/d$. En particular, en $\mathbb Z/n\mathbb Z$ el elemento $k$ tiene orden $n/\operatorname{mcd}(n,k)$ y es generador si y solo si $\operatorname{mcd}(k,n)=1$: hay $\varphi(n)$ generadores.
 
-**Demostración · [Lema 1.15](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-potencia).** Por [Proposición 1.13](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-prop), $(g^k)^m=e$ si y solo si $n\mid km$, es decir, $\tfrac nd\mid\tfrac kd\,m$. Como $\tfrac nd$ y $\tfrac kd$ son primos entre sí, por el lema de Euclides ([Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html)) esto equivale a $\tfrac nd\mid m$. El menor $m\ge1$ es $n/d$. Para $\mathbb Z/n\mathbb Z$ se toma $g=1$, de orden $n$. $\blacksquare$
+**Demostración · [Lema 1.15](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-potencia).** Por [Proposición 1.13](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-prop), $(g^k)^m=e$ si y solo si $n\mid km$, es decir, $\tfrac nd\mid\tfrac kd\,m$. Como $\tfrac nd$ y $\tfrac kd$ son primos entre sí, por el lema de Euclides ([Matemáticas discretas](https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html)) esto equivale a $\tfrac nd\mid m$. El menor $m\ge1$ es $n/d$. Para $\mathbb Z/n\mathbb Z$ se toma $g=1$, de orden $n$.
 
 ∎
 
@@ -298,7 +298,7 @@ Ahora el resultado central del capítulo. Dice que dentro de un grupo cíclico n
 
 La idea: en un subgrupo $H$ se toma la menor potencia positiva de $g$ que cae en $H$, y se ve, dividiendo, que todas las demás son múltiplos suyos.
 
-**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-subgrupos-ciclico).** (1) Sea $H\le G$. Si $H=\{e\}$, es $\langle e\rangle$. Si no, hay una potencia $g^k\in H$ con $k\ne0$, y como $g^{-k}\in H$ también, hay potencias positivas en $H$: sea $m$ el menor exponente positivo con $g^m\in H$. Claro que $\langle g^m\rangle\subseteq H$. Recíprocamente, si $g^k\in H$, se divide $k=qm+t$ con $0\le t<m$: $g^t=g^k(g^m)^{-q}\in H$, y por minimalidad de $m$ debe ser $t=0$, así que $g^k=(g^m)^q$. Entonces $H=\langle g^m\rangle$. (2) Con $|G|=n$ se tiene $g^n=e\in H$, y el mismo argumento con $k=n$ da $m\mid n$. El subgrupo $\langle g^m\rangle$ tiene orden $n/m$ por [Lema 1.15](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-potencia) (con $\operatorname{mcd}(n,m)=m$). Así, un subgrupo de orden $d$ cumple $n/m=d$, o sea $m=n/d$: es $\langle g^{n/d}\rangle$, y este existe para todo $d\mid n$. (3) Es el mismo argumento con $G=\mathbb Z$: $m$ es el menor entero positivo en $H$ y $H=m\mathbb Z$; el único otro caso es $H=\{0\}=0\mathbb Z$. $\blacksquare$
+**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-subgrupos-ciclico).** (1) Sea $H\le G$. Si $H=\{e\}$, es $\langle e\rangle$. Si no, hay una potencia $g^k\in H$ con $k\ne0$, y como $g^{-k}\in H$ también, hay potencias positivas en $H$: sea $m$ el menor exponente positivo con $g^m\in H$. Claro que $\langle g^m\rangle\subseteq H$. Recíprocamente, si $g^k\in H$, se divide $k=qm+t$ con $0\le t<m$: $g^t=g^k(g^m)^{-q}\in H$, y por minimalidad de $m$ debe ser $t=0$, así que $g^k=(g^m)^q$. Entonces $H=\langle g^m\rangle$. (2) Con $|G|=n$ se tiene $g^n=e\in H$, y el mismo argumento con $k=n$ da $m\mid n$. El subgrupo $\langle g^m\rangle$ tiene orden $n/m$ por [Lema 1.15](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-orden-potencia) (con $\operatorname{mcd}(n,m)=m$). Así, un subgrupo de orden $d$ cumple $n/m=d$, o sea $m=n/d$: es $\langle g^{n/d}\rangle$, y este existe para todo $d\mid n$. (3) Es el mismo argumento con $G=\mathbb Z$: $m$ es el menor entero positivo en $H$ y $H=m\mathbb Z$; el único otro caso es $H=\{0\}=0\mathbb Z$.
 
 ∎
 

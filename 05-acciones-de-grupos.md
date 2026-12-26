@@ -31,7 +31,7 @@ No toda fórmula plausible es una acción. En $S_3$, la regla $g\cdot x=xg$ (mul
 
 **Proposición 5.2** (una acción es un homomorfismo a las permutaciones). Si $G$ actúa sobre $X$, cada $\rho_g\colon x\mapsto g\cdot x$ es una biyección de $X$ y $\rho\colon G\to\operatorname{Sym}(X)$, $g\mapsto\rho_g$, es un homomorfismo ([Definición 3.1](https://aaramirez.github.io/mate-algebra/03-homomorfismos.html#c03-homomorfismo)), donde $\operatorname{Sym}(X)$ es el grupo de las biyecciones de $X$ (es $S_n$ si $X=\{1,\dots,n\}$, [Definición 4.1](https://aaramirez.github.io/mate-algebra/04-grupo-simetrico.html#c04-permutacion)). Recíprocamente, todo homomorfismo $\rho\colon G\to\operatorname{Sym}(X)$ define una acción con $g\cdot x=\rho(g)(x)$.
 
-**Demostración · [Proposición 5.2](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-accion-hom).** Por la segunda propiedad de [Definición 5.1](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-accion), $\rho_g\circ\rho_h=\rho_{gh}$ y $\rho_e=\mathrm{id}$. Entonces $\rho_g\circ\rho_{g^{-1}}=\rho_e=\mathrm{id}$ y $\rho_{g^{-1}}\circ\rho_g=\mathrm{id}$: cada $\rho_g$ es biyectiva, con inversa $\rho_{g^{-1}}$, y $\rho$ respeta el producto. Para el recíproco, que $\rho$ sea homomorfismo da $\rho(e)=\mathrm{id}$ y $\rho(gh)=\rho(g)\circ\rho(h)$, que son las dos propiedades. $\blacksquare$
+**Demostración · [Proposición 5.2](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-accion-hom).** Por la segunda propiedad de [Definición 5.1](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-accion), $\rho_g\circ\rho_h=\rho_{gh}$ y $\rho_e=\mathrm{id}$. Entonces $\rho_g\circ\rho_{g^{-1}}=\rho_e=\mathrm{id}$ y $\rho_{g^{-1}}\circ\rho_g=\mathrm{id}$: cada $\rho_g$ es biyectiva, con inversa $\rho_{g^{-1}}$, y $\rho$ respeta el producto. Para el recíproco, que $\rho$ sea homomorfismo da $\rho(e)=\mathrm{id}$ y $\rho(gh)=\rho(g)\circ\rho(h)$, que son las dos propiedades.
 
 ∎
 
@@ -47,7 +47,7 @@ Tres de esas acciones son fundamentales. Por **traslación**, $G$ actúa sobre s
 
 **Proposición 5.4** (las órbitas parten el conjunto). Las órbitas son las clases de la relación de equivalencia $x\sim y\iff y=g\cdot x$ para algún $g$ (ver [relaciones de equivalencia](https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html)), así que $X$ es unión disjunta de sus órbitas. Además cada $G_x$ es un subgrupo de $G$.
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-particion).** Reflexiva: $x=e\cdot x$. Simétrica: si $y=g\cdot x$, entonces $g^{-1}\cdot y=(g^{-1}g)\cdot x=x$. Transitiva: si $y=g\cdot x$ y $z=h\cdot y$, entonces $z=(hg)\cdot x$. Sobre $G_x$: $e\in G_x$; si $g,h\in G_x$, $(gh)\cdot x=g\cdot(h\cdot x)=x$; y $g^{-1}\cdot x=g^{-1}\cdot(g\cdot x)=x$. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-particion).** Reflexiva: $x=e\cdot x$. Simétrica: si $y=g\cdot x$, entonces $g^{-1}\cdot y=(g^{-1}g)\cdot x=x$. Transitiva: si $y=g\cdot x$ y $z=h\cdot y$, entonces $z=(hg)\cdot x$. Sobre $G_x$: $e\in G_x$; si $g,h\in G_x$, $(gh)\cdot x=g\cdot(h\cdot x)=x$; y $g^{-1}\cdot x=g^{-1}\cdot(g\cdot x)=x$.
 
 ∎
 
@@ -77,7 +77,7 @@ $$
 
 La idea: dos elementos mandan $x$ al mismo lugar si y solo si «difieren» por un elemento que deja fijo $x$, y eso es estar en la misma clase lateral.
 
-**Demostración · [Teorema 5.5](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-orbita-estabilizador).** $gG_x=hG_x\iff h^{-1}g\in G_x\iff(h^{-1}g)\cdot x=x\iff g\cdot x=h\cdot x$. La implicación hacia la derecha dice que $\beta$ está bien definida; hacia la izquierda, que es inyectiva. Es sobreyectiva porque todo punto de la órbita es $g\cdot x$ para algún $g$. La fórmula para $G$ finito es el teorema de Lagrange, [Teorema 2.4](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-lagrange). $\blacksquare$
+**Demostración · [Teorema 5.5](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-orbita-estabilizador).** $gG_x=hG_x\iff h^{-1}g\in G_x\iff(h^{-1}g)\cdot x=x\iff g\cdot x=h\cdot x$. La implicación hacia la derecha dice que $\beta$ está bien definida; hacia la izquierda, que es inyectiva. Es sobreyectiva porque todo punto de la órbita es $g\cdot x$ para algún $g$. La fórmula para $G$ finito es el teorema de Lagrange, [Teorema 2.4](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-lagrange).
 
 ∎
 
@@ -109,7 +109,7 @@ $$
 
 La idea: se cuentan de dos maneras los pares $(g,x)$ con $g\cdot x=x$. Por $g$, cada uno aporta $|\operatorname{Fix}(g)|$; por $x$, aporta $|G_x|$, que según el teorema anterior es $|G|/|G\cdot x|$, y cada órbita suma exactamente $|G|$.
 
-**Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-burnside).** Sea $P=\{(g,x)\in G\times X: g\cdot x=x\}$. Contando por $g$, $|P|=\sum_g|\operatorname{Fix}(g)|$; contando por $x$, $|P|=\sum_x|G_x|$. Por [Teorema 5.5](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-orbita-estabilizador), $|G_x|=|G|/|G\cdot x|$, de modo que $|P|=|G|\sum_{x\in X}1/|G\cdot x|$. Si $O$ es una órbita, $|G\cdot x|=|O|$ para todos sus $|O|$ puntos, y estos suman $|O|\cdot\frac1{|O|}=1$. Cada órbita contribuye $1$ a la suma, así que $|P|=|G|\,|X/G|$. $\blacksquare$
+**Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-burnside).** Sea $P=\{(g,x)\in G\times X: g\cdot x=x\}$. Contando por $g$, $|P|=\sum_g|\operatorname{Fix}(g)|$; contando por $x$, $|P|=\sum_x|G_x|$. Por [Teorema 5.5](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-orbita-estabilizador), $|G_x|=|G|/|G\cdot x|$, de modo que $|P|=|G|\sum_{x\in X}1/|G\cdot x|$. Si $O$ es una órbita, $|G\cdot x|=|O|$ para todos sus $|O|$ puntos, y estos suman $|O|\cdot\frac1{|O|}=1$. Cada órbita contribuye $1$ a la suma, así que $|P|=|G|\,|X/G|$.
 
 ∎
 
@@ -123,7 +123,7 @@ $$
 \frac1n\sum_{j=0}^{n-1}k^{\operatorname{mcd}(j,n)}.\tag{5.3}
 $$
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-gcd).** La permutación $i\mapsto i+j$ de $\mathbb Z/n\mathbb Z$ tiene por ciclos las clases de $i$ módulo $d=\operatorname{mcd}(j,n)$: el subgrupo generado por $j$ en $\mathbb Z/n\mathbb Z$ es el de los múltiplos de $d$ ([Teorema 1.16](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-subgrupos-ciclico)). Hay $d$ ciclos. Una pintura queda fija si y solo si es constante en cada ciclo, lo que deja $k$ opciones por ciclo. Se aplica [Teorema 5.6](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-burnside). $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-gcd).** La permutación $i\mapsto i+j$ de $\mathbb Z/n\mathbb Z$ tiene por ciclos las clases de $i$ módulo $d=\operatorname{mcd}(j,n)$: el subgrupo generado por $j$ en $\mathbb Z/n\mathbb Z$ es el de los múltiplos de $d$ ([Teorema 1.16](https://aaramirez.github.io/mate-algebra/01-grupos.html#c01-subgrupos-ciclico)). Hay $d$ ciclos. Una pintura queda fija si y solo si es constante en cada ciclo, lo que deja $k$ opciones por ciclo. Se aplica [Teorema 5.6](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-burnside).
 
 ∎
 
@@ -235,7 +235,7 @@ $$
 
 y cada índice $[G:C_G(x_i)]$ es mayor que $1$ y divide a $|G|$.
 
-**Demostración · [Teorema 5.9](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-ecuacion-clases).** Las clases de conjugación son las órbitas de la conjugación y parten $G$ ([Proposición 5.4](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-particion)). Las de un solo elemento son los $x$ con $gxg^{-1}=x$ para todo $g$, es decir, $Z(G)$. Cada una de las otras tiene $[G:C_G(x_i)]$ elementos por órbita-estabilizador, un número mayor que $1$ que divide a $|G|$ por Lagrange. Se suman los tamaños. $\blacksquare$
+**Demostración · [Teorema 5.9](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-ecuacion-clases).** Las clases de conjugación son las órbitas de la conjugación y parten $G$ ([Proposición 5.4](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-particion)). Las de un solo elemento son los $x$ con $gxg^{-1}=x$ para todo $g$, es decir, $Z(G)$. Cada una de las otras tiene $[G:C_G(x_i)]$ elementos por órbita-estabilizador, un número mayor que $1$ que divide a $|G|$ por Lagrange. Se suman los tamaños.
 
 ∎
 
@@ -255,19 +255,19 @@ La ecuación tiene una consecuencia fuerte cuando el orden del grupo es potencia
 
 **Lema 5.10** (puntos fijos de un p-grupo). Si un $p$-grupo $P$ actúa sobre un conjunto finito $X$ y $X^P=\{x: g\cdot x=x\ \forall g\}$ es el conjunto de puntos que ningún elemento mueve, entonces $|X|\equiv|X^P|\pmod p$.
 
-**Demostración · [Lema 5.10](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-punto-fijo).** Por [Teorema 5.5](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-orbita-estabilizador) el tamaño de cada órbita divide a $|P|=p^n$, así que es $1$ o múltiplo de $p$. Las órbitas de tamaño $1$ son los puntos de $X^P$. Sumando todas las órbitas, $|X|=|X^P|+(\text{múltiplo de }p)$. $\blacksquare$
+**Demostración · [Lema 5.10](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-punto-fijo).** Por [Teorema 5.5](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-orbita-estabilizador) el tamaño de cada órbita divide a $|P|=p^n$, así que es $1$ o múltiplo de $p$. Las órbitas de tamaño $1$ son los puntos de $X^P$. Sumando todas las órbitas, $|X|=|X^P|+(\text{múltiplo de }p)$.
 
 ∎
 
 **Teorema 5.11** (el centro de un p-grupo). Si $|G|=p^n$ con $n\ge1$, entonces $p$ divide a $|Z(G)|$; en particular $Z(G)\ne\{e\}$.
 
-**Demostración · [Teorema 5.11](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-p-grupo).** Se aplica [Lema 5.10](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-punto-fijo) a $G$ actuando sobre sí mismo por conjugación: el conjunto de puntos fijos es $Z(G)$ y $|G|\equiv|Z(G)|\pmod p$. Como $p\mid|G|$, también $p\mid|Z(G)|$, y $|Z(G)|\ge1$ porque $e$ es central; luego $|Z(G)|\ge p$. $\blacksquare$
+**Demostración · [Teorema 5.11](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-p-grupo).** Se aplica [Lema 5.10](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-punto-fijo) a $G$ actuando sobre sí mismo por conjugación: el conjunto de puntos fijos es $Z(G)$ y $|G|\equiv|Z(G)|\pmod p$. Como $p\mid|G|$, también $p\mid|Z(G)|$, y $|Z(G)|\ge1$ porque $e$ es central; luego $|Z(G)|\ge p$.
 
 ∎
 
 **Corolario 5.12** (orden p²). Todo grupo de orden $p^2$ es abeliano.
 
-**Demostración · [Corolario 5.12](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-p2).** Por [Teorema 5.11](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-p-grupo), $|Z(G)|$ es $p$ o $p^2$. Si fuera $p$, el cociente $G/Z(G)$ tendría orden $p$ y sería cíclico ([Corolario 2.6](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-orden-primo)). Por [Ejercicio 2.7](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-ejr-7), un grupo cuyo cociente por el centro es cíclico es abeliano, así que $G$ sería abeliano y $Z(G)=G$, contradicción. Por tanto $|Z(G)|=p^2$, es decir, $Z(G)=G$ y $G$ es abeliano. $\blacksquare$
+**Demostración · [Corolario 5.12](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-p2).** Por [Teorema 5.11](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-p-grupo), $|Z(G)|$ es $p$ o $p^2$. Si fuera $p$, el cociente $G/Z(G)$ tendría orden $p$ y sería cíclico ([Corolario 2.6](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-orden-primo)). Por [Ejercicio 2.7](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html#c02-ejr-7), un grupo cuyo cociente por el centro es cíclico es abeliano, así que $G$ sería abeliano y $Z(G)=G$, contradicción. Por tanto $|Z(G)|=p^2$, es decir, $Z(G)=G$ y $G$ es abeliano.
 
 ∎
 
@@ -279,7 +279,7 @@ La misma técnica prueba que, si un primo divide al orden, hay un elemento de es
 
 La idea es de James McKay: se hace actuar $\mathbb Z/p\mathbb Z$ por desplazamiento sobre las $p$-tuplas de producto $e$ y se cuentan sus puntos fijos con el lema.
 
-**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-cauchy).** Sea $X=\{(g_1,\dots,g_p)\in G^p: g_1g_2\cdots g_p=e\}$. Las primeras $p-1$ entradas son libres y la última queda determinada, así que $|X|=|G|^{p-1}$, múltiplo de $p$. El desplazamiento $(g_1,\dots,g_p)\mapsto(g_2,\dots,g_p,g_1)$ deja a $X$ en sí mismo, porque $g_2\cdots g_pg_1=g_1^{-1}(g_1\cdots g_p)g_1=e$, y es una acción de $\mathbb Z/p\mathbb Z$. Por [Lema 5.10](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-punto-fijo), el número de puntos fijos es congruente con $|X|$ módulo $p$, o sea múltiplo de $p$. Un punto fijo es una tupla constante $(g,\dots,g)$ con $g^p=e$, y $(e,\dots,e)$ es uno. Como el número de puntos fijos es un múltiplo de $p$ que es al menos $1$, es al menos $p\ge2$: hay $g\ne e$ con $g^p=e$, y su orden divide a $p$ sin ser $1$, luego es $p$. $\blacksquare$
+**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-cauchy).** Sea $X=\{(g_1,\dots,g_p)\in G^p: g_1g_2\cdots g_p=e\}$. Las primeras $p-1$ entradas son libres y la última queda determinada, así que $|X|=|G|^{p-1}$, múltiplo de $p$. El desplazamiento $(g_1,\dots,g_p)\mapsto(g_2,\dots,g_p,g_1)$ deja a $X$ en sí mismo, porque $g_2\cdots g_pg_1=g_1^{-1}(g_1\cdots g_p)g_1=e$, y es una acción de $\mathbb Z/p\mathbb Z$. Por [Lema 5.10](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html#c05-punto-fijo), el número de puntos fijos es congruente con $|X|$ módulo $p$, o sea múltiplo de $p$. Un punto fijo es una tupla constante $(g,\dots,g)$ con $g^p=e$, y $(e,\dots,e)$ es uno. Como el número de puntos fijos es un múltiplo de $p$ que es al menos $1$, es al menos $p\ge2$: hay $g\ne e$ con $g^p=e$, y su orden divide a $p$ sin ser $1$, luego es $p$.
 
 ∎
 

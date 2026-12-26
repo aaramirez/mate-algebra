@@ -54,13 +54,13 @@ Ejemplos. $\operatorname{Frac}(\mathbb Z)=\mathbb Q$. $\operatorname{Frac}(K[x])
 
 La idea: es exactamente la prueba de [Sistemas numéricos](https://aaramirez.github.io/mate-numeros/04-racionales.html), y donde allí se cancelaba un entero distinto de cero, aquí se cancela un elemento de un dominio.
 
-**Demostración · [Teorema 7.3](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-bien-definido).** Por ser $D$ un dominio, $b,d\ne0$ implica $bd\ne0$. Reflexiva y simétrica son inmediatas ($ab=ba$; $ad=bc\Rightarrow cb=da$). Transitiva: de $ad=bc$ y $cf=de$ sale $adf=bcf=bde$, es decir, $d(af-be)=0$, y como $d\ne0$ y $D$ es dominio, $af=be$ ([Proposición 6.5](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidad-divisor)). Producto: con $ab'=ba'$ y $cd'=dc'$, $(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c')$. Suma, cambiando solo el primer representante: $(ad+bc)b'd=ab'd^2+bb'cd$ y $(a'd+b'c)bd=a'bd^2+bb'cd$ son iguales porque $ab'=a'b$; cambiar el segundo es simétrico, y la transitiva encadena los dos cambios. $\blacksquare$
+**Demostración · [Teorema 7.3](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-bien-definido).** Por ser $D$ un dominio, $b,d\ne0$ implica $bd\ne0$. Reflexiva y simétrica son inmediatas ($ab=ba$; $ad=bc\Rightarrow cb=da$). Transitiva: de $ad=bc$ y $cf=de$ sale $adf=bcf=bde$, es decir, $d(af-be)=0$, y como $d\ne0$ y $D$ es dominio, $af=be$ ([Proposición 6.5](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidad-divisor)). Producto: con $ab'=ba'$ y $cd'=dc'$, $(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c')$. Suma, cambiando solo el primer representante: $(ad+bc)b'd=ab'd^2+bb'cd$ y $(a'd+b'c)bd=a'bd^2+bb'cd$ son iguales porque $ab'=a'b$; cambiar el segundo es simétrico, y la transitiva encadena los dos cambios.
 
 ∎
 
 **Teorema 7.4** (Frac(D) es un cuerpo que contiene a D). $\operatorname{Frac}(D)$ es un cuerpo, con cero $\frac01$, uno $\frac11$, opuesto $-\frac ab=\frac{-a}b$ e inverso $\left(\frac ab\right)^{-1}=\frac ba$ si $a\ne0$. La función $\iota\colon D\to\operatorname{Frac}(D)$, $\iota(a)=\frac a1$, es un homomorfismo inyectivo de anillos.
 
-**Demostración · [Teorema 7.4](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-cuerpo-fracciones).** Por [Teorema 7.3](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-bien-definido) se puede calcular con cualquier representante, y los axiomas de anillo se reducen a identidades en $D$. Por ejemplo, la distributiva: $\frac ab\left(\frac cd+\frac ef\right)=\frac{a(cf+de)}{bdf}$ y $\frac{ac}{bd}+\frac{ae}{bf}=\frac{b\,a(cf+de)}{b\cdot bdf}$, que son la misma clase porque $\frac{bx}{by}=\frac xy$ (de $(bx)y=(by)x$). Neutros: $\frac ab+\frac01=\frac ab$ y $\frac ab\cdot\frac11=\frac ab$. Opuesto: $\frac ab+\frac{-a}b=\frac{0}{b^2}=\frac01$. Inverso: $\frac ab\ne\frac01$ quiere decir $a\cdot1\ne b\cdot0$, es decir, $a\ne0$; entonces $(b,a)$ es un par permitido y $\frac ab\cdot\frac ba=\frac{ab}{ba}=\frac11$. Además $\frac11\ne\frac01$ porque $1\ne0$. Para $\iota$: $\frac a1+\frac b1=\frac{a+b}1$, $\frac a1\cdot\frac b1=\frac{ab}1$ y $\frac11=1$; es inyectiva porque $\frac a1=\frac b1$ significa $a=b$. $\blacksquare$
+**Demostración · [Teorema 7.4](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-cuerpo-fracciones).** Por [Teorema 7.3](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-bien-definido) se puede calcular con cualquier representante, y los axiomas de anillo se reducen a identidades en $D$. Por ejemplo, la distributiva: $\frac ab\left(\frac cd+\frac ef\right)=\frac{a(cf+de)}{bdf}$ y $\frac{ac}{bd}+\frac{ae}{bf}=\frac{b\,a(cf+de)}{b\cdot bdf}$, que son la misma clase porque $\frac{bx}{by}=\frac xy$ (de $(bx)y=(by)x$). Neutros: $\frac ab+\frac01=\frac ab$ y $\frac ab\cdot\frac11=\frac ab$. Opuesto: $\frac ab+\frac{-a}b=\frac{0}{b^2}=\frac01$. Inverso: $\frac ab\ne\frac01$ quiere decir $a\cdot1\ne b\cdot0$, es decir, $a\ne0$; entonces $(b,a)$ es un par permitido y $\frac ab\cdot\frac ba=\frac{ab}{ba}=\frac11$. Además $\frac11\ne\frac01$ porque $1\ne0$. Para $\iota$: $\frac a1+\frac b1=\frac{a+b}1$, $\frac a1\cdot\frac b1=\frac{ab}1$ y $\frac11=1$; es inyectiva porque $\frac a1=\frac b1$ significa $a=b$.
 
 ∎
 
@@ -84,13 +84,13 @@ Hasta aquí $\operatorname{Frac}(D)$ es una construcción. Lo que la justifica e
 
 La idea: si $F$ existe, $F(a/b)$ debe ser $f(a)f(b)^{-1}$, porque $\frac ab\cdot\frac b1=\frac a1$. Eso prueba la unicidad, y basta ver que esa fórmula está bien definida y respeta las operaciones.
 
-**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-universal).** Unicidad: de $\frac ab\cdot\frac b1=\frac a1$ sale $F(\frac ab)f(b)=f(a)$, y $f(b)\ne0$ porque $f$ es inyectiva y $b\ne0$; luego $F(\frac ab)=f(a)f(b)^{-1}$. Existencia: se toma esa fórmula. Bien definida: si $\frac ab=\frac cd$, entonces $ad=bc$, $f(a)f(d)=f(b)f(c)$, y dividiendo entre $f(b)f(d)\ne0$ queda $f(a)f(b)^{-1}=f(c)f(d)^{-1}$. Suma: $F(\frac{ad+bc}{bd})=\big(f(a)f(d)+f(b)f(c)\big)f(b)^{-1}f(d)^{-1}=f(a)f(b)^{-1}+f(c)f(d)^{-1}$. Producto y $F(1)=1$ son directos. $\blacksquare$
+**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-universal).** Unicidad: de $\frac ab\cdot\frac b1=\frac a1$ sale $F(\frac ab)f(b)=f(a)$, y $f(b)\ne0$ porque $f$ es inyectiva y $b\ne0$; luego $F(\frac ab)=f(a)f(b)^{-1}$. Existencia: se toma esa fórmula. Bien definida: si $\frac ab=\frac cd$, entonces $ad=bc$, $f(a)f(d)=f(b)f(c)$, y dividiendo entre $f(b)f(d)\ne0$ queda $f(a)f(b)^{-1}=f(c)f(d)^{-1}$. Suma: $F(\frac{ad+bc}{bd})=\big(f(a)f(d)+f(b)f(c)\big)f(b)^{-1}f(d)^{-1}=f(a)f(b)^{-1}+f(c)f(d)^{-1}$. Producto y $F(1)=1$ son directos.
 
 ∎
 
 **Corolario 7.6** (el menor cuerpo que contiene a D). Si $D$ es un subanillo de un cuerpo $L$, entonces $\{ab^{-1}:a,b\in D,\ b\ne0\}$ es un **subcuerpo** (*subfield*) de $L$ isomorfo a $\operatorname{Frac}(D)$, y está contenido en todo subcuerpo de $L$ que contenga a $D$. En particular, si $L$ es un cuerpo que contiene a $D$ y todo elemento de $L$ es un cociente de elementos de $D$, entonces $L\cong\operatorname{Frac}(D)$.
 
-**Demostración · [Corolario 7.6](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-minimo).** Se aplica [Teorema 7.5](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-universal) a la inclusión $D\subseteq L$: la imagen de $F$ es el conjunto $\{ab^{-1}\}$, y $F$ es inyectiva porque su dominio es un cuerpo ([Proposición 6.17](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-cuerpo-inyectivo)). Todo subcuerpo que contenga a $D$ contiene a cada $ab^{-1}$. $\blacksquare$
+**Demostración · [Corolario 7.6](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-minimo).** Se aplica [Teorema 7.5](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-universal) a la inclusión $D\subseteq L$: la imagen de $F$ es el conjunto $\{ab^{-1}\}$, y $F$ es inyectiva porque su dominio es un cuerpo ([Proposición 6.17](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-cuerpo-inyectivo)). Todo subcuerpo que contenga a $D$ contiene a cada $ab^{-1}$.
 
 ∎
 
@@ -122,7 +122,7 @@ Como con los racionales, cada fracción tiene un representante preferido, el «s
 
 **Proposición 7.8** (forma irreducible en K(x)). Todo elemento de $K(x)$ tiene un único representante $\frac pq$ con $\operatorname{mcd}(p,q)=1$ y $q$ **mónico** (coeficiente principal 1).
 
-**Demostración · [Proposición 7.8](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-forma-irreducible).** Existencia: se divide numerador y denominador entre su $\operatorname{mcd}$, y después entre el coeficiente principal del denominador. Unicidad: si $\frac pq=\frac{p'}{q'}$ con ambos así, $pq'=qp'$, y como $\operatorname{mcd}(p,q)=1$ existen $u,v$ con $up+vq=1$. Multiplicando por $q'$, $q'=upq'+vqq'=uqp'+vqq'=q(up'+vq')$: $q\mid q'$. Por simetría $q'\mid q$, y como ambos son mónicos, $q=q'$. Cancelando $q$ en $pq'=qp'$ queda $p=p'$. $\blacksquare$
+**Demostración · [Proposición 7.8](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-forma-irreducible).** Existencia: se divide numerador y denominador entre su $\operatorname{mcd}$, y después entre el coeficiente principal del denominador. Unicidad: si $\frac pq=\frac{p'}{q'}$ con ambos así, $pq'=qp'$, y como $\operatorname{mcd}(p,q)=1$ existen $u,v$ con $up+vq=1$. Multiplicando por $q'$, $q'=upq'+vqq'=uqp'+vqq'=q(up'+vq')$: $q\mid q'$. Por simetría $q'\mid q$, y como ambos son mónicos, $q=q'$. Cancelando $q$ en $pq'=qp'$ queda $p=p'$.
 
 ∎
 
@@ -130,7 +130,7 @@ Para la suma, el denominador común más corto no es $qq'$ sino el mínimo comú
 
 **Proposición 7.9** (suma con el mínimo denominador común). Si $g=\operatorname{mcd}(q,q')$, entonces $\dfrac pq+\dfrac{p'}{q'}=\dfrac{p\,(q'/g)+p'\,(q/g)}{qq'/g}$.
 
-**Demostración · [Proposición 7.9](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-suma-mcd).** Con $q=gq_1$ y $q'=gq_1'$, se tiene $\dfrac p{gq_1}=\dfrac{pq_1'}{g\,q_1q_1'}$ y $\dfrac{p'}{gq_1'}=\dfrac{p'q_1}{g\,q_1q_1'}$, porque multiplicar numerador y denominador por el mismo elemento no cambia la clase. Sumando fracciones con el mismo denominador, $\dfrac{pq_1'+p'q_1}{g\,q_1q_1'}$, y $g\,q_1q_1'=qq'/g$, $q_1'=q'/g$, $q_1=q/g$. $\blacksquare$
+**Demostración · [Proposición 7.9](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-suma-mcd).** Con $q=gq_1$ y $q'=gq_1'$, se tiene $\dfrac p{gq_1}=\dfrac{pq_1'}{g\,q_1q_1'}$ y $\dfrac{p'}{gq_1'}=\dfrac{p'q_1}{g\,q_1q_1'}$, porque multiplicar numerador y denominador por el mismo elemento no cambia la clase. Sumando fracciones con el mismo denominador, $\dfrac{pq_1'+p'q_1}{g\,q_1q_1'}$, y $g\,q_1q_1'=qq'/g$, $q_1'=q'/g$, $q_1=q/g$.
 
 ∎
 
@@ -228,7 +228,7 @@ $$
 
 **Proposición 7.11** (S⁻¹D es un anillo entre D y Frac(D)). $S^{-1}D$ es un subanillo de $\operatorname{Frac}(D)$ que contiene a $D$, y todo elemento de $S$ es una unidad de $S^{-1}D$. Es el menor subanillo de $\operatorname{Frac}(D)$ con esas dos propiedades.
 
-**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-localizacion-anillo).** $\frac as+\frac bt=\frac{at+bs}{st}$ y $\frac as\cdot\frac bt=\frac{ab}{st}$ están en $S^{-1}D$ porque $st\in S$; $\frac a1\in S^{-1}D$ porque $1\in S$. Si $s\in S$, $\frac s1$ tiene inverso $\frac1s\in S^{-1}D$. Y todo subanillo que contenga a $D$ y a los $\frac1s$ contiene los productos $a\cdot\frac1s$. $\blacksquare$
+**Demostración · [Proposición 7.11](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-localizacion-anillo).** $\frac as+\frac bt=\frac{at+bs}{st}$ y $\frac as\cdot\frac bt=\frac{ab}{st}$ están en $S^{-1}D$ porque $st\in S$; $\frac a1\in S^{-1}D$ porque $1\in S$. Si $s\in S$, $\frac s1$ tiene inverso $\frac1s\in S^{-1}D$. Y todo subanillo que contenga a $D$ y a los $\frac1s$ contiene los productos $a\cdot\frac1s$.
 
 ∎
 
@@ -246,7 +246,7 @@ Un detalle: la definición usa que $D$ es un dominio, para que $S^{-1}D$ viva de
 
 La idea: dar vuelta una fracción con numerador impar mantiene el denominador impar, y eso es una unidad; si el numerador es par no se puede dar vuelta sin un par abajo.
 
-**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-local).** La paridad del numerador no depende del representante con denominador impar: si $\frac ab=\frac cd$ con $b,d$ impares, $ad=bc$ y $a,c$ tienen la misma paridad. Si $a,b$ son impares, $\frac ba\in\mathbb Z_{(2)}$ es el inverso de $\frac ab$. Si $a$ es par y $\frac ab\cdot\frac cd=1$, entonces $ac=bd$ con $bd$ impar y $ac$ par: imposible. Así, los no unidades son exactamente $2\mathbb Z_{(2)}$, que es un ideal, y todo ideal propio, por [Proposición 6.10](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideal-unidad), solo contiene no unidades, de modo que está dentro de $2\mathbb Z_{(2)}$: este es el único maximal. La función $\frac ab\mapsto a\bmod2$ es un homomorfismo sobreyectivo (cada $a$ con $b=1$) con núcleo $2\mathbb Z_{(2)}$, y [Teorema 6.16](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-iso-anillos) da el cociente. $\blacksquare$
+**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html#c07-local).** La paridad del numerador no depende del representante con denominador impar: si $\frac ab=\frac cd$ con $b,d$ impares, $ad=bc$ y $a,c$ tienen la misma paridad. Si $a,b$ son impares, $\frac ba\in\mathbb Z_{(2)}$ es el inverso de $\frac ab$. Si $a$ es par y $\frac ab\cdot\frac cd=1$, entonces $ac=bd$ con $bd$ impar y $ac$ par: imposible. Así, los no unidades son exactamente $2\mathbb Z_{(2)}$, que es un ideal, y todo ideal propio, por [Proposición 6.10](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideal-unidad), solo contiene no unidades, de modo que está dentro de $2\mathbb Z_{(2)}$: este es el único maximal. La función $\frac ab\mapsto a\bmod2$ es un homomorfismo sobreyectivo (cada $a$ con $b=1$) con núcleo $2\mathbb Z_{(2)}$, y [Teorema 6.16](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-iso-anillos) da el cociente.
 
 ∎
 

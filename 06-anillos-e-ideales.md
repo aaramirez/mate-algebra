@@ -40,7 +40,7 @@ Contraejemplos: los naturales $\mathbb N$ no son un anillo, porque $(\mathbb N,+
 
 **Proposición 6.2** (reglas elementales). En todo anillo, $0\,a=a\,0=0$ y $(-a)b=a(-b)=-(ab)$. En particular $(-1)a=-a$.
 
-**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-reglas).** $0a=(0+0)a=0a+0a$, y restando $0a$ queda $0a=0$; igual por el otro lado. Luego $ab+(-a)b=(a+(-a))b=0b=0$, así que $(-a)b$ es el opuesto de $ab$. $\blacksquare$
+**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-reglas).** $0a=(0+0)a=0a+0a$, y restando $0a$ queda $0a=0$; igual por el otro lado. Luego $ab+(-a)b=(a+(-a))b=0b=0$, así que $(-a)b$ es el opuesto de $ab$.
 
 ∎
 
@@ -77,7 +77,7 @@ y con $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ se tiene $AE_{11}=O$ pero $E_{11}
 
 **Proposición 6.5** (una unidad no es divisor de cero). Si $a$ es una unidad de $R$ y $ab=0$, entonces $b=0$. Por tanto, en un cuerpo no hay divisores de cero, y todo cuerpo es un dominio de integridad. Además, en un dominio se puede **cancelar**: $ab=ac$ con $a\ne0$ implica $b=c$.
 
-**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidad-divisor).** Si $ab=0$ y $a^{-1}$ existe, $b=a^{-1}ab=a^{-1}0=0$. En un cuerpo todo $a\ne0$ es unidad. Para cancelar, $ab=ac$ equivale a $a(b-c)=0$, y como $a\ne0$ no es divisor de cero en un dominio, $b-c=0$. $\blacksquare$
+**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidad-divisor).** Si $ab=0$ y $a^{-1}$ existe, $b=a^{-1}ab=a^{-1}0=0$. En un cuerpo todo $a\ne0$ es unidad. Para cancelar, $ab=ac$ equivale a $a(b-c)=0$, y como $a\ne0$ no es divisor de cero en un dominio, $b-c=0$.
 
 ∎
 
@@ -87,7 +87,7 @@ En $\mathbb Z/n\mathbb Z$ se puede decir exactamente quién es quién, con el m�
 
 La idea: Bézout da el inverso cuando el máximo común divisor es 1; cuando no, se multiplica $a$ por $n/d$ y el producto es un múltiplo de $n$.
 
-**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidades-zn).** Si $\operatorname{mcd}(a,n)=1$, existen enteros $u,v$ con $ua+vn=1$, y módulo $n$ queda $ua=1$. Si $d=\operatorname{mcd}(a,n)>1$, sea $b=n/d$, que cumple $0<b<n$, así que $b\ne0$ en $\mathbb Z/n\mathbb Z$; pero $ab=\frac ad\,n$ es múltiplo de $n$, es decir, $ab=0$. $\blacksquare$
+**Demostración · [Proposición 6.6](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidades-zn).** Si $\operatorname{mcd}(a,n)=1$, existen enteros $u,v$ con $ua+vn=1$, y módulo $n$ queda $ua=1$. Si $d=\operatorname{mcd}(a,n)>1$, sea $b=n/d$, que cumple $0<b<n$, así que $b\ne0$ en $\mathbb Z/n\mathbb Z$; pero $ab=\frac ad\,n$ es múltiplo de $n$, es decir, $ab=0$.
 
 ∎
 
@@ -95,7 +95,7 @@ En $\mathbb Z/12\mathbb Z$ las unidades son $1,5,7,11$ y los divisores de cero s
 
 **Corolario 6.7** (cuándo Z/nZ es cuerpo). Para $n\ge2$ son equivalentes: $\mathbb Z/n\mathbb Z$ es un cuerpo, es un dominio de integridad y $n$ es primo.
 
-**Demostración · [Corolario 6.7](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-zn-cuerpo).** Si $n$ es primo, todo $0<a<n$ cumple $\operatorname{mcd}(a,n)=1$ y es unidad. Si $n=ab$ con $1<a,b<n$, entonces $ab=0$ con $a,b\ne0$ y no es dominio. Como todo cuerpo es dominio, las tres afirmaciones son equivalentes. $\blacksquare$
+**Demostración · [Corolario 6.7](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-zn-cuerpo).** Si $n$ es primo, todo $0<a<n$ cumple $\operatorname{mcd}(a,n)=1$ y es unidad. Si $n=ab$ con $1<a,b<n$, entonces $ab=0$ con $a,b\ne0$ y no es dominio. Como todo cuerpo es dominio, las tres afirmaciones son equivalentes.
 
 ∎
 
@@ -115,7 +115,7 @@ Hay una consecuencia que parece magia y es un conteo. En un dominio **finito** n
 
 La idea: multiplicar por $a\ne0$ no repite resultados, y en un conjunto finito una función que no repite alcanza todos los valores, entre ellos el $1$.
 
-**Demostración · [Teorema 6.8](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-dominio-finito).** Sea $D$ un dominio finito y $a\ne0$. La función $m_a\colon D\to D$, $x\mapsto ax$, es inyectiva: $ax=ay$ da $x=y$ por cancelación ([Proposición 6.5](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidad-divisor)). Una función inyectiva de un conjunto finito en sí mismo es sobreyectiva, así que algún $b$ cumple $ab=1$. $\blacksquare$
+**Demostración · [Teorema 6.8](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-dominio-finito).** Sea $D$ un dominio finito y $a\ne0$. La función $m_a\colon D\to D$, $x\mapsto ax$, es inyectiva: $ax=ay$ da $x=y$ por cancelación ([Proposición 6.5](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidad-divisor)). Una función inyectiva de un conjunto finito en sí mismo es sobreyectiva, así que algún $b$ cumple $ab=1$.
 
 ∎
 
@@ -147,7 +147,7 @@ Un ideal es **propio** (*proper ideal*) si es distinto de $R$. Y hay una prueba 
 
 **Proposición 6.10** (un ideal con una unidad es todo el anillo). Un ideal $I$ de $R$ es igual a $R$ si y solo si contiene el $1$, si y solo si contiene alguna unidad. En particular, un cuerpo solo tiene los ideales $\{0\}$ y $R$.
 
-**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideal-unidad).** Si $u\in I$ es unidad, $1=u^{-1}u\in I$, y entonces $r=r\cdot1\in I$ para todo $r\in R$. En un cuerpo, un ideal $I\ne\{0\}$ contiene un $a\ne0$, que es unidad. $\blacksquare$
+**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideal-unidad).** Si $u\in I$ es unidad, $1=u^{-1}u\in I$, y entonces $r=r\cdot1\in I$ para todo $r\in R$. En un cuerpo, un ideal $I\ne\{0\}$ contiene un $a\ne0$, que es unidad.
 
 ∎
 
@@ -159,7 +159,7 @@ En $\mathbb Z$ todo es principal, y esa es la forma moderna de la identidad de B
 
 La idea: el menor entero positivo del ideal debe generarlo todo, porque si algo no fuera múltiplo suyo, la división con resto fabricaría un elemento positivo todavía menor.
 
-**Demostración · [Teorema 6.11](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideales-z).** Sea $I\ne\{0\}$ un ideal y $n$ su menor elemento positivo. Todo múltiplo de $n$ está en $I$. Recíprocamente, si $a\in I$, la división con resto da $a=qn+r$ con $0\le r<n$, y $r=a-qn\in I$; como $n$ es el menor positivo, $r=0$. Entonces $I=(n)$. Para $(a,b)=(n)$: como $a,b\in(n)$, $n$ divide a ambos, así que $n\mid d$ con $d=\operatorname{mcd}(a,b)$; y $n=ra+sb$ es un múltiplo de $d$, de modo que $d\mid n$. Luego $n=d$. $\blacksquare$
+**Demostración · [Teorema 6.11](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideales-z).** Sea $I\ne\{0\}$ un ideal y $n$ su menor elemento positivo. Todo múltiplo de $n$ está en $I$. Recíprocamente, si $a\in I$, la división con resto da $a=qn+r$ con $0\le r<n$, y $r=a-qn\in I$; como $n$ es el menor positivo, $r=0$. Entonces $I=(n)$. Para $(a,b)=(n)$: como $a,b\in(n)$, $n$ divide a ambos, así que $n\mid d$ con $d=\operatorname{mcd}(a,b)$; y $n=ra+sb$ es un múltiplo de $d$, de modo que $d\mid n$. Luego $n=d$.
 
 ∎
 
@@ -197,7 +197,7 @@ $$
 a'b'=ab+aj+ib+ij,
 $$
 
-y los tres últimos sumandos están en $I$ porque $I$ absorbe: $aj\in I$, $ib\in I$, $ij\in I$. Así $a'b'-ab\in I$. Los axiomas de anillo (asociativa, distributiva, $1+I$ neutro) se heredan de $R$ porque cada identidad en $R/I$ es la identidad de $R$ entre representantes. $\blacksquare$
+y los tres últimos sumandos están en $I$ porque $I$ absorbe: $aj\in I$, $ib\in I$, $ij\in I$. Así $a'b'-ab\in I$. Los axiomas de anillo (asociativa, distributiva, $1+I$ neutro) se heredan de $R$ porque cada identidad en $R/I$ es la identidad de $R$ entre representantes.
 
 ∎
 
@@ -217,7 +217,7 @@ Ejemplos: la reducción $\mathbb Z\to\mathbb Z/n\mathbb Z$, con núcleo $(n)$; l
 
 **Proposición 6.15** (el núcleo es un ideal). El núcleo de un homomorfismo de anillos $f\colon R\to S$ es un ideal de $R$, y la imagen es un subanillo de $S$. Además, $f$ es inyectivo si y solo si $\ker f=\{0\}$.
 
-**Demostración · [Proposición 6.15](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-nucleo-ideal).** $\ker f$ es subgrupo de $(R,+)$ por [Teorema 3.6](https://aaramirez.github.io/mate-algebra/03-homomorfismos.html#c03-nucleo). Si $a\in\ker f$ y $r\in R$, $f(ra)=f(r)f(a)=f(r)\cdot0=0$, así que $ra\in\ker f$. La imagen es cerrada bajo suma y producto y contiene a $f(1)=1$. Y $f(a)=f(b)\iff a-b\in\ker f$. $\blacksquare$
+**Demostración · [Proposición 6.15](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-nucleo-ideal).** $\ker f$ es subgrupo de $(R,+)$ por [Teorema 3.6](https://aaramirez.github.io/mate-algebra/03-homomorfismos.html#c03-nucleo). Si $a\in\ker f$ y $r\in R$, $f(ra)=f(r)f(a)=f(r)\cdot0=0$, así que $ra\in\ker f$. La imagen es cerrada bajo suma y producto y contiene a $f(1)=1$. Y $f(a)=f(b)\iff a-b\in\ker f$.
 
 ∎
 
@@ -231,7 +231,7 @@ $$
 
 La idea: $f$ no distingue elementos que difieren en el núcleo, y eso es exactamente lo que el cociente identifica.
 
-**Demostración · [Teorema 6.16](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-iso-anillos).** Sea $K=\ker f$ y $\bar f(a+K)=f(a)$. Está bien definida e inyectiva a la vez: $a+K=b+K\iff a-b\in K\iff f(a)=f(b)$. Es sobreyectiva sobre $\operatorname{Im}f$ por definición. Respeta suma y producto porque $f$ lo hace: $\bar f((a+K)(b+K))=f(ab)=f(a)f(b)$, y $\bar f(1+K)=1$. $\blacksquare$
+**Demostración · [Teorema 6.16](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-iso-anillos).** Sea $K=\ker f$ y $\bar f(a+K)=f(a)$. Está bien definida e inyectiva a la vez: $a+K=b+K\iff a-b\in K\iff f(a)=f(b)$. Es sobreyectiva sobre $\operatorname{Im}f$ por definición. Respeta suma y producto porque $f$ lo hace: $\bar f((a+K)(b+K))=f(ab)=f(a)f(b)$, y $\bar f(1+K)=1$.
 
 ∎
 
@@ -241,7 +241,7 @@ Dos consecuencias. La evaluación en cero, $\mathbb Z[x]\to\mathbb Z$, es sobrey
 
 **Proposición 6.17** (un homomorfismo desde un cuerpo es inyectivo). Si $f\colon K\to S$ es un homomorfismo de anillos, $K$ es un cuerpo y $S\ne\{0\}$, entonces $f$ es inyectivo.
 
-**Demostración · [Proposición 6.17](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-cuerpo-inyectivo).** $\ker f$ es un ideal de $K$ ([Proposición 6.15](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-nucleo-ideal)), así que es $\{0\}$ o $K$ ([Proposición 6.10](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideal-unidad)). No es $K$, porque $f(1)=1\ne0$ en $S\ne\{0\}$. Luego $\ker f=\{0\}$ y $f$ es inyectivo, de nuevo por [Proposición 6.15](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-nucleo-ideal). $\blacksquare$
+**Demostración · [Proposición 6.17](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-cuerpo-inyectivo).** $\ker f$ es un ideal de $K$ ([Proposición 6.15](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-nucleo-ideal)), así que es $\{0\}$ o $K$ ([Proposición 6.10](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideal-unidad)). No es $K$, porque $f(1)=1\ne0$ en $S\ne\{0\}$. Luego $\ker f=\{0\}$ y $f$ es inyectivo, de nuevo por [Proposición 6.15](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-nucleo-ideal).
 
 ∎
 
@@ -285,13 +285,13 @@ La idea: en $R/I$, «$ab=0$» quiere decir «$ab\in I$»; si esto fuerza «$a\in
 
 **Demostración · [Teorema 6.19](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-cociente-primo-maximal).** (a) $R/I$ es conmutativo con $1+I\ne0+I$ porque $1\notin I$. Además $(a+I)(b+I)=0+I$ significa $ab\in I$. Entonces «$ab\in I\Rightarrow a\in I$ o $b\in I$» dice exactamente «$(a+I)(b+I)=0\Rightarrow a+I=0$ o $b+I=0$».
 
-(b) Si $I$ es maximal y $a+I\ne0$, es decir $a\notin I$, el conjunto $J=\{i+ra:i\in I,\ r\in R\}$ es un ideal que contiene a $I$ y a $a$, así que $I\subsetneq J$ y, por maximalidad, $J=R$. Luego $1=i+ra$ y $(r+I)(a+I)=ra+I=1+I$: $a+I$ tiene inverso. Recíprocamente, supón que $R/I$ es un cuerpo y que $I\subsetneq J$ con $J$ un ideal. Sea $a\in J\setminus I$. Como $a+I\ne0$ tiene inverso, hay un $b$ con $ab-1\in I\subseteq J$; y $ab\in J$. Entonces $1=ab-(ab-1)\in J$, y $J=R$ por [Proposición 6.10](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideal-unidad). Así $I$ es maximal. $\blacksquare$
+(b) Si $I$ es maximal y $a+I\ne0$, es decir $a\notin I$, el conjunto $J=\{i+ra:i\in I,\ r\in R\}$ es un ideal que contiene a $I$ y a $a$, así que $I\subsetneq J$ y, por maximalidad, $J=R$. Luego $1=i+ra$ y $(r+I)(a+I)=ra+I=1+I$: $a+I$ tiene inverso. Recíprocamente, supón que $R/I$ es un cuerpo y que $I\subsetneq J$ con $J$ un ideal. Sea $a\in J\setminus I$. Como $a+I\ne0$ tiene inverso, hay un $b$ con $ab-1\in I\subseteq J$; y $ab\in J$. Entonces $1=ab-(ab-1)\in J$, y $J=R$ por [Proposición 6.10](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-ideal-unidad). Así $I$ es maximal.
 
 ∎
 
 **Corolario 6.20** (maximal implica primo). Todo ideal maximal de un anillo conmutativo es primo.
 
-**Demostración · [Corolario 6.20](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-maximal-primo).** Si $I$ es maximal, $R/I$ es un cuerpo por (b), y todo cuerpo es un dominio ([Proposición 6.5](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidad-divisor)), así que $I$ es primo por (a). $\blacksquare$
+**Demostración · [Corolario 6.20](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-maximal-primo).** Si $I$ es maximal, $R/I$ es un cuerpo por (b), y todo cuerpo es un dominio ([Proposición 6.5](https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html#c06-unidad-divisor)), así que $I$ es primo por (a).
 
 ∎
 
